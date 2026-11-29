@@ -11,6 +11,7 @@
  * Without JavaScript every card is a plain link.
  */
 import Glyph3D from './Glyph3D.astro';
+import Icon3D from './Icon3D.astro';
 import type { Glyph } from '../lib/glyphs';
 
 export type PeekItem = { label: string; href?: string; meta?: string };
@@ -22,7 +23,9 @@ export type Choice = {
 	href?: string;
 	/** A CSS color, usually a section token like var(--sc-grow). */
 	tint: string;
-	glyph: Glyph;
+	/** A 3D emoji or platform tile (src/components/Icon3D.astro). Wins over glyph. */
+	icon?: string;
+	glyph?: Glyph;
 	/** Small count line, like "42 guides". */
 	count?: string;
 	peek: PeekItem[];
@@ -50,7 +53,7 @@ const { choices, cols = 4, label } = Astro.props;
 			return (
 				<li class:list={['cg-card', { soon: c.soon }]} style={`--tint:${c.tint};--accent:${c.tint}`} data-cg-card>
 					<Tag class="cg-main" href={c.href} aria-describedby={pid} data-cg-main>
-						<Glyph3D glyph={c.glyph} size="md" delay={i * 0.7} />
+						{c.icon ? <Icon3D name={c.icon} size={4.5} lift /> : c.glyph && <Glyph3D glyph={c.glyph} size="md" delay={i * 0.7} />}
 						<span class="cg-copy">
 							{c.soon && <span class="cg-soon">Coming soon</span>}
 							<span class="cg-title">{c.title}</span>
@@ -200,8 +203,12 @@ const { choices, cols = 4, label } = Astro.props;
 		-webkit-tap-highlight-color: transparent;
 		outline: none;
 	}
-	.cg-main :global(.g3d) {
+	.cg-main :global(.g3d),
+	.cg-main :global(.i3d) {
 		align-self: flex-start;
+	}
+	.cg-main :global(.i3d) {
+		margin: -0.25rem 0 0 -0.25rem;
 	}
 	.cg-copy {
 		display: grid;

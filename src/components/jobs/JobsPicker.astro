@@ -5,9 +5,7 @@
  */
 import ChoiceGrid, { type Choice } from '../ChoiceGrid.astro';
 import { jobs, jobSources, roles, newSince } from '../../lib/jobs';
-import { lineIcons } from '../../lib/glyphs';
 
-const line = (k: string) => ({ kind: 'line' as const, d: lineIcons[k] });
 const companies = new Set(jobs.map((j) => j.company)).size;
 const fresh = jobs.filter((j) => j.firstSeen >= newSince).length;
 const byRole = roles
@@ -22,7 +20,7 @@ const choices: Choice[] = [
 		text: `Jobs at ${companies || jobSources.length} creator platforms, tool companies and agencies, checked every day`,
 		href: '/jobs/open-roles/',
 		tint: 'var(--sc-jade)',
-		glyph: line('jobs'),
+		icon: 'briefcase',
 		count: `${jobs.length} open roles${fresh ? ` · ${fresh} new this week` : ''}`,
 		peek: byRole.slice(0, 5).map((r) => ({ label: r.label, meta: String(r.n), href: '/jobs/open-roles/' })),
 		open: `See all ${jobs.length} roles`,
@@ -33,7 +31,7 @@ const choices: Choice[] = [
 		text: 'Where creators hire editors, designers and producers, and where companies post',
 		href: '/jobs/boards/',
 		tint: 'var(--sc-cyan)',
-		glyph: line('target'),
+		icon: 'clipboard',
 		count: '12 free boards',
 		peek: [
 			{ label: 'Work for a creator', meta: 'YT Jobs, Contra, Upwork', href: '/jobs/boards/#channels' },
@@ -48,7 +46,7 @@ const choices: Choice[] = [
 		text: 'Where to post, what editors and designers are paid, and how to try someone out',
 		href: '/team/hiring/',
 		tint: 'var(--sc-champagne)',
-		glyph: line('team'),
+		icon: 'magnifying-glass',
 		count: 'Guide',
 		peek: [
 			{ label: 'Where to post a role', href: '/team/hiring/' },
@@ -62,7 +60,7 @@ const choices: Choice[] = [
 		title: 'Our own job board',
 		text: 'Creator-economy roles posted straight to Select Creators. Free to browse, no middlemen.',
 		tint: 'var(--sc-ion)',
-		glyph: line('shortlist'),
+		icon: 'sparkles',
 		soon: true,
 		peek: [
 			{ label: 'Roles posted by creators and companies' },

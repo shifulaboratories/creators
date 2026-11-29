@@ -1,0 +1,109 @@
+---
+/**
+ * A colorful 3D icon: a Fluent 3D emoji from public/emoji/ (Microsoft, MIT,
+ * see public/emoji/LICENSE.txt), or a glossy app-style tile with a platform's
+ * logo. Used on the Resources, Directories and Jobs cards and in the menus.
+ * To add an emoji: download its 3D PNG from github.com/microsoft/fluentui-emoji,
+ * resize to 160px webp into public/emoji/<slug>.webp.
+ */
+import { siInstagram, siTiktok, siYoutube, siX, siFacebook } from 'simple-icons';
+
+interface Props {
+	/** An emoji slug (file in public/emoji/) or a platform: instagram, tiktok, youtube, x, facebook, linkedin. */
+	name: string;
+	/** Size in rem. */
+	size?: number;
+	/** Bob gently when its card is hovered. */
+	lift?: boolean;
+}
+const { name, size = 2.5, lift = false } = Astro.props;
+const brands: Record<string, { d?: string; text?: string; bg: string }> = {
+	instagram: { d: siInstagram.path, bg: 'radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%)' },
+	tiktok: { d: siTiktok.path, bg: 'linear-gradient(145deg, #25f4ee -20%, #111 38%, #111 62%, #fe2c55 125%)' },
+	youtube: { d: siYoutube.path, bg: 'linear-gradient(160deg, #ff5a5a, #d00000)' },
+	x: { d: siX.path, bg: 'linear-gradient(160deg, #3a3a3a, #050505)' },
+	facebook: { d: siFacebook.path, bg: 'linear-gradient(160deg, #4d9bff, #0a5ddc)' },
+	linkedin: { text: 'in', bg: 'linear-gradient(160deg, #2f8fe0, #0a5aa6)' },
+};
+const brand = brands[name];
+---
+
+<span class:list={['i3d', { lift, brand: !!brand }]} style={`--s:${size}rem`} aria-hidden="true">
+	{
+		brand ? (
+			<span class="tile" style={`background:${brand.bg}`}>
+				{brand.d ? (
+					<svg viewBox="0 0 24 24">
+						<path d={brand.d} />
+					</svg>
+				) : (
+					<b>{brand.text}</b>
+				)}
+			</span>
+		) : (
+			<img src={`/emoji/${name}.webp`} alt="" width="160" height="160" loading="lazy" decoding="async" />
+		)
+	}
+</span>
+
+<style>
+	.i3d {
+		position: relative;
+		flex: none;
+		display: inline-grid;
+		place-items: center;
+		width: var(--s);
+		height: var(--s);
+		filter: drop-shadow(0 calc(var(--s) * 0.12) calc(var(--s) * 0.14) rgb(0 0 0 / 0.45));
+		transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.4);
+	}
+	.i3d img {
+		width: 100%;
+		height: 100%;
+		object-fit: contain;
+	}
+	.tile {
+		position: relative;
+		display: grid;
+		place-items: center;
+		width: 88%;
+		height: 88%;
+		border-radius: 26%;
+		overflow: hidden;
+		box-shadow:
+			inset 0 1px 0 rgb(255 255 255 / 0.45),
+			inset 0 -3px 6px rgb(0 0 0 / 0.25);
+	}
+	/* Glassy highlight across the top, like an app icon. */
+	.tile::after {
+		content: '';
+		position: absolute;
+		inset: 0 0 52% 0;
+		background: linear-gradient(rgb(255 255 255 / 0.32), rgb(255 255 255 / 0));
+		border-radius: 0 0 50% 50% / 0 0 30% 30%;
+	}
+	.tile svg {
+		width: 54%;
+		height: 54%;
+		fill: #fff;
+		filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.3));
+	}
+	.tile b {
+		color: #fff;
+		font-weight: 800;
+		font-size: calc(var(--s) * 0.42);
+		letter-spacing: -0.04em;
+	}
+	:global(:is(a, li, [data-cg-card]):hover) > .i3d.lift,
+	:global(:is(a, li, [data-cg-card]):hover) .i3d.lift {
+		transform: translateY(-4px) rotate(-6deg) scale(1.06);
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.i3d {
+			transition: none;
+		}
+		:global(:is(a, li, [data-cg-card]):hover) .i3d.lift {
+			transform: none;
+		}
+	}
+</style>

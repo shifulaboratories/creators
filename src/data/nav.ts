@@ -5,43 +5,46 @@
  * Every guide section lives under Resources; anything else is one search away.
  * Don't add top-level items.
  */
-export type NavLink = { label: string; href: string; text?: string; icon?: string };
+/** `emoji`: a 3D icon for src/components/Icon3D.astro (emoji slug or platform). */
+export type NavLink = { label: string; href: string; text?: string; icon?: string; emoji?: string };
 /** A top-level item. With `links` it opens a dropdown; without, it's a plain link. */
-export type NavGroup = { id: string; label: string; href: string; chips?: NavLink[]; links?: NavLink[] };
+export type NavGroup = { id: string; label: string; href: string; emoji?: string; chips?: NavLink[]; links?: NavLink[] };
 
 export const NAV: NavGroup[] = [
 	{
 		id: 'resources',
 		label: 'Resources',
 		href: '/resources/',
+		emoji: 'books',
 		// The same eight choices as the Resources page (src/lib/resources-hub.ts).
 		chips: [
-			{ label: 'Instagram', href: '/resources/instagram/', icon: 'instagram' },
-			{ label: 'TikTok', href: '/resources/tiktok/', icon: 'tiktok' },
-			{ label: 'More platforms', href: '/platforms/', icon: 'youtube' },
+			{ label: 'Instagram', href: '/resources/instagram/', icon: 'instagram', emoji: 'instagram' },
+			{ label: 'TikTok', href: '/resources/tiktok/', icon: 'tiktok', emoji: 'tiktok' },
+			{ label: 'More platforms', href: '/platforms/', icon: 'youtube', emoji: 'mobile-phone' },
 		],
 		links: [
-			{ label: 'General', href: '/resources/general/', text: 'Grow, strategy, case studies, account safety' },
-			{ label: 'Algorithm', href: '/algorithms/', text: 'How feeds pick what people see' },
-			{ label: 'Monetization', href: '/resources/monetization/', text: 'Ways to earn, rates, taxes, free tools' },
-			{ label: 'Paywall and subscriptions', href: '/paywall/', text: 'Fanfix, OnlyFans, Patreon, Fanvue' },
-			{ label: 'Brand deals', href: '/resources/brand-deals/', text: 'Pitch, price, negotiate, managers' },
-			{ label: 'All resources', href: '/resources/', text: 'Pick from eight, or search every guide' },
+			{ label: 'General', href: '/resources/general/', text: 'Grow, strategy, case studies, account safety', emoji: 'rocket' },
+			{ label: 'Algorithm', href: '/algorithms/', text: 'How feeds pick what people see', emoji: 'crystal-ball' },
+			{ label: 'Monetization', href: '/resources/monetization/', text: 'Ways to earn, rates, taxes, free tools', emoji: 'money-with-wings' },
+			{ label: 'Paywall and subscriptions', href: '/paywall/', text: 'Fanfix, OnlyFans, Patreon, Fanvue', emoji: 'locked-with-key' },
+			{ label: 'Brand deals', href: '/resources/brand-deals/', text: 'Pitch, price, negotiate, managers', emoji: 'handshake' },
+			{ label: 'All resources', href: '/resources/', text: 'Pick from eight, or search every guide', emoji: 'books' },
 		],
 	},
-	{ id: 'jobs', label: 'Jobs', href: '/jobs/' },
+	{ id: 'jobs', label: 'Jobs', href: '/jobs/', emoji: 'briefcase' },
 	{
 		id: 'directories',
 		label: 'Directories',
 		href: '/directories/',
+		emoji: 'card-index-dividers',
 		links: [
-			{ label: 'Creators', href: '/creators/', text: 'What top creators use and recommend' },
-			{ label: 'Companies', href: '/team/agency-directory/', text: 'Agencies, managers and who they rep' },
-			{ label: 'Tools', href: '/stack/directory/', text: 'Every creator tool, with real prices' },
+			{ label: 'Creators', href: '/creators/', text: 'What top creators use and recommend', emoji: 'glowing-star' },
+			{ label: 'Companies', href: '/team/agency-directory/', text: 'Agencies, managers and who they rep', emoji: 'office-building' },
+			{ label: 'Tools', href: '/stack/directory/', text: 'Every creator tool, with real prices', emoji: 'toolbox' },
 		],
 	},
-	{ id: 'news', label: 'News', href: '/news/' },
-	{ id: 'contributors', label: 'Contributors', href: '/about/contributors/' },
+	{ id: 'news', label: 'News', href: '/news/', emoji: 'newspaper' },
+	{ id: 'contributors', label: 'Contributors', href: '/about/contributors/', emoji: 'memo' },
 ];
 
 /** Which item a path belongs to, for highlighting the top nav. */
