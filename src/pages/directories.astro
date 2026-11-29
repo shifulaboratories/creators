@@ -8,7 +8,6 @@ import ChoiceGrid, { type Choice } from '../components/ChoiceGrid.astro';
 import { loadDirectory, creatorPath } from '../lib/creators';
 import { CATEGORIES, DIRECTORY_PATH, directoryTools } from '../lib/tool-directory';
 import { agencies } from '../data/rosters';
-import { lineIcons } from '../lib/glyphs';
 import { SITE_NAME } from '../site.mjs';
 
 const creators = await loadDirectory();
@@ -16,7 +15,6 @@ const tools = directoryTools(await getCollection('tools'));
 const cats = CATEGORIES.map((c) => ({ ...c, n: tools.filter((t) => t.slot === c.key).length }))
 	.filter((c) => c.n > 0)
 	.sort((a, b) => b.n - a.n);
-const line = (k: string) => ({ kind: 'line' as const, d: lineIcons[k] });
 
 const choices: Choice[] = [
 	{
@@ -25,7 +23,7 @@ const choices: Choice[] = [
 		text: 'What top creators actually use and recommend: apps, gear and advice, with sources',
 		href: '/creators/',
 		tint: 'var(--sc-champagne)',
-		glyph: line('mic'),
+		icon: 'glowing-star',
 		count: `${creators.length} creators`,
 		peek: creators.slice(0, 5).map((c) => ({ label: c.name, meta: `${c.advice.length + c.tools.length} picks`, href: creatorPath(c.id) })),
 		open: `See all ${creators.length} creators`,
@@ -36,7 +34,7 @@ const choices: Choice[] = [
 		text: 'Talent agencies, management firms and networks, and who they represent',
 		href: '/team/agency-directory/',
 		tint: 'var(--sc-deals)',
-		glyph: line('team'),
+		icon: 'office-building',
 		count: 'Agencies, managers, networks',
 		peek: [
 			...Object.values(agencies)
@@ -53,7 +51,7 @@ const choices: Choice[] = [
 		text: 'Every creator tool, from editing to link in bio, with real prices and no affiliate links',
 		href: DIRECTORY_PATH,
 		tint: 'var(--sc-cyan)',
-		glyph: line('stack'),
+		icon: 'toolbox',
 		count: `${tools.length} tools`,
 		peek: cats.slice(0, 5).map((c) => ({ label: c.label, meta: String(c.n), href: `${DIRECTORY_PATH}${c.key}/` })),
 		open: `See all ${tools.length} tools`,

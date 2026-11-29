@@ -11,6 +11,7 @@
  */
 import { siFacebook, siInstagram, siTiktok, siX, siYoutube } from 'simple-icons';
 import lockup from '../assets/logo-lockup.svg';
+import Icon3D from './Icon3D.astro';
 import { navFor, groupFor } from '../data/nav';
 import { lineIcons } from '../lib/glyphs';
 import { SITE_NAME } from '../site.mjs';
@@ -66,19 +67,24 @@ const linkIcon = (href: string) => {
 					</a>
 				) : (
 				<div class="sn-item" data-item>
-					<button type="button" class:list={['sn-top', { on: active === g.id }]} aria-expanded="false" data-trigger>
-						{g.label}
-						<svg viewBox="0 0 12 12" aria-hidden="true">
-							<path d="M3 4.5 6 7.5 9 4.5" />
-						</svg>
-					</button>
+					{/* The label opens its page; the arrow (or hovering) opens the menu. */}
+					<span class:list={['sn-split', { on: active === g.id }]}>
+						<a class:list={['sn-top', 'sn-label', { on: active === g.id }]} href={g.href} aria-current={path === g.href ? 'page' : undefined}>
+							{g.label}
+						</a>
+						<button type="button" class="sn-top sn-caret" aria-expanded="false" aria-label={`${g.label}: ${T.menu}`} data-trigger>
+							<svg viewBox="0 0 12 12" aria-hidden="true">
+								<path d="M3 4.5 6 7.5 9 4.5" />
+							</svg>
+						</button>
+					</span>
 					<div class:list={['sn-panel', { wide: !!g.chips }]} data-panel>
 						{g.chips && (
 							<ul class="chips">
 								{g.chips.map((l) => (
 									<li>
 										<a href={l.href} data-section={tint(l.icon)} class="chip">
-											{l.icon && (
+											{l.emoji ? <Icon3D name={l.emoji} size={2.25} lift /> : l.icon && (
 												<span class="ic" aria-hidden="true">
 													{icons[l.icon] ? (
 														<svg viewBox="0 0 24 24">
@@ -99,7 +105,7 @@ const linkIcon = (href: string) => {
 							{g.links.map((l) => (
 								<li>
 									<a href={l.href} data-section={linkIcon(l.href).key}>
-										{linkIcon(l.href).d && (
+										{l.emoji ? <Icon3D name={l.emoji} size={2.25} lift /> : linkIcon(l.href).d && (
 											<span class="li" aria-hidden="true">
 												<svg viewBox="0 0 24 24">
 													<path d={linkIcon(l.href).d} />
@@ -184,22 +190,27 @@ const linkIcon = (href: string) => {
 			NAV.map((g) =>
 				!g.links ? (
 					<a href={g.href} class:list={['sm-solo', { on: active === g.id }]} data-section={linkIcon(g.href).key} aria-current={active === g.id ? 'page' : undefined}>
-						<span class="li" aria-hidden="true">
-							<svg viewBox="0 0 24 24">
-								<path d={linkIcon(g.href).d} />
-							</svg>
-						</span>
+						{g.emoji ? <Icon3D name={g.emoji} size={2.6} /> : (
+							<span class="li" aria-hidden="true">
+								<svg viewBox="0 0 24 24">
+									<path d={linkIcon(g.href).d} />
+								</svg>
+							</span>
+						)}
 						{g.label}
 					</a>
 				) : (
 				<details class="sm-group sm-acc">
 					<summary>
-						<span class="li" aria-hidden="true" data-section={g.id === 'resources' ? 'shortlist' : 'creators'}>
-							<svg viewBox="0 0 24 24">
-								<path d={g.id === 'resources' ? lineIcons.glossary : lineIcons.team} />
-							</svg>
-						</span>
-						{g.label}
+						{g.emoji ? <Icon3D name={g.emoji} size={2.6} /> : (
+							<span class="li" aria-hidden="true" data-section={g.id === 'resources' ? 'shortlist' : 'creators'}>
+								<svg viewBox="0 0 24 24">
+									<path d={g.id === 'resources' ? lineIcons.glossary : lineIcons.team} />
+								</svg>
+							</span>
+						)}
+						{/* Tapping the name opens the page; tapping elsewhere on the row opens the list. */}
+						<a class="sm-name" href={g.href}>{g.label}</a>
 						<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" /></svg>
 					</summary>
 					{g.chips && (
@@ -207,6 +218,7 @@ const linkIcon = (href: string) => {
 							{g.chips.map((l) => (
 								<li>
 									<a href={l.href} data-section={tint(l.icon)}>
+										{l.emoji && <Icon3D name={l.emoji} size={1.5} />}
 										{l.label}
 									</a>
 								</li>
@@ -217,7 +229,7 @@ const linkIcon = (href: string) => {
 						{g.links.map((l) => (
 							<li>
 								<a href={l.href} class="with-ic" data-section={linkIcon(l.href).key}>
-									{linkIcon(l.href).d && (
+									{l.emoji ? <Icon3D name={l.emoji} size={2} /> : linkIcon(l.href).d && (
 										<span class="li" aria-hidden="true">
 											<svg viewBox="0 0 24 24">
 												<path d={linkIcon(l.href).d} />
@@ -353,6 +365,32 @@ const linkIcon = (href: string) => {
 	}
 	.sn-item.open .sn-top svg {
 		transform: rotate(180deg);
+	}
+	/* Label + arrow read as one pill. */
+	.sn-split {
+		display: inline-flex;
+		align-items: center;
+		border-radius: 999px;
+		transition: background-color 0.15s;
+	}
+	.sn-split:hover,
+	.sn-item.open .sn-split {
+		background: rgb(255 255 255 / 0.06);
+	}
+	.sn-split .sn-top,
+	.sn-split .sn-top:hover,
+	.sn-item.open .sn-split .sn-top {
+		background: transparent;
+	}
+	.sn-split .sn-label {
+		padding-right: 0.3rem;
+	}
+	.sn-split .sn-caret {
+		padding: 0 0.7rem 0 0.25rem;
+	}
+	.sn-split:hover .sn-top,
+	.sn-item.open .sn-split .sn-top {
+		color: var(--sc-ivory);
 	}
 	.sn-item {
 		position: relative;
@@ -672,6 +710,21 @@ const linkIcon = (href: string) => {
 		border-bottom: 1px solid var(--sc-line);
 		cursor: pointer;
 		list-style: none;
+	}
+	.sm-acc .sm-name {
+		color: inherit;
+		text-decoration: none;
+	}
+	/* A wide tap target for opening the list, so the name stays a plain link. */
+	.sm-acc .chev {
+		box-sizing: content-box;
+		padding: 0.9rem 0.25rem 0.9rem 2.5rem;
+	}
+	.sm-list.chips a:has(.i3d) {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+		padding-left: 0.45rem;
 	}
 	.sm-acc summary::-webkit-details-marker {
 		display: none;

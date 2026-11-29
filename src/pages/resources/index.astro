@@ -29,6 +29,7 @@ const cards: Choice[] = choices.map((c) => {
 		href: c.href,
 		tint: c.tint,
 		glyph: c.glyph,
+		icon: c.icon,
 		count: plural(c.total, 'guide'),
 		peek,
 		open: c.total > MAX ? `See all ${c.total}` : `Open ${c.title}`,

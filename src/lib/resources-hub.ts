@@ -14,13 +14,15 @@ import { lineIcons, type Glyph } from './glyphs';
 import { SECTION_LABELS } from './share';
 
 type Doc = CollectionEntry<'docs'>;
-export type HubGroup = { id: string; title: string; text?: string; href?: string; match: (id: string) => boolean };
+export type HubGroup = { id: string; title: string; text?: string; href?: string; icon?: string; match: (id: string) => boolean };
 export type ResourceChoice = {
 	id: string;
 	title: string;
 	text: string;
 	tint: string;
 	glyph: Glyph;
+	/** 3D emoji or platform tile (src/components/Icon3D.astro). */
+	icon: string;
 	/** An existing page to open instead of a hub. */
 	page?: string;
 	groups: HubGroup[];
@@ -33,22 +35,24 @@ const about = (p: string) => (id: string) => id.split('/').pop()!.split('-').inc
 export const CHOICES: ResourceChoice[] = [
 	{
 		id: 'general',
+		icon: 'rocket',
 		title: 'General',
 		text: 'Grow on any app: niche, hooks, formats, strategy and keeping your account safe',
 		tint: 'var(--sc-grow)',
 		glyph: line('grow'),
 		groups: [
-			{ id: 'grow', title: 'Grow your audience', text: 'Niche, hooks, formats, cadence and analytics', href: '/grow/', match: sec('grow') },
-			{ id: 'strategy', title: 'Strategy', text: 'Clipping, fan pages, turning views into sales', href: '/strategy/', match: sec('strategy') },
-			{ id: 'case-studies', title: 'Case studies', text: 'How top creators grew, in their own words', href: '/case-studies/', match: sec('case-studies') },
-			{ id: 'protect', title: 'Protect your account', text: 'Hacked, banned, impersonated or scammed', href: '/protect/', match: sec('protect') },
-			{ id: 'stack', title: 'Gear and software', text: 'What to buy at every budget', href: '/stack/', match: sec('stack') },
-			{ id: 'shortlist', title: 'The Shortlist', text: 'The few outside resources worth your time', href: '/shortlist/', match: sec('shortlist') },
-			{ id: 'underground', title: 'Underground', text: 'Gray markets, reported as journalism', href: '/underground/', match: sec('underground') },
+			{ icon: 'chart-increasing', id: 'grow', title: 'Grow your audience', text: 'Niche, hooks, formats, cadence and analytics', href: '/grow/', match: sec('grow') },
+			{ icon: 'bullseye', id: 'strategy', title: 'Strategy', text: 'Clipping, fan pages, turning views into sales', href: '/strategy/', match: sec('strategy') },
+			{ icon: 'movie-camera', id: 'case-studies', title: 'Case studies', text: 'How top creators grew, in their own words', href: '/case-studies/', match: sec('case-studies') },
+			{ icon: 'shield', id: 'protect', title: 'Protect your account', text: 'Hacked, banned, impersonated or scammed', href: '/protect/', match: sec('protect') },
+			{ icon: 'camera', id: 'stack', title: 'Gear and software', text: 'What to buy at every budget', href: '/stack/', match: sec('stack') },
+			{ icon: 'star', id: 'shortlist', title: 'The Shortlist', text: 'The few outside resources worth your time', href: '/shortlist/', match: sec('shortlist') },
+			{ icon: 'sunglasses', id: 'underground', title: 'Underground', text: 'Gray markets, reported as journalism', href: '/underground/', match: sec('underground') },
 		],
 	},
 	{
 		id: 'algorithm',
+		icon: 'crystal-ball',
 		title: 'Algorithm',
 		text: 'How feeds pick what people see, and how to make posts that travel',
 		tint: 'var(--sc-algorithms)',
@@ -58,30 +62,33 @@ export const CHOICES: ResourceChoice[] = [
 	},
 	{
 		id: 'instagram',
+		icon: 'instagram',
 		title: 'Instagram',
 		text: 'Reels, carousels and Stories: the guide, the rates and the tools',
 		tint: 'var(--sc-instagram)',
 		glyph: { kind: 'brand', d: siInstagram.path },
 		groups: [
-			{ id: 'guide', title: 'The Instagram guide', href: '/platforms/instagram/', match: (id) => id === 'platforms/instagram' },
-			{ id: 'rates', title: 'What Instagram creators charge', href: '/rates/', match: (id) => id.startsWith('rates/instagram') },
-			{ id: 'tools', title: 'Free tools', href: '/tools/', match: (id) => id.startsWith('tools/') && about('instagram')(id) },
+			{ icon: 'instagram', id: 'guide', title: 'The Instagram guide', href: '/platforms/instagram/', match: (id) => id === 'platforms/instagram' },
+			{ icon: 'receipt', id: 'rates', title: 'What Instagram creators charge', href: '/rates/', match: (id) => id.startsWith('rates/instagram') },
+			{ icon: 'hammer-and-wrench', id: 'tools', title: 'Free tools', href: '/tools/', match: (id) => id.startsWith('tools/') && about('instagram')(id) },
 		],
 	},
 	{
 		id: 'tiktok',
+		icon: 'tiktok',
 		title: 'TikTok',
 		text: 'The For You feed, Creator Rewards, rates and tools',
 		tint: 'var(--sc-tiktok)',
 		glyph: { kind: 'brand', d: siTiktok.path },
 		groups: [
-			{ id: 'guide', title: 'The TikTok guide', href: '/platforms/tiktok/', match: (id) => id === 'platforms/tiktok' },
-			{ id: 'rates', title: 'What TikTok creators charge', href: '/rates/', match: (id) => id.startsWith('rates/tiktok') },
-			{ id: 'tools', title: 'Free tools', href: '/tools/', match: (id) => id.startsWith('tools/') && about('tiktok')(id) },
+			{ icon: 'tiktok', id: 'guide', title: 'The TikTok guide', href: '/platforms/tiktok/', match: (id) => id === 'platforms/tiktok' },
+			{ icon: 'receipt', id: 'rates', title: 'What TikTok creators charge', href: '/rates/', match: (id) => id.startsWith('rates/tiktok') },
+			{ icon: 'hammer-and-wrench', id: 'tools', title: 'Free tools', href: '/tools/', match: (id) => id.startsWith('tools/') && about('tiktok')(id) },
 		],
 	},
 	{
 		id: 'platforms',
+		icon: 'mobile-phone',
 		title: 'More platforms',
 		text: 'YouTube, Facebook, LinkedIn, X, Threads, Pinterest, Twitch and more',
 		tint: 'var(--sc-youtube)',
@@ -91,20 +98,22 @@ export const CHOICES: ResourceChoice[] = [
 	},
 	{
 		id: 'monetization',
+		icon: 'money-with-wings',
 		title: 'Monetization',
 		text: 'Every way to get paid, what creators charge, taxes and free calculators',
 		tint: 'var(--sc-earn)',
 		glyph: line('earn'),
 		groups: [
-			{ id: 'earn', title: 'Ways to earn', text: 'Every income stream and what it really pays', href: '/earn/', match: sec('earn') },
-			{ id: 'rates', title: 'Creator rates', text: 'What creators charge, by platform and size', href: '/rates/', match: sec('rates') },
-			{ id: 'money', title: 'Money basics', text: 'Taxes, set-asides, LLC vs S corp, banking', href: '/money/', match: sec('money') },
-			{ id: 'tools', title: 'Free tools', text: 'Media kit, invoice, rate and tax calculators', href: '/tools/', match: sec('tools') },
-			{ id: 'reviews', title: 'Tool reviews', text: 'Stan, Beacons, Linktree and more, with real fees', href: '/reviews/', match: sec('reviews') },
+			{ icon: 'money-bag', id: 'earn', title: 'Ways to earn', text: 'Every income stream and what it really pays', href: '/earn/', match: sec('earn') },
+			{ icon: 'receipt', id: 'rates', title: 'Creator rates', text: 'What creators charge, by platform and size', href: '/rates/', match: sec('rates') },
+			{ icon: 'bank', id: 'money', title: 'Money basics', text: 'Taxes, set-asides, LLC vs S corp, banking', href: '/money/', match: sec('money') },
+			{ icon: 'hammer-and-wrench', id: 'tools', title: 'Free tools', text: 'Media kit, invoice, rate and tax calculators', href: '/tools/', match: sec('tools') },
+			{ icon: 'magnifying-glass', id: 'reviews', title: 'Tool reviews', text: 'Stan, Beacons, Linktree and more, with real fees', href: '/reviews/', match: sec('reviews') },
 		],
 	},
 	{
 		id: 'paywall',
+		icon: 'locked-with-key',
 		title: 'Paywall and subscriptions',
 		text: 'Fanfix, OnlyFans, Patreon, Fanvue and chatting agencies',
 		tint: 'var(--sc-paywall)',
@@ -114,13 +123,14 @@ export const CHOICES: ResourceChoice[] = [
 	},
 	{
 		id: 'brand-deals',
+		icon: 'handshake',
 		title: 'Brand deals',
 		text: 'Pitch, price, negotiate and sign, plus managers and agents',
 		tint: 'var(--sc-deals)',
 		glyph: line('deals'),
 		groups: [
-			{ id: 'deals', title: 'Brand deals', text: 'Pitching, pricing, negotiating, contracts', href: '/deals/', match: sec('deals') },
-			{ id: 'team', title: 'Managers, agents and your team', text: 'Who to sign with, what they take, first hires', href: '/team/', match: sec('team') },
+			{ icon: 'handshake', id: 'deals', title: 'Brand deals', text: 'Pitching, pricing, negotiating, contracts', href: '/deals/', match: sec('deals') },
+			{ icon: 'necktie', id: 'team', title: 'Managers, agents and your team', text: 'Who to sign with, what they take, first hires', href: '/team/', match: sec('team') },
 		],
 	},
 ];
