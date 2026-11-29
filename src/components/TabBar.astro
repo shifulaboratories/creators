@@ -28,7 +28,7 @@ const isGuides = groupFor(path) === 'resources';
 		<svg viewBox="0 0 24 24" aria-hidden="true"><path d={icons.home}></path></svg>
 		<span>{L.home}</span>
 	</a>
-	<a href={localize(locale, '/guides/')} class:list={['tab', { on: isGuides }]} aria-current={path.startsWith('/guides') ? 'page' : undefined}>
+	<a href={locale === 'en' ? '/resources/' : localize(locale, '/guides/')} class:list={['tab', { on: isGuides }]} aria-current={/^\/(resources|guides)\/?$/.test(path) ? 'page' : undefined}>
 		<svg viewBox="0 0 24 24" aria-hidden="true"><path d={icons.guides}></path></svg>
 		<span>{L.guides}</span>
 	</a>

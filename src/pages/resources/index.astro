@@ -1,0 +1,133 @@
+---
+/**
+ * Resources: eight big choices, each with a peek at what's inside
+ * (src/lib/resources-hub.ts). /guides/ stays the full search and saved list.
+ */
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import ChoiceGrid, { type Choice, type PeekItem } from '../../components/ChoiceGrid.astro';
+import { loadChoices } from '../../lib/resources-hub';
+import { SITE_NAME } from '../../site.mjs';
+
+const { choices, total } = await loadChoices();
+const MAX = 5;
+const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? '' : 's'}`;
+
+const cards: Choice[] = choices.map((c) => {
+	let peek: PeekItem[];
+	if (c.groups.length > 1) {
+		const shown = c.groups.length > MAX ? c.groups.slice(0, MAX - 1) : c.groups;
+		peek = shown.map((g) => ({ label: g.title, meta: String(g.items.length), href: `${c.href}#${g.id}` }));
+		if (shown.length < c.groups.length) peek.push({ label: `+ ${c.groups.slice(MAX - 1).map((g) => g.title).join(', ')}`, href: c.href });
+	} else {
+		const items = c.groups[0]?.items ?? [];
+		peek = items.slice(0, MAX).map((x) => ({ label: x.title, meta: `${x.minutes} min`, href: x.href }));
+	}
+	return {
+		id: c.id,
+		title: c.title,
+		text: c.text,
+		href: c.href,
+		tint: c.tint,
+		glyph: c.glyph,
+		count: plural(c.total, 'guide'),
+		peek,
+		open: c.total > MAX ? `See all ${c.total}` : `Open ${c.title}`,
+	};
+});
+---
+
+<StarlightPage
+	frontmatter={{
+		title: 'Resources',
+		description: `Pick what you want to learn. All ${total} free guides live in one of these eight.`,
+		status: 'draft',
+		head: [{ tag: 'title', content: `Resources: pick what you want to learn | ${SITE_NAME}` }],
+		template: 'splash',
+		tableOfContents: false,
+		prev: false,
+		next: false,
+		editUrl: false,
+	}}
+>
+	<div class="rs not-content">
+		<form class="rs-search" role="search" action="/guides/">
+			<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+			<input type="search" name="q" placeholder={`Or search all ${total} guides`} aria-label="Search every guide" autocomplete="off" enterkeyhint="search" />
+		</form>
+		<p class="rs-lead"><span class="rs-mouse">Hover a card to peek inside.</span><span class="rs-touch">Tap a card to peek inside.</span></p>
+		<ChoiceGrid choices={cards} label="Resources" cols={4} />
+		<p class="rs-more">
+			<a href="/guides/">Search and browse every guide</a>
+			<a href="/guides/#mine">Your saved guides</a>
+			<a href="/glossary/">Glossary</a>
+		</p>
+	</div>
+</StarlightPage>
+
+<style>
+	/* A wider column than a guide, so four cards have room on a laptop. */
+	:global(main:has(.rs) .sl-container) {
+		max-width: 68rem;
+	}
+	.rs {
+		display: grid;
+		gap: 1.1rem;
+		margin-top: 0.25rem;
+	}
+	.rs-lead {
+		margin: 0 0 -0.4rem;
+		color: var(--sc-steel, #8a8a89);
+		font-size: 0.85rem;
+	}
+	.rs-touch {
+		display: none;
+	}
+	@media (hover: none), (pointer: coarse) {
+		.rs-touch {
+			display: inline;
+		}
+		.rs-mouse {
+			display: none;
+		}
+	}
+	.rs-search {
+		position: relative;
+		max-width: 34rem;
+	}
+	.rs-search svg {
+		position: absolute;
+		left: 1rem;
+		top: 50%;
+		width: 1.1rem;
+		height: 1.1rem;
+		transform: translateY(-50%);
+		fill: none;
+		stroke: var(--sc-steel, #8a8a89);
+		stroke-width: 2;
+		stroke-linecap: round;
+	}
+	.rs-search input {
+		width: 100%;
+		padding: 0.8rem 1rem 0.8rem 2.75rem;
+		border-radius: var(--sc-radius-pill);
+		border: 1px solid var(--sc-line-strong);
+		background: rgb(255 255 255 / 0.04);
+		color: var(--sc-ivory, #f5f5f4);
+		font: inherit;
+		font-size: 1rem;
+	}
+	.rs-search input:focus {
+		outline: 2px solid var(--sc-ion, #c3a6ff);
+		outline-offset: 2px;
+	}
+	.rs-more {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem 1.25rem;
+		margin: 0.5rem 0 0;
+		font-size: 0.9rem;
+	}
+	.rs-more a {
+		color: var(--sc-silver, #bdbdbc);
+	}
+</style>

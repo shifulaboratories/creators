@@ -59,7 +59,7 @@ const minutes = Math.max(1, Math.round(words / 220));
 const showTime = data.status !== 'outline' && !['guides', '404'].includes(base) && minutes >= 2;
 const statusText = L.page.status;
 // Pages built in src/pages/ with their own header content: no chips, Ask AI or Share.
-const bare = ['guides', 'roadmap', 'changelog'].includes(base);
+const bare = ['guides', 'roadmap', 'changelog', 'directories', 'jobs'].includes(base) || base === 'resources' || base.startsWith('resources/');
 const confidenceText = L.page.confidence;
 ---
 
