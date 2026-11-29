@@ -29,10 +29,11 @@ const path = basePath(Astro.url.pathname);
 const active = groupFor(path);
 // The same page in each language. Single news updates are English-only, so they
 // switch to that language's news front page instead. Pages that only exist in
-// English (src/pages/ routes that aren't translated) switch to that language's home.
-const ENGLISH_ONLY = /^\/(creators|glossary|changelog|roadmap|rate-check|stack\/directory|404)\//;
+// English (src/pages/ routes that aren't translated) switch to that language's home;
+// the English-only Resources pages switch to that language's guide gallery.
+const ENGLISH_ONLY = /^\/(directories|creators|glossary|changelog|roadmap|rate-check|stack\/directory|404)\//;
 const sameIn = (l: (typeof LOCALES)[number]) =>
-	l === 'en' ? localize(l, path) : localize(l, /^\/news\/[^/]+\/[^/]+\//.test(path) ? '/news/' : ENGLISH_ONLY.test(path) ? '/' : path);
+	l === 'en' ? localize(l, path) : localize(l, /^\/news\/[^/]+\/[^/]+\//.test(path) ? '/news/' : /^\/resources\//.test(path) ? '/guides/' : ENGLISH_ONLY.test(path) ? '/' : path);
 const langs = LOCALES.map((l) => ({ l, href: sameIn(l), short: l === 'pt-br' ? 'PT' : l.toUpperCase(), name: t(l).langName }));
 
 const icons: Record<string, string> = {

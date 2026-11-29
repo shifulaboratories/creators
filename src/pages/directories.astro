@@ -1,0 +1,114 @@
+---
+/**
+ * Directories: pick Creators, Companies or Tools, with a peek at what's in each.
+ */
+import { getCollection } from 'astro:content';
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import ChoiceGrid, { type Choice } from '../components/ChoiceGrid.astro';
+import { loadDirectory, creatorPath } from '../lib/creators';
+import { CATEGORIES, DIRECTORY_PATH, directoryTools } from '../lib/tool-directory';
+import { agencies } from '../data/rosters';
+import { lineIcons } from '../lib/glyphs';
+import { SITE_NAME } from '../site.mjs';
+
+const creators = await loadDirectory();
+const tools = directoryTools(await getCollection('tools'));
+const cats = CATEGORIES.map((c) => ({ ...c, n: tools.filter((t) => t.slot === c.key).length }))
+	.filter((c) => c.n > 0)
+	.sort((a, b) => b.n - a.n);
+const line = (k: string) => ({ kind: 'line' as const, d: lineIcons[k] });
+
+const choices: Choice[] = [
+	{
+		id: 'creators',
+		title: 'Creators',
+		text: 'What top creators actually use and recommend: apps, gear and advice, with sources',
+		href: '/creators/',
+		tint: 'var(--sc-champagne)',
+		glyph: line('mic'),
+		count: `${creators.length} creators`,
+		peek: creators.slice(0, 5).map((c) => ({ label: c.name, meta: `${c.advice.length + c.tools.length} picks`, href: creatorPath(c.id) })),
+		open: `See all ${creators.length} creators`,
+	},
+	{
+		id: 'companies',
+		title: 'Companies',
+		text: 'Talent agencies, management firms and networks, and who they represent',
+		href: '/team/agency-directory/',
+		tint: 'var(--sc-deals)',
+		glyph: line('team'),
+		count: 'Agencies, managers, networks',
+		peek: [
+			...Object.values(agencies)
+				.slice(0, 3)
+				.map((a) => ({ label: a.name, meta: a.kind, href: '/team/agency-directory/' })),
+			{ label: 'Who reps who', meta: 'Rosters', href: '/team/rosters/' },
+			{ label: 'How to vet a manager', meta: 'Guide', href: '/team/vetting-a-manager/' },
+		],
+		open: 'Open the company directory',
+	},
+	{
+		id: 'tools',
+		title: 'Tools',
+		text: 'Every creator tool, from editing to link in bio, with real prices and no affiliate links',
+		href: DIRECTORY_PATH,
+		tint: 'var(--sc-cyan)',
+		glyph: line('stack'),
+		count: `${tools.length} tools`,
+		peek: cats.slice(0, 5).map((c) => ({ label: c.label, meta: String(c.n), href: `${DIRECTORY_PATH}${c.key}/` })),
+		open: `See all ${tools.length} tools`,
+	},
+];
+---
+
+<StarlightPage
+	frontmatter={{
+		title: 'Directories',
+		description: `Look up ${creators.length} creators, the agencies and managers behind them, or ${tools.length} creator tools with real prices.`,
+		status: 'draft',
+		head: [{ tag: 'title', content: `Directories: creators, companies and tools | ${SITE_NAME}` }],
+		template: 'splash',
+		tableOfContents: false,
+		prev: false,
+		next: false,
+		editUrl: false,
+	}}
+>
+	<div class="dr not-content">
+		<p class="dr-lead"><span class="dr-mouse">Hover a card to peek inside.</span><span class="dr-touch">Tap a card to peek inside.</span></p>
+		<ChoiceGrid choices={choices} label="Directories" cols={3} />
+	</div>
+</StarlightPage>
+
+<style>
+	/* A wider column than a guide, so four cards have room on a laptop. */
+	:global(main:has(.dr) .sl-container) {
+		max-width: 68rem;
+	}
+	.dr {
+		display: grid;
+		gap: 1.1rem;
+		margin-top: 0.25rem;
+	}
+	.dr-lead {
+		margin: 0 0 -0.4rem;
+		color: var(--sc-steel, #8a8a89);
+		font-size: 0.85rem;
+	}
+	.dr-touch {
+		display: none;
+	}
+	@media (hover: none), (pointer: coarse) {
+		.dr-touch {
+			display: inline;
+		}
+		.dr-mouse {
+			display: none;
+		}
+	}
+	@media (max-width: 49.99rem) {
+		.dr :global(.cg) {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

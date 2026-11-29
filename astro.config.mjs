@@ -64,8 +64,6 @@ const REDIRECTS = {
 	'/stack/merch-and-products': '/stack/directory/merch/',
 	'/stack/gear-by-budget': '/stack/',
 	// Short addresses for the five top-nav items (src/data/nav.ts).
-	'/resources': '/guides/',
-	'/directories': '/creators/',
 	'/companies': '/team/agency-directory/',
 	'/contributors': '/about/contributors/',
 	'/careers': '/jobs/',

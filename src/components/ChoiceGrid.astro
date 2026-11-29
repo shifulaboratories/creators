@@ -1,0 +1,431 @@
+---
+/**
+ * A few big choices, each with a peek at what's inside (William, 2026-11-29:
+ * "click where I want info on", hover to see). Used by /resources/,
+ * /directories/ and /jobs/.
+ *
+ * Laptop (hover + fine pointer): hovering or focusing a card slides its peek
+ * up over it; a click opens the card's page.
+ * Phone (touch): the first tap opens the card in place, full width, with its
+ * peek list and an Open button; tapping another card closes it.
+ * Without JavaScript every card is a plain link.
+ */
+import Glyph3D from './Glyph3D.astro';
+import type { Glyph } from '../lib/glyphs';
+
+export type PeekItem = { label: string; href?: string; meta?: string };
+export type Choice = {
+	id: string;
+	title: string;
+	text: string;
+	/** Omit for a "coming soon" card. */
+	href?: string;
+	/** A CSS color, usually a section token like var(--sc-grow). */
+	tint: string;
+	glyph: Glyph;
+	/** Small count line, like "42 guides". */
+	count?: string;
+	peek: PeekItem[];
+	/** Label for the Open button in the peek. */
+	open?: string;
+	soon?: boolean;
+	/** For a coming-soon card: where to follow along. */
+	follow?: { label: string; href: string };
+};
+
+interface Props {
+	choices: Choice[];
+	/** Columns on a laptop. */
+	cols?: 2 | 3 | 4;
+	label: string;
+}
+const { choices, cols = 4, label } = Astro.props;
+---
+
+<ul class:list={['cg not-content', `c${cols}`]} aria-label={label} data-cg>
+	{
+		choices.map((c, i) => {
+			const pid = `cg-${c.id}`;
+			const Tag = c.href ? 'a' : 'div';
+			return (
+				<li class:list={['cg-card', { soon: c.soon }]} style={`--tint:${c.tint};--accent:${c.tint}`} data-cg-card>
+					<Tag class="cg-main" href={c.href} aria-describedby={pid} data-cg-main>
+						<Glyph3D glyph={c.glyph} size="md" delay={i * 0.7} />
+						<span class="cg-copy">
+							{c.soon && <span class="cg-soon">Coming soon</span>}
+							<span class="cg-title">{c.title}</span>
+							<span class="cg-text">{c.text}</span>
+						</span>
+						{c.count && <span class="cg-count">{c.count}</span>}
+						<span class="cg-hint" aria-hidden="true">
+							<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" /></svg>
+						</span>
+					</Tag>
+					<div class="cg-peek" id={pid} data-cg-peek>
+						<p class="cg-peek-h">{c.soon ? 'What’s coming' : 'Inside'}</p>
+						<ul>
+							{c.peek.map((p) => (
+								<li>
+									{p.href ? (
+										<a href={p.href}>
+											<span>{p.label}</span>
+											{p.meta && <em>{p.meta}</em>}
+										</a>
+									) : (
+										<span class="cg-plain">
+											<span>{p.label}</span>
+											{p.meta && <em>{p.meta}</em>}
+										</span>
+									)}
+								</li>
+							))}
+						</ul>
+						{c.href && (
+							<a class="cg-open" href={c.href}>
+								{c.open ?? `Open ${c.title}`}
+								<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+							</a>
+						)}
+						{c.follow && (
+							<a class="cg-open ghost" href={c.follow.href}>
+								{c.follow.label}
+								<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+							</a>
+						)}
+					</div>
+				</li>
+			);
+		})
+	}
+</ul>
+
+<script>
+	// Phones: first tap opens a card's peek in place instead of leaving the page.
+	const touch = () => matchMedia('(hover: none), (pointer: coarse)').matches;
+	document.querySelectorAll<HTMLElement>('[data-cg]').forEach((grid) => {
+		if (grid.dataset.ready) return;
+		grid.dataset.ready = '1';
+		const cards = [...grid.querySelectorAll<HTMLElement>('[data-cg-card]')];
+		const setOpen = (card: HTMLElement | null) => {
+			cards.forEach((c) => {
+				const on = c === card;
+				c.classList.toggle('open', on);
+				c.querySelector('[data-cg-main]')?.setAttribute('aria-expanded', String(on));
+			});
+			if (card) requestAnimationFrame(() => card.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
+		};
+		cards.forEach((card) => {
+			const main = card.querySelector<HTMLElement>('[data-cg-main]')!;
+			main.addEventListener('click', (e) => {
+				if (!touch() && !card.classList.contains('soon')) return;
+				if (card.classList.contains('open')) {
+					if (!main.hasAttribute('href')) setOpen(null);
+					return;
+				}
+				e.preventDefault();
+				setOpen(card);
+			});
+			// Coming-soon cards aren't links; let keyboards open them too.
+			if (!main.hasAttribute('href')) {
+				main.tabIndex = 0;
+				main.setAttribute('role', 'button');
+				main.addEventListener('keydown', (e) => {
+					if (e.key === 'Enter' || e.key === ' ') {
+						e.preventDefault();
+						setOpen(card.classList.contains('open') ? null : card);
+					}
+				});
+			}
+		});
+		document.addEventListener('keydown', (e) => e.key === 'Escape' && setOpen(null));
+	});
+</script>
+
+<style>
+	.cg {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		gap: 0.75rem;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+	.cg > li {
+		margin: 0;
+	}
+	@media (min-width: 50rem) {
+		.cg {
+			gap: 1rem;
+		}
+		.cg.c3 {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+		.cg.c4 {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
+	}
+	@media (min-width: 50rem) and (max-width: 64rem) {
+		.cg.c4 {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	.cg-card {
+		position: relative;
+		border-radius: var(--sc-radius-lg);
+		background:
+			radial-gradient(120% 80% at 100% 0%, color-mix(in srgb, var(--tint) 22%, transparent), transparent 60%),
+			linear-gradient(180deg, rgb(255 255 255 / 0.04), rgb(255 255 255 / 0.01)),
+			var(--sc-onyx, #0b0b0b);
+		border: 1px solid color-mix(in srgb, var(--tint) 22%, var(--sc-line));
+		overflow: hidden;
+		isolation: isolate;
+		transition:
+			border-color 0.25s,
+			transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
+			box-shadow 0.25s;
+	}
+	.cg-card.soon {
+		border-style: dashed;
+	}
+	.cg-main {
+		display: flex;
+		flex-direction: column;
+		gap: 0.7rem;
+		min-height: 11.5rem;
+		padding: 1rem;
+		color: inherit;
+		text-decoration: none;
+		cursor: pointer;
+		-webkit-tap-highlight-color: transparent;
+		outline: none;
+	}
+	.cg-main :global(.g3d) {
+		align-self: flex-start;
+	}
+	.cg-copy {
+		display: grid;
+		gap: 0.3rem;
+	}
+	.cg-soon {
+		justify-self: start;
+		font-size: 0.7rem;
+		font-weight: 600;
+		padding: 0.15rem 0.55rem;
+		border-radius: var(--sc-radius-pill);
+		background: color-mix(in srgb, var(--tint) 20%, transparent);
+		color: color-mix(in srgb, var(--tint) 70%, white);
+	}
+	.cg-title {
+		font-family: var(--sc-font-display);
+		font-weight: 700;
+		font-size: 1.12rem;
+		line-height: 1.15;
+		color: var(--sc-ivory, #f5f5f4);
+		letter-spacing: -0.01em;
+	}
+	.cg-text {
+		font-size: 0.82rem;
+		line-height: 1.4;
+		color: var(--sc-silver, #bdbdbc);
+	}
+	.cg-count {
+		margin-top: auto;
+		font-size: 0.75rem;
+		color: color-mix(in srgb, var(--tint) 65%, white);
+	}
+	.cg-hint {
+		position: absolute;
+		right: 0.75rem;
+		top: 0.75rem;
+		width: 1.75rem;
+		height: 1.75rem;
+		display: grid;
+		place-items: center;
+		border-radius: 50%;
+		background: rgb(255 255 255 / 0.06);
+		border: 1px solid var(--sc-line);
+		transition: transform 0.25s;
+	}
+	.cg-hint svg,
+	.cg-open svg {
+		width: 0.95rem;
+		height: 0.95rem;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 2;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+
+	.cg-peek {
+		display: none;
+		padding: 0 1rem 1rem;
+	}
+	.cg-peek-h {
+		margin: 0 0 0.4rem;
+		font-size: 0.72rem;
+		font-weight: 600;
+		color: color-mix(in srgb, var(--tint) 65%, white);
+	}
+	.cg-peek ul {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+	}
+	.cg-peek li {
+		margin: 0;
+	}
+	.cg-peek li a,
+	.cg-plain {
+		display: flex;
+		justify-content: space-between;
+		align-items: baseline;
+		gap: 0.75rem;
+		padding: 0.5rem 0;
+		border-bottom: 1px solid var(--sc-line);
+		font-size: 0.88rem;
+		color: var(--sc-platinum, #e4e4e3);
+		text-decoration: none;
+	}
+	.cg-peek li:last-child a,
+	.cg-peek li:last-child .cg-plain {
+		border-bottom: 0;
+	}
+	.cg-peek li a:hover span {
+		color: white;
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+	.cg-peek em {
+		flex: none;
+		font-style: normal;
+		font-size: 0.75rem;
+		color: var(--sc-steel, #8a8a89);
+	}
+	.cg-open {
+		margin-top: 0.75rem;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.4rem;
+		padding: 0.7rem 1rem;
+		border-radius: var(--sc-radius-pill);
+		background: var(--sc-ivory, #f5f5f4);
+		color: #0b0b0b;
+		font-weight: 600;
+		font-size: 0.9rem;
+		text-decoration: none;
+	}
+	.cg-open.ghost {
+		background: transparent;
+		color: var(--sc-ivory, #f5f5f4);
+		border: 1px solid var(--sc-line-strong);
+	}
+
+	/* Phones: a tapped card spans the row and shows its peek below. */
+	.cg-card.open {
+		grid-column: 1 / -1;
+		border-color: color-mix(in srgb, var(--tint) 55%, transparent);
+	}
+	.cg-card.open .cg-main {
+		min-height: 0;
+	}
+	.cg-card.open .cg-peek {
+		display: block;
+		animation: cg-in 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+	}
+	.cg-card.open .cg-hint {
+		transform: rotate(180deg);
+	}
+	@keyframes cg-in {
+		from {
+			opacity: 0;
+			transform: translateY(-6px);
+		}
+	}
+
+	/* Laptops: the peek slides up over the card on hover or keyboard focus. */
+	@media (hover: hover) and (pointer: fine) {
+		.cg-main {
+			min-height: 17.5rem;
+			padding: 1.25rem;
+		}
+		.cg-hint {
+			display: none;
+		}
+		.cg-card:hover,
+		.cg-card:focus-within {
+			transform: translateY(-3px);
+			border-color: color-mix(in srgb, var(--tint) 55%, transparent);
+			box-shadow: 0 18px 40px -20px color-mix(in srgb, var(--tint) 60%, transparent);
+		}
+		.cg-peek {
+			display: flex;
+			flex-direction: column;
+			position: absolute;
+			z-index: 3;
+			inset: 0;
+			padding: 1.1rem 1.25rem 1.1rem;
+			background:
+				radial-gradient(120% 80% at 100% 0%, color-mix(in srgb, var(--tint) 26%, transparent), transparent 65%),
+				#0b0b0b;
+			opacity: 0;
+			visibility: hidden;
+			transform: translateY(10px);
+			transition:
+				opacity 0.22s,
+				transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
+				visibility 0s 0.25s;
+		}
+		.cg-peek ul {
+			overflow: hidden;
+		}
+		.cg-peek li a,
+		.cg-plain {
+			padding: 0.38rem 0;
+			font-size: 0.84rem;
+		}
+		.cg-peek li a > span,
+		.cg-plain > span {
+			min-width: 0;
+			overflow: hidden;
+			text-overflow: ellipsis;
+			white-space: nowrap;
+		}
+		.cg-open {
+			margin-top: auto;
+			padding: 0.55rem 1rem;
+		}
+		.cg-card:hover .cg-peek,
+		.cg-card:focus-within .cg-peek {
+			opacity: 1;
+			visibility: visible;
+			transform: none;
+			transition:
+				opacity 0.22s,
+				transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
+				visibility 0s;
+		}
+		/* No in-place expand on laptops. */
+		.cg-card.open {
+			grid-column: auto;
+		}
+		.cg-card.open .cg-peek {
+			animation: none;
+		}
+		.cg-card.soon.open .cg-peek {
+			opacity: 1;
+			visibility: visible;
+			transform: none;
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.cg-card,
+		.cg-peek {
+			transition: none !important;
+			animation: none !important;
+		}
+	}
+</style>
