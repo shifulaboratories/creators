@@ -1,5 +1,5 @@
 {
-	"updated": "2026-11-28",
+	"updated": "2026-11-29",
 	"since": "2026-11-27",
 	"sources": [
 		{
@@ -9,7 +9,7 @@
 			"feed": "https://api.ashbyhq.com/posting-api/job-board/agentio",
 			"board": "https://jobs.ashbyhq.com/agentio",
 			"count": 31,
-			"checked": "2026-11-28"
+			"checked": "2026-11-29"
 		},
 		{
 			"company": "Beacons",
@@ -18,7 +18,7 @@
 			"feed": "https://api.ashbyhq.com/posting-api/job-board/beacons",
 			"board": "https://jobs.ashbyhq.com/beacons",
 			"count": 0,
-			"checked": "2026-11-28"
+			"checked": "2026-11-29"
 		},
 		{
 			"company": "Cameo",
@@ -27,7 +27,7 @@
 			"feed": "https://boards-api.greenhouse.io/v1/boards/cameo/jobs",
 			"board": "https://job-boards.greenhouse.io/cameo",
 			"count": 1,
-			"checked": "2026-11-28"
+			"checked": "2026-11-29"
 		},
 		{
 			"company": "CreatorIQ",
@@ -36,7 +36,7 @@
 			"feed": "https://api.ashbyhq.com/posting-api/job-board/creatoriq",
 			"board": "https://jobs.ashbyhq.com/creatoriq",
 			"count": 38,
-			"checked": "2026-11-28"
+			"checked": "2026-11-29"
 		},
 		{
 			"company": "Descript",
@@ -45,7 +45,7 @@
 			"feed": "https://boards-api.greenhouse.io/v1/boards/descript/jobs",
 			"board": "https://job-boards.greenhouse.io/descript",
 			"count": 10,
-			"checked": "2026-11-28"
+			"checked": "2026-11-29"
 		},
 		{
 			"company": "Discord",
@@ -54,7 +54,7 @@
 			"feed": "https://boards-api.greenhouse.io/v1/boards/discord/jobs",
 			"board": "https://job-boards.greenhouse.io/discord",
 			"count": 0,
-			"checked": "2026-11-28"
+			"checked": "2026-11-29"
 		},
 		{
 			"company": "Dude Perfect",
@@ -63,7 +63,7 @@
 			"feed": "https://boards-api.greenhouse.io/v1/boards/dudeperfect/jobs",
 			"board": "https://job-boards.greenhouse.io/dudeperfect",
 			"count": 3,
-			"checked": "2026-11-28"
+			"checked": "2026-11-29"
 		},
 		{
 			"company": "Dulcedo",
@@ -72,7 +72,7 @@
 			"feed": "https://api.lever.co/v0/postings/dulcedo?mode=json",
 			"board": "https://jobs.lever.co/dulcedo",
 			"count": 13,
-			"checked": "2026-11-28"
+			"checked": "2026-11-29"
 		},
 		{
 			"company": "ElevenLabs",
@@ -81,7 +81,7 @@
 			"feed": "https://api.ashbyhq.com/posting-api/job-board/elevenlabs",
 			"board": "https://jobs.ashbyhq.com/elevenlabs",
 			"count": 4,
-			"checked": "2026-11-28"
+			"checked": "2026-11-29"
 		},
 		{
 			"company": "Epidemic Sound",
@@ -90,7 +90,7 @@
 			"feed": "https://api.ashbyhq.com/posting-api/job-board/epidemic-sound",
 			"board": "https://jobs.ashbyhq.com/epidemic-sound",
 			"count": 33,
-			"checked": "2026-11-28"
+			"checked": "2026-11-29"
 		},
 		{
 			"company": "Feastables (Beast Industries)",
@@ -99,7 +99,7 @@
 			"feed": "https://boards-api.greenhouse.io/v1/boards/feastables/jobs",
 			"board": "https://job-boards.greenhouse.io/feastables",
 			"count": 7,
-			"checked": "2026-11-28"
+			"checked": "2026-11-29"
 		},
 		{
 			"company": "GRIN",
@@ -108,7 +108,7 @@
 			"feed": "https://boards-api.greenhouse.io/v1/boards/grin/jobs",
 			"board": "https://job-boards.greenhouse.io/grin",
 			"count": 3,
-			"checked": "2026-11-28"
+			"checked": "2026-11-29"
 		},
 		{
 			"company": "impact.com",
@@ -117,7 +117,7 @@
 			"feed": "https://boards-api.greenhouse.io/v1/boards/impact/jobs",
 			"board": "https://job-boards.greenhouse.io/impact",
 			"count": 8,
-			"checked": "2026-11-28"
+			"checked": "2026-11-29"
 		},
 		{
 			"company": "Kapwing",
@@ -126,7 +126,7 @@
 			"feed": "https://api.lever.co/v0/postings/kapwing?mode=json",
 			"board": "https://jobs.lever.co/kapwing",
 			"count": 0,
-			"checked": "2026-11-28"
+			"checked": "2026-11-29"
 		},
 		{
 			"company": "Later",
@@ -135,7 +135,7 @@
 			"feed": "https://boards-api.greenhouse.io/v1/boards/later/jobs",
 			"board": "https://job-boards.greenhouse.io/later",
 			"count": 34,
-			"checked": "2026-11-28"
+			"checked": "2026-11-29"
 		},
 		{
 			"company": "Lightricks",
@@ -144,7 +144,7 @@
 			"feed": "https://boards-api.greenhouse.io/v1/boards/lightricks/jobs",
 			"board": "https://job-boards.greenhouse.io/lightricks",
 			"count": 0,
-			"checked": "2026-11-28"
+			"checked": "2026-11-29"
 		},
 		{
 			"company": "Linqia",
@@ -153,7 +153,7 @@
 			"feed": "https://boards-api.greenhouse.io/v1/boards/linqia/jobs",
 			"board": "https://job-boards.greenhouse.io/linqia",
 			"count": 21,
-			"checked": "2026-11-28"
+			"checked": "2026-11-29"
 		},
 		{
 			"company": "LTK",
@@ -162,7 +162,7 @@
 			"feed": "https://boards-api.greenhouse.io/v1/boards/shopltk/jobs",
 			"board": "https://job-boards.greenhouse.io/shopltk",
 			"count": 13,
-			"checked": "2026-11-28"
+			"checked": "2026-11-29"
 		},
 		{
 			"company": "Medium",
@@ -171,7 +171,7 @@
 			"feed": "https://boards-api.greenhouse.io/v1/boards/medium/jobs",
 			"board": "https://job-boards.greenhouse.io/medium",
 			"count": 2,
-			"checked": "2026-11-28"
+			"checked": "2026-11-29"
 		},
 		{
 			"company": "OpusClip",
@@ -180,7 +180,7 @@
 			"feed": "https://api.ashbyhq.com/posting-api/job-board/opusclip",
 			"board": "https://jobs.ashbyhq.com/opusclip",
 			"count": 16,
-			"checked": "2026-11-28"
+			"checked": "2026-11-29"
 		},
 		{
 			"company": "Passionfroot",
@@ -189,7 +189,7 @@
 			"feed": "https://api.ashbyhq.com/posting-api/job-board/passionfroot",
 			"board": "https://jobs.ashbyhq.com/passionfroot",
 			"count": 6,
-			"checked": "2026-11-28"
+			"checked": "2026-11-29"
 		},
 		{
 			"company": "Patreon",
@@ -198,7 +198,7 @@
 			"feed": "https://api.ashbyhq.com/posting-api/job-board/patreon",
 			"board": "https://jobs.ashbyhq.com/patreon",
 			"count": 21,
-			"checked": "2026-11-28"
+			"checked": "2026-11-29"
 		},
 		{
 			"company": "Pearpop",
@@ -207,7 +207,7 @@
 			"feed": "https://api.ashbyhq.com/posting-api/job-board/pearpop",
 			"board": "https://jobs.ashbyhq.com/pearpop",
 			"count": 5,
-			"checked": "2026-11-28"
+			"checked": "2026-11-29"
 		},
 		{
 			"company": "Pinterest",
@@ -216,7 +216,7 @@
 			"feed": "https://boards-api.greenhouse.io/v1/boards/pinterest/jobs",
 			"board": "https://job-boards.greenhouse.io/pinterest",
 			"count": 14,
-			"checked": "2026-11-28"
+			"checked": "2026-11-29"
 		},
 		{
 			"company": "Reddit",
@@ -225,7 +225,7 @@
 			"feed": "https://boards-api.greenhouse.io/v1/boards/reddit/jobs",
 			"board": "https://job-boards.greenhouse.io/reddit",
 			"count": 16,
-			"checked": "2026-11-28"
+			"checked": "2026-11-29"
 		},
 		{
 			"company": "Restream",
@@ -234,7 +234,7 @@
 			"feed": "https://api.ashbyhq.com/posting-api/job-board/restream",
 			"board": "https://jobs.ashbyhq.com/restream",
 			"count": 9,
-			"checked": "2026-11-28"
+			"checked": "2026-11-29"
 		},
 		{
 			"company": "Rumble",
@@ -243,7 +243,7 @@
 			"feed": "https://boards-api.greenhouse.io/v1/boards/rumble/jobs",
 			"board": "https://job-boards.greenhouse.io/rumble",
 			"count": 0,
-			"checked": "2026-11-28"
+			"checked": "2026-11-29"
 		},
 		{
 			"company": "Select Management Group",
@@ -252,7 +252,7 @@
 			"feed": "https://boards-api.greenhouse.io/v1/boards/selectmanagementgroup/jobs",
 			"board": "https://job-boards.greenhouse.io/selectmanagementgroup",
 			"count": 6,
-			"checked": "2026-11-28"
+			"checked": "2026-11-29"
 		},
 		{
 			"company": "ShopMy",
@@ -261,7 +261,7 @@
 			"feed": "https://boards-api.greenhouse.io/v1/boards/shopmy/jobs",
 			"board": "https://job-boards.greenhouse.io/shopmy",
 			"count": 36,
-			"checked": "2026-11-28"
+			"checked": "2026-11-29"
 		},
 		{
 			"company": "Spotify",
@@ -270,7 +270,7 @@
 			"feed": "https://api.lever.co/v0/postings/spotify?mode=json",
 			"board": "https://jobs.lever.co/spotify",
 			"count": 25,
-			"checked": "2026-11-28"
+			"checked": "2026-11-29"
 		},
 		{
 			"company": "Spotter",
@@ -279,7 +279,7 @@
 			"feed": "https://boards-api.greenhouse.io/v1/boards/spotter/jobs",
 			"board": "https://job-boards.greenhouse.io/spotter",
 			"count": 5,
-			"checked": "2026-11-28"
+			"checked": "2026-11-29"
 		},
 		{
 			"company": "Substack",
@@ -288,7 +288,7 @@
 			"feed": "https://api.ashbyhq.com/posting-api/job-board/substack",
 			"board": "https://jobs.ashbyhq.com/substack",
 			"count": 20,
-			"checked": "2026-11-28"
+			"checked": "2026-11-29"
 		},
 		{
 			"company": "Thinkific",
@@ -297,7 +297,7 @@
 			"feed": "https://api.ashbyhq.com/posting-api/job-board/thinkific",
 			"board": "https://jobs.ashbyhq.com/thinkific",
 			"count": 3,
-			"checked": "2026-11-28"
+			"checked": "2026-11-29"
 		},
 		{
 			"company": "Traackr",
@@ -306,7 +306,7 @@
 			"feed": "https://api.lever.co/v0/postings/traackr?mode=json",
 			"board": "https://jobs.lever.co/traackr",
 			"count": 1,
-			"checked": "2026-11-28"
+			"checked": "2026-11-29"
 		},
 		{
 			"company": "Twitch",
@@ -315,7 +315,7 @@
 			"feed": "https://boards-api.greenhouse.io/v1/boards/twitch/jobs",
 			"board": "https://job-boards.greenhouse.io/twitch",
 			"count": 54,
-			"checked": "2026-11-28"
+			"checked": "2026-11-29"
 		},
 		{
 			"company": "Viral Nation",
@@ -324,7 +324,7 @@
 			"feed": "https://boards-api.greenhouse.io/v1/boards/viralnation/jobs",
 			"board": "https://job-boards.greenhouse.io/viralnation",
 			"count": 72,
-			"checked": "2026-11-28"
+			"checked": "2026-11-29"
 		},
 		{
 			"company": "Whalar",
@@ -333,7 +333,7 @@
 			"feed": "https://boards-api.greenhouse.io/v1/boards/whalar/jobs",
 			"board": "https://job-boards.greenhouse.io/whalar",
 			"count": 10,
-			"checked": "2026-11-28"
+			"checked": "2026-11-29"
 		},
 		{
 			"company": "Whop",
@@ -342,7 +342,7 @@
 			"feed": "https://api.ashbyhq.com/posting-api/job-board/whop",
 			"board": "https://jobs.ashbyhq.com/whop",
 			"count": 12,
-			"checked": "2026-11-28"
+			"checked": "2026-11-29"
 		}
 	],
 	"jobs": [
@@ -464,6 +464,19 @@
 			"firstSeen": "2026-11-27"
 		},
 		{
+			"id": "greenhouse:twitch:8963189002",
+			"company": "Twitch",
+			"kind": "platform",
+			"title": "Incident Manager",
+			"role": "ops",
+			"location": "Irvine, CA",
+			"remote": false,
+			"url": "https://job-boards.greenhouse.io/twitch/jobs/8963189002",
+			"source": "Greenhouse",
+			"posted": "2026-11-25",
+			"firstSeen": "2026-11-27"
+		},
+		{
 			"id": "greenhouse:twitch:8962406002",
 			"company": "Twitch",
 			"kind": "platform",
@@ -485,19 +498,6 @@
 			"location": "Seattle, WA",
 			"remote": false,
 			"url": "https://job-boards.greenhouse.io/twitch/jobs/8963188002",
-			"source": "Greenhouse",
-			"posted": "2026-11-25",
-			"firstSeen": "2026-11-27"
-		},
-		{
-			"id": "greenhouse:twitch:8963189002",
-			"company": "Twitch",
-			"kind": "platform",
-			"title": "Incident Manager",
-			"role": "ops",
-			"location": "Irvine, CA",
-			"remote": false,
-			"url": "https://job-boards.greenhouse.io/twitch/jobs/8963189002",
 			"source": "Greenhouse",
 			"posted": "2026-11-25",
 			"firstSeen": "2026-11-27"
@@ -1413,19 +1413,6 @@
 			"firstSeen": "2026-11-27"
 		},
 		{
-			"id": "greenhouse:viralnation:5301231007",
-			"company": "Viral Nation",
-			"kind": "agency",
-			"title": "Project Manager, Influencer Marketing",
-			"role": "talent",
-			"location": "London, England, United Kingdom",
-			"remote": false,
-			"url": "https://job-boards.greenhouse.io/viralnation/jobs/5301231007",
-			"source": "Greenhouse",
-			"posted": "2026-11-18",
-			"firstSeen": "2026-11-27"
-		},
-		{
 			"id": "greenhouse:viralnation:5301238007",
 			"company": "Viral Nation",
 			"kind": "agency",
@@ -1434,6 +1421,19 @@
 			"location": "Hong Kong, Central and Western, Hong Kong S.A.R.",
 			"remote": false,
 			"url": "https://job-boards.greenhouse.io/viralnation/jobs/5301238007",
+			"source": "Greenhouse",
+			"posted": "2026-11-18",
+			"firstSeen": "2026-11-27"
+		},
+		{
+			"id": "greenhouse:viralnation:5301231007",
+			"company": "Viral Nation",
+			"kind": "agency",
+			"title": "Project Manager, Influencer Marketing",
+			"role": "talent",
+			"location": "London, England, United Kingdom",
+			"remote": false,
+			"url": "https://job-boards.greenhouse.io/viralnation/jobs/5301231007",
 			"source": "Greenhouse",
 			"posted": "2026-11-18",
 			"firstSeen": "2026-11-27"
@@ -1595,19 +1595,6 @@
 			"firstSeen": "2026-11-27"
 		},
 		{
-			"id": "greenhouse:viralnation:5298739007",
-			"company": "Viral Nation",
-			"kind": "agency",
-			"title": "VP, Enterprise Partnerships",
-			"role": "sales",
-			"location": "United States",
-			"remote": false,
-			"url": "https://job-boards.greenhouse.io/viralnation/jobs/5298739007",
-			"source": "Greenhouse",
-			"posted": "2026-11-17",
-			"firstSeen": "2026-11-27"
-		},
-		{
 			"id": "greenhouse:viralnation:5298496007",
 			"company": "Viral Nation",
 			"kind": "agency",
@@ -1616,6 +1603,19 @@
 			"location": "Canada",
 			"remote": false,
 			"url": "https://job-boards.greenhouse.io/viralnation/jobs/5298496007",
+			"source": "Greenhouse",
+			"posted": "2026-11-17",
+			"firstSeen": "2026-11-27"
+		},
+		{
+			"id": "greenhouse:viralnation:5298739007",
+			"company": "Viral Nation",
+			"kind": "agency",
+			"title": "VP, Enterprise Partnerships",
+			"role": "sales",
+			"location": "United States",
+			"remote": false,
+			"url": "https://job-boards.greenhouse.io/viralnation/jobs/5298739007",
 			"source": "Greenhouse",
 			"posted": "2026-11-17",
 			"firstSeen": "2026-11-27"
@@ -1985,19 +1985,6 @@
 			"firstSeen": "2026-11-27"
 		},
 		{
-			"id": "greenhouse:viralnation:5292898007",
-			"company": "Viral Nation",
-			"kind": "agency",
-			"title": "VP, Performance Marketing (Paid Media)",
-			"role": "marketing",
-			"location": "Canada",
-			"remote": false,
-			"url": "https://job-boards.greenhouse.io/viralnation/jobs/5292898007",
-			"source": "Greenhouse",
-			"posted": "2026-11-11",
-			"firstSeen": "2026-11-27"
-		},
-		{
 			"id": "greenhouse:viralnation:5279308007",
 			"company": "Viral Nation",
 			"kind": "agency",
@@ -2006,6 +1993,19 @@
 			"location": "United States",
 			"remote": false,
 			"url": "https://job-boards.greenhouse.io/viralnation/jobs/5279308007",
+			"source": "Greenhouse",
+			"posted": "2026-11-11",
+			"firstSeen": "2026-11-27"
+		},
+		{
+			"id": "greenhouse:viralnation:5292898007",
+			"company": "Viral Nation",
+			"kind": "agency",
+			"title": "VP, Performance Marketing (Paid Media)",
+			"role": "marketing",
+			"location": "Canada",
+			"remote": false,
+			"url": "https://job-boards.greenhouse.io/viralnation/jobs/5292898007",
 			"source": "Greenhouse",
 			"posted": "2026-11-11",
 			"firstSeen": "2026-11-27"
@@ -2349,14 +2349,14 @@
 			"firstSeen": "2026-11-27"
 		},
 		{
-			"id": "greenhouse:twitch:8931183002",
+			"id": "greenhouse:twitch:8931194002",
 			"company": "Twitch",
 			"kind": "platform",
 			"title": "Senior Financial Analyst, AI Transformation",
 			"role": "ops",
-			"location": "Seattle, WA",
+			"location": "New York City",
 			"remote": false,
-			"url": "https://job-boards.greenhouse.io/twitch/jobs/8931183002",
+			"url": "https://job-boards.greenhouse.io/twitch/jobs/8931194002",
 			"source": "Greenhouse",
 			"posted": "2026-11-04",
 			"firstSeen": "2026-11-27"
@@ -2375,14 +2375,14 @@
 			"firstSeen": "2026-11-27"
 		},
 		{
-			"id": "greenhouse:twitch:8931194002",
+			"id": "greenhouse:twitch:8931183002",
 			"company": "Twitch",
 			"kind": "platform",
 			"title": "Senior Financial Analyst, AI Transformation",
 			"role": "ops",
-			"location": "New York City",
+			"location": "Seattle, WA",
 			"remote": false,
-			"url": "https://job-boards.greenhouse.io/twitch/jobs/8931194002",
+			"url": "https://job-boards.greenhouse.io/twitch/jobs/8931183002",
 			"source": "Greenhouse",
 			"posted": "2026-11-04",
 			"firstSeen": "2026-11-27"
@@ -2427,19 +2427,6 @@
 			"firstSeen": "2026-11-27"
 		},
 		{
-			"id": "greenhouse:twitch:8929545002",
-			"company": "Twitch",
-			"kind": "platform",
-			"title": "Software Dev Engineer I - Security Platform",
-			"role": "product",
-			"location": "San Francisco, CA",
-			"remote": false,
-			"url": "https://job-boards.greenhouse.io/twitch/jobs/8929545002",
-			"source": "Greenhouse",
-			"posted": "2026-11-04",
-			"firstSeen": "2026-11-27"
-		},
-		{
 			"id": "greenhouse:twitch:8931345002",
 			"company": "Twitch",
 			"kind": "platform",
@@ -2448,6 +2435,19 @@
 			"location": "Irvine, CA",
 			"remote": false,
 			"url": "https://job-boards.greenhouse.io/twitch/jobs/8931345002",
+			"source": "Greenhouse",
+			"posted": "2026-11-04",
+			"firstSeen": "2026-11-27"
+		},
+		{
+			"id": "greenhouse:twitch:8929545002",
+			"company": "Twitch",
+			"kind": "platform",
+			"title": "Software Dev Engineer I - Security Platform",
+			"role": "product",
+			"location": "San Francisco, CA",
+			"remote": false,
+			"url": "https://job-boards.greenhouse.io/twitch/jobs/8929545002",
 			"source": "Greenhouse",
 			"posted": "2026-11-04",
 			"firstSeen": "2026-11-27"
@@ -3506,14 +3506,14 @@
 			"firstSeen": "2026-11-27"
 		},
 		{
-			"id": "greenhouse:twitch:8903136002",
+			"id": "greenhouse:twitch:8903142002",
 			"company": "Twitch",
 			"kind": "platform",
 			"title": "Sr. Product Manager, Premium Content Experience",
 			"role": "product",
-			"location": "Seattle, WA",
+			"location": "New York City",
 			"remote": false,
-			"url": "https://job-boards.greenhouse.io/twitch/jobs/8903136002",
+			"url": "https://job-boards.greenhouse.io/twitch/jobs/8903142002",
 			"source": "Greenhouse",
 			"posted": "2026-10-20",
 			"firstSeen": "2026-11-27"
@@ -3532,19 +3532,6 @@
 			"firstSeen": "2026-11-27"
 		},
 		{
-			"id": "greenhouse:twitch:8903142002",
-			"company": "Twitch",
-			"kind": "platform",
-			"title": "Sr. Product Manager, Premium Content Experience",
-			"role": "product",
-			"location": "New York City",
-			"remote": false,
-			"url": "https://job-boards.greenhouse.io/twitch/jobs/8903142002",
-			"source": "Greenhouse",
-			"posted": "2026-10-20",
-			"firstSeen": "2026-11-27"
-		},
-		{
 			"id": "greenhouse:twitch:8903099002",
 			"company": "Twitch",
 			"kind": "platform",
@@ -3553,6 +3540,19 @@
 			"location": "San Francisco, CA",
 			"remote": false,
 			"url": "https://job-boards.greenhouse.io/twitch/jobs/8903099002",
+			"source": "Greenhouse",
+			"posted": "2026-10-20",
+			"firstSeen": "2026-11-27"
+		},
+		{
+			"id": "greenhouse:twitch:8903136002",
+			"company": "Twitch",
+			"kind": "platform",
+			"title": "Sr. Product Manager, Premium Content Experience",
+			"role": "product",
+			"location": "Seattle, WA",
+			"remote": false,
+			"url": "https://job-boards.greenhouse.io/twitch/jobs/8903136002",
 			"source": "Greenhouse",
 			"posted": "2026-10-20",
 			"firstSeen": "2026-11-27"
@@ -3701,14 +3701,14 @@
 			"firstSeen": "2026-11-27"
 		},
 		{
-			"id": "greenhouse:twitch:8900777002",
+			"id": "greenhouse:twitch:8901014002",
 			"company": "Twitch",
 			"kind": "platform",
 			"title": "Senior Manager, Internal Comms",
 			"role": "ops",
-			"location": "San Francisco, CA",
+			"location": "Irvine, CA",
 			"remote": false,
-			"url": "https://job-boards.greenhouse.io/twitch/jobs/8900777002",
+			"url": "https://job-boards.greenhouse.io/twitch/jobs/8901014002",
 			"source": "Greenhouse",
 			"posted": "2026-10-19",
 			"firstSeen": "2026-11-27"
@@ -3727,14 +3727,14 @@
 			"firstSeen": "2026-11-27"
 		},
 		{
-			"id": "greenhouse:twitch:8901014002",
+			"id": "greenhouse:twitch:8900777002",
 			"company": "Twitch",
 			"kind": "platform",
 			"title": "Senior Manager, Internal Comms",
 			"role": "ops",
-			"location": "Irvine, CA",
+			"location": "San Francisco, CA",
 			"remote": false,
-			"url": "https://job-boards.greenhouse.io/twitch/jobs/8901014002",
+			"url": "https://job-boards.greenhouse.io/twitch/jobs/8900777002",
 			"source": "Greenhouse",
 			"posted": "2026-10-19",
 			"firstSeen": "2026-11-27"
@@ -4702,19 +4702,6 @@
 			"firstSeen": "2026-11-27"
 		},
 		{
-			"id": "greenhouse:twitch:8843932002",
-			"company": "Twitch",
-			"kind": "platform",
-			"title": "Senior Product Manager, Commerce",
-			"role": "product",
-			"location": "Seattle, WA",
-			"remote": false,
-			"url": "https://job-boards.greenhouse.io/twitch/jobs/8843932002",
-			"source": "Greenhouse",
-			"posted": "2026-09-25",
-			"firstSeen": "2026-11-27"
-		},
-		{
 			"id": "greenhouse:twitch:8843933002",
 			"company": "Twitch",
 			"kind": "platform",
@@ -4723,6 +4710,19 @@
 			"location": "Irvine, CA",
 			"remote": false,
 			"url": "https://job-boards.greenhouse.io/twitch/jobs/8843933002",
+			"source": "Greenhouse",
+			"posted": "2026-09-25",
+			"firstSeen": "2026-11-27"
+		},
+		{
+			"id": "greenhouse:twitch:8843932002",
+			"company": "Twitch",
+			"kind": "platform",
+			"title": "Senior Product Manager, Commerce",
+			"role": "product",
+			"location": "Seattle, WA",
+			"remote": false,
+			"url": "https://job-boards.greenhouse.io/twitch/jobs/8843932002",
 			"source": "Greenhouse",
 			"posted": "2026-09-25",
 			"firstSeen": "2026-11-27"
@@ -4962,6 +4962,19 @@
 			"firstSeen": "2026-11-27"
 		},
 		{
+			"id": "greenhouse:twitch:8812422002",
+			"company": "Twitch",
+			"kind": "platform",
+			"title": "Security Incident Response Engineer",
+			"role": "product",
+			"location": "Seattle, WA",
+			"remote": false,
+			"url": "https://job-boards.greenhouse.io/twitch/jobs/8812422002",
+			"source": "Greenhouse",
+			"posted": "2026-09-16",
+			"firstSeen": "2026-11-27"
+		},
+		{
 			"id": "greenhouse:twitch:8812423002",
 			"company": "Twitch",
 			"kind": "platform",
@@ -4988,14 +5001,14 @@
 			"firstSeen": "2026-11-27"
 		},
 		{
-			"id": "greenhouse:twitch:8812422002",
-			"company": "Twitch",
-			"kind": "platform",
-			"title": "Security Incident Response Engineer",
-			"role": "product",
-			"location": "Seattle, WA",
+			"id": "greenhouse:viralnation:5230398007",
+			"company": "Viral Nation",
+			"kind": "agency",
+			"title": "Account Supervisor (3-month Contract)",
+			"role": "ops",
+			"location": "Canada",
 			"remote": false,
-			"url": "https://job-boards.greenhouse.io/twitch/jobs/8812422002",
+			"url": "https://job-boards.greenhouse.io/viralnation/jobs/5230398007",
 			"source": "Greenhouse",
 			"posted": "2026-09-16",
 			"firstSeen": "2026-11-27"
@@ -5009,19 +5022,6 @@
 			"location": "United States",
 			"remote": false,
 			"url": "https://job-boards.greenhouse.io/viralnation/jobs/5239761007",
-			"source": "Greenhouse",
-			"posted": "2026-09-16",
-			"firstSeen": "2026-11-27"
-		},
-		{
-			"id": "greenhouse:viralnation:5230398007",
-			"company": "Viral Nation",
-			"kind": "agency",
-			"title": "Account Supervisor (3-month Contract)",
-			"role": "ops",
-			"location": "Canada",
-			"remote": false,
-			"url": "https://job-boards.greenhouse.io/viralnation/jobs/5230398007",
 			"source": "Greenhouse",
 			"posted": "2026-09-16",
 			"firstSeen": "2026-11-27"
@@ -5313,19 +5313,6 @@
 			"firstSeen": "2026-11-27"
 		},
 		{
-			"id": "greenhouse:twitch:8784760002",
-			"company": "Twitch",
-			"kind": "platform",
-			"title": "Sr. Engineering Manager, Android",
-			"role": "product",
-			"location": "New York City",
-			"remote": false,
-			"url": "https://job-boards.greenhouse.io/twitch/jobs/8784760002",
-			"source": "Greenhouse",
-			"posted": "2026-09-08",
-			"firstSeen": "2026-11-27"
-		},
-		{
 			"id": "greenhouse:twitch:8784759002",
 			"company": "Twitch",
 			"kind": "platform",
@@ -5334,6 +5321,19 @@
 			"location": "Seattle, WA",
 			"remote": false,
 			"url": "https://job-boards.greenhouse.io/twitch/jobs/8784759002",
+			"source": "Greenhouse",
+			"posted": "2026-09-08",
+			"firstSeen": "2026-11-27"
+		},
+		{
+			"id": "greenhouse:twitch:8784760002",
+			"company": "Twitch",
+			"kind": "platform",
+			"title": "Sr. Engineering Manager, Android",
+			"role": "product",
+			"location": "New York City",
+			"remote": false,
+			"url": "https://job-boards.greenhouse.io/twitch/jobs/8784760002",
 			"source": "Greenhouse",
 			"posted": "2026-09-08",
 			"firstSeen": "2026-11-27"
@@ -5911,19 +5911,6 @@
 			"firstSeen": "2026-11-27"
 		},
 		{
-			"id": "greenhouse:viralnation:5209287007",
-			"company": "Viral Nation",
-			"kind": "agency",
-			"title": "Covering Agent (Influencer)",
-			"role": "talent",
-			"location": "Canada",
-			"remote": false,
-			"url": "https://job-boards.greenhouse.io/viralnation/jobs/5209287007",
-			"source": "Greenhouse",
-			"posted": "2026-08-11",
-			"firstSeen": "2026-11-27"
-		},
-		{
 			"id": "greenhouse:viralnation:5209292007",
 			"company": "Viral Nation",
 			"kind": "agency",
@@ -5932,6 +5919,19 @@
 			"location": "United States",
 			"remote": false,
 			"url": "https://job-boards.greenhouse.io/viralnation/jobs/5209292007",
+			"source": "Greenhouse",
+			"posted": "2026-08-11",
+			"firstSeen": "2026-11-27"
+		},
+		{
+			"id": "greenhouse:viralnation:5209287007",
+			"company": "Viral Nation",
+			"kind": "agency",
+			"title": "Covering Agent (Influencer)",
+			"role": "talent",
+			"location": "Canada",
+			"remote": false,
+			"url": "https://job-boards.greenhouse.io/viralnation/jobs/5209287007",
 			"source": "Greenhouse",
 			"posted": "2026-08-11",
 			"firstSeen": "2026-11-27"
@@ -5963,19 +5963,6 @@
 			"firstSeen": "2026-11-27"
 		},
 		{
-			"id": "greenhouse:viralnation:5209299007",
-			"company": "Viral Nation",
-			"kind": "agency",
-			"title": "Talent Agent (Influencer)",
-			"role": "talent",
-			"location": "Canada",
-			"remote": false,
-			"url": "https://job-boards.greenhouse.io/viralnation/jobs/5209299007",
-			"source": "Greenhouse",
-			"posted": "2026-08-11",
-			"firstSeen": "2026-11-27"
-		},
-		{
 			"id": "greenhouse:viralnation:5209300007",
 			"company": "Viral Nation",
 			"kind": "agency",
@@ -5984,6 +5971,19 @@
 			"location": "United States",
 			"remote": false,
 			"url": "https://job-boards.greenhouse.io/viralnation/jobs/5209300007",
+			"source": "Greenhouse",
+			"posted": "2026-08-11",
+			"firstSeen": "2026-11-27"
+		},
+		{
+			"id": "greenhouse:viralnation:5209299007",
+			"company": "Viral Nation",
+			"kind": "agency",
+			"title": "Talent Agent (Influencer)",
+			"role": "talent",
+			"location": "Canada",
+			"remote": false,
+			"url": "https://job-boards.greenhouse.io/viralnation/jobs/5209299007",
 			"source": "Greenhouse",
 			"posted": "2026-08-11",
 			"firstSeen": "2026-11-27"
@@ -6236,19 +6236,6 @@
 			"firstSeen": "2026-11-27"
 		},
 		{
-			"id": "greenhouse:twitch:8635694002",
-			"company": "Twitch",
-			"kind": "platform",
-			"title": "Senior UX Designer, Monetization",
-			"role": "product",
-			"location": "Seattle, WA",
-			"remote": false,
-			"url": "https://job-boards.greenhouse.io/twitch/jobs/8635694002",
-			"source": "Greenhouse",
-			"posted": "2026-07-15",
-			"firstSeen": "2026-11-27"
-		},
-		{
 			"id": "greenhouse:twitch:8633655002",
 			"company": "Twitch",
 			"kind": "platform",
@@ -6257,6 +6244,19 @@
 			"location": "San Francisco, CA",
 			"remote": false,
 			"url": "https://job-boards.greenhouse.io/twitch/jobs/8633655002",
+			"source": "Greenhouse",
+			"posted": "2026-07-15",
+			"firstSeen": "2026-11-27"
+		},
+		{
+			"id": "greenhouse:twitch:8635694002",
+			"company": "Twitch",
+			"kind": "platform",
+			"title": "Senior UX Designer, Monetization",
+			"role": "product",
+			"location": "Seattle, WA",
+			"remote": false,
+			"url": "https://job-boards.greenhouse.io/twitch/jobs/8635694002",
 			"source": "Greenhouse",
 			"posted": "2026-07-15",
 			"firstSeen": "2026-11-27"
@@ -6860,19 +6860,6 @@
 			"firstSeen": "2026-11-27"
 		},
 		{
-			"id": "greenhouse:viralnation:5083232007",
-			"company": "Viral Nation",
-			"kind": "agency",
-			"title": "Director, Business Intelligence",
-			"role": "ops",
-			"location": "Canada",
-			"remote": false,
-			"url": "https://job-boards.greenhouse.io/viralnation/jobs/5083232007",
-			"source": "Greenhouse",
-			"posted": "2026-03-18",
-			"firstSeen": "2026-11-27"
-		},
-		{
 			"id": "greenhouse:viralnation:5083570007",
 			"company": "Viral Nation",
 			"kind": "agency",
@@ -6881,6 +6868,19 @@
 			"location": "United States",
 			"remote": false,
 			"url": "https://job-boards.greenhouse.io/viralnation/jobs/5083570007",
+			"source": "Greenhouse",
+			"posted": "2026-03-18",
+			"firstSeen": "2026-11-27"
+		},
+		{
+			"id": "greenhouse:viralnation:5083232007",
+			"company": "Viral Nation",
+			"kind": "agency",
+			"title": "Director, Business Intelligence",
+			"role": "ops",
+			"location": "Canada",
+			"remote": false,
+			"url": "https://job-boards.greenhouse.io/viralnation/jobs/5083232007",
 			"source": "Greenhouse",
 			"posted": "2026-03-18",
 			"firstSeen": "2026-11-27"
@@ -6938,19 +6938,6 @@
 			"firstSeen": "2026-11-27"
 		},
 		{
-			"id": "greenhouse:viralnation:5078069007",
-			"company": "Viral Nation",
-			"kind": "agency",
-			"title": "Account Director, Influencer Marketing",
-			"role": "talent",
-			"location": "London, England, United Kingdom",
-			"remote": false,
-			"url": "https://job-boards.greenhouse.io/viralnation/jobs/5078069007",
-			"source": "Greenhouse",
-			"posted": "2026-03-12",
-			"firstSeen": "2026-11-27"
-		},
-		{
 			"id": "greenhouse:viralnation:5078189007",
 			"company": "Viral Nation",
 			"kind": "agency",
@@ -6959,6 +6946,19 @@
 			"location": "Germany",
 			"remote": false,
 			"url": "https://job-boards.greenhouse.io/viralnation/jobs/5078189007",
+			"source": "Greenhouse",
+			"posted": "2026-03-12",
+			"firstSeen": "2026-11-27"
+		},
+		{
+			"id": "greenhouse:viralnation:5078069007",
+			"company": "Viral Nation",
+			"kind": "agency",
+			"title": "Account Director, Influencer Marketing",
+			"role": "talent",
+			"location": "London, England, United Kingdom",
+			"remote": false,
+			"url": "https://job-boards.greenhouse.io/viralnation/jobs/5078069007",
 			"source": "Greenhouse",
 			"posted": "2026-03-12",
 			"firstSeen": "2026-11-27"
@@ -7029,19 +7029,6 @@
 			"firstSeen": "2026-11-27"
 		},
 		{
-			"id": "greenhouse:viralnation:5028843007",
-			"company": "Viral Nation",
-			"kind": "agency",
-			"title": "Sr. Strategist (Influencer Marketing)",
-			"role": "talent",
-			"location": "United States",
-			"remote": false,
-			"url": "https://job-boards.greenhouse.io/viralnation/jobs/5028843007",
-			"source": "Greenhouse",
-			"posted": "2026-01-20",
-			"firstSeen": "2026-11-27"
-		},
-		{
 			"id": "greenhouse:viralnation:5019725007",
 			"company": "Viral Nation",
 			"kind": "agency",
@@ -7050,6 +7037,19 @@
 			"location": "Canada",
 			"remote": false,
 			"url": "https://job-boards.greenhouse.io/viralnation/jobs/5019725007",
+			"source": "Greenhouse",
+			"posted": "2026-01-20",
+			"firstSeen": "2026-11-27"
+		},
+		{
+			"id": "greenhouse:viralnation:5028843007",
+			"company": "Viral Nation",
+			"kind": "agency",
+			"title": "Sr. Strategist (Influencer Marketing)",
+			"role": "talent",
+			"location": "United States",
+			"remote": false,
+			"url": "https://job-boards.greenhouse.io/viralnation/jobs/5028843007",
 			"source": "Greenhouse",
 			"posted": "2026-01-20",
 			"firstSeen": "2026-11-27"
