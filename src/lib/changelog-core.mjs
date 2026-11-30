@@ -1,7 +1,7 @@
 // @ts-check
 /**
  * Reads CHANGELOG.md and the pending notes in changes/. How to write them:
- * docs/releasing.md. Used by /changelog/ and scripts/release.mjs.
+ * docs/releasing.md. Used by scripts/release.mjs.
  *
  * A release in CHANGELOG.md looks like:
  *

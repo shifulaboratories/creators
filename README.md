@@ -62,26 +62,22 @@ It's built for working creators and the people around them: managers, agents, ed
 | [**The Shortlist**](https://creators.select/shortlist/) | The resources we'd send a friend: official explainers, top playbooks, open-source code. |
 | [**Underground**](https://creators.select/underground/) | How the gray market (fake verification, ban services, account trading) works, so you can avoid it. Journalism only. |
 
-## Learn by playing with it
+## Guides that show, not just tell
 
-Guides teach with interactive tools instead of walls of text. A few of them:
+A few visuals only where they teach something. Some of them:
 
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://creators.select/algorithms/how-recommenders-work/"><img src=".github/assets/feed.gif" alt="Feed simulator: choosing what the feed rewards reorders six example posts."></a>
-      <p><b>Feed simulator.</b> Set what the feed rewards and watch six posts reorder, using the scoring formula X publishes in its open-source code.</p>
-    </td>
-    <td width="50%" valign="top">
       <a href="https://creators.select/paywall/compare/"><img src=".github/assets/widget-fan.png" alt="Fan money calculator showing platform fees, agency cut and what the creator keeps."></a>
       <p><b>Where a fan's money goes.</b> Pick a paywall platform, set a price, fans and agency cut, and see what you actually keep.</p>
     </td>
-  </tr>
-  <tr>
     <td width="50%" valign="top">
       <a href="https://creators.select/grow/hooks/"><img src=".github/assets/widget-hook.png" alt="Hook lab: swipeable cards showing eight video openings."></a>
       <p><b>Hook lab.</b> Eight openings that stop the scroll, with why each one works.</p>
     </td>
+  </tr>
+  <tr>
     <td width="50%" valign="top">
       <a href="https://creators.select/protect/"><img src=".github/assets/widget-triage.png" alt="Account triage: choose hacked, banned, impersonated or copyright strike."></a>
       <p><b>Two taps to your next move.</b> Hacked, banned or impersonated? Get the official recovery route for your platform.</p>
@@ -89,7 +85,7 @@ Guides teach with interactive tools instead of walls of text. A few of them:
   </tr>
 </table>
 
-Also on the site: a brand deal rate calculator, a tax set-aside calculator, an S corp check, a platform-vs-platform comparer and more.
+Three free tools, kept because creators actually search for them: a [sponsorship price estimator](https://creators.select/tools/sponsorship-rate-calculator/), an [engagement rate calculator](https://creators.select/tools/engagement-rate-calculator/) and a [tax set-aside calculator](https://creators.select/tools/creator-tax-calculator/).
 
 ## The rules we hold ourselves to
 
@@ -103,7 +99,7 @@ Full details: [Editorial standards](https://creators.select/about/editorial-stan
 
 ## Contributing
 
-See what's being built on the [roadmap](https://creators.select/roadmap/) (from [Issues](https://github.com/shifulaboratories/creators/issues), rules in [docs/board.md](docs/board.md)) and what shipped in the [changelog](https://creators.select/changelog/) ([CHANGELOG.md](CHANGELOG.md), [how to release](docs/releasing.md)).
+See what's being built in [Issues](https://github.com/shifulaboratories/creators/issues) (rules in [docs/board.md](docs/board.md)) and what shipped in [CHANGELOG.md](CHANGELOG.md) and the [Releases](https://github.com/shifulaboratories/creators/releases) ([how to release](docs/releasing.md)).
 
 Spotted something wrong or out of date? That's the most useful thing you can tell us.
 
@@ -131,7 +127,7 @@ npm run build    # production build into dist/ (also checks every guide's frontm
 src/
 ├── content/docs/     The guides: one Markdown or MDX file per page, a folder per section
 ├── data/             Tools, resources, videos, news and short versions as YAML and TypeScript
-├── components/       Interactive widgets (calculators, simulators, swipe decks)
+├── components/       Interactive widgets (calculators, swipe decks, diagrams)
 ├── pages/            Home page, link-preview images and other custom routes
 ├── content.config.ts The rules every guide and tool must follow (the build fails if they don't)
 └── site.mjs          Site name, description and repo link in one place

@@ -1,17 +1,16 @@
 /**
- * Helpers for the translated site. English is the source of truth; Spanish and
- * Portuguese copies live in src/content/docs/es/ and src/content/docs/pt-br/.
- * Pages without a translation still get a localized URL (Starlight shows the
- * English text with a notice), but they are kept out of search engines.
+ * Locale helpers. The site is English-only for now (the Spanish and Portuguese
+ * editions were removed on 2026-11-30), but components still read their strings
+ * through t() so a language can come back without rewiring them.
  */
 import { PREFIXES } from './locales.mjs';
 import { ui, type UI } from './ui';
 
-export type Locale = 'en' | 'es' | 'pt-br';
+export type Locale = 'en';
 export const LOCALES: Locale[] = ['en', ...(PREFIXES as Locale[])];
-export const HTML_LANG: Record<Locale, string> = { en: 'en', es: 'es', 'pt-br': 'pt-BR' };
+export const HTML_LANG: Record<Locale, string> = { en: 'en' };
 /** Open Graph locale codes. */
-export const OG_LOCALE: Record<Locale, string> = { en: 'en_US', es: 'es_419', 'pt-br': 'pt_BR' };
+export const OG_LOCALE: Record<Locale, string> = { en: 'en_US' };
 
 const isPrefix = (s: string): s is Exclude<Locale, 'en'> => (PREFIXES as string[]).includes(s);
 

@@ -275,25 +275,6 @@ export const symptoms: Symptom[] = [
 	},
 ];
 
-/* ---------------- Experiments ---------------- */
-
-export interface ExperimentVar {
-	key: string;
-	label: string;
-	change: string;
-	metric: string;
-	tool: string;
-}
-
-export const experimentVars: ExperimentVar[] = [
-	{ key: 'hook', label: 'The hook', change: 'the first line and first frame', metric: 'retention at 3 seconds (short) or 30 seconds (long)', tool: 'Post two versions a few days apart, or a Trial Reel on Instagram.' },
-	{ key: 'thumb', label: 'Thumbnail', change: 'the thumbnail', metric: 'watch time share in Test & Compare', tool: 'YouTube Test & Compare (long videos, desktop Studio, up to 2 weeks).' },
-	{ key: 'title', label: 'Title', change: 'the title', metric: 'watch time share in Test & Compare', tool: 'YouTube Test & Compare (up to 3 titles).' },
-	{ key: 'length', label: 'Length', change: 'the length (cut a tighter version)', metric: 'average % watched and shares', tool: 'Two posts of the same idea, one tighter.' },
-	{ key: 'format', label: 'Format', change: 'the format (talking head vs. voiceover vs. carousel)', metric: 'sends or shares per view', tool: 'Same topic, two formats, same week.' },
-	{ key: 'topic', label: 'Topic angle', change: 'the angle on the same topic', metric: 'views from non-followers', tool: 'Trial Reels on Instagram, or alternate angles across a series.' },
-];
-
 /* ---------------- Repurposing ---------------- */
 
 export interface RepurposeTarget {
@@ -360,23 +341,6 @@ export const repurpose: RepurposeTarget[] = [
 	},
 ];
 
-/* ---------------- Niche ---------------- */
-
-export const nicheParts = {
-	who: ['new moms', 'nurses on night shift', 'first-time renters', 'curvy petites', 'college athletes', 'small-business owners', 'people learning Korean'],
-	what: ['budget meal prep', 'skincare that works on dark skin', 'styling thrifted clothes', 'strength training at home', 'money basics', 'tiny-apartment decor', 'travel on PTO'],
-	how: ['from a registered dietitian', 'in 60 seconds', 'with $50 or less', 'as a weekly challenge', 'with receipts and sources', 'from someone two steps ahead', 'in a cozy, no-pressure way'],
-};
-
-export const nicheChecks = [
-	{ q: 'Could you list 30 video ideas for it right now?', why: 'MrBeast’s advice is to make 100 videos and improve each one. You need a niche with that many ideas in it.' },
-	{ q: 'Would you still make it after 6 months of slow growth?', why: 'Buffer found engagement per post kept climbing for creators who posted for 20+ of 26 weeks. Staying power beats a hot start.' },
-	{ q: 'Can you describe the one person it’s for in a sentence?', why: 'Feeds match posts to people. A clear person makes hooks, titles and topics easier.' },
-	{ q: 'Do people already watch or search for this?', why: 'Some demand is good news. You want a crowd you can serve, not a topic no one is looking for.' },
-	{ q: 'Do you bring something others in it don’t?', why: 'Your job, your face, your access, your taste or your story. That’s the part copycats can’t take.' },
-	{ q: 'Is there a way it could pay that you’d be proud of?', why: 'Li Jin’s math: 100 true fans paying $1,000 a year is $100k. Small and loyal can be a business.' },
-];
-
 /* ---------------- Cadence ---------------- */
 
 export const cadenceFormats = [
@@ -418,15 +382,9 @@ export const growWidgetText: Record<string, string> = {
 	MetricDoctor:
 		'Analytics doctor: pick the symptom, check the metric.\n\n' +
 		symptoms.map((s) => `- **${s.label}.** Check: ${s.check} What it means: ${s.means} Try: ${s.try} (Source: [${s.src}](${s.href}))`).join('\n'),
-	ExperimentBuilder:
-		'Experiment card: change one thing, decide the metric first, log the result.\n\n| Change | Judge by | How to run it |\n| --- | --- | --- |\n' +
-		experimentVars.map((v) => `| ${v.change} | ${v.metric} | ${v.tool} |`).join('\n'),
 	RepurposeFlow:
 		'One idea, five places:\n\n' +
 		repurpose.map((r) => `- **${r.name}** (${r.shape}): ${r.change.join('; ')}. Avoid: ${r.avoid} ([${r.src}](${r.href}))`).join('\n'),
-	NicheBuilder:
-		'Niche sentence: [who] + [what] + [how you are different]. Example: budget meal prep for new moms, from a registered dietitian.\n\nSix checks:\n\n' +
-		nicheChecks.map((c) => `- ${c.q} ${c.why}`).join('\n'),
 	CadencePlanner:
 		'Cadence planner: hours you can give each week divided by hours per piece = what you can post without burning out. Pick the number you could keep for 21+ weeks.\n\nBuffer, Instagram (2.1M posts, Aug 2025), reach per post vs. 1–2 posts a week:\n' +
 		instagramBands.map((b) => `- ${b.band}: ${b.lift}`).join('\n') +

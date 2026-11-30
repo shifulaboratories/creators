@@ -1347,7 +1347,7 @@ export const terms: Term[] = [
 			takeaway: 'Your post has to win at every stage. Early viewer reactions help it move from one to the next.',
 		},
 		related: ['algorithm', 'for-you-page', 'reach', 'unoriginal-content'],
-		guides: ['algorithms/how-recommenders-work', 'algorithms/taste-map', 'algorithms/the-research'],
+		guides: ['algorithms/how-recommenders-work', 'algorithms/the-research'],
 		sources: [S.ytDnn, S.igExplore, S.ttRec],
 	},
 	{
@@ -1370,7 +1370,7 @@ export const terms: Term[] = [
 			takeaway: 'A post that makes it obvious who it’s for gets placed near the right viewers faster.',
 		},
 		related: ['recommendation-system', 'algorithm', 'for-you-page'],
-		guides: ['algorithms/taste-map', 'algorithms/how-recommenders-work'],
+		guides: ['algorithms/how-recommenders-work'],
 		sources: [S.ytDnn, S.igExplore, S.ttRec],
 	},
 	{
