@@ -14,7 +14,7 @@ moves:
     source: "Meta, 2026"
 status: draft
 confidence: verified
-lastReviewed: 2026-11-27
+lastReviewed: 2026-11-30
 cover:
   label: Facebook
   tint: facebook
@@ -42,17 +42,20 @@ Meta says “simply stitching together clips or adding your watermark does not q
 
 ## Give the feed what it reads
 
-Meta's ranking learns “from the posts you like and comment on to what you watch (among thousands of other signals).” And since October 2026, viewers can tell Facebook directly which topics they want more or less of.
+Meta publishes the predictions behind Facebook's Reels and Feed. Reels is almost entirely about watching: how long you'll watch, whether you'll skip, whether you'll finish, whether you'll open it full screen and keep going to the next one, and whether you'll hide it or ask for less. Liking is the only active reaction on the list. The Feed explainer is broader: it predicts whether you'll scroll past, tap "Interested," open a post full screen, and even whether you'll click a link off Facebook and how long you'll stay on that site.
+
+Two things follow. A Reel has to hold people more than it has to start a comment war. And a link post isn't doomed: Facebook scores whether the reader will actually spend time on the page you send them to.
 
 <QuickCheck
   title="Post check"
   id="fb-post"
   items={[
-    { text: "You filmed or made it yourself" },
+    { text: "You filmed or made it yourself", hint: "Mostly-unoriginal accounts can be made non-recommendable and demonetized." },
     { text: "Clean native file, not a download from another app" },
-    { text: "Built to get comments, not just likes" },
-    { text: "Worth watching to the end" },
-    { text: "Clearly in your one topic", hint: "Viewers can now add or remove topics. A “not interested” on yours hits everything you post on it." },
+    { text: "The opening stops the skip", hint: "Facebook Reels predicts watching rather than skipping past." },
+    { text: "Worth watching to the end", hint: "Completion and watch time are both predicted." },
+    { text: "If it links out, the page is worth staying on", hint: "Feed predicts how long people will stay on the site you link to." },
+    { text: "Clearly in your one topic", hint: "Reels scores how well a Reel's topic matches what each viewer watches, and viewers can now add or remove topics." },
   ]}
   done="Ready to post."
 />
@@ -111,8 +114,9 @@ Country lists, minimum lengths and the exact terms change often and sit inside F
 
 </DeepDive>
 
-<DeepDive title="Sources" hint="6 sources, checked Nov 27, 2026">
+<DeepDive title="Sources" hint="7 sources">
 - Engineering at Meta, [Your Algorithm: Giving People More Ways to Personalize Facebook Recommendations](https://engineering.fb.com/2026/11/10/ml-applications/your-algorithm-giving-people-more-ways-to-personalize-facebook-recommendations/), Nov 10, 2026.
+- Meta Transparency Center, [Facebook Reels AI system](https://transparency.meta.com/features/explaining-ranking/fb-reels/), updated Jun 19, 2026, and [Facebook Feed AI system](https://transparency.meta.com/features/explaining-ranking/fb-feed/), updated Oct 6, 2026 (both read Nov 30, 2026).
 - Meta, [Your Algorithm, Your Words: New Ways to Shape What You See on Facebook](https://about.fb.com/news/2026/10/introducing-your-algorithm-facebook/), Oct 13, 2026.
 - Meta, [Creator Fast Track: A New Way to Quickly Grow Your Audience and Earn Money on Facebook](https://about.fb.com/news/2026/03/creator-fast-track-grow-your-audience-earn-money-on-facebook/), Mar 18, 2026, updated Nov 13, 2026.
 - Meta, [Rewarding Original Creators on Facebook](https://about.fb.com/news/2026/03/rewarding-original-creators-on-facebook/), Mar 13, 2026.
