@@ -162,15 +162,21 @@ const cfg = { platforms: RC_PLATFORMS, tiers: RC_TIERS, min: RC_MIN_BUCKET };
 		if (!fee) {
 			verdict = 'Product only. Published rates for this work are below; product is a fine trade only if you’d have bought it anyway.';
 			tone = 'is-warn';
-		} else if (fee < fairLo * 0.85) {
-			verdict = `Low. The published range for this package is ${usd(fairLo)}–${usd(fairHi)}. Counter near ${usd(Math.round((fairLo + fairHi) / 2 / 50) * 50)}, or cut deliverables to fit their budget.`;
-			tone = 'is-high';
-		} else if (fee > fairHi * 1.15) {
-			verdict = `Above the published range (${usd(fairLo)}–${usd(fairHi)}). A good offer; check the terms below before you say yes.`;
-			tone = 'is-ok';
 		} else {
-			verdict = `In range. The published range for this package is ${usd(fairLo)}–${usd(fairHi)}.`;
-			tone = 'is-ok';
+			const mid = Math.round((fairLo + fairHi) / 2 / 50) * 50;
+			if (fee < fairLo * 0.9) {
+				verdict = `Low. The published range for this package is ${usd(fairLo)}–${usd(fairHi)}. Counter near ${usd(mid)}, or cut deliverables to fit their budget.`;
+				tone = 'is-high';
+			} else if (fee < mid * 0.8) {
+				verdict = `At the low end of the published range (${usd(fairLo)}–${usd(fairHi)}). There’s usually room to counter toward ${usd(mid)}, especially for the usage and ad rights.`;
+				tone = 'is-warn';
+			} else if (fee > fairHi * 1.15) {
+				verdict = `Above the published range (${usd(fairLo)}–${usd(fairHi)}). A good offer; check the terms below before you say yes.`;
+				tone = 'is-ok';
+			} else {
+				verdict = `Fair. The published range for this package is ${usd(fairLo)}–${usd(fairHi)}.`;
+				tone = 'is-ok';
+			}
 		}
 		const terms = o.terms
 			.map((t) => `<article class="cm-card"><div class="cm-row"><h3>${escH(t.label)}</h3><span class="cm-pill ${t.tone === 'warn' ? 'is-high' : t.tone === 'add' ? 'is-warn' : 'is-ok'}">${t.tone === 'warn' ? 'Push back' : t.tone === 'add' ? 'Price it' : 'Fine'}</span></div><p>${escH(t.detail)}</p><p><b>What to do:</b> ${escH(t.ask)}</p></article>`)
@@ -179,7 +185,7 @@ const cfg = { platforms: RC_PLATFORMS, tiers: RC_TIERS, min: RC_MIN_BUCKET };
 			<div class="tw-result">
 				<span class="tw-label">Offer</span>
 				<span class="tw-big">${fee ? usd(fee) : 'Product'}</span>
-				<p class="tw-sub"><span class="cm-pill ${tone}">${tone === 'is-high' ? 'Low' : tone === 'is-ok' ? 'Fair or better' : 'Unpaid'}</span> ${escH(verdict)}</p>
+				<p class="tw-sub"><span class="cm-pill ${tone}">${tone === 'is-high' ? 'Low' : tone === 'is-ok' ? 'Fair or better' : fee ? 'Low end' : 'Unpaid'}</span> ${escH(verdict)}</p>
 				<div class="tw-split">${rows.join('')}</div>
 			</div>
 			${extra ? `<p class="cm-fine">The range adds ${Math.round(ADD_ON_RANGE.lo * 100)}–${Math.round(ADD_ON_RANGE.hi * 100)}% for each of usage rights and paid ads, the add-on Later published for 2026.</p>` : ''}

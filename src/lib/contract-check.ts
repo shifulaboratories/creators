@@ -100,11 +100,14 @@ function quoteAround(text: string, index: number, length: number) {
 export function checkContract(text: string): Hit[] {
 	const hits: Hit[] = [];
 	for (const flag of FLAGS) {
-		const m = flag.re.exec(text);
-		if (!m) continue;
+		const all = [...text.matchAll(new RegExp(flag.re.source, flag.re.flags + 'g'))];
+		if (!all.length) continue;
 		const c = clauses.find((x) => x.key === flag.key) ?? MGMT[flag.key];
 		if (!c) continue;
-		hits.push({ flag, name: c.name, plain: c.plain, fix: c.fix, ask: c.ask, quote: quoteAround(text, m.index, m[0].length) });
+		// Skip bare headings like "Exclusivity." and quote the first real sentence.
+		const quotes = all.map((m) => quoteAround(text, m.index!, m[0].length));
+		const quote = quotes.find((q) => q.length > 30) ?? quotes[0];
+		hits.push({ flag, name: c.name, plain: c.plain, fix: c.fix, ask: c.ask, quote });
 	}
 	return hits.sort((a, b) => (a.flag.level === b.flag.level ? 0 : a.flag.level === 'high' ? -1 : 1));
 }
