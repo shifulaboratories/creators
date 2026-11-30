@@ -3,12 +3,14 @@
  * The numbers behind a teardown: four headline figures, one chart and a dated
  * timeline. Every figure links to its source. Data: src/lib/insider-data.ts.
  */
-import { stanley, rhode, sources } from '../../lib/insider-data';
+import { stanley, rhode, kylie, sources } from '../../lib/insider-data';
 interface Props {
-	id: 'stanley' | 'rhode';
+	id: 'stanley' | 'rhode' | 'kylie';
 }
 const { id } = Astro.props;
-const t = id === 'stanley' ? stanley : rhode;
+const t = id === 'stanley' ? stanley : id === 'rhode' ? rhode : kylie;
+const compare = id === 'kylie' ? kylie.compare : [];
+const maxCompare = Math.max(...compare.map((c) => c.usd), 1);
 const src = (s: string) => sources[s];
 const bars = id === 'stanley' ? stanley.revenue : [];
 const maxBar = Math.max(...bars.map((b) => b.usd), 1);
@@ -54,6 +56,22 @@ const dealTint = ['var(--sc-jade)', 'var(--sc-ion)', 'var(--sc-champagne)'];
 				{deal.map((d, i) => <li><span class="sw" style={`background:${dealTint[i]}`}></span>{d.label} <b>${d.usd}M</b></li>)}
 			</ul>
 			<p class="td-note">${dealTotal}M total. The $800M at closing was about 3.8 times rhode’s last 12 months of sales. Source: <a href={sources.elfRhode.url} rel="noopener">e.l.f. Beauty, May 2025</a>.</p>
+		</figure>
+	)}
+
+	{compare.length > 0 && (
+		<figure class="td-chart">
+			<figcaption>Kylie Cosmetics 2018 revenue, $ millions</figcaption>
+			<ul class="td-cmp">
+				{compare.map((c, i) => (
+					<li>
+						<span class="td-cl">{c.label}</span>
+						<span class="td-ct"><span style={`width:${(c.usd / maxCompare) * 100}%`} class={i === 0 ? 'claimed' : ''}></span></span>
+						<b>${c.usd}M</b>
+					</li>
+				))}
+			</ul>
+			<p class="td-note">Both figures are Forbes’s, as reported by <a href={sources.axiosKylie.url} rel="noopener">Axios, May 2020</a>. Jenner disputed the article.</p>
 		</figure>
 	)}
 
@@ -163,6 +181,42 @@ const dealTint = ['var(--sc-jade)', 'var(--sc-ion)', 'var(--sc-champagne)'];
 		font-size: var(--sc-text-xs);
 		color: var(--sc-steel);
 		margin-top: 0.35rem;
+	}
+	.td-cmp {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		gap: 0.75rem;
+	}
+	.td-cmp li {
+		margin: 0;
+		display: grid;
+		grid-template-columns: 1fr auto;
+		gap: 0.3rem 0.75rem;
+		font-size: var(--sc-text-sm);
+		color: var(--sc-silver);
+	}
+	.td-cl {
+		grid-column: 1 / -1;
+	}
+	.td-ct {
+		height: 14px;
+		border-radius: 99px;
+		background: var(--sc-line);
+		overflow: hidden;
+		align-self: center;
+	}
+	.td-ct span {
+		display: block;
+		height: 100%;
+		background: var(--accent, var(--sc-champagne));
+	}
+	.td-ct .claimed {
+		background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--accent, var(--sc-champagne)) 70%, transparent) 0 6px, transparent 6px 10px);
+	}
+	.td-cmp b {
+		color: var(--sc-ivory);
 	}
 	.td-stack {
 		display: flex;
