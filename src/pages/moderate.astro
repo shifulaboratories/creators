@@ -28,7 +28,15 @@ import '../components/community/community.css';
 		</form>
 		<div data-queue hidden>
 			<div class="tw-actions"><button class="tw-btn" type="button" data-refresh>Refresh</button><button class="tw-btn" type="button" data-logout>Sign out</button></div>
-			<p class="cm-meta" data-subs></p>
+			<section class="cm-section">
+				<h2>Weekly email</h2>
+				<p class="cm-meta" data-subs></p>
+				<div class="tw-actions">
+					<button class="tw-btn" type="button" data-csv>Download confirmed (CSV)</button>
+					<button class="tw-btn" type="button" data-confirm-send hidden>Send confirmation emails</button>
+				</div>
+				<p class="cm-msg" data-mail-msg></p>
+			</section>
 			<section class="cm-section"><h2>Agency reviews</h2><p>Approve only what reads as the person’s own experience. Remove personal details, accusations of crimes and anything about private lives. Edit the company name to merge spellings.</p><ul class="cm-list" data-reviews></ul></section>
 			<section class="cm-section"><h2>Brand reports</h2><ul class="cm-list" data-brands></ul></section>
 			<section class="cm-section"><h2>Office hours</h2><ul class="cm-list" data-hours></ul></section>
@@ -63,7 +71,9 @@ import '../components/community/community.css';
 		login.hidden = true;
 		queue.hidden = false;
 		const subs = (d.subscribers ?? []) as { status: string; n: number }[];
-		root.querySelector('[data-subs]')!.textContent = 'Email list: ' + (subs.map((s) => `${s.n} ${s.status}`).join(', ') || 'no one yet');
+		root.querySelector('[data-subs]')!.textContent =
+			(subs.map((s) => `${s.n} ${s.status}`).join(', ') || 'No one yet') + (d.sending ? ' · Sending is ON.' : ' · Sending is off: nothing is emailed.');
+		root.querySelector<HTMLElement>('[data-confirm-send]')!.hidden = !d.sending;
 		root.querySelector('[data-reviews]')!.innerHTML =
 			(d.reviews as any[])
 				.map(
@@ -111,6 +121,24 @@ import '../components/community/community.css';
 		}
 	});
 	root.querySelector('[data-refresh]')!.addEventListener('click', () => load());
+	const mailMsg = root.querySelector<HTMLElement>('[data-mail-msg]')!;
+	root.querySelector('[data-csv]')!.addEventListener('click', async () => {
+		const r = await fetch('/api/admin/subscribers.csv', { headers: { authorization: 'Bearer ' + token } });
+		if (!r.ok) return void (mailMsg.textContent = 'Download failed (' + r.status + ').');
+		const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(await r.blob()), download: 'select-weekly-confirmed.csv' });
+		a.click();
+		URL.revokeObjectURL(a.href);
+	});
+	root.querySelector('[data-confirm-send]')!.addEventListener('click', async () => {
+		mailMsg.textContent = 'Sending…';
+		try {
+			const d = await api('/api/admin/confirmations', {});
+			mailMsg.textContent = `Sent ${d.sent} confirmation email${d.sent === 1 ? '' : 's'}.` + (d.more ? ' Tap again for the next batch.' : '');
+			await load();
+		} catch (err) {
+			mailMsg.textContent = (err as Error).message;
+		}
+	});
 	root.querySelector('[data-logout]')!.addEventListener('click', () => {
 		try {
 			sessionStorage.removeItem(KEY);
