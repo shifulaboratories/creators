@@ -7,6 +7,7 @@
 import { getCollection } from 'astro:content';
 import { termsForGuide, termPath } from '../lib/glossary';
 import LibraryButton from './LibraryButton.astro';
+import DoThis from './guide/DoThis.astro';
 import { isGuideId } from '../lib/library';
 import { currentLocale, t, basePath, sectionLabel, splitId } from '../i18n';
 
@@ -18,6 +19,9 @@ const isGuide = isGuideId(baseId);
 // The glossary is English only for now.
 const words = termsForGuide(baseId);
 const { prev, next } = pagination;
+// "What to do this week": the guide's moves, after "why it works" and before
+// the sources (the script below moves it up above the Sources fold).
+const moves = (entry.data as { moves?: { do: string; why: string; source?: string }[] }).moves ?? [];
 const locale = currentLocale(Astro);
 const L = t(locale).pager;
 
@@ -37,6 +41,22 @@ const describe = (link: typeof prev) => {
 const p = describe(prev);
 const n = describe(next);
 ---
+
+{
+	moves.length > 0 && (
+		<div class="this-week" data-this-week>
+			<DoThis moves={moves} />
+		</div>
+	)
+}
+<script is:inline>
+	(() => {
+		const wk = document.querySelector('[data-this-week]');
+		const titles = [...document.querySelectorAll('.sl-markdown-content details[data-dd] .dd-title')];
+		const src = titles.find((t) => /^sources$/i.test(t.textContent.trim()));
+		if (wk && src) src.closest('details').before(wk);
+	})();
+</script>
 
 {isGuide && <LibraryButton kind="done" id={baseId} title={entry.data.title} section={baseId.split('/')[0]} />}
 {
