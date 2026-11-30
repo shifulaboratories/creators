@@ -186,6 +186,20 @@ export const sources: Record<string, Source> = {
 		date: 'Checked Nov 26, 2026',
 		url: 'https://support.google.com/youtube/answer/10391362',
 	},
+	w8ben: {
+		id: 'w8ben',
+		name: 'Instructions for Form W-8BEN (Rev. October 2021)',
+		publisher: 'IRS',
+		date: 'Checked Nov 30, 2026',
+		url: 'https://www.irs.gov/instructions/iw8ben',
+	},
+	irsAbroad: {
+		id: 'irsAbroad',
+		name: 'U.S. citizens and resident aliens abroad',
+		publisher: 'IRS',
+		date: 'Updated Oct 20, 2026',
+		url: 'https://www.irs.gov/individuals/international-taxpayers/us-citizens-and-resident-aliens-abroad',
+	},
 	synapse: {
 		id: 'synapse',
 		name: '“I have no money”: Thousands of Americans see their savings vanish in Synapse fintech crisis',

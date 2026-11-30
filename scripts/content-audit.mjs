@@ -129,7 +129,15 @@ function audit(file) {
 	const untested = (raw.match(/Creator-tested|is-practitioner/g) || []).length;
 	// Quoted phrases are usually us debunking them ("algorithm hack"), so they don't count.
 	const unquoted = prose(body).replace(/“[^”]*”|"[^"\n]*"/g, ' ');
-	const guru = [...new Set(GURU.flatMap((r) => (unquoted.match(new RegExp(r.source, r.flags + 'g')) || []).map((s) => s.toLowerCase())))];
+	// A phrase the page argues against ("not a magic number", "more than ... a magic number") isn't guru talk.
+	const negated = (i) => /\b(?:not|n[’']t|no|never|than|instead of)\b[^.!?]{0,60}$/i.test(unquoted.slice(Math.max(0, i - 80), i));
+	const guru = [
+		...new Set(
+			GURU.flatMap((r) =>
+				[...unquoted.matchAll(new RegExp(r.source, r.flags + 'g'))].filter((m) => !negated(m.index)).map((m) => m[0].toLowerCase()),
+			),
+		),
+	];
 
 	const reviewed = field('lastReviewed');
 	const windowDays = WINDOWS[section] ?? 180;
