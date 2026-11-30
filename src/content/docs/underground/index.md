@@ -24,6 +24,6 @@ These pages explain practices that violate platform rules, and in some cases the
 ## In this section
 
 - [Paid verification and badge fraud](/underground/paid-verification/): How verification badges have been sold, as documented by published reporting.
-- [Ban and unban services](/underground/ban-and-unban-services/): How mass-reporting and fake claims get accounts removed, and the scams that charge to restore them.
+- [Ban and unban services](/underground/ban-and-unban-services/): How fake reports and copyright claims get creator accounts removed, and the scammers who charge thousands to restore them.
 - [Username trading and account swapping](/underground/username-trading/): Why rare handles have resale value, and the risks of buying or selling accounts.
 - [Fake engagement](/underground/fake-engagement/): Bought followers, views and reviews, and why they are now a legal issue in the US.
