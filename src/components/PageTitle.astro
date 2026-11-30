@@ -11,6 +11,7 @@ import { toolBySlug } from '../lib/free-tools';
 import { tldrFor } from '../data/tldr';
 import { NEWS_PLATFORM_INFO, getNews, newsPath, fmtDate, isoDate } from '../lib/news';
 import { splitId, t, localize, currentLocale } from '../i18n';
+import { freshness } from '../lib/freshness';
 const PAGE_TITLE_ID = '_top'; // Starlight's page title anchor
 
 const { entry } = Astro.locals.starlightRoute;
@@ -81,6 +82,9 @@ const statusText = L.page.status;
 // Pages built in src/pages/ with their own header content: no chips, Ask AI or Share.
 const bare = ['guides', 'roadmap', 'changelog', 'directories', 'jobs'].includes(base) || base === 'resources' || base.startsWith('resources/');
 const confidenceText = L.page.confidence;
+// "Sources checked" date, and a note once a page is past its re-check window (src/lib/freshness.ts).
+const fresh = !bare && !news && !tool ? freshness(base, data.lastReviewed) : undefined;
+const fmtDay = (d: Date) => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 ---
 
 <header class="guide-head" data-section={section}>
@@ -96,6 +100,7 @@ const confidenceText = L.page.confidence;
 		{!tool && showTime && <li class="chip time">{L.page.minRead(minutes)}</li>}
 		{!tool && data.status && data.status !== "draft" && <li class={`chip status-${data.status}`}>{statusText[data.status]}</li>}
 		{!tool && data.confidence && <li class="chip">{confidenceText[data.confidence]}</li>}
+		{fresh?.checked && <li class={`chip checked is-${fresh.state}`}><time datetime={fresh.checked.toISOString().slice(0, 10)}>Sources checked {fmtDay(fresh.checked)}</time></li>}
 		{data.authors && data.authors.length > 0 && (
 			<li class="chip byline">
 				{L.page.by} {data.authors.map((id, i) => <>{i > 0 && ', '}<a href={`${contributors}#${id}`}>{personName(id)}</a></>)}
@@ -109,6 +114,14 @@ const confidenceText = L.page.confidence;
 		{section === 'underground' && <li class="chip ember">{L.page.noAffiliates}</li>}
 		{section === 'tools' && base !== 'tools' && <><li class="chip status-published">Free</li><li class="chip">No signup</li><li class="chip">Private</li></>}
 	</ul>}
+	{fresh && fresh.state !== 'fresh' && (
+		<p class={`stale-note is-${fresh.state}`} role="note">
+			{fresh.state === 'due'
+				? <>Due for a re-check: we haven't re-verified this page's sources since {fresh.checked && fmtDay(fresh.checked)}. Platform rules and prices change, so confirm numbers with the linked sources before you act on them.</>
+				: <>Out of date: nobody has re-verified this page{fresh.checked ? <> since {fmtDay(fresh.checked)}</> : ''}, so we've taken it out of search results. Treat every number here as unconfirmed until it's re-checked.</>}
+			{' '}<a href="/about/corrections/">Spot something wrong?</a>
+		</p>
+	)}
 	{locale !== 'en' && entryLocale === 'en' && <p class="tr-note">{L.page.notTranslated}</p>}
 	{translated && (
 		<p class="tr-note" data-review={translated}>
@@ -160,6 +173,26 @@ const confidenceText = L.page.confidence;
 </header>
 
 <style>
+	.stale-note {
+		margin: 1rem 0 0;
+		max-width: 40rem;
+		padding: 0.75rem 1rem;
+		border-radius: 12px;
+		font-size: var(--sc-text-sm);
+		line-height: 1.5;
+		color: var(--sc-ivory);
+		background: color-mix(in srgb, #d9a441 14%, transparent);
+		border: 1px solid color-mix(in srgb, #d9a441 40%, transparent);
+	}
+	.stale-note.is-stale {
+		background: color-mix(in srgb, #d0564b 14%, transparent);
+		border-color: color-mix(in srgb, #d0564b 45%, transparent);
+	}
+	.stale-note a {
+		color: inherit;
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
 	.tr-note {
 		margin: 0.75rem 0 0;
 		font-size: var(--sc-text-sm);
@@ -217,6 +250,12 @@ const confidenceText = L.page.confidence;
 		margin: 1.1rem 0 0;
 		padding: 0;
 		list-style: none;
+	}
+	.chip.checked.is-due {
+		color: #d9a441;
+	}
+	.chip.checked.is-stale {
+		color: #e07a70;
 	}
 	.chip {
 		margin: 0;

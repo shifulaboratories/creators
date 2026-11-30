@@ -11,7 +11,8 @@
     "astro": "astro",
     "deploy": "astro build && wrangler deploy",
     "cf-preview": "astro build && wrangler dev",
-    "release": "node scripts/release.mjs"
+    "release": "node scripts/release.mjs",
+    "audit": "node scripts/content-audit.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",
