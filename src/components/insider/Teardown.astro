@@ -137,14 +137,14 @@ const dealTint = ['var(--sc-jade)', 'var(--sc-ion)', 'var(--sc-champagne)'];
 	.td-bars li {
 		margin: 0;
 		height: 100%;
-		display: grid;
-		grid-template-rows: auto 1fr auto;
-		align-items: end;
+		display: flex;
+		flex-direction: column;
+		justify-content: flex-end;
 		text-align: center;
 	}
 	.td-b {
 		display: block;
-		height: var(--h);
+		height: calc(var(--h) * 0.78);
 		min-height: 4px;
 		border-radius: 8px 8px 2px 2px;
 		background: linear-gradient(180deg, var(--accent, var(--sc-champagne)), color-mix(in srgb, var(--accent, var(--sc-champagne)) 45%, transparent));
