@@ -1322,7 +1322,7 @@ export const terms: Term[] = [
 			takeaway: 'Predicted reactions, weighted by how much the platform values them. That is the core idea on every app.',
 		},
 		related: ['recommendation-system', 'for-you-page', 'shadowban', 'hook'],
-		guides: ['algorithms/how-recommenders-work', 'algorithms/what-to-optimize', 'algorithms/compare-platforms'],
+		guides: ['algorithms/how-recommenders-work', 'algorithms/what-to-optimize'],
 		sources: [S.ttRec, S.igRank, S.ytRecSys, S.xRecap],
 		seoTitle: 'What is “the algorithm”? How social feeds really work',
 	},

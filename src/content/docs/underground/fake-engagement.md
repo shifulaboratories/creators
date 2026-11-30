@@ -34,7 +34,7 @@ The markup is the business. In the paper, the median price for 1,000 Instagram f
 
 ## Why it hurts the buyer
 
-- **It wrecks your own signals.** Platforms rank on what viewers do. Followers who never watch, send or comment drag down every rate the feed looks at, so your real posts get tested on dead air. See [how a post snowballs](/algorithms/why-feeds-exist/).
+- **It wrecks your own signals.** Platforms rank on what viewers do. Followers who never watch, send or comment drag down every rate the feed looks at, so your real posts get tested on dead air. See [how a post snowballs](/algorithms/how-recommenders-work/).
 - **Brands check.** An audience that doesn't engage is easy to spot, and it can end a deal.
 - **It's a legal risk in the US.** The FTC's 2024 rule bans buying or selling fake indicators of social media influence for commercial purposes.
 

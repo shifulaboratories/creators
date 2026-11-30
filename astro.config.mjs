@@ -74,6 +74,10 @@ const REDIRECTS = {
 	'/news/facebook': '/news/',
 	'/news/linkedin': '/news/',
 	'/news/x': '/news/',
+	// One page per question (2026-11-30).
+	'/algorithms/why-feeds-exist': '/algorithms/how-recommenders-work/',
+	'/algorithms/compare-platforms': '/algorithms/what-to-optimize/',
+	'/algorithms/watch-and-learn': '/algorithms/the-research/',
 	// Free tools, toys and quizzes cut on 2026-11-30 (only three tools stay).
 	'/tools/media-kit-builder': '/deals/pitching-brands/',
 	'/tools/brand-deal-rate-calculator': '/tools/sponsorship-rate-calculator/',
