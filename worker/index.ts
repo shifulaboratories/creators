@@ -6,13 +6,18 @@
  *                  browsers never contact an icon service (ToolList.astro, CreatorSetups.astro)
  *
  * /api/rate-check  GET  ?platform=&format=  → per-tier quartiles, only for tiers with RC_MIN_BUCKET+ rates
- *                  POST {platform, format, followers, rate, usage, niche, region, token} → stores one anonymous rate
+ *                  POST {platform, format, followers, rate, usage, niche, region, token,
+ *                        firstOffer?, usageTerm?, exclTerm?, paidWithin?, rep?, repPct?} → stores one anonymous rate
+ *
+ * /api/rate-check/report  GET ?year=YYYY → the Creator Rate Report: medians by platform and size, how much
+ *                  first offers moved, usage, exclusivity, payment timing and rep cuts. Each figure only
+ *                  once REPORT_MIN creators have answered that question.
  *
  * Privacy: no IP, name, handle, email or exact date is stored, only the month.
  * Submissions count once Cloudflare Turnstile verifies them; without a Turnstile
  * secret they're kept as 'pending' for review and don't show in results.
  */
-import { RC_MIN_BUCKET, RC_TIERS, pct, tierFor, validate } from '../src/lib/rate-check';
+import { RC_MIN_BUCKET, RC_PLATFORMS, RC_SURVEY, RC_TIERS, REPORT_MIN, SURVEY_KEYS, pct, tierFor, validate } from '../src/lib/rate-check';
 
 // Just the parts of the D1 API this file uses (no @cloudflare/workers-types dependency).
 interface D1Stmt {
@@ -49,6 +54,58 @@ async function summary(url: URL, env: Env) {
 	return json({ platform, format, total: rows.length, min: RC_MIN_BUCKET, tiers, siteKey: env.TURNSTILE_SITE_KEY ?? null }, 200, 'public, max-age=300');
 }
 
+type ReportRow = {
+	platform: string;
+	tier: string;
+	rate_usd: number;
+	first_offer_usd: number | null;
+	usage_term: string | null;
+	excl_term: string | null;
+	paid_within: string | null;
+	rep: string | null;
+	rep_pct: number | null;
+};
+const COLUMN: Record<string, keyof ReportRow> = { usageTerm: 'usage_term', exclTerm: 'excl_term', paidWithin: 'paid_within', rep: 'rep' };
+
+/** The yearly report. Shares only aggregates, and only above REPORT_MIN answers each. */
+async function report(url: URL, env: Env) {
+	const year = /^\d{4}$/.test(url.searchParams.get('year') ?? '') ? url.searchParams.get('year')! : null;
+	const sql = `SELECT platform, tier, rate_usd, first_offer_usd, usage_term, excl_term, paid_within, rep, rep_pct FROM rates WHERE status = 'ok'${year ? ' AND month LIKE ?1' : ''} ORDER BY rate_usd`;
+	const stmt = env.DB!.prepare(sql);
+	const rows = (await (year ? stmt.bind(`${year}-%`) : stmt).all<ReportRow>()).results ?? [];
+	const med = (xs: number[]) => pct([...xs].sort((a, b) => a - b), 0.5);
+	const round = (n: number) => (n >= 1000 ? Math.round(n / 50) * 50 : Math.round(n / 10) * 10);
+
+	const medians = RC_PLATFORMS.map((p) => ({
+		platform: p.key,
+		tiers: RC_TIERS.map((t) => {
+			const xs = rows.filter((r) => r.platform === p.key && r.tier === t.key).map((r) => r.rate_usd);
+			return xs.length < REPORT_MIN ? { tier: t.key, n: xs.length, shown: false } : { tier: t.key, n: xs.length, shown: true, median: round(med(xs)) };
+		}),
+	}));
+
+	const offers = rows.filter((r) => r.first_offer_usd);
+	const lifts = offers.map((r) => r.rate_usd / r.first_offer_usd! - 1);
+	const negotiation =
+		offers.length < REPORT_MIN
+			? { n: offers.length, shown: false }
+			: { n: offers.length, shown: true, medianLiftPct: Math.round(med(lifts) * 100), sharePaidMorePct: Math.round((lifts.filter((l) => l > 0.001).length / lifts.length) * 100) };
+
+	const questions = Object.fromEntries(
+		SURVEY_KEYS.map((k) => {
+			const answers = rows.map((r) => r[COLUMN[k]] as string | null).filter(Boolean) as string[];
+			if (answers.length < REPORT_MIN) return [k, { n: answers.length, shown: false }];
+			const share = RC_SURVEY[k].options.map(([v, label]) => ({ key: v, label, pct: Math.round((answers.filter((a) => a === v).length / answers.length) * 100) }));
+			return [k, { n: answers.length, shown: true, share }];
+		}),
+	);
+
+	const cuts = rows.filter((r) => r.rep && r.rep !== 'none' && r.rep_pct !== null).map((r) => r.rep_pct!);
+	const repCut = cuts.length < REPORT_MIN ? { n: cuts.length, shown: false } : { n: cuts.length, shown: true, median: Math.round(med(cuts)) };
+
+	return json({ year, total: rows.length, min: REPORT_MIN, medians, negotiation, questions, repCut }, 200, 'public, max-age=900');
+}
+
 async function submit(req: Request, env: Env) {
 	if (env.SUBMIT_LIMIT) {
 		// The limiter keys on the connecting IP in memory only; it is never written anywhere.
@@ -74,8 +131,10 @@ async function submit(req: Request, env: Env) {
 		status = 'ok';
 	}
 	const month = new Date().toISOString().slice(0, 7);
-	await env.DB!.prepare('INSERT INTO rates (platform, format, tier, followers, rate_usd, usage_rights, niche, region, month, source, status) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11)')
-		.bind(s.platform, s.format, tierFor(s.followers), s.followers, s.rate, s.usage ? 1 : 0, s.niche, s.region, month, 'community', status)
+	await env.DB!.prepare(
+		'INSERT INTO rates (platform, format, tier, followers, rate_usd, usage_rights, niche, region, month, source, status, first_offer_usd, usage_term, excl_term, paid_within, rep, rep_pct) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16, ?17)',
+	)
+		.bind(s.platform, s.format, tierFor(s.followers), s.followers, s.rate, s.usage ? 1 : 0, s.niche, s.region, month, 'community', status, s.firstOffer, s.usageTerm, s.exclTerm, s.paidWithin, s.rep, s.repPct)
 		.run();
 	return json({ ok: true, counted: status === 'ok' });
 }
@@ -114,6 +173,11 @@ export default {
 			if (!env.DB) return json({ error: 'Rate Check isn’t connected here.' }, 503);
 			if (req.method === 'GET') return summary(url, env);
 			if (req.method === 'POST') return submit(req, env);
+			return json({ error: 'Method not allowed' }, 405);
+		}
+		if (url.pathname === '/api/rate-check/report' || url.pathname === '/api/rate-check/report/') {
+			if (!env.DB) return json({ error: 'Rate Check isn’t connected here.' }, 503);
+			if (req.method === 'GET') return report(url, env);
 			return json({ error: 'Method not allowed' }, 405);
 		}
 		if (url.pathname.startsWith('/api/')) return json({ error: 'Not found' }, 404);

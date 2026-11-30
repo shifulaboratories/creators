@@ -57,6 +57,15 @@ The chips under a page title tell you two things at a glance.
 </ol>
 </figure>
 
+## Expert review
+
+Some guides need more than a careful reader. Tax guides need a CPA or an enrolled agent; contract and legal guides need a licensed attorney. Those pages say so at the top:
+
+- **Awaiting review by a CPA (or a licensed attorney)** means the guide is sourced and checked by us, but no licensed expert has signed off yet.
+- **Tax-reviewed** or **Lawyer-reviewed**, with a name, means a named expert read the whole page and put their name on it. Their card on the [Contributors](/about/contributors/) page links to the public license lookup, so you can check the license yourself.
+
+Experts review in their own name and can't be paid by a company the guide covers. A review isn't advice for your situation; it means the guide is accurate as general information. If you're a CPA, enrolled agent or attorney who works with creators and want to review, email [support@creators.select](mailto:support@creators.select).
+
 ## The rules
 
 - **Link the source, not a summary of it.** If a news story reports on a study, we link the study too when we can.
