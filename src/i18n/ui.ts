@@ -39,7 +39,7 @@ const en = {
 		by: 'By',
 		reviewedBy: 'Reviewed by',
 		noAffiliates: 'No affiliate links',
-		shortVersion: 'The short version',
+		shortVersion: 'The answer',
 		machine: 'Translated with AI help from the English original. A native speaker hasn’t reviewed it yet.',
 		reviewed: 'Translated from the English original and reviewed by a native speaker.',
 		readOriginal: 'Read the English original',
@@ -179,7 +179,7 @@ const en = {
 		nOfDone: '{n} of {t} done',
 	},
 	nav: { home: 'home', main: 'Main', guides: 'Guides', openMenu: 'Open menu', menu: 'Menu', closeMenu: 'Close menu', searchAll: 'Search every guide', searchGuides: 'Search guides', inSection: (l: string) => `In ${l}`, allGuides: 'All guides', about: 'About', contribute: 'Contribute', language: 'Language', glossary: 'Glossary' },
-	guide: { doThis: 'Do this today', details: 'The details', before: 'Before', after: 'After', example: 'Example', copy: 'Copy', copied: 'Copied', selectCopy: 'Select and copy', allSet: 'All set.', of: 'of' },
+	guide: { doThis: 'What to do this week', details: 'The details', before: 'Before', after: 'After', example: 'Example', copy: 'Copy', copied: 'Copied', selectCopy: 'Select and copy', allSet: 'All set.', of: 'of' },
 	fallback: {
 		home: 'Home',
 		language: 'Language',

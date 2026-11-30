@@ -1,36 +1,20 @@
 ---
-title: "Platform news"
-description: "Algorithm, payout and rule changes on Instagram, TikTok, YouTube, Facebook, LinkedIn and X, each with what it means for you in plain English."
+title: "What changed this month"
+head:
+  - tag: title
+    content: "What changed this month on Instagram, TikTok, YouTube and more | Select Creators"
+description: "Algorithm, payout and rule changes on Instagram, TikTok, YouTube, Facebook, LinkedIn and X, each in one plain-English line with a source."
 status: draft
 tableOfContents: false
+prev: false
+next: false
 sidebar:
   order: 0
-  label: All platforms
+  label: What changed
 ---
 
-import NewsList from '../../../components/news/NewsList.astro';
-import NewsPlatforms from '../../../components/news/NewsPlatforms.astro';
-import NewsDeck from '../../../components/news/NewsDeck.astro';
-import ChangelogLink from '../../../components/news/ChangelogLink.astro';
-import NewsletterSignup from '../../../components/NewsletterSignup.astro';
+import MonthChanges from '../../../components/news/MonthChanges.astro';
 
-When a platform changes how it ranks, pays or polices creators, it lands here within a day, with what it means for you and what to do about it.
+When a platform changes how it ranks, pays or polices creators, it lands here, in one line, with a link to the platform's own words. We start from official sources and label anything else **Reported**. Get it in a feed reader with the [RSS feed](/news/feed.xml), and see [Corrections](/about/corrections/) if we got something wrong.
 
-<NewsDeck />
-
-<NewsPlatforms />
-
-<ChangelogLink />
-
-## Latest
-
-<NewsList />
-
-## How we cover changes
-
-- **Official first.** We start from the platform's own blog, help center, newsroom or engineering team. Anything we can only confirm through reporting is labeled **Reported**.
-- **Dated.** Every update shows when the platform announced it and when it takes effect.
-- **No rumor posts.** "My reach dropped, it must be the algorithm" isn't news. A named source with a link is.
-- **Checked every day.** Get updates in any feed reader with the [RSS feed](/news/feed.xml), and see [Corrections](/about/corrections/) if we got something wrong.
-
-<NewsletterSignup />
+<MonthChanges />

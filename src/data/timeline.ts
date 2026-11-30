@@ -1,7 +1,7 @@
 /**
  * Platform changelog: one dated line per change that mattered to creators.
  *
- * This is the long memory behind /news/timeline/. Full News updates
+ * This is the long memory behind /news/ (What changed this month, folded at the bottom). Full News updates
  * (src/data/news/*.md) are merged in automatically, so don't repeat them here.
  * Rules (also in docs/news.md):
  * - `date` is the day the platform announced it (YYYY-MM-DD). Use YYYY-MM only
@@ -10,7 +10,7 @@
  *   newsroom, help center, code or an exec's post. Entries without an official
  *   source show as "Reported".
  * - `what` is one or two plain sentences: what changed, no predictions.
- * - `id` becomes the anchor (/news/timeline/#id). Never rename it.
+ * - `id` becomes the anchor (/news/#id). Never rename it.
  * The build fails if an entry breaks these rules (see src/lib/timeline.ts).
  */
 export type TimelinePlatform = 'instagram' | 'tiktok' | 'youtube' | 'facebook' | 'linkedin' | 'x';

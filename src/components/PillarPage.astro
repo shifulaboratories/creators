@@ -1,14 +1,23 @@
 ---
 /**
- * Resources: eight big choices, each with a peek at what's inside
+ * Learn or Get Paid: a few big choices, each with a peek at what's inside
  * (src/lib/resources-hub.ts). /guides/ stays the full search and saved list.
  */
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
-import ChoiceGrid, { type Choice, type PeekItem } from '../../components/ChoiceGrid.astro';
-import { loadChoices } from '../../lib/resources-hub';
-import { SITE_NAME } from '../../site.mjs';
+import ChoiceGrid, { type Choice, type PeekItem } from './ChoiceGrid.astro';
+import { loadChoices, PILLARS, type Pillar } from '../lib/resources-hub';
+import { SITE_NAME } from '../site.mjs';
 
-const { choices, total } = await loadChoices();
+interface Props {
+	pillar: Pillar;
+	/** Extra cards after the guide choices (What changed, Start here). */
+	extra?: Choice[];
+}
+const { pillar, extra = [] } = Astro.props;
+const P = PILLARS[pillar];
+const { choices: all } = await loadChoices();
+const choices = all.filter((c) => c.pillar === pillar);
+const total = choices.reduce((n, c) => n + c.total, 0);
 const MAX = 5;
 const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? '' : 's'}`;
 
@@ -35,14 +44,16 @@ const cards: Choice[] = choices.map((c) => {
 		open: c.total > MAX ? `See all ${c.total}` : `Open ${c.title}`,
 	};
 });
+const grid = [...cards, ...extra];
+const other = pillar === 'learn' ? PILLARS.paid : PILLARS.learn;
 ---
 
 <StarlightPage
 	frontmatter={{
-		title: 'Resources',
-		description: `Pick what you want to learn. All ${total} free guides live in one of these eight.`,
+		title: P.title,
+		description: `${P.text}. ${total} free guides.`,
 		status: 'draft',
-		head: [{ tag: 'title', content: `Resources: pick what you want to learn | ${SITE_NAME}` }],
+		head: [{ tag: 'title', content: `${P.title}: ${P.text} | ${SITE_NAME}` }],
 		template: 'splash',
 		tableOfContents: false,
 		prev: false,
@@ -53,20 +64,19 @@ const cards: Choice[] = choices.map((c) => {
 	<div class="rs not-content">
 		<form class="rs-search" role="search" action="/guides/">
 			<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
-			<input type="search" name="q" placeholder={`Or search all ${total} guides`} aria-label="Search every guide" autocomplete="off" enterkeyhint="search" />
+			<input type="search" name="q" placeholder="Search every guide" aria-label="Search every guide" autocomplete="off" enterkeyhint="search" />
 		</form>
-		<p class="rs-lead"><span class="rs-mouse">Hover a card to peek inside.</span><span class="rs-touch">Tap a card to peek inside.</span></p>
-		<ChoiceGrid choices={cards} label="Resources" cols={4} />
+		<ChoiceGrid choices={grid} label={P.title} cols={grid.length === 4 ? 2 : 3} />
 		<p class="rs-more">
-			<a href="/guides/">Search and browse every guide</a>
+			<a href="/start/">New here? Start with your stage</a>
+			<a href={other.path}>{other.title}</a>
 			<a href="/guides/#mine">Your saved guides</a>
-			<a href="/glossary/">Glossary</a>
 		</p>
 	</div>
 </StarlightPage>
 
 <style>
-	/* A wider column than a guide, so four cards have room on a laptop. */
+	/* A wider column than a guide, so the cards have room on a laptop. */
 	:global(main:has(.rs) .sl-container) {
 		max-width: 68rem;
 	}

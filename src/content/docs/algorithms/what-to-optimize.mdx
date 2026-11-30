@@ -1,6 +1,6 @@
 ---
 title: "What to optimize for"
-description: "Watch time, sends, replies, follows: what Instagram, TikTok, YouTube, Facebook, X and LinkedIn each say they reward, side by side, with receipts."
+description: "Watch time, sends, replies, follows: what Instagram, TikTok, YouTube, Facebook, X and LinkedIn each say they reward, side by side, and what to change when you cross-post."
 payoff: "The three things every platform rewards, and the cheap signals to stop chasing."
 moves:
   - do: "Design your next post to be watched to the end."
@@ -14,7 +14,7 @@ moves:
     source: "Platforms"
 status: draft
 confidence: verified
-lastReviewed: 2026-11-28
+lastReviewed: 2026-11-30
 cover:
   label: What to optimize
 sidebar:
@@ -22,6 +22,8 @@ sidebar:
 ---
 
 import SignalBoard from '../../../components/SignalBoard.astro';
+import PlatformCompare from '../../../components/PlatformCompare.astro';
+import ReachSources from '../../../components/algorithms/ReachSources.astro';
 import QuickCheck from '../../../components/guide/QuickCheck.astro';
 import DeepDive from '../../../components/guide/DeepDive.astro';
 
@@ -64,6 +66,34 @@ import DeepDive from '../../../components/guide/DeepDive.astro';
 - **Facebook:** Feed predicts whether you'll like, comment on, share or watch each post, and weights those predictions by what people say in surveys is "worth their time." <span class="sc-tag is-research">From the research</span>
 - **X:** a copy-link share is weighted 20, a reply or DM share 5, a like 0.708. <span class="sc-tag is-code">From the code</span>
 - **LinkedIn:** its 2026 feed model is judged on time spent and on likes, comments and reshares, and since 2020 it has scored down posts people are predicted to scroll straight past. <span class="sc-tag is-research">From the research</span>
+
+## Put two platforms side by side
+
+A post that won on one platform needs rebuilding for the next, not just re-uploading.
+
+<PlatformCompare />
+
+## Know who sees you first
+
+Some surfaces mostly show posts to people who already follow you. Others mostly show them to strangers. That decides what a post has to do: keep fans, or win over people who've never heard of you. Tap a platform.
+
+<ReachSources />
+
+## Cross-post without getting buried
+
+<QuickCheck
+  title="Cross-post check"
+  id="alg-compare"
+  items={[
+    { text: "Export clean", hint: "Instagram names other apps\u2019 watermarks as something that limits Reels reach. Upload the original file." },
+    { text: "Re-cut the opening", hint: "A long-form YouTube intro rarely works in a swipe feed, where TikTok names finishing a video as a strong signal." },
+    { text: "Rewrite for the target action", hint: "On X, a clip with a question people want to answer beats the same clip posted bare, because replies and quotes are weighted far above likes." },
+    { text: "Don't fight the format", hint: "Mostly-text Reels are on Instagram\u2019s own list of things that limit reach." },
+  ]}
+  done="Rebuilt, not re-uploaded."
+/>
+
+Each platform's full breakdown, with sources: [YouTube](/platforms/youtube/), [TikTok](/platforms/tiktok/), [Instagram](/platforms/instagram/), [Facebook](/platforms/facebook/), [X](/algorithms/x-open-source/), [LinkedIn](/platforms/linkedin/) and [every other platform](/platforms/).
 
 <DeepDive title="Sources" hint="11 sources">
 

@@ -1,0 +1,155 @@
+---
+/**
+ * What changed this month: News updates and the platform timeline, folded
+ * into one short page (William, 2026-11-30). The newest month is open; the
+ * two before it are one line each; everything since 2023 is folded away.
+ */
+import { getChangelog, NEWS_PLATFORM_INFO, KIND_LABEL, type ChangelogItem } from '../../lib/timeline';
+import PlatformChangelog from './PlatformChangelog.astro';
+
+const all = await getChangelog();
+const month = (i: ChangelogItem) => i.sortDate.slice(0, 7);
+const months = [...new Set(all.map(month))];
+const fmt = new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+const label = (m: string) => fmt.format(new Date(`${m}-01T00:00:00Z`));
+const now = new Date().toISOString().slice(0, 7);
+const [latest, ...rest] = months;
+const recent = rest.slice(0, 2);
+const items = (m: string) => all.filter((i) => month(i) === m);
+const href = (i: ChangelogItem) => i.newsHref ?? i.sources[0]?.url;
+const name = (i: ChangelogItem) => NEWS_PLATFORM_INFO[i.platform]?.name ?? i.platform;
+---
+
+<div class="mc not-content">
+	<section aria-labelledby="mc-now">
+		<h2 id="mc-now">{latest === now ? `This month: ${label(latest)}` : `Latest: ${label(latest)}`}</h2>
+		<ul class="mc-list">
+			{
+				items(latest).map((i) => (
+					<li data-platform={i.platform}>
+						<p class="mc-meta">
+							<span class="mc-who">{name(i)}</span>
+							<span>{KIND_LABEL[i.kind] ?? i.kind}</span>
+							<span>{i.label}</span>
+							{i.official ? <span class="mc-ok">Official</span> : <span>Reported</span>}
+						</p>
+						<h3>{href(i) ? <a href={href(i)}>{i.title}</a> : i.title}</h3>
+						<p class="mc-what">{i.what}</p>
+					</li>
+				))
+			}
+		</ul>
+	</section>
+	{
+		recent.map((m) => (
+			<section aria-labelledby={`mc-${m}`}>
+				<h2 id={`mc-${m}`}>{label(m)}</h2>
+				<ul class="mc-short">
+					{items(m).map((i) => (
+						<li>
+							<span class="mc-who">{name(i)}</span>
+							{href(i) ? <a href={href(i)}>{i.title}</a> : i.title}
+						</li>
+					))}
+				</ul>
+			</section>
+		))
+	}
+	<details class="mc-all">
+		<summary>Every change since 2023, with sources</summary>
+		<PlatformChangelog />
+	</details>
+</div>
+
+<script>
+	// Old timeline links (/news/#id, ?platform=) open the folded full record.
+	const all = document.querySelector<HTMLDetailsElement>('.mc-all');
+	const id = decodeURIComponent(location.hash.slice(1));
+	if (all && ((id && all.querySelector(`[id="${CSS.escape(id)}"]`)) || new URL(location.href).searchParams.has('platform'))) all.open = true;
+</script>
+
+<style>
+	.mc {
+		display: grid;
+		gap: 2rem;
+	}
+	.mc h2 {
+		margin: 0 0 0.75rem;
+		border: 0;
+		padding: 0;
+		font-family: var(--sc-font-display);
+		font-size: 1.35rem;
+	}
+	.mc ul {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		gap: 0.75rem;
+	}
+	.mc li {
+		margin: 0;
+	}
+	.mc-list li {
+		padding: 1rem 1.1rem;
+		border-radius: var(--sc-radius-md, 14px);
+		border: 1px solid var(--sc-line);
+	}
+	.mc-meta {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.3rem 0.75rem;
+		margin: 0;
+		font-size: 0.78rem;
+		color: var(--sc-steel, #8a8a89);
+	}
+	.mc-who {
+		font-weight: 600;
+		color: var(--sc-platinum, #e4e4e3);
+	}
+	.mc-ok {
+		color: var(--sc-jade, #6ee7b7);
+	}
+	.mc h3 {
+		margin: 0.35rem 0 0.25rem;
+		font-size: 1.05rem;
+		line-height: 1.35;
+	}
+	.mc h3 a {
+		color: var(--sc-ivory, #f5f5f4);
+		text-decoration: none;
+	}
+	.mc h3 a:hover {
+		text-decoration: underline;
+	}
+	.mc-what {
+		margin: 0;
+		font-size: 0.92rem;
+		line-height: 1.5;
+		color: var(--sc-silver, #bdbdbc);
+	}
+	.mc-short {
+		gap: 0.45rem;
+	}
+	.mc-short li {
+		display: flex;
+		gap: 0.6rem;
+		font-size: 0.95rem;
+	}
+	.mc-short .mc-who {
+		flex: none;
+		min-width: 5.5rem;
+		font-size: 0.85rem;
+	}
+	.mc-all summary {
+		cursor: pointer;
+		padding: 0.8rem 1rem;
+		border-radius: var(--sc-radius-md, 14px);
+		border: 1px solid var(--sc-line-strong);
+		font-weight: 600;
+		color: var(--sc-ivory, #f5f5f4);
+	}
+	.mc-all[open] summary {
+		margin-bottom: 1rem;
+	}
+</style>

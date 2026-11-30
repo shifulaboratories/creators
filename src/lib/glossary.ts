@@ -9,7 +9,7 @@ export { terms, CATEGORIES };
 export type { Term, Category };
 
 export const GLOSSARY_PATH = '/glossary/';
-export const termPath = (slug: string) => `/glossary/${slug}/`;
+export const termPath = (slug: string) => `/glossary/#${slug}`;
 
 const bySlug = new Map(terms.map((t) => [t.slug, t]));
 export const getTerm = (slug: string) => bySlug.get(slug);
@@ -71,7 +71,7 @@ export function validateGlossary(docIds: Set<string>) {
 			for (const m of p.matchAll(/\]\((\/[^)]*)\)/g)) {
 				const path = m[1].replace(/^\/|\/$/g, '');
 				if (path.startsWith('glossary/')) {
-					if (!bySlug.has(path.slice(9))) problems.push(`${t.slug}: body links to missing term ${m[1]}`);
+					if (!bySlug.has(path.slice(9).replace(/^#/, ''))) problems.push(`${t.slug}: body links to missing term ${m[1]}`);
 				} else if (!docIds.has(path) && !docIds.has(`${path}/index`)) problems.push(`${t.slug}: body links to missing page ${m[1]}`);
 			}
 		}

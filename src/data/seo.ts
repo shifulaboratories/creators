@@ -63,7 +63,4 @@ export const SEO: Record<string, { title?: string; description?: string }> = {
 	'about/disclaimers': {
 		description: 'What this site is and isn’t: educational information, not legal, tax or financial advice, and what to know before you act on anything here.',
 	},
-	'algorithms/why-feeds-exist': {
-		description: 'Feeds are built to keep people coming back, because that sells ads. See the loop and it’s clear why sends and watch time beat likes.',
-	},
 };

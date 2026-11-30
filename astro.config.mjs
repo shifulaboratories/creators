@@ -50,10 +50,37 @@ const REDIRECTS = {
 	'/stack/software-by-job': '/stack/directory/',
 	'/stack/merch-and-products': '/stack/directory/merch/',
 	'/stack/gear-by-budget': '/stack/',
-	// Short addresses for the five top-nav items (src/data/nav.ts).
+	// Short addresses (src/data/nav.ts).
 	'/companies': '/team/agency-directory/',
 	'/contributors': '/about/contributors/',
 	'/careers': '/jobs/',
+	'/paid': '/get-paid/',
+	'/directories': '/directory/',
+	// The eight Resources choices became Learn and Get Paid (2026-11-30).
+	'/resources': '/learn/',
+	'/resources/general': '/learn/grow/',
+	'/resources/algorithm': '/algorithms/',
+	'/resources/instagram': '/platforms/instagram/',
+	'/resources/tiktok': '/platforms/tiktok/',
+	'/resources/platforms': '/platforms/',
+	'/resources/monetization': '/get-paid/money/',
+	'/resources/paywall': '/paywall/',
+	'/resources/brand-deals': '/get-paid/brand-deals/',
+	// Scraped job listings retired; one Jobs page with the boards.
+	'/jobs/open-roles': '/jobs/',
+	'/jobs/boards': '/jobs/',
+	// News and the platform timeline became one "What changed this month".
+	'/news/timeline': '/news/',
+	'/news/instagram': '/news/',
+	'/news/tiktok': '/news/',
+	'/news/youtube': '/news/',
+	'/news/facebook': '/news/',
+	'/news/linkedin': '/news/',
+	'/news/x': '/news/',
+	// One page per question (2026-11-30).
+	'/algorithms/why-feeds-exist': '/algorithms/how-recommenders-work/',
+	'/algorithms/compare-platforms': '/algorithms/what-to-optimize/',
+	'/algorithms/watch-and-learn': '/algorithms/the-research/',
 	// Free tools, toys and quizzes cut on 2026-11-30 (only three tools stay).
 	'/tools/media-kit-builder': '/deals/pitching-brands/',
 	'/tools/brand-deal-rate-calculator': '/tools/sponsorship-rate-calculator/',
@@ -92,6 +119,9 @@ const EXTRA_REDIRECTS = [
 	`/roadmap/ ${REPO_URL}/issues 301`,
 	`/changelog ${REPO_URL}/releases 301`,
 	`/changelog/ ${REPO_URL}/releases 301`,
+	// One glossary page; each term is an anchor on it (2026-11-30).
+	'/glossary/:slug/ /glossary/#:slug 301',
+	'/glossary/:slug /glossary/#:slug 301',
 ];
 const writeRedirects = {
 	name: 'cloudflare-redirects',

@@ -1,6 +1,6 @@
 ---
 /**
- * Directories: pick Creators, Companies or Tools, with a peek at what's in each.
+ * Directory: pick Creators, Companies, Tools or Jobs, with a peek at what's in each.
  */
 import { getCollection } from 'astro:content';
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
@@ -56,15 +56,30 @@ const choices: Choice[] = [
 		peek: cats.slice(0, 5).map((c) => ({ label: c.label, meta: String(c.n), href: `${DIRECTORY_PATH}${c.key}/` })),
 		open: `See all ${tools.length} tools`,
 	},
+	{
+		id: 'jobs',
+		title: 'Jobs',
+		text: 'Our own creator job board is coming. For now, where editors, designers and managers find work',
+		href: '/jobs/',
+		tint: 'var(--sc-jade)',
+		icon: 'briefcase',
+		count: 'Coming soon',
+		peek: [
+			{ label: 'Working on a channel', meta: 'YT Jobs, Contra', href: '/jobs/' },
+			{ label: 'At a platform or agency', meta: 'Careers sites', href: '/jobs/' },
+			{ label: 'Hiring your own team', meta: 'Guide', href: '/team/hiring/' },
+		],
+		open: 'See where the work is',
+	},
 ];
 ---
 
 <StarlightPage
 	frontmatter={{
-		title: 'Directories',
+		title: 'Directory',
 		description: `Look up ${creators.length} creators, the agencies and managers behind them, or ${tools.length} creator tools with real prices.`,
 		status: 'draft',
-		head: [{ tag: 'title', content: `Directories: creators, companies and tools | ${SITE_NAME}` }],
+		head: [{ tag: 'title', content: `Directory: creators, companies, tools and jobs | ${SITE_NAME}` }],
 		template: 'splash',
 		tableOfContents: false,
 		prev: false,
@@ -74,7 +89,7 @@ const choices: Choice[] = [
 >
 	<div class="dr not-content">
 		<p class="dr-lead"><span class="dr-mouse">Hover a card to peek inside.</span><span class="dr-touch">Tap a card to peek inside.</span></p>
-		<ChoiceGrid choices={choices} label="Directories" cols={3} />
+		<ChoiceGrid choices={choices} label="Directory" cols={2} />
 	</div>
 </StarlightPage>
 

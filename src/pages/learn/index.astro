@@ -1,0 +1,35 @@
+---
+/** Learn: grow, the algorithm, platforms, account safety, and what changed this month. */
+import PillarPage from '../../components/PillarPage.astro';
+import type { Choice } from '../../components/ChoiceGrid.astro';
+import { getChangelog, NEWS_PLATFORM_INFO } from '../../lib/timeline';
+import { STAGES } from '../../lib/start-path';
+
+const recent = (await getChangelog()).slice(0, 4);
+const extra: Choice[] = [
+	{
+		id: 'changed',
+		title: 'What changed this month',
+		text: 'Algorithm, payout and rule changes on every platform, in plain English',
+		href: '/news/',
+		tint: 'var(--sc-news, var(--sc-champagne))',
+		icon: 'newspaper',
+		count: 'Updated weekly',
+		peek: recent.map((e) => ({ label: e.title, meta: NEWS_PLATFORM_INFO[e.platform]?.name ?? e.platform, href: e.newsHref ?? `/news/#${e.id}` })),
+		open: 'See what changed',
+	},
+	{
+		id: 'start',
+		title: 'Start here',
+		text: 'New? Pick your follower count and read about eight guides in order',
+		href: '/start/',
+		tint: 'var(--sc-ion, var(--sc-grow))',
+		icon: 'seedling',
+		count: '3 paths',
+		peek: STAGES.map((s) => ({ label: s.title, meta: `${s.guides.length} guides`, href: `/start/#${s.id}` })),
+		open: 'Pick your path',
+	},
+];
+---
+
+<PillarPage pillar="learn" extra={extra} />
