@@ -64,7 +64,7 @@ const confidenceText = L.page.confidence;
 ---
 
 <header class="guide-head" data-section={section}>
-	{labels[section] && <p class="kicker"><span class="swatch"></span>{news && newsPlatform ? <><a href="/news/">News</a><span aria-hidden="true">·</span><a href={`/news/${news.platform}/`}>{newsPlatform.name}</a></> : labels[section]}</p>}
+	{labels[section] && <p class="kicker"><span class="swatch"></span>{news && newsPlatform ? <><a href="/news/">What changed</a><span aria-hidden="true">·</span>{newsPlatform.name}</> : labels[section]}</p>}
 	<h1 id={PAGE_TITLE_ID}>{tool?.name ?? data.title}</h1>
 	{(data.payoff || data.description) && <p class={data.payoff ? 'lead payoff' : 'lead'}>{data.payoff ?? data.description}</p>}
 	{news && <ul class="chips">

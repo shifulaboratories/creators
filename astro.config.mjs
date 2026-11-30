@@ -82,6 +82,14 @@ const REDIRECTS = {
 	// Scraped job listings retired; one Jobs page with the boards.
 	'/jobs/open-roles': '/jobs/',
 	'/jobs/boards': '/jobs/',
+	// News and the platform timeline became one "What changed this month".
+	'/news/timeline': '/news/',
+	'/news/instagram': '/news/',
+	'/news/tiktok': '/news/',
+	'/news/youtube': '/news/',
+	'/news/facebook': '/news/',
+	'/news/linkedin': '/news/',
+	'/news/x': '/news/',
 };
 // Guide pages also existed under /es/ and /pt-br/; their old addresses move too.
 const TRANSLATED_REDIRECTS = ['/grow/algorithms', '/grow/case-studies', '/goldmines', '/goldmines/mrbeast-production-handbook', '/grow/strategy', '/earn/brand-deals', '/earn/pricing', '/news/weekly', '/stack/software-by-job', '/stack/merch-and-products', '/stack/gear-by-budget'];
