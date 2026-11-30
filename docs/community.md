@@ -15,7 +15,7 @@ API: `worker/index.ts`. Validation shared by page and API: `src/lib/community.ts
 
 ## Setup (William)
 
-1. **Database:** `migrations/0003_community.sql` and `0004_subscriber_tokens.sql` are already applied to the live database.
+1. **Database:** `npx wrangler d1 execute creators-rate-check --remote --file migrations/0003_community.sql` (already applied once; safe to re-run).
 2. **Admin token:** Workers → creators → Settings → Variables and Secrets → add secret `ADMIN_TOKEN`, a random string of 32+ characters (e.g. `openssl rand -hex 24`). Without it, `/moderate/` refuses everyone.
 3. **Turnstile (recommended):** create a widget for `creators.select`, set `TURNSTILE_SITE_KEY` (variable) and `TURNSTILE_SECRET` (secret). Without it forms still work; everything is moderated anyway, and rates stay pending.
 
@@ -35,18 +35,4 @@ Open `creators.select/moderate/`, paste the token (kept for the browser tab only
 
 ## The weekly email
 
-Signups land in `subscribers` as `unconfirmed`, each with a random token. **Nothing is emailed until both of these are set on the creators Worker:**
-
-- `RESEND_API_KEY` (secret) from a [Resend](https://resend.com) account with `creators.select` verified as a sending domain (Resend gives the DNS records; add them in Cloudflare DNS).
-- `EMAIL_SENDING` (variable) = `on`. Optional `EMAIL_FROM`, default `The Select Weekly <weekly@creators.select>`.
-
-Before switching it on, update `about/privacy.md` (name Resend as the sender) in the same PR. Once on:
-
-1. New signups get a confirmation email straight away (one tap to confirm, link to `/api/confirm`).
-2. Earlier signups: at `/moderate/` tap **Send confirmation emails** (40 at a time). Delete anyone still unconfirmed 30 days later.
-3. Every email carries `List-Unsubscribe` (one-click). `/api/unsubscribe` deletes the address.
-4. Issues: **Download confirmed (CSV)** at `/moderate/` and import into Resend Broadcasts (or Listmonk, docs/newsletter.md). Design: `emails/weekly.html`. William approves each issue before it sends.
-
-To switch everything off again, set `EMAIL_SENDING` to anything but `on`.
-
-Migrations: `0003_community.sql` (tables), `0004_subscriber_tokens.sql` (tokens for confirm/unsubscribe).
+Nothing sends from this site. Signups wait in `subscribers` as `unconfirmed`. When William picks a sender (Listmonk + SES per docs/newsletter.md, or a hosted service), export them from D1, send one confirmation email, and delete everyone who doesn't confirm. The issue design is `emails/weekly.html` (Listmonk template tags: `{{ TemplateBody }}`, `{{ UnsubscribeURL }}`).

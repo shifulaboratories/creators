@@ -18,10 +18,7 @@
  * /api/brands      GET → brands creators reported being paid by in the last BRAND_WINDOW_DAYS
  *                  POST → one anonymous report, held as 'pending'
  * /api/office-hours POST → a request to join office hours (name + email, so we can reply)
- * /api/subscribe   POST → an email for the weekly email, stored 'unconfirmed'. A confirmation email goes out
- *                  only when EMAIL_SENDING is 'on' and RESEND_API_KEY is set (see docs/community.md).
- * /api/confirm     GET ?t= → confirms an address from the link in that email
- * /api/unsubscribe GET or POST ?t= → deletes the address (POST is the one-click List-Unsubscribe)
+ * /api/subscribe   POST → an email for the weekly email, stored 'unconfirmed'. Nothing is sent from here.
  * /api/config      GET → the public Turnstile site key
  * /api/admin/*     the moderation queue, only with the ADMIN_TOKEN secret (Authorization: Bearer …)
  *
@@ -50,11 +47,6 @@ interface Env {
 	TURNSTILE_SECRET?: string;
 	TURNSTILE_SITE_KEY?: string;
 	ADMIN_TOKEN?: string;
-	/** Resend API key (secret). Email sends only when this is set AND EMAIL_SENDING is 'on'. */
-	RESEND_API_KEY?: string;
-	EMAIL_SENDING?: string;
-	/** e.g. 'The Select Weekly <weekly@creators.select>' */
-	EMAIL_FROM?: string;
 }
 
 const json = (body: unknown, status = 200, cache = 'no-store') =>
@@ -289,40 +281,6 @@ async function addOfficeHours(req: Request, env: Env) {
 	return json({ ok: true });
 }
 
-const SITE = 'https://creators.select';
-const sendingOn = (env: Env) => env.EMAIL_SENDING === 'on' && !!env.RESEND_API_KEY;
-
-/** Sends one email through Resend. Returns false (and sends nothing) unless sending is switched on. */
-async function sendEmail(env: Env, to: string, subject: string, html: string, text: string, token: string) {
-	if (!sendingOn(env)) return false;
-	const unsub = `${SITE}/api/unsubscribe?t=${token}`;
-	const r = await fetch('https://api.resend.com/emails', {
-		method: 'POST',
-		headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, 'content-type': 'application/json' },
-		body: JSON.stringify({
-			from: env.EMAIL_FROM || 'The Select Weekly <weekly@creators.select>',
-			to: [to],
-			subject,
-			html,
-			text,
-			headers: { 'List-Unsubscribe': `<${unsub}>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' },
-		}),
-	});
-	return r.ok;
-}
-
-function confirmEmail(token: string) {
-	const link = `${SITE}/api/confirm?t=${token}`;
-	const text = `Confirm you want The Select Weekly: ${link}\n\nOne email a week, five things that changed for creators, a source for each. If you didn't sign up, ignore this and we'll delete your address.`;
-	const html = `<div style="font:16px/1.6 Helvetica,Arial,sans-serif;color:#1a1a1a;max-width:520px;margin:0 auto;padding:24px">
-<p style="font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:12px;color:#6b6b6b">Select Creators · The Select Weekly</p>
-<h1 style="font-size:24px;margin:0 0 12px">One tap to confirm</h1>
-<p>You (or someone using this address) asked for The Select Weekly: five things that changed for creators each week, with a source for each.</p>
-<p style="margin:24px 0"><a href="${link}" style="background:#0a0a0a;color:#fff;padding:12px 20px;border-radius:999px;text-decoration:none;font-weight:600">Yes, send it to me</a></p>
-<p style="font-size:13px;color:#6b6b6b">Didn't sign up? Ignore this email and we'll delete your address. We never sell or share the list.</p></div>`;
-	return { subject: 'Confirm your spot on The Select Weekly', html, text };
-}
-
 async function subscribe(req: Request, env: Env) {
 	// No Turnstile here: the signup sits on many pages, and the list is confirmed by email before anything is sent.
 	const got = await intake(req, env, false);
@@ -330,54 +288,8 @@ async function subscribe(req: Request, env: Env) {
 	const email = validateEmail(got.body);
 	if (!email) return json({ error: 'That email doesn’t look right.' }, 400);
 	// Same answer whether or not it was already on the list, so the form can't be used to check who's subscribed.
-	const token = crypto.randomUUID();
-	const res = (await env.DB!.prepare('INSERT OR IGNORE INTO subscribers (email, month, token) VALUES (?1, ?2, ?3)').bind(email, month(), token).run()) as { meta?: { changes?: number } };
-	if (res.meta?.changes && sendingOn(env)) {
-		const m = confirmEmail(token);
-		if (await sendEmail(env, email, m.subject, m.html, m.text, token)) await env.DB!.prepare('UPDATE subscribers SET confirm_sent = 1 WHERE token = ?1').bind(token).run();
-	}
+	await env.DB!.prepare('INSERT OR IGNORE INTO subscribers (email, month) VALUES (?1, ?2)').bind(email, month()).run();
 	return json({ ok: true });
-}
-
-const TOKEN = /^[0-9a-f-]{36}$/;
-const back = (q: string) => Response.redirect(`${SITE}/weekly/?${q}`, 303);
-
-async function confirm(url: URL, env: Env) {
-	const t = url.searchParams.get('t') ?? '';
-	if (!TOKEN.test(t)) return back('link=bad');
-	const res = (await env.DB!.prepare("UPDATE subscribers SET status = 'confirmed' WHERE token = ?1").bind(t).run()) as { meta?: { changes?: number } };
-	return back(res.meta?.changes ? 'confirmed=1' : 'link=bad');
-}
-
-async function unsubscribe(req: Request, url: URL, env: Env) {
-	const t = url.searchParams.get('t') ?? '';
-	if (TOKEN.test(t)) await env.DB!.prepare('DELETE FROM subscribers WHERE token = ?1').bind(t).run();
-	// Mail apps' one-click unsubscribe POSTs and expects a plain 200.
-	return req.method === 'POST' ? json({ ok: true }) : back('unsubscribed=1');
-}
-
-/** Moderation: send the confirmation email to everyone who signed up before sending was switched on. */
-async function sendConfirmations(env: Env) {
-	if (!sendingOn(env)) return json({ error: 'Sending is off. Set RESEND_API_KEY and EMAIL_SENDING=on first.' }, 409);
-	const rows = (await env.DB!.prepare("SELECT email, token FROM subscribers WHERE status = 'unconfirmed' AND confirm_sent = 0 LIMIT 40").all<{ email: string; token: string | null }>()).results ?? [];
-	let sent = 0;
-	for (const r of rows) {
-		const token = r.token ?? crypto.randomUUID();
-		if (!r.token) await env.DB!.prepare('UPDATE subscribers SET token = ?1 WHERE email = ?2').bind(token, r.email).run();
-		const m = confirmEmail(token);
-		if (await sendEmail(env, r.email, m.subject, m.html, m.text, token)) {
-			await env.DB!.prepare('UPDATE subscribers SET confirm_sent = 1 WHERE email = ?1').bind(r.email).run();
-			sent++;
-		}
-	}
-	return json({ ok: true, sent, more: rows.length === 40 });
-}
-
-/** Moderation: confirmed addresses as CSV, to import into whatever sends the issues. */
-async function exportSubscribers(env: Env) {
-	const rows = (await env.DB!.prepare("SELECT email, month FROM subscribers WHERE status = 'confirmed' ORDER BY month").all<{ email: string; month: string }>()).results ?? [];
-	const csv = 'email,signed_up\n' + rows.map((r) => `${r.email},${r.month}`).join('\n') + '\n';
-	return new Response(csv, { headers: { 'content-type': 'text/csv; charset=utf-8', 'content-disposition': 'attachment; filename="select-weekly-confirmed.csv"', 'cache-control': 'no-store' } });
 }
 
 /* ───────────── Moderation (/moderate/) ───────────── */
@@ -400,7 +312,7 @@ async function adminQueue(env: Env) {
 		db.prepare("SELECT * FROM office_hours WHERE status != 'done' ORDER BY id").all(),
 		db.prepare('SELECT status, COUNT(*) AS n FROM subscribers GROUP BY status').all(),
 	]);
-	return json({ reviews: reviews.results, brands: brands.results, rates: rates.results, officeHours: hours.results, subscribers: subs.results, sending: sendingOn(env) });
+	return json({ reviews: reviews.results, brands: brands.results, rates: rates.results, officeHours: hours.results, subscribers: subs.results });
 }
 
 const ACTIONS: Record<string, { table: string; set: Record<string, string> }> = {
@@ -484,10 +396,6 @@ export default {
 			'/api/brands': { GET: () => listBrands(env), POST: () => addBrand(req, env) },
 			'/api/office-hours': { POST: () => addOfficeHours(req, env) },
 			'/api/subscribe': { POST: () => subscribe(req, env) },
-			'/api/confirm': { GET: () => confirm(url, env) },
-			'/api/unsubscribe': { GET: () => unsubscribe(req, url, env), POST: () => unsubscribe(req, url, env) },
-			'/api/admin/confirmations': { POST: () => sendConfirmations(env) },
-			'/api/admin/subscribers.csv': { GET: () => exportSubscribers(env) },
 			'/api/admin/queue': { GET: () => adminQueue(env) },
 			'/api/admin/act': { POST: () => adminAct(req, env) },
 		};
