@@ -116,6 +116,9 @@ const EXTRA_REDIRECTS = [
 	`/roadmap/ ${REPO_URL}/issues 301`,
 	`/changelog ${REPO_URL}/releases 301`,
 	`/changelog/ ${REPO_URL}/releases 301`,
+	// One glossary page; each term is an anchor on it (2026-11-30).
+	'/glossary/:slug/ /glossary/#:slug 301',
+	'/glossary/:slug /glossary/#:slug 301',
 ];
 const writeRedirects = {
 	name: 'cloudflare-redirects',

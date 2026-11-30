@@ -1,11 +1,18 @@
 ---
 /**
- * The glossary index: a filter box, topic chips, and every term A to Z with
- * its one-line answer. Works without JavaScript (it is just a list); with it,
+ * The glossary: one page (William, 2026-11-30: no pages written for search
+ * engines). A filter box, topic chips, and every term A to Z with its
+ * one-line answer; tap a term to open the explanation, formula, guides and
+ * sources in place. /glossary/#<slug> opens that term. Works without JavaScript (it is just a list); with it,
  * typing filters instantly and ?q= makes a filtered view shareable.
  */
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
-import { sortedTerms, CATEGORIES, termPath, letterOf, type Category } from '../../lib/glossary';
+import { getCollection } from 'astro:content';
+import { sortedTerms, CATEGORIES, termPath, letterOf, inline, validateGlossary, type Category } from '../../lib/glossary';
+
+const docs = await getCollection('docs');
+validateGlossary(new Set(docs.map((d) => d.id)));
+const docTitle = new Map(docs.map((d) => [d.id, d.data.title]));
 import { SITE_NAME } from '../../site.mjs';
 
 const groups = new Map<string, typeof sortedTerms>();
@@ -63,14 +70,30 @@ const popular = ['cpm', 'rpm', 'usage-rights', 'exclusivity', 'whitelisting', 'e
 					<h2 id={`letter-${l === '#' ? 'num' : l}`}>{l}</h2>
 					<ul>
 						{groups.get(l)!.map((t) => (
-							<li data-cat={t.category} data-text={[t.term, t.full, ...(t.aka ?? []), t.short].join(' ').toLowerCase()}>
-								<a href={termPath(t.slug)}>
-									<strong>
-										{t.term}
-										{t.full && t.full.length < 40 && <span class="full"> · {t.full}</span>}
-									</strong>
-									<span class="def">{t.short}</span>
-								</a>
+							<li id={t.slug} data-cat={t.category} data-text={[t.term, t.full, ...(t.aka ?? []), t.short].join(' ').toLowerCase()}>
+								<details class="gl-term">
+									<summary>
+										<strong>
+											{t.term}
+											{t.full && t.full.length < 40 && <span class="full"> · {t.full}</span>}
+										</strong>
+										<span class="def">{t.short}</span>
+									</summary>
+									<div class="gl-more">
+										{t.formula && <p class="gl-formula"><code>{t.formula}</code></p>}
+										{t.body.map((p) => <p set:html={inline(p)} />)}
+										{t.guides.length > 0 && (
+											<p class="gl-guides">
+												Read: {t.guides.map((id, i) => <>{i > 0 && ' · '}<a href={`/${id}/`}>{docTitle.get(id)}</a></>)}
+											</p>
+										)}
+										{t.sources.length > 0 && (
+											<p class="gl-src">
+												Sources: {t.sources.map((s, i) => <>{i > 0 && '; '}{s.publisher}, <a href={s.url} rel="noopener" target="_blank">{s.name}</a></>)}
+											</p>
+										)}
+									</div>
+								</details>
 							</li>
 						))}
 					</ul>
@@ -143,6 +166,19 @@ const popular = ['cpm', 'rpm', 'usage-rights', 'exclusivity', 'whitelisting', 'e
 		if (chips.some((b) => b.dataset.cat === hash && hash)) setCat(hash);
 		else if (initial) render();
 	}
+
+	// /glossary/#cpm (and old /glossary/cpm/ links, redirected here) open that term.
+	const openHash = () => {
+		const id = decodeURIComponent(location.hash.slice(1));
+		const li = id && document.getElementById(id);
+		const d = li?.querySelector('details');
+		if (d) {
+			d.open = true;
+			li!.scrollIntoView({ block: 'start' });
+		}
+	};
+	openHash();
+	addEventListener('hashchange', openHash);
 </script>
 
 <style>
@@ -266,11 +302,11 @@ const popular = ['cpm', 'rpm', 'usage-rights', 'exclusivity', 'whitelisting', 'e
 		margin: 0;
 		padding: 0;
 	}
-	.gl-group a {
-		display: block;
-		padding: 0.8rem 0;
+	.gl-group li {
 		border-bottom: 1px solid var(--sc-line);
-		text-decoration: none;
+	}
+	.gl-group summary {
+		padding: 0.8rem 0;
 	}
 	.gl-group strong {
 		display: block;
@@ -288,7 +324,7 @@ const popular = ['cpm', 'rpm', 'usage-rights', 'exclusivity', 'whitelisting', 'e
 		font-size: var(--sc-text-sm);
 		line-height: 1.5;
 	}
-	.gl-group a:hover strong {
+	.gl-group summary:hover strong {
 		color: var(--sc-ion);
 	}
 	.gl-empty {
@@ -299,5 +335,31 @@ const popular = ['cpm', 'rpm', 'usage-rights', 'exclusivity', 'whitelisting', 'e
 		margin-top: 2.5rem;
 		font-size: var(--sc-text-sm);
 		color: var(--sc-steel);
+	}
+	.gl-term summary {
+		display: grid;
+		gap: 0.15rem;
+		cursor: pointer;
+		list-style: none;
+	}
+	.gl-term summary::-webkit-details-marker {
+		display: none;
+	}
+	.gl-more {
+		padding: 0.5rem 0 0.75rem;
+		font-size: 0.92rem;
+		line-height: 1.55;
+		color: var(--sc-platinum, #e4e4e3);
+	}
+	.gl-more p {
+		margin: 0.5rem 0 0;
+	}
+	.gl-guides,
+	.gl-src {
+		font-size: 0.82rem;
+		color: var(--sc-steel, #8a8a89);
+	}
+	li[id] {
+		scroll-margin-top: 5rem;
 	}
 </style>

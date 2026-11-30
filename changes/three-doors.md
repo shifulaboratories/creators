@@ -7,3 +7,5 @@ bump: minor
 **What changed this month.** News and the platform timeline are now one short page: this month's changes in full, the two months before in one line each, and every change since 2023 folded away at the bottom.
 
 **Every guide has the same shape.** The answer in three lines at the top, why it works in the middle, what to do this week at the end, then the sources.
+
+**One glossary page.** The 82 separate term pages are now one page: tap a term to open its explanation, guides and sources. Old term links land on the right entry.

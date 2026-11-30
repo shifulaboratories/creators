@@ -1,5 +1,5 @@
 /**
- * The creator glossary: one page per term at /glossary/<slug>/.
+ * The creator glossary: one page, each term an anchor at /glossary/#<slug>.
  *
  * Each term answers one search ("what is RPM") in the first sentence, then
  * shows the idea with real numbers, says what to do about it, and cites where
@@ -68,7 +68,7 @@ export const terms: Term[] = [
 		short: 'CPM is what an advertiser pays for 1,000 ad views or impressions. It is the price of attention, before any platform takes its cut.',
 		body: [
 			'“Mille” is Latin for thousand. Advertisers use CPM to compare prices across very different things: a TV spot, a YouTube pre-roll ad and your sponsored Reel can all be turned into “dollars per 1,000 views.”',
-			'On YouTube, CPM is what advertisers paid per 1,000 times an ad was shown on your videos, **before** YouTube’s share. It is not what you earn. That number is [RPM](/glossary/rpm/).',
+			'On YouTube, CPM is what advertisers paid per 1,000 times an ad was shown on your videos, **before** YouTube’s share. It is not what you earn. That number is [RPM](/glossary/#rpm).',
 			'Brands also use CPM to judge your rate. If your quote works out to a much higher CPM than they pay for ads, expect them to push back, or show them why your audience is worth more.',
 		],
 		formula: 'CPM = cost ÷ views × 1,000',
@@ -99,7 +99,7 @@ export const terms: Term[] = [
 		short: 'RPM is how much you actually earn per 1,000 views on YouTube, after YouTube’s share and across every way the channel makes money.',
 		body: [
 			'RPM is the number that matters to you. YouTube counts all your revenue (ads, memberships, Super Chat, Premium) and divides it by **all** your views, including views where no ad ran.',
-			'That is why RPM is always lower than [CPM](/glossary/cpm/). CPM only counts monetized playbacks and is measured before YouTube takes its share; RPM is after, and spread over every view.',
+			'That is why RPM is always lower than [CPM](/glossary/#cpm). CPM only counts monetized playbacks and is measured before YouTube takes its share; RPM is after, and spread over every view.',
 		],
 		formula: 'RPM = your total revenue ÷ total views × 1,000',
 		example: {
@@ -657,7 +657,7 @@ export const terms: Term[] = [
 		short: 'Usage rights let a brand reuse your content on its own channels, site or emails for a set time. They should be priced separately from the post itself.',
 		body: [
 			'Your fee usually covers you posting the content on your account. Usage rights cover the brand posting it too. They are defined by where (which channels), how long (30 days, 6 months, perpetuity) and whether paid ads are included.',
-			'Later’s 2026 pricing guide puts usage at roughly 30% to 50% on top of the base fee, depending on length and scope. Paid ads from your handle (see [whitelisting](/glossary/whitelisting/)) are usually a separate line.',
+			'Later’s 2026 pricing guide puts usage at roughly 30% to 50% on top of the base fee, depending on length and scope. Paid ads from your handle (see [whitelisting](/glossary/#whitelisting)) are usually a separate line.',
 		],
 		example: {
 			setup: 'Your Reel rate is $2,000. The brand wants 3 months of organic usage on its Instagram and TikTok.',
@@ -685,7 +685,7 @@ export const terms: Term[] = [
 		short: 'Whitelisting means a brand runs paid ads through your account, with your name and handle on them. It is priced on top of the post fee.',
 		body: [
 			'With whitelisting (now often called allowlisting), the brand pays to promote your post, or a new version of it, from your handle. The ad looks like it came from you, which is why it often performs better than the brand’s own ads.',
-			'Each platform has its own tool: Meta calls it partnership ads, TikTok calls it [Spark Ads](/glossary/spark-ads/). You grant access in the app and can usually revoke it.',
+			'Each platform has its own tool: Meta calls it partnership ads, TikTok calls it [Spark Ads](/glossary/#spark-ads). You grant access in the app and can usually revoke it.',
 			'Later puts paid ads from your handle at about 30% to 50% on top of the base fee. Ask for the length, the spend cap and whether the brand can edit captions or comments.',
 		],
 		example: {
@@ -732,7 +732,7 @@ export const terms: Term[] = [
 		short: 'Partnership ads are Meta’s tool for brands to run ads with a creator on Instagram and Facebook, showing both the creator’s and the brand’s names.',
 		body: [
 			'They replaced what used to be called branded content ads. You give the brand ad permission in Instagram’s settings, either per post or for your account, and can remove it.',
-			'This is Meta’s version of [whitelisting](/glossary/whitelisting/), and it should be priced the same way: a paid usage line with a set length.',
+			'This is Meta’s version of [whitelisting](/glossary/#whitelisting), and it should be priced the same way: a paid usage line with a set length.',
 		],
 		example: {
 			setup: 'A brand asks for “partnership ad access” on your account.',
@@ -1193,7 +1193,7 @@ export const terms: Term[] = [
 		short: 'Watch time is the total time people spent watching your videos, usually in hours. YouTube uses it for monetization thresholds and as a ranking signal.',
 		body: [
 			'YouTube moved from counting clicks to weighing watch time in 2012, and has written about it since. Today its published research describes predicting multiple outcomes, including watch time and satisfaction, rather than watch time alone.',
-			'Watch hours also unlock the [YouTube Partner Program](/glossary/youtube-partner-program/): 4,000 public watch hours in 12 months for ad revenue.',
+			'Watch hours also unlock the [YouTube Partner Program](/glossary/#youtube-partner-program): 4,000 public watch hours in 12 months for ad revenue.',
 		],
 		formula: 'Watch time = views × average view duration',
 		example: {
@@ -1969,7 +1969,7 @@ export const terms: Term[] = [
 		category: 'business',
 		short: 'A UGC creator makes videos and photos for brands to post on their own channels and ads, not on the creator’s own account.',
 		body: [
-			'UGC work is paid for the content itself, not your audience, so follower count matters less. Because brands run it as ads, [usage rights](/glossary/usage-rights/) and how long they last are a big part of the price.',
+			'UGC work is paid for the content itself, not your audience, so follower count matters less. Because brands run it as ads, [usage rights](/glossary/#usage-rights) and how long they last are a big part of the price.',
 		],
 		example: {
 			setup: 'A UGC quote for a skincare brand:',
