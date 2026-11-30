@@ -1,6 +1,6 @@
 # Versions and release notes
 
-The site has a version number (in `package.json`), a changelog ([`CHANGELOG.md`](../CHANGELOG.md), shown at [creators.select/changelog](https://creators.select/changelog/)) and a [GitHub Release](https://github.com/shifulaboratories/creators/releases) for each version. This is how they stay in step.
+The site has a version number (in `package.json`), a changelog ([`CHANGELOG.md`](../CHANGELOG.md)) and a [GitHub Release](https://github.com/shifulaboratories/creators/releases) for each version. This is how they stay in step.
 
 ## The version number
 
@@ -53,7 +53,7 @@ Whoever is coordinating (the coordinator or the standing audit thread) cuts a re
 3. Run it: `npm run release -- --title "Agency rosters" --summary "One sentence on what this update means for creators."`
    - It picks the biggest `bump` among the notes (override with `--bump minor`), writes the new section at the top of `CHANGELOG.md`, bumps `package.json` and `package-lock.json`, and deletes the notes.
 4. Commit as `Release 0.8.0`, open a PR, merge it.
-5. On merge, [`.github/workflows/release.yml`](../.github/workflows/release.yml) tags `v0.8.0` and publishes the GitHub Release with the same notes. The site's `/changelog/` updates with the deploy.
+5. On merge, [`.github/workflows/release.yml`](../.github/workflows/release.yml) tags `v0.8.0` and publishes the GitHub Release with the same notes.
 
 Titles are a few words a reader would care about ("Spanish, Portuguese and free tools"), not "Misc updates".
 

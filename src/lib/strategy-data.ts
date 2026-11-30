@@ -272,13 +272,11 @@ const verdictWord: Record<Verdict, string> = { ok: 'Fine', risky: 'Risky', no: '
 export const strategyWidgetText: Record<string, string> = {
 	AttentionLadder:
 		'The attention ladder (our framework): 1. Seen: your posts, clips and fan pages put you in front of new people. 2. Remembered: they see you again, several times, until they recognize you (effective frequency: one exposure rarely does much; two to three within a buying cycle is the classic finding). 3. Trusted: long videos, lives, podcasts and replies show them who you are. 4. Owned: they follow, subscribe or join your email list, so you can reach them without the algorithm. 5. Bought: when they are ready (most aren’t at any given moment), they buy from the creator they remember.',
-	ImpressionStacker:
-		'Interactive model (illustrative, not platform data): choose how many places people can see you (your account, clip pages, fan pages), how many posts each makes per week, what share of your potential audience one post reaches, and how many weeks. The page shows the share of that audience who have seen you at least once, at least three times and at least seven times, assuming each post reaches people at random. More surfaces and more weeks move people from "saw you once" to "saw you enough to remember."',
 	ClipMath:
 		'Clipping campaign calculator: budget divided by your rate per 1,000 views gives the views your budget buys at most. Reported clipper pay per 1,000 views: ' +
 		clipRates.map((r) => `${r.label}: $${r.perK.toFixed(2)}`).join('; ') +
 		`. Whop claims Facebook or Instagram ads cost about $${WHOP_AD_CPM} per 1,000 views (Whop’s figure). Views from clips are not fans: track follows, email sign-ups and sales from each campaign.`,
-	RuleCheck:
+	RuleList:
 		'Is this allowed? Fan pages, clip pages and extra accounts:\n\n' +
 		scenarios.map((s) => `- **${s.text}** ${verdictWord[s.verdict]}. ${s.why}`).join('\n'),
 };

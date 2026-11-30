@@ -5,7 +5,7 @@ import sitemap from '@astrojs/sitemap';
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { SITE_NAME, SITE_DESCRIPTION, REPO_URL } from './src/site.mjs';
-import { STARLIGHT_LOCALES, PREFIXES, translatedIds } from './src/i18n/locales.mjs';
+import { STARLIGHT_LOCALES } from './src/i18n/locales.mjs';
 import { ui } from './src/i18n/ui-sidebar.mjs';
 
 // Pages we tell search engines not to index (src/route-data.ts) stay out of the
@@ -29,23 +29,7 @@ noindex.add('/404/');
 noindex.add('/rate-check/');
 
 // Sidebar groups, labeled in every language (src/i18n/ui-sidebar.mjs).
-const section = (key, directory = key) => ({
-	label: ui.en[key],
-	translations: Object.fromEntries(PREFIXES.map((p) => [STARLIGHT_LOCALES[p].lang, ui[p][key]])),
-	items: [{ autogenerate: { directory } }],
-});
-
-// Untranslated pages still exist under /es/ and /pt-br/ (English text with a
-// notice), but only real translations go in the sitemap and hreflang links.
-const translated = translatedIds();
-const CUSTOM_PAGES = new Set(['', 'guides']); // src/pages/ routes that are translated in code
-const inSitemap = (url) => {
-	const path = new URL(url).pathname.replace(/^\/|\/$/g, '');
-	const prefix = PREFIXES.find((p) => path === p || path.startsWith(p + '/'));
-	if (!prefix) return true;
-	const base = path.slice(prefix.length + 1);
-	return CUSTOM_PAGES.has(base) || translated[prefix].has(base);
-};
+const section = (key, directory = key) => ({ label: ui.en[key], items: [{ autogenerate: { directory } }] });
 
 // Old and short addresses. Astro writes a small HTML page for each; the
 // _redirects file written after the build (below) makes Cloudflare answer with
@@ -67,18 +51,50 @@ const REDIRECTS = {
 	'/companies': '/team/agency-directory/',
 	'/contributors': '/about/contributors/',
 	'/careers': '/jobs/',
+	// Free tools, toys and quizzes cut on 2026-11-30 (only three tools stay).
+	'/tools/media-kit-builder': '/deals/pitching-brands/',
+	'/tools/brand-deal-rate-calculator': '/tools/sponsorship-rate-calculator/',
+	'/tools/cpm-rpm-calculator': '/tools/sponsorship-rate-calculator/',
+	'/tools/agency-commission-calculator': '/deals/agencies-and-commissions/',
+	'/tools/invoice-generator': '/deals/getting-paid/',
+	'/tools/membership-fee-calculator': '/earn/paywalls-and-memberships/',
+	'/tools/fan-subscription-calculator': '/paywall/compare/',
+	'/tools/instagram-engagement-rate-calculator': '/tools/engagement-rate-calculator/',
+	'/tools/tiktok-engagement-rate-calculator': '/tools/engagement-rate-calculator/',
+	'/tools/youtube-engagement-rate-calculator': '/tools/engagement-rate-calculator/',
+	'/tools/youtube-money-calculator': '/platforms/youtube/',
+	'/tools/monetization-checker': '/earn/monetization-paths/',
+	'/tools/youtube-monetization-checker': '/platforms/youtube/',
+	'/tools/tiktok-creator-rewards-checker': '/platforms/tiktok/',
+	'/tools/x-monetization-checker': '/platforms/x/',
+	'/tools/best-time-to-post': '/grow/cadence/',
+	'/tools/posting-schedule-planner': '/grow/cadence/',
+	'/tools/follower-growth-calculator': '/grow/analytics/',
+	'/tools/caption-character-counter': '/grow/hooks/',
+	'/tools/niche-finder': '/grow/niche/',
+	'/tools/s-corp-calculator': '/money/llc-vs-s-corp/',
+	'/algorithms/taste-map': '/algorithms/how-recommenders-work/',
+	'/team/readiness-check': '/team/when-to-get-a-manager/',
 };
-// Guide pages also existed under /es/ and /pt-br/; their old addresses move too.
-const TRANSLATED_REDIRECTS = ['/grow/algorithms', '/grow/case-studies', '/goldmines', '/goldmines/mrbeast-production-handbook', '/grow/strategy', '/earn/brand-deals', '/earn/pricing', '/news/weekly', '/stack/software-by-job', '/stack/merch-and-products', '/stack/gear-by-budget'];
+// Addresses that leave the site or need a wildcard, so they live only in _redirects.
+// The Spanish and Portuguese editions were removed on 2026-11-30: send every
+// /es/ and /pt-br/ page to its English original. The public roadmap and
+// changelog moved to GitHub on the same day.
+const EXTRA_REDIRECTS = [
+	'/es / 301',
+	'/es/* /:splat 301',
+	'/pt-br / 301',
+	'/pt-br/* /:splat 301',
+	`/roadmap ${REPO_URL}/issues 301`,
+	`/roadmap/ ${REPO_URL}/issues 301`,
+	`/changelog ${REPO_URL}/releases 301`,
+	`/changelog/ ${REPO_URL}/releases 301`,
+];
 const writeRedirects = {
 	name: 'cloudflare-redirects',
 	hooks: {
 		'astro:build:done': ({ dir }) => {
-			const lines = Object.entries(REDIRECTS).flatMap(([from, to]) => [
-				`${from} ${to} 301`,
-				`${from}/ ${to} 301`,
-				...(TRANSLATED_REDIRECTS.includes(from) ? PREFIXES.flatMap((p) => [`/${p}${from} /${p}${to} 301`, `/${p}${from}/ /${p}${to} 301`]) : []),
-			]);
+			const lines = [...Object.entries(REDIRECTS).flatMap(([from, to]) => [`${from} ${to} 301`, `${from}/ ${to} 301`]), ...EXTRA_REDIRECTS];
 			writeFileSync(new URL('_redirects', dir), lines.join('\n') + '\n');
 		},
 	},
@@ -103,18 +119,14 @@ export default defineConfig({
 	integrations: [
 		writeRedirects,
 		sitemap({
-			filter: (url) => inSitemap(url) && !noindex.has(new URL(url).pathname.replace(/^\/(es|pt-br)\//, '/')),
-			i18n: {
-				defaultLocale: 'en',
-				locales: { en: 'en', ...Object.fromEntries(PREFIXES.map((p) => [p, STARLIGHT_LOCALES[p].lang])) },
-			},
+			filter: (url) => !noindex.has(new URL(url).pathname),
 		}),
 		starlight({
 			title: SITE_NAME,
 			description: SITE_DESCRIPTION,
 			logo: { src: './src/assets/logo-lockup.svg', alt: SITE_NAME, replacesTitle: true },
 			favicon: '/favicon.svg',
-			// English at the root, Spanish at /es/, Brazilian Portuguese at /pt-br/ (docs/translating.md).
+			// English only, at the root (src/i18n/locales.mjs).
 			defaultLocale: 'root',
 			locales: STARLIGHT_LOCALES,
 			// Per-page link previews and structured data (src/route-data.ts).
@@ -150,8 +162,8 @@ addEventListener('pageswap',function(e){try{if(!e.viewTransition||!e.activation|
 			lastUpdated: true,
 			customCss: ['./src/styles/custom.css', './src/styles/docs.css', './src/styles/library.css', './src/styles/feed.css'],
 			sidebar: [
-				{ label: ui.en.start, translations: { es: ui.es.start, 'pt-BR': ui['pt-br'].start }, link: '/' },
-				{ label: ui.en.all, translations: { es: ui.es.all, 'pt-BR': ui['pt-br'].all }, link: '/guides/' },
+				{ label: ui.en.start, link: '/' },
+				{ label: ui.en.all, link: '/guides/' },
 				section('algorithms'),
 				section('platforms'),
 				section('case-studies'),

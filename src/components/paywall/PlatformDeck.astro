@@ -4,12 +4,10 @@
  * who it suits and the catch. Filter to safe-for-work only. Data: src/lib/paywall-data.ts.
  */
 import { platforms as enPlatforms, CHECKED } from '../../lib/paywall-data';
-import { currentLocale, t, localize } from '../../i18n';
-import { platformText, localDate } from '../../i18n/paywall';
-const locale = currentLocale(Astro);
-const L = t(locale).paywall;
+import { t } from '../../i18n';
+const L = t('en').paywall;
 const badge = L.badge;
-const platforms = enPlatforms.map((p) => ({ ...p, ...(locale === 'en' ? {} : platformText[locale][p.key]), href: localize(locale, p.href) }));
+const platforms = enPlatforms;
 ---
 
 <div class="pd not-content" data-pd data-section="paywall">
@@ -55,7 +53,7 @@ const platforms = enPlatforms.map((p) => ({ ...p, ...(locale === 'en' ? {} : pla
 			))
 		}
 	</div>
-	<p class="pd-note">{L.note(localDate(CHECKED, locale))}</p>
+	<p class="pd-note">{L.note(CHECKED)}</p>
 </div>
 
 <script>
