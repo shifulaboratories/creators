@@ -153,20 +153,19 @@ const seed = (n: number) => ((h >> n) & 0xff) / 255;
 		.spin {
 			transform-box: fill-box;
 			transform-origin: center;
-			animation: cover-spin 24s linear infinite;
+			animation: none;
 		}
 		.bar {
 			transform-box: fill-box;
 			transform-origin: bottom;
-			animation: cover-rise 900ms var(--sc-ease-settle) both;
-			animation-delay: calc(var(--i) * 60ms);
+			animation: none;
 		}
 		.wave {
 			stroke-dasharray: 520;
-			animation: cover-draw 2.2s var(--sc-ease-settle) both;
+			animation: none;
 		}
 		.pulse {
-			animation: cover-pulse 2.4s ease-in-out infinite;
+			animation: none;
 		}
 	}
 	@keyframes cover-spin {

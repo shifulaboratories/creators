@@ -210,10 +210,7 @@ const results: Record<string, Result> = {
 		padding: clamp(1.1rem, 4vw, 1.75rem);
 		border: 1px solid var(--sc-line);
 		border-radius: var(--sc-radius-card, var(--sc-radius-lg));
-		background:
-			radial-gradient(120% 80% at 0% 0%, color-mix(in srgb, var(--c) 12%, transparent), transparent 60%),
-			radial-gradient(90% 60% at 100% 100%, color-mix(in srgb, var(--sc-champagne) 8%, transparent), transparent 60%),
-			rgb(255 255 255 / 0.02);
+		background: var(--sc-card-bg);
 		overflow: hidden;
 	}
 	.rc [hidden] {

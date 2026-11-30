@@ -8,26 +8,27 @@
 
 /* The section color comes from <html data-section>, set by PageTitle.astro (see sections.css). */
 
-/* A soft glow of the section color behind the page header. */
+/* No colored glow behind the page: calm, flat black lets the type carry the page. */
 .main-frame {
-	background:
-		radial-gradient(900px 420px at 30% -120px, color-mix(in srgb, var(--accent, #fff) 12%, transparent), transparent 70%),
-		transparent;
+	background: transparent;
 }
 .content-panel:first-of-type {
 	border-bottom: 0;
 }
 
-/* Wider reading rhythm. */
+/* Reading rhythm: bigger body, more air between blocks and sections. */
 .sl-markdown-content {
-	font-size: 1.0625rem;
+	font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
 	line-height: var(--sc-leading-body);
 }
+.sl-markdown-content > * + * {
+	margin-top: 1.25em;
+}
 .sl-markdown-content h2 {
-	margin-top: 2.75rem;
-	padding-top: 1.25rem;
-	border-top: 1px solid var(--sc-line);
-	font-size: clamp(1.45rem, 1.1rem + 1.1vw, 1.8rem);
+	margin-top: 4rem;
+	padding-top: 0;
+	border-top: 0;
+	font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.1rem);
 	font-weight: 650;
 	line-height: 1.2;
 	letter-spacing: -0.025em;
@@ -35,9 +36,10 @@
 /* Sub-heads in the body face: easier to scan than a second display size. */
 .sl-markdown-content h3 {
 	font-family: var(--sc-font-sans);
-	font-size: 1.18rem;
+	font-size: 1.3rem;
 	font-weight: 650;
 	letter-spacing: -0.01em;
+	margin-top: 2.5rem;
 }
 .sl-markdown-content :is(ul, ol) > li::marker {
 	color: var(--accent, var(--sc-steel));

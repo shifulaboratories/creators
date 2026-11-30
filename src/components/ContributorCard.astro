@@ -82,7 +82,7 @@ const icons: Record<PersonLink['kind'], string> = {
 		place-items: center;
 		clip-path: var(--sc-seal-clip);
 		background: var(--sc-titanium-diagonal);
-		animation: cc-turn 30s linear infinite;
+		animation: none;
 	}
 	.cc-seal span {
 		font-family: var(--sc-font-display);
@@ -90,7 +90,7 @@ const icons: Record<PersonLink['kind'], string> = {
 		font-size: 1.35rem;
 		letter-spacing: -0.02em;
 		color: #0a0a0a;
-		animation: cc-turn 30s linear infinite reverse;
+		animation: none;
 	}
 	@keyframes cc-turn {
 		to {
@@ -156,7 +156,6 @@ const icons: Record<PersonLink['kind'], string> = {
 	}
 	.cc-links a:hover {
 		border-color: var(--sc-line-bright);
-		transform: translateY(-1px);
 	}
 	.cc-links a:focus-visible {
 		outline: 2px solid var(--sc-ion);

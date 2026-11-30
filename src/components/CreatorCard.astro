@@ -38,9 +38,7 @@ const search = [c.name, c.known, NICHES[c.niche], ...c.platforms.map((p) => PLAT
 		padding: 1rem;
 		border-radius: 18px;
 		border: 1px solid var(--sc-line);
-		background:
-			radial-gradient(120% 80% at 0% 0%, color-mix(in srgb, var(--accent) 9%, transparent), transparent 60%),
-			var(--sc-fill-subtle);
+		background: var(--sc-card-bg);
 		text-decoration: none;
 		color: inherit;
 		transition:
@@ -49,7 +47,6 @@ const search = [c.name, c.known, NICHES[c.niche], ...c.platforms.map((p) => PLAT
 	}
 	.cc:hover {
 		border-color: color-mix(in srgb, var(--accent) 45%, var(--sc-line));
-		transform: translateY(-2px);
 	}
 	.cc:focus-visible {
 		outline: 2px solid var(--accent);
@@ -104,9 +101,7 @@ const search = [c.name, c.known, NICHES[c.niche], ...c.platforms.map((p) => PLAT
 			gap: 0.6rem;
 			padding: 1rem 0.75rem 0.9rem;
 			border-radius: 20px;
-			background:
-				radial-gradient(100% 60% at 50% 0%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%),
-				var(--sc-fill-subtle);
+			background: var(--sc-card-bg);
 		}
 		.cc:hover {
 			transform: none;

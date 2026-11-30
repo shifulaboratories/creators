@@ -97,9 +97,7 @@ const platforms = enPlatforms.map((p) => ({ ...p, ...(locale === 'en' ? {} : pla
 		padding: 1.1rem 1.1rem 1rem;
 		border-radius: var(--sc-radius-lg);
 		border: 1px solid var(--sc-line);
-		background:
-			radial-gradient(120% 70% at 100% 0%, color-mix(in srgb, var(--c) 16%, transparent), transparent 65%),
-			rgb(255 255 255 / 0.025);
+		background: var(--sc-card-bg);
 		animation: pd-in 0.5s var(--sc-ease-settle, ease) both;
 		animation-delay: calc(var(--i) * 70ms);
 		transition:
@@ -107,7 +105,6 @@ const platforms = enPlatforms.map((p) => ({ ...p, ...(locale === 'en' ? {} : pla
 			border-color var(--sc-dur-quick, 0.15s);
 	}
 	.pd-card:hover {
-		transform: translateY(-3px);
 		border-color: color-mix(in srgb, var(--c) 45%, transparent);
 	}
 	.pd-card[hidden] {

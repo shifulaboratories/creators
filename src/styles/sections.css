@@ -1,22 +1,23 @@
 /*
- * Section accents. Each handbook section owns one hue from the brand's jewel
- * palette (tokens.css), used for its diagrams, icons and glows; never as a large fill.
+ * Section accents. Since the 2026-11-30 calm pass every section uses the ONE site
+ * accent (--sc-accent). The per-section names stay so components keep working;
+ * sections are told apart by icons and titles, not by color.
  */
 :root {
-	--sc-grow: var(--sc-jade);
-	--sc-earn: var(--sc-champagne);
-	--sc-deals: var(--sc-amethyst);
-	--sc-team: var(--sc-ion);
-	--sc-stack: var(--sc-cyan);
-	--sc-protect: var(--sc-rose);
-	--sc-underground: var(--sc-ember);
-	--sc-news: var(--sc-silver);
+	--sc-grow: var(--sc-accent);
+	--sc-earn: var(--sc-accent);
+	--sc-deals: var(--sc-accent);
+	--sc-team: var(--sc-accent);
+	--sc-stack: var(--sc-accent);
+	--sc-protect: var(--sc-accent);
+	--sc-underground: var(--sc-accent);
+	--sc-news: var(--sc-accent);
 	/* Money basics: a minty money green, between jade and the lime sticker. */
-	--sc-money: color-mix(in srgb, var(--sc-jade) 60%, var(--sc-lime));
+	--sc-money: var(--sc-accent);
 	/* Paywall (fan platforms): a warm orchid between rose and amethyst. */
-	--sc-paywall: color-mix(in srgb, var(--sc-rose) 65%, var(--sc-amethyst));
+	--sc-paywall: var(--sc-accent);
 	/* Strategy: cyan leaning toward champagne, so it reads apart from Stack and Reviews. */
-	--sc-strategy: color-mix(in srgb, var(--sc-cyan) 70%, var(--sc-champagne));
+	--sc-strategy: var(--sc-accent);
 }
 
 [data-section='grow'] { --accent: var(--sc-grow); }
@@ -42,23 +43,23 @@
 
 :root {
 	/* Platforms blend ion and cyan; the Shortlist uses brass, the disclosure gold. */
-	--sc-algorithms: var(--sc-ion);
-	--sc-case-studies: var(--sc-champagne);
-	--sc-platforms: color-mix(in srgb, var(--sc-ion) 50%, var(--sc-cyan));
-	--sc-shortlist: var(--sc-brass);
+	--sc-algorithms: var(--sc-accent);
+	--sc-case-studies: var(--sc-accent);
+	--sc-platforms: var(--sc-accent);
+	--sc-shortlist: var(--sc-accent);
 	/* Per-platform tints for covers. */
-	--sc-youtube: var(--sc-ember);
-	--sc-tiktok: var(--sc-cyan);
-	--sc-instagram: var(--sc-rose);
-	--sc-x: var(--sc-silver);
-	--sc-linkedin: var(--sc-ion);
-	--sc-threads: var(--sc-platinum, var(--sc-silver));
-	--sc-pinterest: var(--sc-ember);
-	--sc-snapchat: var(--sc-brass);
-	--sc-twitch: var(--sc-amethyst);
-	--sc-newsletters: var(--sc-jade);
-	--sc-podcasts: var(--sc-champagne);
-	--sc-facebook: color-mix(in srgb, var(--sc-cyan) 70%, var(--sc-ion));
+	--sc-youtube: var(--sc-accent);
+	--sc-tiktok: var(--sc-accent);
+	--sc-instagram: var(--sc-accent);
+	--sc-x: var(--sc-accent);
+	--sc-linkedin: var(--sc-accent);
+	--sc-threads: var(--sc-accent);
+	--sc-pinterest: var(--sc-accent);
+	--sc-snapchat: var(--sc-accent);
+	--sc-twitch: var(--sc-accent);
+	--sc-newsletters: var(--sc-accent);
+	--sc-podcasts: var(--sc-accent);
+	--sc-facebook: var(--sc-accent);
 }
 [data-section='algorithms'] { --accent: var(--sc-algorithms); }
 [data-section='case-studies'] { --accent: var(--sc-case-studies); }

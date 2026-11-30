@@ -187,7 +187,7 @@ const cards = source.map((c, i) => ({ ...c, ...(L.cards[i] ?? {}), href: localiz
 		min-height: 22rem;
 		padding: 1.25rem 1.2rem 1.1rem;
 		border-radius: 22px;
-		border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+		border: 1px solid var(--sc-card-border);
 		background: #0c0c0c;
 		color: var(--sc-ivory);
 		text-decoration: none;
@@ -210,7 +210,7 @@ const cards = source.map((c, i) => ({ ...c, ...(L.cards[i] ?? {}), href: localiz
 		width: 120%;
 		aspect-ratio: 1;
 		z-index: -1;
-		background: radial-gradient(circle, color-mix(in srgb, var(--accent) 38%, transparent), transparent 62%);
+		background: var(--sc-card-bg);
 		opacity: 0.9;
 	}
 	.sd-ck {

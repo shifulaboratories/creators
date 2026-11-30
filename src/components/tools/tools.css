@@ -55,7 +55,7 @@
 	padding: 1.1rem;
 	border-radius: var(--sc-radius-md);
 	background: color-mix(in srgb, var(--accent, var(--sc-ion)) 10%, transparent);
-	border: 1px solid color-mix(in srgb, var(--accent, var(--sc-ion)) 30%, transparent);
+	border: 1px solid var(--sc-card-border);
 }
 .tw-label {
 	display: block;

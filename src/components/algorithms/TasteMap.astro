@@ -52,8 +52,8 @@ const posts = topics.flatMap((t) =>
 				<defs>
 					<radialGradient id="tm-glow">
 						<stop offset="0%" stop-color="#fff" stop-opacity="0.9"></stop>
-						<stop offset="60%" stop-color="#ffb47e" stop-opacity="0.35"></stop>
-						<stop offset="100%" stop-color="#ffb47e" stop-opacity="0"></stop>
+						<stop offset="60%" stop-color="#e9e3da" stop-opacity="0.35"></stop>
+						<stop offset="100%" stop-color="#e9e3da" stop-opacity="0"></stop>
 					</radialGradient>
 				</defs>
 				{topics.map((t) => (
@@ -291,7 +291,7 @@ const posts = topics.flatMap((t) =>
 		opacity: 0.15;
 	}
 	.tm-ring {
-		fill: rgb(255 180 126 / 0.05);
+		fill: rgb(233 227 218 / 0.05);
 		stroke: var(--sc-champagne);
 		stroke-width: 0.35;
 		stroke-dasharray: 1.2 1.2;
@@ -329,7 +329,7 @@ const posts = topics.flatMap((t) =>
 	}
 	.tm-k--you {
 		background: #fff;
-		box-shadow: 0 0 8px rgb(255 180 126 / 0.8);
+		box-shadow: 0 0 8px rgb(233 227 218 / 0.8);
 	}
 	.tm-k--ring {
 		border: 1px dashed var(--sc-champagne);
@@ -348,11 +348,9 @@ const posts = topics.flatMap((t) =>
 		padding: 1rem 1.1rem 1.1rem;
 		border-radius: 18px;
 		min-height: 7.2rem;
-		background:
-			radial-gradient(120% 120% at 100% 0%, color-mix(in srgb, var(--c) 28%, transparent), transparent 65%),
-			var(--sc-carbon);
-		border: 1px solid color-mix(in srgb, var(--c) 40%, transparent);
-		box-shadow: 0 18px 40px -24px color-mix(in srgb, var(--c) 70%, transparent);
+		background: var(--sc-card-bg);
+		border: 1px solid var(--sc-card-border);
+		box-shadow: none;
 	}
 	.tm-card.is-in {
 		animation: tm-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
