@@ -1,0 +1,45 @@
+# Once a week, score every guide (scripts/content-audit.mjs) and keep one open
+# issue listing the pages that are due for a re-check or already stale.
+# Stale pages are hidden from search engines by the site itself (src/lib/freshness.ts);
+# this just makes sure someone hears about it.
+name: Content audit
+
+on:
+  schedule:
+    - cron: '41 14 * * 1' # Mondays
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Score every guide
+        id: audit
+        run: |
+          set +e
+          node scripts/content-audit.mjs --check > audit.txt
+          echo "status=$?" >> "$GITHUB_OUTPUT"
+          cat audit.txt
+          cat audit.txt >> "$GITHUB_STEP_SUMMARY"
+      - name: Open or update the re-check issue
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          due=$(grep -E '^(due|stale) ' audit.txt || true)
+          title="Guides due for a source re-check"
+          num=$(gh issue list --state open --search "\"$title\" in:title" --json number --jq '.[0].number')
+          if [ -z "$due" ]; then
+            [ -n "$num" ] && gh issue close "$num" --comment "Every guide is within its re-check window again."
+            exit 0
+          fi
+          body=$(printf 'These guides are past their re-check window (src/lib/freshness.ts). Open each page'"'"'s sources, fix anything that changed, then set `lastReviewed` to today.\n\nStale pages are already hidden from search engines.\n\n```\n%s\n```\n\nFull scores: run `npm run audit` and read docs/content-audit.md.' "$due")
+          if [ -n "$num" ]; then gh issue edit "$num" --body "$body"; else gh issue create --title "$title" --body "$body" --label "area:content" || gh issue create --title "$title" --body "$body"; fi

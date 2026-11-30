@@ -13,7 +13,8 @@
     "cf-preview": "astro build && wrangler dev",
     "i18n:status": "node scripts/i18n-status.mjs",
     "roadmap:snapshot": "node scripts/roadmap-snapshot.mjs",
-    "release": "node scripts/release.mjs"
+    "release": "node scripts/release.mjs",
+    "audit": "node scripts/content-audit.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",

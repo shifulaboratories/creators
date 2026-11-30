@@ -14,6 +14,7 @@ import { NEWS_PLATFORM_INFO } from './lib/news';
 import { toolBySlug } from './lib/free-tools';
 import { getCollection } from 'astro:content';
 import { splitId, localize, sectionLabel, HTML_LANG, OG_LOCALE, LOCALES, type Locale } from './i18n';
+import { freshness } from './lib/freshness';
 
 // Which base ids have a real translation, per locale (for hreflang).
 let translations: Promise<Map<string, Set<Locale>>> | undefined;
@@ -136,7 +137,7 @@ export const onRequest = defineRouteMiddleware(async (context) => {
 		tag: 'meta',
 		attrs: {
 			name: 'robots',
-			content: isFallback || (data.status === 'outline' && base !== 'guides') ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1',
+			content: isFallback || (data.status === 'outline' && base !== 'guides') || freshness(base, data.lastReviewed)?.state === 'stale' ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1',
 		},
 	});
 
