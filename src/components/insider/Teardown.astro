@@ -1,0 +1,242 @@
+---
+/**
+ * The numbers behind a teardown: four headline figures, one chart and a dated
+ * timeline. Every figure links to its source. Data: src/lib/insider-data.ts.
+ */
+import { stanley, rhode, sources } from '../../lib/insider-data';
+interface Props {
+	id: 'stanley' | 'rhode';
+}
+const { id } = Astro.props;
+const t = id === 'stanley' ? stanley : rhode;
+const src = (s: string) => sources[s];
+const bars = id === 'stanley' ? stanley.revenue : [];
+const maxBar = Math.max(...bars.map((b) => b.usd), 1);
+const deal = id === 'rhode' ? rhode.deal : [];
+const dealTotal = deal.reduce((a, d) => a + d.usd, 0);
+const dealTint = ['var(--sc-jade)', 'var(--sc-ion)', 'var(--sc-champagne)'];
+---
+
+<section class="td not-content">
+	<ul class="td-figs">
+		{t.figures.map((f) => (
+			<li>
+				<span class="td-v">{f.value}</span>
+				<span class="td-l">{f.label}</span>
+				<a class="td-s" href={src(f.src).url} rel="noopener">{src(f.src).publisher.split(' (')[0]}</a>
+			</li>
+		))}
+	</ul>
+
+	{bars.length > 0 && (
+		<figure class="td-chart">
+			<figcaption>Stanley revenue by year, $ millions</figcaption>
+			<ol class="td-bars">
+				{bars.map((b) => (
+					<li style={`--h:${(b.usd / maxBar) * 100}%`} class={b.projected ? 'proj' : ''}>
+						<span class="td-bv">${b.usd}M{b.projected && '*'}</span>
+						<span class="td-b" aria-hidden="true"></span>
+						<span class="td-by">{b.year}</span>
+					</li>
+				))}
+			</ol>
+			<p class="td-note">*2023 was CNBC’s projection from data it reviewed. Source: <a href={sources.cnbcStanley.url} rel="noopener">CNBC, Dec 2023</a>.</p>
+		</figure>
+	)}
+
+	{deal.length > 0 && (
+		<figure class="td-chart">
+			<figcaption>How e.l.f. pays up to $1 billion for rhode, $ millions</figcaption>
+			<div class="td-stack" role="img" aria-label={deal.map((d) => `${d.label}: $${d.usd} million`).join('; ')}>
+				{deal.map((d, i) => <span style={`flex:${d.usd};background:${dealTint[i]}`}></span>)}
+			</div>
+			<ul class="td-key">
+				{deal.map((d, i) => <li><span class="sw" style={`background:${dealTint[i]}`}></span>{d.label} <b>${d.usd}M</b></li>)}
+			</ul>
+			<p class="td-note">${dealTotal}M total. The $800M at closing was about 3.8 times rhode’s last 12 months of sales. Source: <a href={sources.elfRhode.url} rel="noopener">e.l.f. Beauty, May 2025</a>.</p>
+		</figure>
+	)}
+
+	<ol class="td-time">
+		{t.beats.map((b) => (
+			<li>
+				<span class="td-when">{b.when}</span>
+				<p>{b.what} <span class="td-cite">{b.src.map((s, i) => <>{i > 0 && ', '}<a href={src(s).url} rel="noopener">{src(s).publisher.split(' (')[0]}</a></>)}</span></p>
+			</li>
+		))}
+	</ol>
+</section>
+
+<style>
+	.td {
+		margin-block: 1.5rem 2rem;
+		display: grid;
+		gap: 1.25rem;
+	}
+	.td-figs {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		gap: 0.6rem;
+	}
+	@media (min-width: 50rem) {
+		.td-figs {
+			grid-template-columns: repeat(4, 1fr);
+		}
+	}
+	.td-figs li {
+		margin: 0;
+		display: grid;
+		align-content: start;
+		gap: 0.3rem;
+		padding: 0.9rem;
+		border-radius: var(--sc-radius-lg);
+		border: 1px solid var(--sc-line);
+		background: radial-gradient(120% 90% at 0% 0%, color-mix(in srgb, var(--accent, var(--sc-champagne)) 16%, transparent), transparent 70%);
+	}
+	.td-v {
+		font-family: var(--sc-font-display);
+		font-size: clamp(1.6rem, 5vw, 2.1rem);
+		font-weight: 700;
+		color: var(--sc-ivory);
+		line-height: 1;
+	}
+	.td-l {
+		font-size: var(--sc-text-sm);
+		color: var(--sc-silver);
+		line-height: 1.4;
+	}
+	.td-s {
+		font-size: var(--sc-text-xs);
+		color: var(--sc-steel);
+	}
+	.td-chart {
+		margin: 0;
+		padding: 1rem 1.1rem;
+		border-radius: var(--sc-radius-lg);
+		border: 1px solid var(--sc-line);
+	}
+	.td-chart figcaption {
+		font-weight: 600;
+		color: var(--sc-ivory);
+		font-size: var(--sc-text-sm);
+		margin-bottom: 0.75rem;
+	}
+	.td-bars {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		grid-template-columns: repeat(5, 1fr);
+		gap: 0.6rem;
+		height: 190px;
+		align-items: end;
+	}
+	.td-bars li {
+		margin: 0;
+		height: 100%;
+		display: flex;
+		flex-direction: column;
+		justify-content: flex-end;
+		text-align: center;
+	}
+	.td-b {
+		display: block;
+		height: calc(var(--h) * 0.78);
+		min-height: 4px;
+		border-radius: 8px 8px 2px 2px;
+		background: linear-gradient(180deg, var(--accent, var(--sc-champagne)), color-mix(in srgb, var(--accent, var(--sc-champagne)) 45%, transparent));
+	}
+	.proj .td-b {
+		background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--accent, var(--sc-champagne)) 70%, transparent) 0 6px, transparent 6px 10px);
+		border: 1px dashed var(--accent, var(--sc-champagne));
+	}
+	.td-bv {
+		font-size: var(--sc-text-xs);
+		color: var(--sc-platinum);
+		font-weight: 600;
+		margin-bottom: 0.3rem;
+	}
+	.td-by {
+		font-size: var(--sc-text-xs);
+		color: var(--sc-steel);
+		margin-top: 0.35rem;
+	}
+	.td-stack {
+		display: flex;
+		height: 36px;
+		border-radius: 10px;
+		overflow: hidden;
+		gap: 3px;
+	}
+	.td-key {
+		list-style: none;
+		margin: 0.75rem 0 0;
+		padding: 0;
+		display: grid;
+		gap: 0.35rem;
+		font-size: var(--sc-text-sm);
+		color: var(--sc-silver);
+	}
+	.td-key li {
+		margin: 0;
+	}
+	.td-key b {
+		color: var(--sc-ivory);
+	}
+	.sw {
+		display: inline-block;
+		width: 10px;
+		height: 10px;
+		border-radius: 3px;
+		margin-right: 0.5rem;
+	}
+	.td-note {
+		margin: 0.75rem 0 0;
+		font-size: var(--sc-text-xs);
+		color: var(--sc-steel);
+	}
+	.td-note a,
+	.td-cite a {
+		color: var(--sc-silver);
+	}
+	.td-time {
+		list-style: none;
+		margin: 0;
+		padding: 0 0 0 1rem;
+		border-left: 2px solid var(--sc-line-strong);
+		display: grid;
+		gap: 1rem;
+	}
+	.td-time li {
+		margin: 0;
+		position: relative;
+	}
+	.td-time li::before {
+		content: '';
+		position: absolute;
+		left: calc(-1rem - 6px);
+		top: 0.35rem;
+		width: 10px;
+		height: 10px;
+		border-radius: 50%;
+		background: var(--accent, var(--sc-champagne));
+	}
+	.td-when {
+		font-size: var(--sc-text-xs);
+		font-weight: 700;
+		color: var(--accent, var(--sc-champagne));
+	}
+	.td-time p {
+		margin: 0.15rem 0 0;
+		color: var(--sc-platinum);
+		font-size: var(--sc-text-sm);
+		line-height: 1.55;
+	}
+	.td-cite {
+		font-size: var(--sc-text-xs);
+		color: var(--sc-steel);
+	}
+</style>

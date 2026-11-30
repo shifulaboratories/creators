@@ -73,10 +73,10 @@ The [free tools](/tools/) run entirely in your browser. What you type into them 
 
 [Rate Check](/rate-check/) lets you share what a brand paid you, anonymously, so other creators can see real ranges. It's the one place on this site where something you type is sent to us, and only when you tap **Share my rate**.
 
-- **What we store:** the platform, format, your follower count, the rate, whether usage rights were included, and, if you pick them, your niche and region. We also record the month you shared it, not the exact date or time.
+- **What we store:** the platform, format, your follower count, the rate, whether usage rights were included, and, if you pick them, your niche and region. If you open **Add a bit more detail**, we also store whatever you answer there: the brand's first offer, how long usage and exclusivity ran, how long payment took, who negotiated it and their percentage. We also record the month you shared it, not the exact date or time.
 - **What we don't store:** your name, handle, email, brand name or IP address. There's no account and no cookie of ours.
 - **Bot check:** the form uses [Cloudflare Turnstile](https://www.cloudflare.com/privacypolicy/), which checks your browser for signs of automation and doesn't use cookies to track you. To stop spam, Cloudflare also counts recent submissions from your connection for about a minute; that count isn't saved.
-- **What others see:** only the 25th percentile, median and 75th percentile for a group, rounded, and only once that group has at least 5 rates, so no single deal can be picked out.
+- **What others see:** only the 25th percentile, median and 75th percentile for a group, rounded, and only once that group has at least 5 rates, so no single deal can be picked out. The yearly [Creator Rate Report](/insider/rate-report/) shows only totals, medians and percentages, each once at least 10 creators have answered that question.
 - **Deleting a rate:** because we don't know who shared what, we can't find your rate later. Email [support@creators.select](mailto:support@creators.select) with the details and the month, and we'll remove matching rows.
 
 The data is stored in Cloudflare D1, Cloudflare's database, under our account.
