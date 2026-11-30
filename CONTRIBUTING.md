@@ -11,7 +11,7 @@ Thanks for helping. This handbook is only as good as the people who check it.
 
 ## What we're working on
 
-The plan lives in [GitHub Issues](https://github.com/shifulaboratories/creators/issues) and shows on the site at [creators.select/roadmap](https://creators.select/roadmap/). Pick something from it, or open an idea. How the board works: [docs/board.md](docs/board.md). Every update is listed at [creators.select/changelog](https://creators.select/changelog/); to add yours, see [docs/releasing.md](docs/releasing.md).
+The plan lives in [GitHub Issues](https://github.com/shifulaboratories/creators/issues). Pick something from it, or open an idea. How the board works: [docs/board.md](docs/board.md). Every update is listed in [CHANGELOG.md](CHANGELOG.md) and the [Releases](https://github.com/shifulaboratories/creators/releases); to add yours, see [docs/releasing.md](docs/releasing.md).
 
 ## Rules every pull request follows
 

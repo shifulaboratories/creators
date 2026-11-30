@@ -1,12 +1,12 @@
 # The board: how we plan and track work
 
-Everything we're building lives in **[GitHub Issues](https://github.com/shifulaboratories/creators/issues)**. The public board at **[creators.select/roadmap](https://creators.select/roadmap/)** is built from those issues, so there's one list, and everyone (William, every Claude thread, contributors) uses it.
+Everything we're building lives in **[GitHub Issues](https://github.com/shifulaboratories/creators/issues)**. There's one list, and everyone (William, every Claude thread, contributors) uses it. (A public /roadmap/ page on the site was removed on 2026-11-30; the board lives on GitHub only.)
 
 `docs/backlog.md` stays as the audit's long-form notes and scoring. When an audit round finds something worth doing, it becomes an issue; the backlog row links to it.
 
 ## Columns
 
-| Column on /roadmap/ | How an issue gets there |
+| Column | How an issue gets there |
 | --- | --- |
 | **Now** | Open, labeled `status: in progress`. Someone is building it. |
 | **Now, marked Waiting** | Open, labeled `status: blocked`. Paused on something outside the team: a key William has to add, an expert review. Say what in a comment. |
@@ -25,11 +25,11 @@ Defined once in [`.github/labels.yml`](../.github/labels.yml) and synced to GitH
 - **one `type:`**: `feature` (something new to use), `content` (a guide), `fix`, `review` (a CPA or lawyer has to check it)
 - **a priority** when it's known: `P0` blocks launch or hurts trust, `P1` next workstreams, `P2` worth doing, `P3` someday. Cards sort by it.
 
-Add a new area in `labels.yml` **and** in `AREAS` in `src/lib/roadmap-core.mjs` (its name on the site) **and** a dot color in `src/pages/roadmap.astro`.
+Add a new area in `labels.yml`.
 
 ## Writing an issue
 
-The roadmap is public, so the top of each issue is written for creators:
+Issues are public, so the top of each issue is written for creators:
 
 ```md
 One or two plain sentences: what a creator gets when this ships.
@@ -58,17 +58,6 @@ Claude threads use the GitHub tools (`issue_write`, `list_issues`); people use t
 
 The coordinator reviews the board when planning: keep Now to what's actually being built, and Next to roughly the next week.
 
-## When the site updates
-
-`/roadmap/` is rebuilt on every deploy of `main`, which happens on every merge. To also rebuild when an issue changes between merges, add a Cloudflare Deploy Hook:
-
-1. Cloudflare dashboard > Workers & Pages > **creators** > Settings > Builds > **Deploy Hooks** > name it `roadmap`, branch `main` > Create, and copy the URL.
-2. GitHub > the repo > Settings > Secrets and variables > Actions > **New repository secret**, name `CLOUDFLARE_DEPLOY_HOOK`, paste the URL.
-
-`.github/workflows/roadmap.yml` then rebuilds about two minutes after issue edits settle.
-
-GitHub allows 60 unauthenticated API requests an hour per IP, and Cloudflare's build machines are shared, so the build can get rate limited. When that happens it uses the committed snapshot in `src/data/roadmap-snapshot.json` and logs a warning. To avoid it, add a build variable `GITHUB_TOKEN` in Cloudflare (Settings > Builds > Variables) set to a fine-grained GitHub token with **public repositories, read-only** access. Refresh the snapshot now and then with `npm run roadmap:snapshot`.
-
 ## A GitHub Projects board (optional)
 
-If William wants a drag-and-drop board inside GitHub too: GitHub > shifulaboratories > Projects > New project > **Board**, name it "Select Creators roadmap", then in the project's ⋯ menu > Workflows turn on **Auto-add to project** (repo `creators`, filter `is:issue`) and **Item closed → Done**. The Projects "Status" field is separate from our labels, so treat labels as the source of truth (the site reads labels) and use the project as a view. Our Claude tools can't edit Projects fields, which is why the labels carry the status.
+If William wants a drag-and-drop board inside GitHub too: GitHub > shifulaboratories > Projects > New project > **Board**, name it "Select Creators roadmap", then in the project's ⋯ menu > Workflows turn on **Auto-add to project** (repo `creators`, filter `is:issue`) and **Item closed → Done**. The Projects "Status" field is separate from our labels, so treat labels as the source of truth and use the project as a view. Our Claude tools can't edit Projects fields, which is why the labels carry the status.

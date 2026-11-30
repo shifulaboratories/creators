@@ -25,11 +25,11 @@ jobs:
       - name: Check links to other sites
         uses: lycheeverse/lychee-action@v2
         with:
-          # Only links to other sites (--scheme); English pages only, since translated pages carry the same links.
+          # Only links to other sites (--scheme).
           args: >-
             --root-dir ${{ github.workspace }}/dist --scheme https --scheme http --no-progress --max-concurrency 8 --timeout 20 --max-retries 2
             --accept '200..=299,401,403,429,999'
-            --exclude-path 'dist/es' --exclude-path 'dist/pt-br' --exclude-path 'dist/og'
+            --exclude-path 'dist/og'
             --exclude '^https://creators\.select' --exclude '^https?://localhost'
             --exclude '^https://(claude\.ai|chatgpt\.com|www\.perplexity\.ai)/'
             --exclude '^https://(x\.com|twitter\.com)/intent' --exclude '^https://www\.linkedin\.com/sharing'
