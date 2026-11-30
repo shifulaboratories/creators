@@ -15,7 +15,7 @@ API: `worker/index.ts`. Validation shared by page and API: `src/lib/community.ts
 
 ## Setup (William)
 
-1. **Database:** `npx wrangler d1 execute creators-rate-check --remote --file migrations/0002_community.sql` (already applied once; safe to re-run).
+1. **Database:** `npx wrangler d1 execute creators-rate-check --remote --file migrations/0003_community.sql` (already applied once; safe to re-run).
 2. **Admin token:** Workers → creators → Settings → Variables and Secrets → add secret `ADMIN_TOKEN`, a random string of 32+ characters (e.g. `openssl rand -hex 24`). Without it, `/moderate/` refuses everyone.
 3. **Turnstile (recommended):** create a widget for `creators.select`, set `TURNSTILE_SITE_KEY` (variable) and `TURNSTILE_SECRET` (secret). Without it forms still work; everything is moderated anyway, and rates stay pending.
 

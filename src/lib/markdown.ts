@@ -9,6 +9,7 @@ import { emotions } from './viral-data';
 import { protectWidgetMarkdown } from './protect-playbooks';
 import { moneyWidgetText } from './money-markdown';
 import { strategyWidgetText } from './strategy-data';
+import { insiderWidgetText } from './insider-data';
 import { growWidgetText } from './grow-data';
 
 export const SITE = 'https://creators.select';
@@ -71,6 +72,7 @@ const widgetText: Record<string, string> = {
 	...moneyWidgetText,
 	...growWidgetText,
 	...strategyWidgetText,
+	...insiderWidgetText,
 	XWeights:
 		'X ranking weights (multiply predicted probabilities, not counts):\n\n| Action | 2026 weight |\n| --- | --- |\n' +
 		sets['2026'].map(([a, w]) => `| ${a} | ${w} |`).join('\n') +

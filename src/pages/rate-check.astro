@@ -5,7 +5,7 @@
  * API: worker/index.ts. Rules shared with the API: src/lib/rate-check.ts.
  */
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
-import { RC_MIN_BUCKET, RC_NICHES, RC_PLATFORMS, RC_REGIONS, RC_TIERS } from '../lib/rate-check';
+import { RC_MIN_BUCKET, RC_NICHES, RC_PLATFORMS, RC_REGIONS, RC_SURVEY, RC_TIERS, SURVEY_KEYS } from '../lib/rate-check';
 import '../components/tools/tools.css';
 import '../components/community/community.css';
 const cfg = { platforms: RC_PLATFORMS, tiers: RC_TIERS, min: RC_MIN_BUCKET };
@@ -67,6 +67,16 @@ const cfg = { platforms: RC_PLATFORMS, tiers: RC_TIERS, min: RC_MIN_BUCKET };
 					<label class="tw-field"><span>Region, optional</span><select name="region"><option value="">Skip</option>{RC_REGIONS.map((n) => <option>{n}</option>)}</select></label>
 				</div>
 				<label class="rc-check"><input type="checkbox" name="usage" /> The fee included usage rights (the brand could run it as an ad)</label>
+				<details class="rc-more">
+					<summary>Add a bit more detail <small>Optional, 30 seconds. Feeds the yearly <a href="/insider/rate-report/">Creator Rate Report</a>.</small></summary>
+					<div class="tw-grid">
+						<label class="tw-field"><span>Their first offer (USD)</span><input name="firstOffer" inputmode="numeric" placeholder="400" /><small>Before you negotiated. Blank if you took it as is.</small></label>
+						{SURVEY_KEYS.map((k) => (
+							<label class="tw-field"><span>{RC_SURVEY[k].label}</span><select name={k}><option value="">Skip</option>{RC_SURVEY[k].options.map(([v, l]) => <option value={v}>{l}</option>)}</select></label>
+						))}
+						<label class="tw-field"><span>Their cut, if someone negotiated (%)</span><input name="repPct" inputmode="numeric" placeholder="20" /><small>What your manager or agency took from this deal.</small></label>
+					</div>
+				</details>
 				<label class="rc-hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off" /></label>
 				<div class="rc-ts" data-ts></div>
 				<div class="tw-actions">
@@ -254,6 +264,12 @@ const cfg = { platforms: RC_PLATFORMS, tiers: RC_TIERS, min: RC_MIN_BUCKET };
 			usage: f.get('usage') === 'on',
 			niche: f.get('niche') || null,
 			region: f.get('region') || null,
+			firstOffer: f.get('firstOffer') ? num(String(f.get('firstOffer'))) : null,
+			usageTerm: f.get('usageTerm') || null,
+			exclTerm: f.get('exclTerm') || null,
+			paidWithin: f.get('paidWithin') || null,
+			rep: f.get('rep') || null,
+			repPct: f.get('repPct') ? num(String(f.get('repPct'))) : null,
 			website: f.get('website') || '',
 			token: f.get('cf-turnstile-response') || '',
 		};
@@ -355,6 +371,29 @@ const cfg = { platforms: RC_PLATFORMS, tiers: RC_TIERS, min: RC_MIN_BUCKET };
 	.rc-tiers :global(.rc-loading) {
 		color: var(--sc-steel);
 		font-size: 0.85rem;
+	}
+	.rc-more {
+		margin: 0.9rem 0 0.25rem;
+		padding: 0.75rem 0.9rem;
+		border-radius: 14px;
+		border: 1px dashed var(--sc-line-strong);
+	}
+	.rc-more summary {
+		cursor: pointer;
+		font-weight: 600;
+		color: var(--sc-ivory);
+	}
+	.rc-more summary small {
+		display: block;
+		font-weight: 400;
+		color: var(--sc-steel);
+		margin-top: 0.15rem;
+	}
+	.rc-more summary small a {
+		color: var(--sc-silver);
+	}
+	.rc-more .tw-grid {
+		margin-top: 0.75rem;
 	}
 	.rc-check {
 		display: flex;

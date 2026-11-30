@@ -173,6 +173,7 @@ addEventListener('pageswap',function(e){try{if(!e.viewTransition||!e.activation|
 				section('shortlist'),
 				section('grow'),
 				section('strategy'),
+				section('insider'),
 				section('earn'),
 				section('paywall'),
 				section('deals'),
