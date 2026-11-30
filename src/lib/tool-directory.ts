@@ -114,7 +114,14 @@ export function directoryTools(entries: CollectionEntry<'tools'>[]): Tool[] {
 		if (!cats.has(t.slot)) throw new Error(`Tool ${t.slug}: slot "${t.slot}" has no directory category in src/lib/tool-directory.ts`);
 		if (cats.has(t.slug)) throw new Error(`Tool ${t.slug}: its file name clashes with a category page`);
 	}
-	return out.sort((a, b) => a.name.localeCompare(b.name));
+	// Our pick first in each category, then A to Z. One pick per category.
+	const picked = new Map<string, string>();
+	for (const t of out) {
+		if (!t.pick) continue;
+		if (picked.has(t.slot)) throw new Error(`Tool directory: ${t.slot} has two picks (${picked.get(t.slot)}, ${t.slug})`);
+		picked.set(t.slot, t.slug);
+	}
+	return out.sort((a, b) => Number(!!b.pick) - Number(!!a.pick) || a.name.localeCompare(b.name));
 }
 
 const norm = (s: string) =>

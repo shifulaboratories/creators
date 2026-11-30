@@ -9,3 +9,5 @@ bump: minor
 **Every guide has the same shape.** The answer in three lines at the top, why it works in the middle, what to do this week at the end, then the sources.
 
 **One glossary page.** The 82 separate term pages are now one page: tap a term to open its explanation, guides and sources. Old term links land on the right entry.
+
+**Our picks in the tool directory.** Eleven categories now name one tool we'd start with and why, shown first.

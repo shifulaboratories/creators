@@ -155,6 +155,8 @@ const tools = defineCollection({
 				note: z.string().max(160).optional(),
 			}),
 			bestFor: z.string(),
+			// Our pick for its category, with the one-line reason (max one per category).
+			pick: z.string().max(200).optional(),
 			alternative: z.string().min(1),
 			affiliate: z.boolean().default(false),
 			affiliateUrl: z.url().optional(),
