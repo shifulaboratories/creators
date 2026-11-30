@@ -27,6 +27,9 @@ const noindex = new Set(
 noindex.add('/404/');
 // Rate Check stays unlisted until it has enough rates to show (see worker/index.ts).
 noindex.add('/rate-check/');
+// Agency reviews stay out of search until enough reviews are published (docs/community.md); /moderate/ is team-only.
+noindex.add('/agency-reviews/');
+noindex.add('/moderate/');
 
 // Sidebar groups, labeled in every language (src/i18n/ui-sidebar.mjs).
 const section = (key, directory = key) => ({ label: ui.en[key], items: [{ autogenerate: { directory } }] });
