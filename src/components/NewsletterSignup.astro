@@ -1,7 +1,8 @@
 ---
 /**
- * Newsletter signup card. Settings live in NEWSLETTER (src/site.mjs). The form
- * posts straight to our Listmonk server (double opt-in), so no script ships here.
+ * Newsletter signup card. Settings live in NEWSLETTER (src/site.mjs). Once Listmonk
+ * is set up the form posts straight to it (double opt-in). Until then it posts to
+ * our own /api/subscribe, which stores the email as unconfirmed and sends nothing.
  */
 import { NEWSLETTER } from '../site.mjs';
 interface Props {
@@ -17,7 +18,7 @@ const live = Boolean(NEWSLETTER.action && NEWSLETTER.listUuid);
 
 <section class="nl not-content" aria-labelledby="nl-h">
 	<div class="nl-glow" aria-hidden="true"></div>
-	<p class="nl-kicker">{live ? 'Free, every week' : 'Launching soon'}</p>
+	<p class="nl-kicker">{live ? 'Free, every week' : 'First issue soon'}</p>
 	<h2 id="nl-h">{heading}</h2>
 	<p class="nl-blurb">{blurb}</p>
 	{
@@ -31,15 +32,39 @@ const live = Boolean(NEWSLETTER.action && NEWSLETTER.listUuid);
 				<button type="submit">Subscribe</button>
 			</form>
 		) : (
-			<div class="nl-form">
-				<a class="nl-cta" href="https://www.instagram.com/selectcreators/" target="_blank" rel="noopener">
-					Follow @selectcreators to hear first
-				</a>
-			</div>
+			<form class="nl-form" data-nl-early novalidate>
+				<label class="sr-only" for="nl-email">Email</label>
+				<input id="nl-email" type="email" name="email" required autocomplete="email" placeholder="you@email.com" />
+				<input class="sr-only" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+				<button type="submit">Save my spot</button>
+			</form>
 		)
 	}
-	<p class="nl-fine">Unsubscribe anytime. We never sell or share your email.</p>
+	<p class="nl-fine" data-nl-msg role="status">{live ? 'Unsubscribe anytime. We never sell or share your email.' : 'We’ll email once to confirm before the first issue. Unsubscribe anytime; we never sell or share your email.'}</p>
 </section>
+
+<script>
+	document.querySelectorAll<HTMLFormElement>('[data-nl-early]').forEach((form) => {
+		const msg = form.parentElement!.querySelector<HTMLElement>('[data-nl-msg]')!;
+		form.addEventListener('submit', async (e) => {
+			e.preventDefault();
+			const f = new FormData(form);
+			const btn = form.querySelector('button')!;
+			btn.disabled = true;
+			try {
+				const r = await fetch('/api/subscribe', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: f.get('email'), website: f.get('website') || '' }) });
+				const d = await r.json().catch(() => ({}));
+				if (!r.ok) throw new Error(d.error || 'Something went wrong. Try again.');
+				form.reset();
+				msg.textContent = 'You’re on the list. We’ll email once to confirm before the first issue.';
+			} catch (err) {
+				msg.textContent = (err as Error).message;
+			} finally {
+				btn.disabled = false;
+			}
+		});
+	});
+</script>
 
 <style>
 	.nl {

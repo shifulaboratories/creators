@@ -1,0 +1,141 @@
+---
+/**
+ * Moderation queue for the team: pending reviews, brand reports and rates,
+ * office-hours requests and the email list count. Needs the ADMIN_TOKEN secret
+ * (set on the creators Worker). Not linked, not indexed, not in the sitemap.
+ */
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import '../components/tools/tools.css';
+import '../components/community/community.css';
+---
+
+<StarlightPage
+	frontmatter={{
+		title: 'Moderation',
+		description: 'Team only.',
+		tableOfContents: false,
+		pagefind: false,
+		prev: false,
+		next: false,
+		head: [{ tag: 'meta', attrs: { name: 'robots', content: 'noindex, nofollow' } }],
+	}}
+>
+	<div class="cm not-content" data-mod>
+		<form class="sc-widget" data-login>
+			<label class="tw-field"><span>Admin token</span><input type="password" name="token" autocomplete="current-password" /></label>
+			<div class="tw-actions"><button class="tw-btn is-primary" type="submit">Open queue</button></div>
+			<p class="cm-msg" data-msg></p>
+		</form>
+		<div data-queue hidden>
+			<div class="tw-actions"><button class="tw-btn" type="button" data-refresh>Refresh</button><button class="tw-btn" type="button" data-logout>Sign out</button></div>
+			<p class="cm-meta" data-subs></p>
+			<section class="cm-section"><h2>Agency reviews</h2><p>Approve only what reads as the person’s own experience. Remove personal details, accusations of crimes and anything about private lives. Edit the company name to merge spellings.</p><ul class="cm-list" data-reviews></ul></section>
+			<section class="cm-section"><h2>Brand reports</h2><ul class="cm-list" data-brands></ul></section>
+			<section class="cm-section"><h2>Office hours</h2><ul class="cm-list" data-hours></ul></section>
+			<section class="cm-section"><h2>Rates waiting (no Turnstile check)</h2><ul class="cm-list" data-rates></ul></section>
+		</div>
+	</div>
+</StarlightPage>
+
+<script>
+	import { esc } from '../components/community/form';
+	const root = document.querySelector<HTMLElement>('[data-mod]')!;
+	const login = root.querySelector<HTMLFormElement>('[data-login]')!;
+	const queue = root.querySelector<HTMLElement>('[data-queue]')!;
+	const msg = root.querySelector<HTMLElement>('[data-msg]')!;
+	const KEY = 'sc-admin';
+	let token = '';
+	try {
+		token = sessionStorage.getItem(KEY) ?? '';
+	} catch {}
+
+	const api = async (path: string, body?: unknown) => {
+		const r = await fetch(path, { method: body ? 'POST' : 'GET', headers: { authorization: 'Bearer ' + token, 'content-type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });
+		if (r.status === 401) throw new Error('That token didn’t work.');
+		if (!r.ok) throw new Error('Request failed (' + r.status + ').');
+		return r.json();
+	};
+	const buttons = (kind: string, id: number, acts: [string, string][]) => acts.map(([a, l]) => `<button class="tw-btn" type="button" data-act="${a}" data-kind="${kind}" data-id="${id}">${l}</button>`).join('');
+	const empty = (s: string) => `<li class="cm-empty">${s}</li>`;
+
+	async function load() {
+		const d = await api('/api/admin/queue');
+		login.hidden = true;
+		queue.hidden = false;
+		const subs = (d.subscribers ?? []) as { status: string; n: number }[];
+		root.querySelector('[data-subs]')!.textContent = 'Email list: ' + (subs.map((s) => `${s.n} ${s.status}`).join(', ') || 'no one yet');
+		root.querySelector('[data-reviews]')!.innerHTML =
+			(d.reviews as any[])
+				.map(
+					(r) => `<li class="cm-card" data-row="${r.id}">
+				<label class="tw-field"><span>Company (edit to merge)</span><input data-company value="${esc(r.company)}" /></label>
+				<p class="cm-meta">${esc(r.kind)} · ${esc(r.tier)} · since ${r.since} · ${esc(r.month)} · scores ${[r.s_pay, r.s_clear, r.s_deals, r.s_contract, r.s_talk].join('/')} · ${r.recommend ? 'recommends' : 'doesn’t recommend'}${r.commission !== null ? ` · ${r.commission}%` : ''}</p>
+				<p><b>Good:</b> ${esc(r.good)}</p><p><b>Not so good:</b> ${esc(r.bad)}</p>
+				<label class="tw-field"><span>Company reply (optional)</span><textarea data-reply rows="2">${esc(r.reply ?? '')}</textarea></label>
+				<div class="tw-actions">${buttons('review', r.id, [['approve', 'Approve'], ['reject', 'Reject']])}</div></li>`,
+				)
+				.join('') || empty('Nothing waiting.');
+		root.querySelector('[data-brands]')!.innerHTML =
+			(d.brands as any[])
+				.map(
+					(b) => `<li class="cm-card" data-row="${b.id}"><label class="tw-field"><span>Brand (edit to merge)</span><input data-brand value="${esc(b.brand)}" /></label>
+				<p class="cm-meta">${esc(b.category)} · ${esc(b.platform)} · ${esc(b.tier)} · ${esc(b.pay)} · via ${esc(b.via)} · ${b.paid_on_time === null ? 'not paid yet' : b.paid_on_time ? 'on time' : 'late'} · ${esc(b.day)}</p>
+				<div class="tw-actions">${buttons('brand', b.id, [['approve', 'Approve'], ['reject', 'Reject']])}</div></li>`,
+				)
+				.join('') || empty('Nothing waiting.');
+		root.querySelector('[data-hours]')!.innerHTML =
+			(d.officeHours as any[])
+				.map(
+					(h) => `<li class="cm-card"><div class="cm-row"><h3>${esc(h.name)} ${h.handle ? `<span class="cm-meta">${esc(h.handle)}</span>` : ''}</h3><span class="cm-pill">${esc(h.status)}</span></div>
+				<p class="cm-meta"><a href="mailto:${esc(h.email)}">${esc(h.email)}</a> · ${esc(h.stage)} · ${esc(h.topic)} · ${esc(h.month)}</p><p>${esc(h.question)}</p>
+				<div class="tw-actions">${buttons('hours', h.id, [['invite', 'Mark invited'], ['done', 'Done']])}</div></li>`,
+				)
+				.join('') || empty('No open requests.');
+		root.querySelector('[data-rates]')!.innerHTML =
+			(d.rates as any[])
+				.map((r) => `<li class="cm-card"><p>${esc(r.platform)} ${esc(r.format)} · ${Number(r.followers).toLocaleString('en-US')} followers · $${Number(r.rate_usd).toLocaleString('en-US')} · ${esc(r.month)}</p><div class="tw-actions">${buttons('rate', r.id, [['approve', 'Count it'], ['reject', 'Flag']])}</div></li>`)
+				.join('') || empty('Nothing waiting.');
+	}
+
+	login.addEventListener('submit', async (e) => {
+		e.preventDefault();
+		token = String(new FormData(login).get('token') ?? '');
+		try {
+			await load();
+			try {
+				sessionStorage.setItem(KEY, token);
+			} catch {}
+		} catch (err) {
+			msg.className = 'cm-msg is-err';
+			msg.textContent = (err as Error).message;
+		}
+	});
+	root.querySelector('[data-refresh]')!.addEventListener('click', () => load());
+	root.querySelector('[data-logout]')!.addEventListener('click', () => {
+		try {
+			sessionStorage.removeItem(KEY);
+		} catch {}
+		location.reload();
+	});
+	queue.addEventListener('click', async (e) => {
+		const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-act]');
+		if (!b) return;
+		const row = b.closest('li')!;
+		const body: Record<string, unknown> = { kind: b.dataset.kind, action: b.dataset.act, id: Number(b.dataset.id) };
+		const company = row.querySelector<HTMLInputElement>('[data-company]');
+		const reply = row.querySelector<HTMLTextAreaElement>('[data-reply]');
+		const brand = row.querySelector<HTMLInputElement>('[data-brand]');
+		if (company) body.company = company.value;
+		if (reply) body.reply = reply.value;
+		if (brand) body.brand = brand.value;
+		b.disabled = true;
+		try {
+			await api('/api/admin/act', body);
+			await load();
+		} catch (err) {
+			b.disabled = false;
+			b.textContent = (err as Error).message;
+		}
+	});
+	if (token) load().catch(() => (token = ''));
+</script>

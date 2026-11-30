@@ -1,0 +1,71 @@
+---
+/**
+ * Office hours with William Lee. A request form (worker /api/office-hours) that
+ * keeps a name and email so we can reply. Requests show at /moderate/.
+ */
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { OH_STAGES, OH_TOPICS } from '../lib/community';
+import '../components/tools/tools.css';
+import '../components/community/community.css';
+---
+
+<StarlightPage
+	frontmatter={{
+		title: 'Office hours',
+		description: 'Bring a real deal, contract or decision to a small group call with William Lee, who has run creator deals with Fortune 500 brands. Free. Ask for a seat.',
+		tableOfContents: false,
+		prev: false,
+		next: false,
+	}}
+>
+	<div class="cm not-content" data-oh>
+		<p class="cm-lede">Bring a real offer, contract or career decision to a small group call with <a href="/about/contributors/">William Lee</a>. He has run operations at a talent agency managing 30+ creators with 300M+ followers, and closed deals with Fortune 500 brands. It’s free, and you’ll hear other creators’ questions too.</p>
+
+		<div class="tw-split">
+			<div><span>Format</span><b>Small group video call</b></div>
+			<div><span>Cost</span><b>Free</b></div>
+			<div><span>Seats</span><b>Limited, by request</b></div>
+		</div>
+
+		<section class="cm-section">
+			<h2>Good questions to bring</h2>
+			<ul class="cm-list">
+				<li class="cm-card"><h3>“Is this offer fair?”</h3><p>Run it through <a href="/rate-check/">Rate Check</a> first, then bring what still doesn’t add up.</p></li>
+				<li class="cm-card"><h3>“Should I sign with this manager?”</h3><p>Bring the commission, the term and the exit clause. The <a href="/contract-check/">red-flag checker</a> catches the obvious ones.</p></li>
+				<li class="cm-card"><h3>“What should I charge for usage, exclusivity or a retainer?”</h3><p>The parts of a deal where published numbers run out and experience matters.</p></li>
+			</ul>
+		</section>
+
+		<section class="cm-section" id="request">
+			<h2>Ask for a seat</h2>
+			<p>We read every request and invite people whose questions will help the most creators on the call. You’ll hear from us by email.</p>
+			<form class="sc-widget" data-form novalidate>
+				<div class="tw-grid">
+					<label class="tw-field"><span>First name</span><input name="name" maxlength="60" autocomplete="given-name" required /></label>
+					<label class="tw-field"><span>Email</span><input name="email" type="email" maxlength="254" autocomplete="email" required /></label>
+					<label class="tw-field"><span>Main handle, optional</span><input name="handle" maxlength="80" placeholder="@yourname" /></label>
+					<label class="tw-field"><span>Where you are</span><select name="stage">{OH_STAGES.map(([k, l]) => <option value={k}>{l}</option>)}</select></label>
+					<label class="tw-field"><span>Topic</span><select name="topic">{OH_TOPICS.map((t) => <option>{t}</option>)}</select></label>
+				</div>
+				<label class="tw-field" style="margin-top:0.9rem"><span>Your question</span><textarea name="question" maxlength="1200" rows="4" placeholder="What’s the decision, and what have you already tried? Leave out anything confidential."></textarea></label>
+				<label class="cm-hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off" /></label>
+				<div class="cm-ts" data-ts></div>
+				<div class="tw-actions"><button class="tw-btn is-primary" type="submit">Ask for a seat</button></div>
+				<p class="cm-msg" data-msg role="status"></p>
+			</form>
+			<p class="tw-privacy">We use your name and email only to reply about office hours, and delete the request 90 days after the call. <a href="/about/privacy/#office-hours">Privacy</a></p>
+		</section>
+
+		<p class="cm-fine">Office hours are general guidance from someone who does this work, not legal, tax or financial advice. William advises Fanfix and some creator agencies; if one comes up on a call, he’ll say so.</p>
+	</div>
+</StarlightPage>
+
+<script>
+	import { wire } from '../components/community/form';
+	wire(
+		document.querySelector<HTMLFormElement>('[data-oh] [data-form]')!,
+		'/api/office-hours',
+		(f) => ({ name: f.get('name'), email: f.get('email'), handle: f.get('handle'), stage: f.get('stage'), topic: f.get('topic'), question: f.get('question') }),
+		'Got it. We’ll email you when there’s a seat for your question.',
+	);
+</script>

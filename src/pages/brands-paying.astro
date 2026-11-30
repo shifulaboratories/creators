@@ -1,0 +1,138 @@
+---
+/**
+ * Who's paying creators right now: brands creators reported being paid by in the
+ * last BRAND_WINDOW_DAYS (moderated, anonymous) plus official paid programs
+ * (src/data/brand-programs.ts). API: worker/index.ts (/api/brands).
+ */
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { BRAND_CATEGORIES, BRAND_PLATFORMS, BRAND_WINDOW_DAYS, PAY_TYPES, REVIEW_TIERS } from '../lib/community';
+import { programs } from '../data/brand-programs';
+import '../components/tools/tools.css';
+import '../components/community/community.css';
+const cfg = { pay: PAY_TYPES, categories: BRAND_CATEGORIES };
+const stale = (d: string) => Date.now() - new Date(d).getTime() > 90 * 864e5;
+---
+
+<StarlightPage
+	frontmatter={{
+		title: 'Who’s paying creators right now',
+		description: `Brands creators say paid them in the last ${BRAND_WINDOW_DAYS} days, and the official programs where brands pay creators. Anonymous and checked by a person.`,
+		tableOfContents: false,
+		prev: false,
+		next: false,
+	}}
+>
+	<div class="cm not-content" data-bp data-cfg={JSON.stringify(cfg)}>
+		<p class="cm-lede">Which brands are actually paying creators this season, and how. Reported anonymously by creators, read by a person, and dropped after {BRAND_WINDOW_DAYS} days so the list stays current.</p>
+
+		<div class="tw-actions">
+			<a class="tw-btn is-primary" href="#report">A brand paid me</a>
+			<a class="tw-btn" href="/deals/pitching-brands/">How to pitch brands</a>
+		</div>
+
+		<section class="cm-section">
+			<div class="cm-row">
+				<h2 style="margin:0">Reported by creators</h2>
+				<select data-cat class="tw-input" style="max-width:12rem" aria-label="Category"><option value="">All categories</option>{BRAND_CATEGORIES.map((c) => <option>{c}</option>)}</select>
+			</div>
+			<ul class="cm-list" data-list aria-live="polite"><li class="cm-empty">Loading…</li></ul>
+		</section>
+
+		<section class="cm-section">
+			<h2>Official programs that pay creators</h2>
+			<p>Where brands pay creators through the platform or retailer itself. No affiliate links.</p>
+			<ul class="cm-list">
+				{
+					programs.map((p) => (
+						<li class="cm-card">
+							<div class="cm-row">
+								<h3>{p.name}</h3>
+								<span class="cm-pill">{p.kind}</span>
+							</div>
+							<p>{p.what}</p>
+							<p class="cm-meta">Who can join: {p.who}</p>
+							<p class="cm-meta">
+								<a href={p.url} rel="noopener" target="_blank">{p.source}</a>
+								{p.news && (
+									<>
+										{' · '}
+										<a href={p.news.url} rel="noopener" target="_blank">{p.news.title}</a>
+									</>
+								)}
+								{' · '}checked {p.checked}
+								{stale(p.checked) && ' (due for a re-check)'}
+							</p>
+						</li>
+					))
+				}
+			</ul>
+		</section>
+
+		<section class="cm-section" id="report">
+			<h2>A brand paid me</h2>
+			<p>Tell other creators who’s spending. No name, handle or deal amount, and your follower range is never shown.</p>
+			<form class="sc-widget" data-form novalidate>
+				<div class="tw-grid">
+					<label class="tw-field"><span>Brand</span><input name="brand" maxlength="60" required placeholder="Brand name" /></label>
+					<label class="tw-field"><span>Category</span><select name="category">{BRAND_CATEGORIES.map((c) => <option>{c}</option>)}</select></label>
+					<label class="tw-field"><span>Platform</span><select name="platform">{BRAND_PLATFORMS.map((c) => <option>{c}</option>)}</select></label>
+					<label class="tw-field"><span>Your followers</span><select name="tier">{REVIEW_TIERS.map(([k, l]) => <option value={k}>{l}</option>)}</select></label>
+					<label class="tw-field"><span>How they paid</span><select name="pay">{PAY_TYPES.map(([k, l]) => <option value={k}>{l}</option>)}</select></label>
+					<label class="tw-field"><span>The deal came</span><select name="via"><option value="direct">Straight from the brand</option><option value="agency">Through an agency</option><option value="platform">Through a platform marketplace</option></select></label>
+					<label class="tw-field"><span>Paid on time?</span><select name="paidOnTime"><option value="">Not paid yet / skip</option><option value="yes">Yes</option><option value="no">No, late</option></select></label>
+				</div>
+				<label class="cm-hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off" /></label>
+				<div class="cm-ts" data-ts></div>
+				<div class="tw-actions"><button class="tw-btn is-primary" type="submit">Send</button></div>
+				<p class="cm-msg" data-msg role="status"></p>
+			</form>
+			<p class="tw-privacy">We keep the answers above and the date (only the month is ever shown). <a href="/about/privacy/#reviews-and-brand-reports">Privacy</a></p>
+		</section>
+
+		<p class="cm-fine">Reports are from individual creators and aren’t verified with the brand. A listing means a creator says they were paid, not that the brand is hiring now or endorses this site. Brands can ask for a correction at <a href="mailto:support@creators.select">support@creators.select</a>.</p>
+	</div>
+</StarlightPage>
+
+<script>
+	import { esc, wire } from '../components/community/form';
+	type Brand = { name: string; category: string; n: number; platforms: string[]; pay: string[]; onTime: number | null; latest: string };
+	const root = document.querySelector<HTMLElement>('[data-bp]')!;
+	const cfg = JSON.parse(root.dataset.cfg!) as { pay: [string, string][] };
+	const list = root.querySelector<HTMLElement>('[data-list]')!;
+	const cat = root.querySelector<HTMLSelectElement>('[data-cat]')!;
+	let all: Brand[] = [];
+	const payName = (k: string) => cfg.pay.find(([x]) => x === k)?.[1] ?? k;
+	const monthName = (m: string) => new Date(m + '-15').toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+	const render = () => {
+		const rows = all.filter((b) => !cat.value || b.category === cat.value);
+		list.innerHTML = rows.length
+			? rows
+					.map(
+						(b) => `<li class="cm-card"><div class="cm-row"><h3>${esc(b.name)}</h3><span class="cm-meta">${b.n} report${b.n === 1 ? '' : 's'} · latest ${monthName(b.latest)}</span></div>
+						<p class="cm-meta">${esc(b.category)} · ${b.platforms.map(esc).join(', ')}</p>
+						<p>${b.pay.map((p) => `<span class="cm-pill${p === 'product' ? ' is-warn' : ''}">${esc(payName(p))}</span>`).join(' ')}${b.onTime !== null ? ` <span class="cm-pill ${b.onTime >= 70 ? 'is-ok' : 'is-high'}">${b.onTime}% paid on time</span>` : ''}</p></li>`,
+					)
+					.join('')
+			: `<li class="cm-empty">${all.length ? 'Nothing in this category yet.' : 'No reports in the last 90 days yet.'} <a href="#report">Add the first one.</a></li>`;
+	};
+	fetch('/api/brands')
+		.then((r) => r.json())
+		.then((d) => ((all = d.brands ?? []), render()))
+		.catch(() => (list.innerHTML = '<li class="cm-empty">The list can’t load right now. Try again later.</li>'));
+	cat.addEventListener('change', render);
+
+	wire(
+		root.querySelector<HTMLFormElement>('[data-form]')!,
+		'/api/brands',
+		(f) => ({
+			brand: f.get('brand'),
+			category: f.get('category'),
+			platform: f.get('platform'),
+			tier: f.get('tier'),
+			pay: f.get('pay'),
+			via: f.get('via'),
+			paidOnTime: f.get('paidOnTime') === 'yes' ? true : f.get('paidOnTime') === 'no' ? false : null,
+		}),
+		'Thanks. It will show once a person has checked it.',
+	);
+</script>
