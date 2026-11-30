@@ -1,8 +1,7 @@
 ---
 /**
  * The one site header, shared by the home page and every guide page:
- * logo, the five items from src/data/nav.ts (Resources, Jobs, Directories, News,
- * Contributors), search.
+ * logo, the three items from src/data/nav.ts (Learn, Get Paid, Directory), search.
  * On phones: logo, search and a Menu button that opens a full-screen menu,
  * which also lists the pages in the section you're reading.
  *
@@ -31,10 +30,10 @@ const active = groupFor(path);
 // The same page in each language. Single news updates are English-only, so they
 // switch to that language's news front page instead. Pages that only exist in
 // English (src/pages/ routes that aren't translated) switch to that language's home;
-// the English-only Resources pages switch to that language's guide gallery.
-const ENGLISH_ONLY = /^\/(directories|creators|glossary|changelog|roadmap|rate-check|stack\/directory|404)\//;
+// the English-only Learn and Get Paid pages switch to that language's guide gallery.
+const ENGLISH_ONLY = /^\/(directory|start|creators|glossary|changelog|roadmap|rate-check|stack\/directory|404)\//;
 const sameIn = (l: (typeof LOCALES)[number]) =>
-	l === 'en' ? localize(l, path) : localize(l, /^\/news\/[^/]+\/[^/]+\//.test(path) ? '/news/' : /^\/resources\//.test(path) ? '/guides/' : ENGLISH_ONLY.test(path) ? '/' : path);
+	l === 'en' ? localize(l, path) : localize(l, /^\/news\/[^/]+\/[^/]+\//.test(path) ? '/news/' : /^\/(learn|get-paid)\//.test(path) ? '/guides/' : ENGLISH_ONLY.test(path) ? '/' : path);
 const langs = LOCALES.map((l) => ({ l, href: sameIn(l), short: l === 'pt-br' ? 'PT' : l.toUpperCase(), name: t(l).langName }));
 
 const icons: Record<string, string> = {
@@ -249,7 +248,7 @@ const linkIcon = (href: string) => {
 		<p class="sm-foot">
 			<a href="/glossary/" hreflang={locale === 'en' ? undefined : 'en'}>{T.glossary}</a>
 			<a href={L('/about/')}>{T.about}</a>
-			<a href="/changelog/" hreflang={locale === 'en' ? undefined : 'en'}>What’s new</a>
+			<a href="/about/contributors/" hreflang={locale === 'en' ? undefined : 'en'}>Contributors</a>
 		</p>
 		<nav class="sm-lang" aria-label={T.language}>
 			{langs.map((x) => (

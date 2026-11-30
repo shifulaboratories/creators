@@ -63,10 +63,25 @@ const REDIRECTS = {
 	'/stack/software-by-job': '/stack/directory/',
 	'/stack/merch-and-products': '/stack/directory/merch/',
 	'/stack/gear-by-budget': '/stack/',
-	// Short addresses for the five top-nav items (src/data/nav.ts).
+	// Short addresses (src/data/nav.ts).
 	'/companies': '/team/agency-directory/',
 	'/contributors': '/about/contributors/',
 	'/careers': '/jobs/',
+	'/paid': '/get-paid/',
+	'/directories': '/directory/',
+	// The eight Resources choices became Learn and Get Paid (2026-11-30).
+	'/resources': '/learn/',
+	'/resources/general': '/learn/grow/',
+	'/resources/algorithm': '/algorithms/',
+	'/resources/instagram': '/platforms/instagram/',
+	'/resources/tiktok': '/platforms/tiktok/',
+	'/resources/platforms': '/platforms/',
+	'/resources/monetization': '/get-paid/money/',
+	'/resources/paywall': '/paywall/',
+	'/resources/brand-deals': '/get-paid/brand-deals/',
+	// Scraped job listings retired; one Jobs page with the boards.
+	'/jobs/open-roles': '/jobs/',
+	'/jobs/boards': '/jobs/',
 };
 // Guide pages also existed under /es/ and /pt-br/; their old addresses move too.
 const TRANSLATED_REDIRECTS = ['/grow/algorithms', '/grow/case-studies', '/goldmines', '/goldmines/mrbeast-production-handbook', '/grow/strategy', '/earn/brand-deals', '/earn/pricing', '/news/weekly', '/stack/software-by-job', '/stack/merch-and-products', '/stack/gear-by-budget'];

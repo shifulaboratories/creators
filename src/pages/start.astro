@@ -1,0 +1,179 @@
+---
+/**
+ * Start here: pick your size, read about eight guides in order
+ * (src/lib/start-path.ts).
+ */
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import Icon3D from '../components/Icon3D.astro';
+import { STAGES } from '../lib/start-path';
+import { loadGuides } from '../lib/resources-hub';
+import { SITE_NAME } from '../site.mjs';
+
+const guides = await loadGuides();
+const stages = STAGES.map((s) => ({
+	...s,
+	items: s.guides.map((id) => {
+		const g = guides.find((x) => x.id === id);
+		if (!g) throw new Error(`Start here: guide "${id}" in src/lib/start-path.ts doesn't exist`);
+		return g;
+	}),
+}));
+---
+
+<StarlightPage
+	frontmatter={{
+		title: 'Start here',
+		description: 'Pick your follower count and read about eight guides in order. Each path takes under an hour.',
+		status: 'draft',
+		head: [{ tag: 'title', content: `Start here: a short reading path for your size | ${SITE_NAME}` }],
+		tableOfContents: false,
+		prev: false,
+		next: false,
+		editUrl: false,
+	}}
+>
+	<div class="st not-content">
+		<nav class="st-pick" aria-label="Pick your size">
+			{
+				stages.map((s) => (
+					<a href={`#${s.id}`} style={`--tint:${s.tint}`}>
+						<Icon3D name={s.icon} size={2.5} />
+						<span>{s.short}</span>
+					</a>
+				))
+			}
+		</nav>
+		{
+			stages.map((s) => (
+				<section class="st-stage" id={s.id} style={`--tint:${s.tint}`} aria-labelledby={`${s.id}-h`}>
+					<h2 id={`${s.id}-h`}>
+						<Icon3D name={s.icon} size={2.5} />
+						{s.title}
+					</h2>
+					<p class="st-focus">{s.focus}</p>
+					<ol>
+						{s.items.map((g) => (
+							<li>
+								<a href={g.href}>
+									<span class="st-t">{g.title}</span>
+									<span class="st-d">{g.description}</span>
+									<span class="st-m">{g.minutes} min</span>
+								</a>
+							</li>
+						))}
+					</ol>
+					<p class="st-total">About {s.items.reduce((n, g) => n + g.minutes, 0)} minutes in all.</p>
+				</section>
+			))
+		}
+	</div>
+</StarlightPage>
+
+<style>
+	.st {
+		display: grid;
+		gap: 2.5rem;
+	}
+	.st-pick {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 0.6rem;
+	}
+	.st-pick a {
+		display: grid;
+		justify-items: center;
+		gap: 0.35rem;
+		padding: 0.9rem 0.5rem;
+		border-radius: var(--sc-radius-md, 14px);
+		border: 1px solid color-mix(in srgb, var(--tint) 35%, var(--sc-line));
+		background: color-mix(in srgb, var(--tint) 8%, transparent);
+		color: var(--sc-ivory, #f5f5f4);
+		font-weight: 600;
+		text-decoration: none;
+		text-align: center;
+	}
+	.st-stage {
+		scroll-margin-top: 5rem;
+	}
+	.st-stage h2 {
+		display: flex;
+		align-items: center;
+		gap: 0.6rem;
+		margin: 0;
+		border: 0;
+		padding: 0;
+		font-family: var(--sc-font-display);
+		font-size: clamp(1.3rem, 3.5vw, 1.6rem);
+		line-height: 1.2;
+	}
+	.st-focus {
+		margin: 0.6rem 0 1rem;
+		color: var(--sc-platinum, #e4e4e3);
+		font-size: 1rem;
+		line-height: 1.55;
+	}
+	.st-stage ol {
+		list-style: none;
+		counter-reset: st;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		gap: 0.5rem;
+	}
+	.st-stage li {
+		counter-increment: st;
+		margin: 0;
+	}
+	.st-stage li a {
+		display: grid;
+		grid-template-columns: 2rem 1fr auto;
+		gap: 0.15rem 0.75rem;
+		padding: 0.85rem 1rem;
+		border-radius: var(--sc-radius-md, 14px);
+		border: 1px solid var(--sc-line);
+		color: inherit;
+		text-decoration: none;
+	}
+	.st-stage li a::before {
+		content: counter(st);
+		grid-row: 1 / 3;
+		align-self: center;
+		display: grid;
+		place-items: center;
+		width: 2rem;
+		height: 2rem;
+		border-radius: 50%;
+		background: color-mix(in srgb, var(--tint) 22%, transparent);
+		color: var(--sc-ivory, #f5f5f4);
+		font-weight: 700;
+		font-size: 0.9rem;
+	}
+	.st-stage li a:hover {
+		border-color: color-mix(in srgb, var(--tint) 55%, transparent);
+	}
+	.st-t {
+		font-weight: 600;
+		color: var(--sc-ivory, #f5f5f4);
+	}
+	.st-m {
+		grid-row: 1;
+		grid-column: 3;
+		font-size: 0.75rem;
+		color: var(--sc-steel, #8a8a89);
+	}
+	.st-d {
+		grid-column: 2 / -1;
+		font-size: 0.85rem;
+		line-height: 1.4;
+		color: var(--sc-silver, #bdbdbc);
+		display: -webkit-box;
+		-webkit-line-clamp: 2;
+		-webkit-box-orient: vertical;
+		overflow: hidden;
+	}
+	.st-total {
+		margin: 0.6rem 0 0;
+		font-size: 0.85rem;
+		color: var(--sc-steel, #8a8a89);
+	}
+</style>

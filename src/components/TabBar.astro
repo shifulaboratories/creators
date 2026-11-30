@@ -1,7 +1,8 @@
 ---
 /**
- * Bottom tab bar for phones: Home, Resources, Search, Menu. Jobs, Directories,
- * News and Contributors are one tap away in Menu. Solid and full width
+ * Bottom tab bar for phones: Home, Learn, Get Paid, Directory, Search: the
+ * three top-nav items (src/data/nav.ts) plus home and search. The header's
+ * Menu button has the rest. Solid and full width
  * like a native app, hidden while you scroll down to read and back when you
  * scroll up. Menu opens the same menu as the header (SiteNav.astro).
  */
@@ -9,18 +10,21 @@ interface Props {
 	variant?: 'docs' | 'landing';
 }
 import { localeOfPath, basePath, localize, t } from '../i18n';
-import { groupFor } from '../data/nav';
+import { groupFor, navFor } from '../data/nav';
 const locale = localeOfPath(Astro.url.pathname);
 const L = t(locale).tabs;
 const path = basePath(Astro.url.pathname);
 const icons = {
 	home: 'M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',
-	guides: 'M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM13 4h5.5A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5H13z',
+	learn: 'M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM13 4h5.5A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5H13z',
+	paid: 'M3 7h18v10H3zM12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM6 10v4M18 10v4',
+	directory: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
 	search: 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4',
 	menu: 'M4 7h16M4 12h16M4 17h16',
 };
 const isHome = path === '/';
-const isGuides = groupFor(path) === 'resources';
+const active = groupFor(path);
+const groups = navFor(locale);
 ---
 
 <nav class="tabbar" aria-label={L.nav} data-tabbar>
@@ -28,18 +32,18 @@ const isGuides = groupFor(path) === 'resources';
 		<svg viewBox="0 0 24 24" aria-hidden="true"><path d={icons.home}></path></svg>
 		<span>{L.home}</span>
 	</a>
-	<a href={locale === 'en' ? '/resources/' : localize(locale, '/guides/')} class:list={['tab', { on: isGuides }]} aria-current={/^\/(resources|guides)\/?$/.test(path) ? 'page' : undefined}>
-		<svg viewBox="0 0 24 24" aria-hidden="true"><path d={icons.guides}></path></svg>
-		<span>{L.guides}</span>
-	</a>
+	{
+		groups.map((g) => (
+			<a href={g.href} class:list={['tab', { on: active === g.id }]} aria-current={path === g.href ? 'page' : undefined}>
+				<svg viewBox="0 0 24 24" aria-hidden="true"><path d={icons[g.id as keyof typeof icons]}></path></svg>
+				<span>{g.label}</span>
+			</a>
+		))
+	}
 	<a href={localize(locale, '/guides/') + '?focus=1'} class="tab" data-tab-search>
 		<svg viewBox="0 0 24 24" aria-hidden="true"><path d={icons.search}></path></svg>
 		<span>{L.search}</span>
 	</a>
-	<button type="button" class="tab" data-open-menu aria-haspopup="dialog">
-		<svg viewBox="0 0 24 24" aria-hidden="true"><path d={icons.menu}></path></svg>
-		<span>{L.menu}</span>
-	</button>
 </nav>
 
 <script>
@@ -83,7 +87,7 @@ const isGuides = groupFor(path) === 'resources';
 		z-index: 40;
 		inset: auto 0 0 0;
 		display: grid;
-		grid-template-columns: repeat(4, 1fr);
+		grid-template-columns: repeat(5, 1fr);
 		padding: 0.3rem 0.5rem calc(0.3rem + env(safe-area-inset-bottom));
 		border-top: 1px solid rgb(255 255 255 / 0.08);
 		background: #0b0a0d;

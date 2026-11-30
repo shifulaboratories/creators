@@ -1,0 +1,10 @@
+---
+import HubPage from '../../components/HubPage.astro';
+import { CHOICES } from '../../lib/resources-hub';
+
+export function getStaticPaths() {
+	return CHOICES.filter((c) => !c.page && c.pillar === 'paid').map((c) => ({ params: { hub: c.id } }));
+}
+---
+
+<HubPage hub={Astro.params.hub!} />

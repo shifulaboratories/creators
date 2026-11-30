@@ -6,10 +6,9 @@ import '../styles/tokens.css';
 import '../styles/sections.css';
 import '../styles/widgets.css';
 import SiteNav from '../components/SiteNav.astro';
-import GuidesIndex from '../components/GuidesIndex.astro';
 import TabBar from '../components/TabBar.astro';
 import Seal3D from '../components/Seal3D.astro';
-import Showcase from '../components/home/Showcase.astro';
+import Icon3D from '../components/Icon3D.astro';
 import lockup from '../assets/logo-lockup.svg';
 import { SITE_NAME, REPO_URL } from '../site.mjs';
 import { home } from '../i18n/home';
@@ -17,8 +16,8 @@ import { localeOfPath, localize, HTML_LANG, OG_LOCALE, LOCALES, t, withFallback,
 import { getCollection } from 'astro:content';
 import { HAS_VIDEO } from '../lib/og-video';
 import { ogVideoTags } from '../lib/share';
-import Glyph3D from '../components/Glyph3D.astro';
-import { lineIcons, type Glyph } from '../lib/glyphs';
+import { CHOICES, hubPath } from '../lib/resources-hub';
+import { STAGES } from '../lib/start-path';
 
 // One home page per language: /, /es/, /pt-br/ (copy in src/i18n/home.ts).
 const locale = localeOfPath(Astro.url.pathname);
@@ -29,23 +28,11 @@ const pageUrl = `https://creators.select${L('/')}`;
 const ogImage = `https://creators.select/og/${locale === 'en' ? 'home' : `${locale}/home`}.png`;
 const otherLocales = LOCALES.filter((l) => l !== locale);
 
-// Six guides people ask about most, shown as covers under the search.
-// Translated where a translation exists, otherwise the English guide (marked EN).
+// One sentence, one search bar, six big topics (William, 2026-11-30).
+// The six come from the Learn and Get Paid choices (src/lib/resources-hub.ts).
+const TOPICS = ['grow', 'algorithm', 'platforms', 'brand-deals', 'paywall', 'money'];
+const topics = TOPICS.map((id) => CHOICES.find((c) => c.id === id)!).map((c) => ({ ...c, href: hubPath(c) }));
 const docs = withFallback(await getCollection('docs'), locale);
-const picks = [
-	['algorithms/how-recommenders-work', lineIcons.algorithms],
-	['deals/pricing', lineIcons.earn],
-	['deals/negotiation', lineIcons.chat],
-	['paywall/compare', lineIcons.paywall],
-	['money/set-aside', lineIcons.money],
-	['protect/hacked', lineIcons.key],
-]
-	.map(([id, icon]) => ({ d: docs.find((d) => d.base === id), icon }))
-	.flatMap(({ d, icon }) => (d ? [{ d, icon }] : []))
-	.map(({ d, icon }) => {
-		const section = d.base.split('/')[0];
-		return { glyph: { kind: 'line', d: icon } as Glyph, href: L(`/${d.base}/`), section, label: sectionLabel(section, locale) ?? section, title: d.entry.data.title, text: d.entry.data.description ?? '', en: !d.translated && locale !== 'en' };
-	});
 const guideCount = docs.filter((d) => d.base.includes('/') && !d.base.endsWith('/index') && !d.base.startsWith('about/')).length;
 
 // Structured data so search engines show the site name, logo and search box.
@@ -122,51 +109,40 @@ const homeJsonLd = {
 		</header>
 
 		<main>
-			<section class="hero">
+			<section class="hero" aria-labelledby="hero-h">
 				<div class="hero-3d">
 					<Seal3D />
 				</div>
-				<div class="hero-copy">
-					<p class="eyebrow"><span class="eb-dot" aria-hidden="true"></span>{T.eyebrow}</p>
-					<h1>{T.h1a}<br /><span>{T.h1b}</span></h1>
-					<p class="lead">{T.lead}</p>
-					<div class="ctas">
-						<a class="btn btn-primary" href="#find">{T.cta.find}</a>
-						<a class="btn btn-ghost" href={L('/tools/media-kit-builder/')} hreflang={locale === 'en' ? undefined : 'en'}>{T.cta.kit}<span aria-hidden="true">→</span></a>
-					</div>
-					<ul class="facts" aria-label={T.facts.label}>
-						<li><strong>{guideCount}</strong> {T.facts.guides}</li>
-						<li><strong>7</strong> {T.facts.platforms}</li>
-						<li>{T.facts.sourced}</li>
-					</ul>
-					{T.langNote && <p class="lang-note">{T.langNote}</p>}
-				</div>
+				<h1 id="hero-h">Straight answers on growing an audience and getting paid for it.</h1>
+				<form class="hero-search" role="search" action={L('/guides/')}>
+					<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+					<input type="search" name="q" placeholder="Try “what should I charge?”" aria-label={`Search ${guideCount} guides`} autocomplete="off" enterkeyhint="search" />
+				</form>
+				<nav class="stages" aria-label="Start here">
+					<span>Start here:</span>
+					{STAGES.map((st) => <a href={`/start/#${st.id}`}>{st.short}</a>)}
+				</nav>
 			</section>
 
-			<Showcase locale={locale} T={T.show} />
-
-			<section class="find" id="find" aria-label={T.find}>
-				<GuidesIndex />
-			</section>
-
-			<section class="start" aria-labelledby="start-h">
-				<h2 id="start-h">{T.popular}</h2>
+			<section class="topics" aria-label="Topics">
 				<ul>
 					{
-						picks.map((g, i) => (
-							<li>
-								<a href={g.href} data-section={g.section} hreflang={g.en ? 'en' : undefined}>
-									<span class="cover" aria-hidden="true">
-										<Glyph3D glyph={g.glyph} delay={i * 1.3} />
-									</span>
-									<span class="sec">{g.label}{g.en && <span class="en"> · EN</span>}</span>
-									<strong lang={g.en ? 'en' : undefined}>{g.title}</strong>
-									<span class="txt" lang={g.en ? 'en' : undefined}>{g.text}</span>
+						topics.map((c) => (
+							<li style={`--tint:${c.tint}`}>
+								<a href={c.href}>
+									<Icon3D name={c.icon} size={3.25} />
+									<strong>{c.title}</strong>
+									<span>{c.text}</span>
 								</a>
 							</li>
 						))
 					}
 				</ul>
+				<p class="more">
+					<a href="/learn/">Everything in Learn</a>
+					<a href="/get-paid/">Everything in Get Paid</a>
+					<a href="/directory/">Directory</a>
+				</p>
 			</section>
 
 			<section class="trust" aria-labelledby="trust-h">
@@ -192,8 +168,7 @@ const homeJsonLd = {
 				<a href={L('/about/')}>{T.footer.about}</a>
 				<a href={L('/about/editorial-standards/')}>{T.footer.standards}</a>
 				<a href={L('/about/corrections/')}>{T.footer.corrections}</a>
-				<a href="/roadmap/" hreflang={locale === 'en' ? undefined : 'en'}>Roadmap</a>
-				<a href="/changelog/" hreflang={locale === 'en' ? undefined : 'en'}>What’s new</a>
+				<a href="/about/contributors/" hreflang={locale === 'en' ? undefined : 'en'}>Contributors</a>
 				<a href={REPO_URL}>GitHub</a>
 				<a href="https://www.instagram.com/selectcreators/">Instagram</a>
 				{otherLocales.map((l) => (
@@ -326,259 +301,139 @@ const homeJsonLd = {
 		pointer-events: none;
 	}
 	.hero-3d {
-		width: min(92vw, 30rem);
-		margin: -1rem 0 -2.25rem;
+		width: min(70vw, 20rem);
+		margin: -1rem 0 -1.5rem;
 	}
-	.hero-copy {
-		display: grid;
-		justify-items: center;
-	}
-	.eyebrow {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.5rem;
-		margin: 0 0 1.1rem;
-		padding: 0.35rem 0.85rem 0.35rem 0.65rem;
-		border-radius: 999px;
-		background: rgb(255 255 255 / 0.04);
-		box-shadow: inset 0 0 0 1px var(--sc-line-strong);
-		color: var(--sc-platinum);
-		font-size: 0.82rem;
-		font-weight: 500;
-	}
-	.eb-dot {
-		width: 7px;
-		height: 7px;
-		border-radius: 50%;
-		background: var(--sc-jade);
-		box-shadow: 0 0 0 3px rgb(95 227 176 / 0.18);
-	}
-	h1 {
-		margin: 0;
+	.hero h1 {
+		max-width: 20ch;
+		margin: 0 0 1.5rem;
 		font-family: var(--sc-font-display);
-		font-size: clamp(2.4rem, 7vw, 4.75rem);
-		line-height: 0.98;
-		letter-spacing: -0.035em;
+		font-size: clamp(1.9rem, 5.5vw, 3.1rem);
 		font-weight: 700;
+		line-height: 1.08;
+		letter-spacing: -0.025em;
 		color: var(--sc-ivory);
 		text-wrap: balance;
 	}
-	h1 span {
-		background: linear-gradient(90deg, var(--sc-champagne, #ffb47e), var(--sc-rose, #ff86b8) 45%, var(--sc-ion, #c3a6ff));
-		-webkit-background-clip: text;
-		background-clip: text;
-		color: transparent;
+	.hero-search {
+		position: relative;
+		width: min(100%, 36rem);
 	}
-	.lead {
-		max-width: 38rem;
-		margin: 1.25rem 0 0;
-		color: var(--sc-silver);
-		font-size: clamp(1rem, 1.6vw, 1.15rem);
-		line-height: 1.6;
-		text-wrap: pretty;
+	.hero-search svg {
+		position: absolute;
+		left: 1.1rem;
+		top: 50%;
+		width: 1.2rem;
+		height: 1.2rem;
+		transform: translateY(-50%);
+		fill: none;
+		stroke: var(--sc-steel, #8a8a89);
+		stroke-width: 2;
+		stroke-linecap: round;
 	}
-	.lang-note {
-		max-width: 36rem;
-		margin: 0.85rem 0 0;
-		color: var(--sc-steel);
-		font-size: var(--sc-text-sm);
+	.hero-search input {
+		width: 100%;
+		padding: 1rem 1.25rem 1rem 3rem;
+		border-radius: var(--sc-radius-pill, 999px);
+		border: 1px solid var(--sc-line-strong);
+		background: rgb(255 255 255 / 0.05);
+		color: var(--sc-ivory);
+		font: inherit;
+		font-size: 1.05rem;
 	}
-	.ctas {
+	.hero-search input:focus {
+		outline: 2px solid var(--sc-ion, #c3a6ff);
+		outline-offset: 2px;
+	}
+	.stages {
 		display: flex;
 		flex-wrap: wrap;
 		justify-content: center;
-		gap: 0.6rem;
-		margin-top: 1.75rem;
-	}
-	.btn {
-		display: inline-flex;
 		align-items: center;
-		gap: 0.45rem;
-		min-height: 3rem;
-		padding: 0 1.4rem;
-		border-radius: 999px;
-		font-size: 0.95rem;
-		font-weight: 600;
-		text-decoration: none;
-		transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
-	}
-	.btn:active {
-		transform: scale(0.97);
-	}
-	.btn-primary {
-		background: var(--sc-ivory);
-		color: #0a0a0b;
-		box-shadow: 0 0 0 1px rgb(255 255 255 / 0.4), 0 10px 40px -10px rgb(255 134 184 / 0.55);
-	}
-	.btn-primary:hover {
-		box-shadow: 0 0 0 1px #fff, 0 14px 50px -10px rgb(255 134 184 / 0.75);
-		transform: translateY(-1px);
-	}
-	.btn-ghost {
-		background: rgb(255 255 255 / 0.04);
-		box-shadow: inset 0 0 0 1px var(--sc-line-strong);
-		color: var(--sc-ivory);
-	}
-	.btn-ghost:hover {
-		background: rgb(255 255 255 / 0.08);
-	}
-	.btn-ghost span {
-		transition: transform 0.2s;
-	}
-	.btn-ghost:hover span {
-		transform: translateX(3px);
-	}
-
-	/* The copy settles in once on load, after the seal. CSS only. */
-	.hero-copy > * {
-		animation: hero-rise 0.8s var(--sc-ease-settle, cubic-bezier(0.2, 0.8, 0.2, 1)) both;
-	}
-	.hero-copy > :nth-child(2) { animation-delay: 60ms; }
-	.hero-copy > :nth-child(3) { animation-delay: 140ms; }
-	.hero-copy > :nth-child(4) { animation-delay: 220ms; }
-	.hero-copy > :nth-child(n + 5) { animation-delay: 300ms; }
-	@keyframes hero-rise {
-		from {
-			opacity: 0;
-			transform: translateY(14px);
-		}
-	}
-
-	@media (max-width: 47.99rem) {
-		.hero-3d {
-			width: min(88vw, 21rem);
-			margin: -2rem 0 -1.5rem;
-		}
-		.btn {
-			flex: 1 1 auto;
-			justify-content: center;
-		}
-		.ctas {
-			width: 100%;
-		}
-	}
-
-	.facts {
-		display: flex;
-		flex-wrap: wrap;
-		justify-content: center;
 		gap: 0.5rem;
-		margin: 1.5rem 0 0;
-		padding: 0;
-		list-style: none;
+		margin-top: 1rem;
+		font-size: 0.9rem;
+		color: var(--sc-steel, #8f8e94);
 	}
-	.facts li {
+	.stages a {
 		padding: 0.35rem 0.8rem;
-		border: 1px solid var(--sc-line);
-		border-radius: 999px;
-		background: rgb(255 255 255 / 0.03);
-		color: var(--sc-silver);
-		font-size: 0.82rem;
+		border-radius: var(--sc-radius-pill, 999px);
+		border: 1px solid var(--sc-line-strong);
+		color: var(--sc-platinum);
+		text-decoration: none;
 	}
-	.facts strong {
+	.stages a:hover {
+		border-color: var(--sc-ion, #c3a6ff);
 		color: var(--sc-ivory);
-		font-weight: 600;
 	}
 
-	/* Start here: six guide covers. A tinted plate with the section's icon. */
-	.start {
-		padding: 0 0 3rem;
+	/* Six big topic cards. */
+	.topics {
+		padding: 1.5rem 0 3rem;
 	}
-	.start h2,
-	.find :global(.gi h2) {
-		margin: 0 0 1rem;
-		font-family: var(--sc-font-display);
-		font-size: 1.2rem;
-		font-weight: 700;
-		color: var(--sc-ivory);
-	}
-	.start ul {
+	.topics ul {
 		display: grid;
 		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: 0.75rem;
+		gap: 1rem;
 		margin: 0;
 		padding: 0;
 		list-style: none;
 	}
-	.start a {
+	@media (max-width: 47.99rem) {
+		.topics ul {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: 0.75rem;
+		}
+	}
+	.topics a {
 		display: grid;
 		align-content: start;
-		gap: 0.35rem;
+		gap: 0.4rem;
 		height: 100%;
-		padding: 0.75rem 0.75rem 1.1rem;
+		padding: 1.25rem;
 		border: 1px solid var(--sc-line);
-		border-radius: 18px;
-		background: rgb(255 255 255 / 0.02);
+		border-radius: 20px;
+		background: linear-gradient(160deg, color-mix(in srgb, var(--tint) 10%, transparent), rgb(255 255 255 / 0.015) 60%);
 		text-decoration: none;
-		transition: border-color 0.2s, transform 0.2s, background-color 0.2s;
+		transition: border-color 0.2s, background-color 0.2s;
 	}
-	.start a:hover {
-		border-color: color-mix(in srgb, var(--accent) 50%, transparent);
-		background: color-mix(in srgb, var(--accent) 5%, transparent);
-		transform: translateY(-2px);
+	.topics a:hover {
+		border-color: color-mix(in srgb, var(--tint) 55%, transparent);
 	}
-	.cover {
-		display: grid;
-		place-items: center;
-		aspect-ratio: 16 / 8;
-		margin-bottom: 0.6rem;
-		border-radius: 12px;
-		color: color-mix(in srgb, var(--accent) 80%, #fff);
-		background:
-			radial-gradient(120% 90% at 20% 10%, color-mix(in srgb, var(--accent) 38%, transparent), transparent 60%),
-			radial-gradient(90% 80% at 100% 100%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 70%),
-			#111014;
-		box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 20%, transparent);
-	}
-	.start .sec {
-		padding-inline: 0.25rem;
-		color: var(--accent);
-		font-size: 0.75rem;
-		font-weight: 600;
-	}
-	.start strong {
-		padding-inline: 0.25rem;
+	.topics strong {
+		margin-top: 0.5rem;
 		color: var(--sc-ivory);
-		font-size: 1.02rem;
-		font-weight: 600;
-		line-height: 1.3;
+		font-family: var(--sc-font-display);
+		font-size: clamp(1.05rem, 2.4vw, 1.3rem);
+		font-weight: 700;
+		line-height: 1.2;
 	}
-	.start .txt {
-		padding-inline: 0.25rem;
+	.topics a span {
 		color: var(--sc-silver);
-		font-size: 0.86rem;
-		line-height: 1.5;
-		display: -webkit-box;
-		-webkit-line-clamp: 2;
-		-webkit-box-orient: vertical;
-		overflow: hidden;
+		font-size: 0.9rem;
+		line-height: 1.45;
 	}
-	@media (max-width: 47.99rem) {
-		.start ul {
-			grid-template-columns: none;
-			grid-auto-flow: column;
-			grid-auto-columns: 78%;
-			overflow-x: auto;
-			scroll-snap-type: x mandatory;
-			scrollbar-width: none;
-			margin-inline: calc(-1 * clamp(1rem, 4vw, 2rem));
-			padding-inline: clamp(1rem, 4vw, 2rem);
-			scroll-padding-inline: clamp(1rem, 4vw, 2rem);
+	@media (max-width: 30rem) {
+		.topics a {
+			padding: 1rem;
 		}
-		.start ul::-webkit-scrollbar {
+		.topics a span {
 			display: none;
 		}
-		.start li {
-			scroll-snap-align: start;
-		}
 	}
-	.start .en {
+	.more {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 0.5rem 1.5rem;
+		margin: 1.5rem 0 0;
+		font-size: 0.92rem;
+	}
+	.more a {
 		color: var(--sc-silver);
-		font-weight: 500;
 	}
-	.find {
-		padding: 1rem 0 2.5rem;
-		scroll-margin-top: 5rem;
+	.more a:hover {
+		color: var(--sc-ivory);
 	}
 
 	.trust {
