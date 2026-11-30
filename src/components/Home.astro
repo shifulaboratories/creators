@@ -132,7 +132,7 @@ const homeJsonLd = {
 					<p class="lead">{T.lead}</p>
 					<div class="ctas">
 						<a class="btn btn-primary" href="#find">{T.cta.find}</a>
-						<a class="btn btn-ghost" href={L('/tools/media-kit-builder/')} hreflang={locale === 'en' ? undefined : 'en'}>{T.cta.kit}<span aria-hidden="true">→</span></a>
+						<a class="btn btn-ghost" href={L('/deals/pitching-brands/')} hreflang={locale === 'en' ? undefined : 'en'}>{T.cta.kit}<span aria-hidden="true">→</span></a>
 					</div>
 					<ul class="facts" aria-label={T.facts.label}>
 						<li><strong>{guideCount}</strong> {T.facts.guides}</li>
@@ -192,8 +192,6 @@ const homeJsonLd = {
 				<a href={L('/about/')}>{T.footer.about}</a>
 				<a href={L('/about/editorial-standards/')}>{T.footer.standards}</a>
 				<a href={L('/about/corrections/')}>{T.footer.corrections}</a>
-				<a href="/roadmap/" hreflang={locale === 'en' ? undefined : 'en'}>Roadmap</a>
-				<a href="/changelog/" hreflang={locale === 'en' ? undefined : 'en'}>What’s new</a>
 				<a href={REPO_URL}>GitHub</a>
 				<a href="https://www.instagram.com/selectcreators/">Instagram</a>
 				{otherLocales.map((l) => (

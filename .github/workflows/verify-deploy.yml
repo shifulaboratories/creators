@@ -11,7 +11,7 @@
 #
 # Retrying needs the repository secret CLOUDFLARE_DEPLOY_HOOK (Cloudflare >
 # Workers & Pages > creators > Settings > Builds > Deploy Hooks, branch main),
-# the same one roadmap.yml uses. Without it the check still alerts.
+# Without it the check still alerts.
 #
 # Runs on public-repo Actions minutes, so it costs nothing.
 name: Verify deploy
