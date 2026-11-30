@@ -57,7 +57,8 @@ const searchable = (t: (typeof tools)[number]) => [t.name, t.what, t.bestFor, t.
 										<small>{priceText(t.pricing)}</small>
 									</span>
 								</span>
-								<span class="td-what">{t.what}</span>
+								<span class="td-what">{t.pick ?? t.what}</span>
+								{t.pick && <span class="td-tag td-pick">Our pick</span>}
 								{t.review && <span class="td-tag">Full review</span>}
 							</a>
 						</li>

@@ -1,19 +1,20 @@
 ---
 /**
- * One Resources choice that gathers several sections (General, Instagram,
- * TikTok, Monetization, Brand deals): every guide in it, grouped, on one page.
+ * One Learn or Get Paid choice that gathers several sections (Grow, Account
+ * safety, Brand deals, Money): every guide in it, grouped, on one page.
  */
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
-import Icon3D from '../../components/Icon3D.astro';
-import { CHOICES, loadChoices } from '../../lib/resources-hub';
-import { SITE_NAME } from '../../site.mjs';
+import Icon3D from './Icon3D.astro';
+import { loadChoices, PILLARS } from '../lib/resources-hub';
+import { SITE_NAME } from '../site.mjs';
 
-export function getStaticPaths() {
-	return CHOICES.filter((c) => !c.page).map((c) => ({ params: { hub: c.id } }));
+interface Props {
+	hub: string;
 }
 const { choices } = await loadChoices();
-const c = choices.find((x) => x.id === Astro.params.hub)!;
-const others = choices.filter((x) => x.id !== c.id);
+const c = choices.find((x) => x.id === Astro.props.hub)!;
+const P = PILLARS[c.pillar];
+const others = choices.filter((x) => x.id !== c.id && x.pillar === c.pillar);
 ---
 
 <StarlightPage
@@ -29,9 +30,9 @@ const others = choices.filter((x) => x.id !== c.id);
 	}}
 >
 	<div class="hb not-content" style={`--tint:${c.tint}`}>
-		<a class="hb-back" href="/resources/">
+		<a class="hb-back" href={P.path}>
 			<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>
-			Resources
+			{P.title}
 		</a>
 		<header class="hb-head">
 			<Icon3D name={c.icon} size={4.5} />
@@ -74,8 +75,8 @@ const others = choices.filter((x) => x.id !== c.id);
 				</section>
 			))
 		}
-		<nav class="hb-others" aria-label="Other resources">
-			<p>Somewhere else?</p>
+		<nav class="hb-others" aria-label={`More in ${P.title}`}>
+			<p>More in {P.title}</p>
 			<div>
 				{
 					others.map((o) => (

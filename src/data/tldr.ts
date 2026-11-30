@@ -36,11 +36,6 @@ export const TLDR: Record<string, string[]> = {
 		'It adds those guesses up with weights the platform picks, then shows the highest scores.',
 		'You don’t beat “the algorithm.” You cause the actions it weights, in the people you want to reach.',
 	],
-	'algorithms/compare-platforms': [
-		'Every platform runs the same kind of machine, but each one weights different actions.',
-		'YouTube leans on watch time and satisfaction, TikTok on completion, Reels on reshares, X on replies and shares.',
-		'A post that won on one platform needs rebuilding for the next, not just re-uploading.',
-	],
 	'algorithms/x-open-source': [
 		'X is the only major platform that publishes the code behind its main feed: it scores dozens of predicted actions per post.',
 		'In the current code, a predicted reply, quote or DM share counts about 7 times a like, and a copied-link share about 28 times.',

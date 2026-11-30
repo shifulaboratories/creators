@@ -78,6 +78,7 @@ const description = tool ? tool.what : `${cat!.intro} ${inCat.length} tools, wit
 					<a class="dp-visit" href={tool.url} target="_blank" rel="noopener nofollow">Visit {host(tool.url)} ↗</a>
 				</header>
 
+				{tool.pick && <p class="dp-pick"><b>Our pick.</b> {tool.pick}</p>}
 				<dl class="dp-facts">
 					<div class="dp-price">
 						<dt>Price</dt>
@@ -256,6 +257,13 @@ const description = tool ? tool.what : `${cat!.intro} ${inCat.length} tools, wit
 		font-weight: 650;
 		font-size: 0.9rem;
 		text-decoration: none;
+	}
+	.dp-pick {
+		margin: 1rem 0 0;
+		padding: 0.85rem 1rem;
+		border-radius: var(--sc-radius-md, 14px);
+		border: 1px solid color-mix(in srgb, var(--sc-accent, var(--accent)) 40%, transparent);
+		line-height: 1.5;
 	}
 	.dp-facts {
 		display: grid;

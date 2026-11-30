@@ -124,7 +124,7 @@ export const onRequest = defineRouteMiddleware(async (context) => {
 	};
 	const news = data.news;
 	if (base.includes('/') && SECTION_LABELS[section]) crumbs.push({ name: sectionLabel(section, locale)!, url: `${SITE_ORIGIN}${localize(locale, `/${section}/`)}` });
-	if (news) crumbs.push({ name: NEWS_PLATFORM_INFO[news.platform]?.name ?? news.platform, url: `${SITE_ORIGIN}/news/${news.platform}/` });
+	if (news) crumbs.push({ name: NEWS_PLATFORM_INFO[news.platform]?.name ?? news.platform, url: `${SITE_ORIGIN}/news/` });
 	crumbs.push({ name: title, url });
 
 	// News pages offer the RSS feed to readers and feed readers.

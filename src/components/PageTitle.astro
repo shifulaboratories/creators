@@ -1,11 +1,10 @@
 ---
 // Guide header: colored section kicker, title, lead, trust chips, one "Ask AI"
-// and one "Share" button (each opens a sheet), and the three-point short version.
+// and one "Share" button (each opens a sheet), and the answer in 3 lines.
 import AskAI from './AskAI.astro';
 import ShareBar from './ShareBar.astro';
 import { personName, CONTRIBUTORS_PATH, EXPERT_FIELDS, expertsFor } from '../data/people';
 import Tldr from './Tldr.astro';
-import DoThis from './guide/DoThis.astro';
 import LibraryButton from './LibraryButton.astro';
 import { isGuideId } from '../lib/library';
 import { toolBySlug } from '../lib/free-tools';
@@ -48,8 +47,29 @@ const section = base.split('/')[0];
 const tool = section === 'tools' ? toolBySlug(base.split('/')[1] ?? '') : undefined;
 const labels = L.sections;
 const isGuide = isGuideId(base);
+// Every guide has the same shape (William, 2026-11-30): the answer in 3 lines
+// here, why it works in the body, what to do this week at the end (moves:,
+// rendered by Pagination.astro), then sources. The answer comes from `tldr:`
+// or from the body's "**The short version:**" paragraph, which is then hidden
+// in the body so it isn't said twice (data-answer, see the style below).
 const moves = data.moves ?? [];
-const tldr = moves.length > 0 ? [] : tldrFor(entry.id, data.tldr);
+const fromBody = (): string[] => {
+	const m = (entry.body ?? '').match(/^\*\*The short version:?\*\*:?\s*(.+)$/m);
+	if (!m) return [];
+	const plain = m[1]
+		.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+		.replace(/<[^>]+>/g, '')
+		.replace(/[*_`]/g, '')
+		.trim();
+	const parts = (plain.charAt(0).toUpperCase() + plain.slice(1)).split(/(?<=[.!?])\s+(?=[A-Z0-9“"])/);
+	if (parts.length <= 3) return parts;
+	return [...parts.slice(0, 2), parts.slice(2).join(' ')];
+};
+const bodyHasShort = /^\*\*The short version:?\*\*/m.test(entry.body ?? '');
+const tldr = (() => {
+	const t = tldrFor(entry.id, data.tldr);
+	return t.length ? t : fromBody();
+})();
 // Read time covers the main read only: imports, tags and the folded-away
 // details (<DeepDive>) don't count. 220 words a minute.
 const mainText = (entry.body ?? '')
@@ -76,7 +96,7 @@ const fmtDay = (d: Date) => d.toLocaleDateString('en-US', { month: 'short', day:
 ---
 
 <header class="guide-head" data-section={section}>
-	{labels[section] && <p class="kicker"><span class="swatch"></span>{news && newsPlatform ? <><a href="/news/">News</a><span aria-hidden="true">·</span><a href={`/news/${news.platform}/`}>{newsPlatform.name}</a></> : labels[section]}</p>}
+	{labels[section] && <p class="kicker"><span class="swatch"></span>{news && newsPlatform ? <><a href="/news/">What changed</a><span aria-hidden="true">·</span>{newsPlatform.name}</> : labels[section]}</p>}
 	<h1 id={PAGE_TITLE_ID}>{tool?.name ?? data.title}</h1>
 	{(data.payoff || data.description) && <p class={data.payoff ? 'lead payoff' : 'lead'}>{data.payoff ?? data.description}</p>}
 	{news && <ul class="chips">
@@ -140,7 +160,6 @@ const fmtDay = (d: Date) => d.toLocaleDateString('en-US', { month: 'short', day:
 			<ol>{insider.takeaways.map((t) => <li>{t}</li>)}</ol>
 		</section>
 	)}
-	{moves.length > 0 && <DoThis moves={moves} />}
 	{tldr.length > 0 && <Tldr points={tldr} />}
 	{latest && (
 		<a class="latest" href={newsPath(latest)}>
@@ -148,12 +167,14 @@ const fmtDay = (d: Date) => d.toLocaleDateString('en-US', { month: 'short', day:
 			<span class="latest__t">{latest.data.title}</span>
 		</a>
 	)}
-	<script is:inline define:vars={{ section, hasTldr: tldr.length > 0 || moves.length > 0 }}>
+	<script is:inline define:vars={{ section, hasTldr: tldr.length > 0 || moves.length > 0, hideShort: tldr.length > 0 && bodyHasShort }}>
 		// Tint the whole page with the section color, without :root:has() (slow on long pages).
 		const r = document.documentElement;
 		r.dataset.section = section;
 		if (hasTldr) r.dataset.tldr = '';
 		else delete r.dataset.tldr;
+		if (hideShort) r.dataset.answer = '';
+		else delete r.dataset.answer;
 	</script>
 	<script>
 		// Check off finished guides in the sidebar (stored on this device only).
@@ -371,5 +392,9 @@ const fmtDay = (d: Date) => d.toLocaleDateString('en-US', { month: 'short', day:
 	.ember {
 		color: var(--sc-ember);
 		border-color: color-mix(in srgb, var(--sc-ember) 45%, transparent);
+	}
+	/* The answer box above already says the body's "short version". */
+	:global(html[data-answer] .sl-markdown-content > p:first-of-type:has(> strong:first-child)) {
+		display: none;
 	}
 </style>

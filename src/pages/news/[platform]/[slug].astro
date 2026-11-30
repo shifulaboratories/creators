@@ -81,7 +81,7 @@ const guide = d.guide ?? p.guide;
 
 	<h2 id="more">More {p.name} news</h2>
 	<NewsList platform={d.platform} exclude={newsPath(entry)} limit={5} />
-	<p><a href={`/news/${d.platform}/`}>All {p.name} news</a> · <a href="/news/">All platforms</a></p>
+	<p><a href="/news/">What changed this month</a></p>
 	<time hidden datetime={isoDate(d.announced)}></time>
 </StarlightPage>
 
