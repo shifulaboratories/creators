@@ -695,7 +695,7 @@ const suggestions = L.suggestions;
 		margin-top: 1rem;
 		padding: 0.85rem 3rem 0.85rem 1rem;
 		border-radius: 14px;
-		border: 1px solid color-mix(in srgb, var(--accent, var(--sc-ion)) 40%, transparent);
+		border: 1px solid var(--sc-card-border);
 		background: color-mix(in srgb, var(--accent, var(--sc-ion)) 8%, transparent);
 		color: var(--sc-ivory);
 		text-decoration: none;
@@ -1085,9 +1085,7 @@ const suggestions = L.suggestions;
 			gap: 0.65rem;
 			padding: 0.9rem 0.85rem 0.85rem;
 			border-radius: 20px;
-			background:
-				radial-gradient(120% 70% at 0% 0%, color-mix(in srgb, var(--accent) 13%, transparent), transparent 65%),
-				rgb(255 255 255 / 0.02);
+			background: var(--sc-card-bg);
 			-webkit-tap-highlight-color: transparent;
 			transition: transform 0.18s var(--sc-ease-settle);
 		}

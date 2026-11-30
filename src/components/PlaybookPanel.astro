@@ -61,7 +61,7 @@ const isExternal = (h: string) => /^https?:/.test(h);
 		padding: 0.9rem 1rem;
 		border-radius: var(--sc-radius-md);
 		background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 16%, transparent), transparent 80%);
-		border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+		border: 1px solid var(--sc-card-border);
 		color: var(--sc-ivory);
 		font-weight: 600;
 		line-height: 1.45;
@@ -74,7 +74,6 @@ const isExternal = (h: string) => /^https?:/.test(h);
 		border-radius: var(--sc-radius-pill);
 		background: var(--sc-lime);
 		color: var(--sc-obsidian);
-		transform: rotate(-2deg);
 	}
 	.pp-steps {
 		list-style: none;
@@ -135,7 +134,7 @@ const isExternal = (h: string) => /^https?:/.test(h);
 		min-height: 2.25rem;
 		padding: 0.35rem 0.85rem;
 		border-radius: var(--sc-radius-pill);
-		border: 1px solid color-mix(in srgb, var(--accent) 50%, transparent);
+		border: 1px solid var(--sc-card-border);
 		color: var(--sc-ivory) !important;
 		text-decoration: none !important;
 		font-size: 0.82rem;

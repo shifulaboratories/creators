@@ -217,7 +217,7 @@ const passes = [...new Set(redlines.map((r) => r.pass))];
 		line-height: 1.6;
 	}
 	:global(.rw-text mark.rw-flag) {
-		background: linear-gradient(transparent 55%, rgb(255 134 184 / 0.55) 55%);
+		background: linear-gradient(transparent 55%, rgb(221 208 255 / 0.55) 55%);
 		color: inherit;
 		padding: 0 1px;
 		animation: rw-pulse 1.6s ease-in-out 2;
@@ -235,7 +235,7 @@ const passes = [...new Set(redlines.map((r) => r.pass))];
 	}
 	@keyframes rw-pulse {
 		50% {
-			background-color: rgb(255 134 184 / 0.2);
+			background-color: rgb(221 208 255 / 0.2);
 		}
 	}
 	@keyframes rw-in {

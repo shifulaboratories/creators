@@ -216,24 +216,17 @@ const fmtDay = (d: Date) => d.toLocaleDateString('en-US', { month: 'short', day:
 		align-items: center;
 		gap: 0.5rem;
 		width: fit-content;
-		margin: 0 0 0.9rem;
-		padding: 0.3rem 0.75rem 0.3rem 0.55rem;
-		border-radius: var(--sc-radius-pill);
-		background: color-mix(in srgb, var(--accent, #fff) 14%, transparent);
+		margin: 0 0 1rem;
 		font-size: var(--sc-text-sm);
-		font-weight: 600;
-		color: var(--accent, var(--sc-steel));
+		font-weight: 500;
+		color: var(--sc-accent);
 	}
 	.swatch {
-		width: 8px;
-		height: 8px;
-		border-radius: 50%;
-		background: var(--accent, var(--sc-steel));
-		box-shadow: 0 0 12px var(--accent, transparent);
+		display: none;
 	}
 	h1 {
 		margin: 0;
-		font-size: clamp(2rem, 6vw, 2.9rem);
+		font-size: var(--sc-text-3xl);
 		line-height: 1.05;
 		font-family: var(--sc-font-display);
 		letter-spacing: -0.02em;
@@ -241,7 +234,7 @@ const fmtDay = (d: Date) => d.toLocaleDateString('en-US', { month: 'short', day:
 		color: var(--sc-ivory);
 	}
 	.lead {
-		margin: 0.9rem 0 0;
+		margin: 1.25rem 0 0;
 		max-width: 40rem;
 		font-size: var(--sc-text-lg);
 		line-height: 1.55;

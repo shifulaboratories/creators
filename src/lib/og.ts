@@ -45,8 +45,8 @@ export interface OgInput {
 const glows = (accent: string) =>
 	[
 		`radial-gradient(circle at 96% 4%, ${accent}66 0%, ${accent}00 40%)`,
-		'radial-gradient(circle at 86% 118%, #ff86b870 0%, #ff86b800 42%)',
-		'radial-gradient(circle at 108% 70%, #ffb47e5c 0%, #ffb47e00 34%)',
+		'radial-gradient(circle at 86% 118%, #ddd0ff70 0%, #ddd0ff00 42%)',
+		'radial-gradient(circle at 108% 70%, #e9e3da5c 0%, #e9e3da00 34%)',
 		'radial-gradient(circle at 60% 130%, #c3a6ff3d 0%, #c3a6ff00 38%)',
 	].join(', ');
 
@@ -138,7 +138,7 @@ export async function renderOg(
 				width: 220,
 				height: 8,
 				borderRadius: 999,
-				backgroundImage: 'linear-gradient(90deg, #ffb47e, #ff86b8, #c3a6ff)',
+				backgroundImage: 'linear-gradient(90deg, #e9e3da, #ddd0ff, #c3a6ff)',
 			}),
 		),
 	);

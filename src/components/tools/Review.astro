@@ -62,9 +62,7 @@ const proc = r.processing.text.charAt(0).toLowerCase() + r.processing.text.slice
 		padding: clamp(1rem, 3vw, 1.4rem);
 		border-radius: var(--sc-radius-lg, 24px);
 		border: 1px solid var(--sc-line);
-		background:
-			radial-gradient(80% 60% at 100% 0%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 60%),
-			var(--sc-fill-subtle);
+		background: var(--sc-card-bg);
 	}
 	.rv-head {
 		display: flex;
@@ -94,7 +92,7 @@ const proc = r.processing.text.charAt(0).toLowerCase() + r.processing.text.slice
 		padding: 0.85rem 1rem;
 		border-radius: var(--sc-radius-md);
 		background: color-mix(in srgb, var(--accent) 12%, transparent);
-		border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+		border: 1px solid var(--sc-card-border);
 		color: var(--sc-ivory);
 		line-height: 1.5;
 	}

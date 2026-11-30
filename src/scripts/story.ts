@@ -98,7 +98,7 @@ const loadImage = (src: string) =>
 	});
 
 export async function drawStory(input: StoryInput): Promise<Blob> {
-	const accent = input.accent || '#ff86b8';
+	const accent = input.accent || '#ddd0ff';
 	const url = new URL(input.url || location.pathname, location.origin);
 	await Promise.all([
 		document.fonts.load(`800 120px "Syne Variable"`),
@@ -115,8 +115,8 @@ export async function drawStory(input: StoryInput): Promise<Blob> {
 	ctx.fillStyle = '#08070a';
 	ctx.fillRect(0, 0, W, H);
 	glow(ctx, W * 0.95, 260, 900, accent, 0.42);
-	glow(ctx, 120, H - 120, 1000, '#ff86b8', 0.3);
-	glow(ctx, W + 60, H * 0.68, 760, '#ffb47e', 0.28);
+	glow(ctx, 120, H - 120, 1000, '#ddd0ff', 0.3);
+	glow(ctx, W + 60, H * 0.68, 760, '#e9e3da', 0.28);
 	glow(ctx, W * 0.4, H + 200, 900, '#c3a6ff', 0.26);
 
 	// Brand row (y 250 to 340)
@@ -143,8 +143,8 @@ export async function drawStory(input: StoryInput): Promise<Blob> {
 			ctx.font = `800 ${size}px ${DISPLAY}`;
 		}
 		const grad = ctx.createLinearGradient(X, 0, X + Math.min(INNER, ctx.measureText(input.value).width), 0);
-		grad.addColorStop(0, '#ffb47e');
-		grad.addColorStop(0.5, '#ff86b8');
+		grad.addColorStop(0, '#e9e3da');
+		grad.addColorStop(0.5, '#ddd0ff');
 		grad.addColorStop(1, '#c3a6ff');
 		ctx.fillStyle = grad;
 		y += size * 0.8;
@@ -209,7 +209,7 @@ export async function drawStory(input: StoryInput): Promise<Blob> {
 	ctx.roundRect(X, cardY, INNER, 230, 44);
 	ctx.fill();
 	ctx.stroke();
-	pill(ctx, X + 40, cardY + 40, 'Free guide', '#08070a', '#dcff6b', false);
+	pill(ctx, X + 40, cardY + 40, 'Free guide', '#08070a', '#c3a6ff', false);
 	ctx.fillStyle = '#f5f5f4';
 	ctx.font = `700 50px ${DISPLAY}`;
 	const shown = (url.host + url.pathname).replace(/\/$/, '');
@@ -218,8 +218,8 @@ export async function drawStory(input: StoryInput): Promise<Blob> {
 	if (linkText !== shown) linkText = linkText.slice(0, -1) + '…';
 	ctx.fillText(linkText, X + 40, cardY + 180);
 	const bar = ctx.createLinearGradient(X, 0, X + INNER, 0);
-	bar.addColorStop(0, '#ffb47e');
-	bar.addColorStop(0.5, '#ff86b8');
+	bar.addColorStop(0, '#e9e3da');
+	bar.addColorStop(0.5, '#ddd0ff');
 	bar.addColorStop(1, '#c3a6ff');
 	ctx.fillStyle = bar;
 	ctx.beginPath();

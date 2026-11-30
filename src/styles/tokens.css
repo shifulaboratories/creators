@@ -38,23 +38,43 @@
 	--sc-ember: #d0705f; /* danger, scams, warnings */
 	--sc-mist: #9fb3c8; /* info, links to sources */
 
-	/* Accent: jewel tones that glow on black. Color is for meaning and data, never for chrome. */
-	--sc-ion: #c3a6ff; /* primary accent: links on hover, focus, the active step, chart series 1 */
-	--sc-jade: #5fe3b0; /* growth, money in, series 2 */
-	--sc-champagne: #ffb47e; /* premium, sponsored, series 3 (brighter sibling of brass) */
-	--sc-rose: #ff86b8; /* audience, people, series 4 */
-	--sc-cyan: #7cc8ff; /* platforms, reach, series 5 */
-	--sc-amethyst: #a58bff; /* deals, contracts, series 6 */
-	--sc-aurora: linear-gradient(110deg, #ffb47e 0%, #ff86b8 45%, #c3a6ff 100%);
-	--sc-lime: #dcff6b; /* sticker highlight: one small thing per screen */ /* one highlight per screen */
-	--sc-ion-glow: 0 0 0 1px rgb(195 166 255 / 0.35), 0 0 32px -6px rgb(195 166 255 / 0.55);
-	/* Tints for fills behind diagrams: 12% of each accent on obsidian. */
-	--sc-ion-tint: rgb(195 166 255 / 0.12);
-	--sc-jade-tint: rgb(95 227 176 / 0.12);
-	--sc-champagne-tint: rgb(255 180 126 / 0.12);
-	--sc-rose-tint: rgb(255 134 184 / 0.12);
-	--sc-cyan-tint: rgb(124 200 255 / 0.12);
-	--sc-amethyst-tint: rgb(165 139 255 / 0.12);
+	/* Accent: ONE color. Lilac is the only hue on the site; everything else is
+	   black, white and warm grays. The old jewel names stay as aliases so older
+	   components and data files keep working, but they all resolve to the accent
+	   or to a neutral. Don't add new hues: use --sc-accent, its soft/tint steps,
+	   or a neutral. Signal colors above (brass, ember) are for meaning only. */
+	--sc-accent: #c3a6ff;
+	--sc-accent-soft: #ddd0ff; /* lighter step: second chart series, text on dark accent fills */
+	--sc-accent-deep: #8f74d9; /* darker step: pressed states, third chart series */
+	--sc-accent-tint: rgb(195 166 255 / 0.1);
+	--sc-accent-line: rgb(195 166 255 / 0.32);
+	--sc-warm: #e9e3da; /* warm ivory neutral, the non-accent highlight */
+
+	--sc-ion: var(--sc-accent);
+	--sc-jade: var(--sc-accent);
+	--sc-amethyst: var(--sc-accent);
+	--sc-lime: var(--sc-accent);
+	--sc-rose: var(--sc-accent-soft);
+	--sc-champagne: var(--sc-warm);
+	--sc-cyan: #b7b3c2; /* cool gray with a hint of lilac */
+	--sc-aurora: linear-gradient(110deg, #f5f5f4 0%, #ddd0ff 55%, #c3a6ff 100%);
+	--sc-ion-glow: 0 0 0 1px var(--sc-accent-line);
+	--sc-ion-tint: var(--sc-accent-tint);
+	--sc-jade-tint: var(--sc-accent-tint);
+	--sc-champagne-tint: rgb(255 255 255 / 0.06);
+	--sc-rose-tint: var(--sc-accent-tint);
+	--sc-cyan-tint: rgb(255 255 255 / 0.06);
+	--sc-amethyst-tint: var(--sc-accent-tint);
+
+	/* ---------- The one card ----------
+	   Every card on the site uses these: flat near-black panel, one hairline, one radius.
+	   Hover brightens the hairline; nothing lifts, glows or tilts. Use .sc-card. */
+	--sc-card-bg: #0f0e11;
+	--sc-card-bg-hover: #141317;
+	--sc-card-border: rgb(255 255 255 / 0.08);
+	--sc-card-border-hover: rgb(255 255 255 / 0.2);
+	--sc-card-radius: 20px;
+	--sc-card-pad: clamp(1.25rem, 3vw, 1.75rem);
 
 	/* ---------- Type ---------- */
 	--sc-font-sans: 'Geist Variable', 'Geist', ui-sans-serif, system-ui, sans-serif;
@@ -64,15 +84,15 @@
 	--sc-font-code: 'Geist Mono Variable', 'Geist Mono', ui-monospace, monospace;
 	--sc-font-display: 'Syne Variable', 'Syne', var(--sc-font-sans);
 
-	--sc-text-2xs: 0.65rem; /* 10.4px  mono labels on the card */
-	--sc-text-xs: 0.75rem; /* 12px    eyebrows, table heads */
-	--sc-text-sm: 0.875rem; /* 14px    captions, nav */
-	--sc-text-base: 1rem; /* 16px    body */
-	--sc-text-lg: 1.125rem; /* 18px    lead paragraphs */
-	--sc-text-xl: 1.375rem; /* 22px    h3 */
-	--sc-text-2xl: 1.75rem; /* 28px    h2 */
-	--sc-text-3xl: 2.375rem; /* 38px    h1 */
-	--sc-text-display: clamp(2.4rem, 5.5vw, 4.25rem); /* hero */
+	--sc-text-2xs: 0.75rem; /* 12px    smallest label, never smaller */
+	--sc-text-xs: 0.8125rem; /* 13px    eyebrows, table heads */
+	--sc-text-sm: 0.9375rem; /* 15px    captions, nav */
+	--sc-text-base: 1.0625rem; /* 17px    body */
+	--sc-text-lg: 1.25rem; /* 20px    lead paragraphs */
+	--sc-text-xl: 1.5rem; /* 24px    h3 */
+	--sc-text-2xl: 2rem; /* 32px    h2 */
+	--sc-text-3xl: clamp(2.375rem, 6vw, 3.25rem); /* 38-52px h1 */
+	--sc-text-display: clamp(2.75rem, 7vw, 5rem); /* hero */
 
 	--sc-tracking-display: -0.045em;
 	--sc-tracking-heading: -0.025em;
@@ -82,7 +102,7 @@
 
 	--sc-leading-tight: 1.02;
 	--sc-leading-heading: 1.15;
-	--sc-leading-body: 1.65;
+	--sc-leading-body: 1.7;
 
 	/* ---------- Space (4px base) ---------- */
 	--sc-space-1: 0.25rem;
@@ -100,8 +120,8 @@
 	--sc-radius-xs: 6px; /* tags, kbd */
 	--sc-radius-sm: 10px; /* inputs, icon tiles */
 	--sc-radius-md: 14px; /* asides, small panels */
-	--sc-radius-lg: 24px; /* cards */
-	--sc-radius-card: 28px; /* large feature panels and hero visuals */
+	--sc-radius-lg: 20px; /* cards (same as --sc-card-radius) */
+	--sc-radius-card: 20px; /* large feature panels and hero visuals */
 	--sc-radius-pill: 999px; /* buttons, chips */
 	/* The seal: the mark's 12-scallop rosette as a clip-path, for step markers, swatches, avatars and tiles. */
 	--sc-seal-clip: polygon(50.0% 0.0%, 54.2% 1.7%, 57.9% 5.1%, 61.4% 7.4%, 65.6% 7.2%, 70.5% 6.0%, 75.0% 6.7%, 77.8% 10.2%, 79.3% 15.1%, 81.2% 18.8%, 84.9% 20.7%, 89.8% 22.2%, 93.3% 25.0%, 94.0% 29.5%, 92.8% 34.4%, 92.6% 38.6%, 94.9% 42.1%, 98.3% 45.8%, 100.0% 50.0%, 98.3% 54.2%, 94.9% 57.9%, 92.6% 61.4%, 92.8% 65.6%, 94.0% 70.5%, 93.3% 75.0%, 89.8% 77.8%, 84.9% 79.3%, 81.2% 81.2%, 79.3% 84.9%, 77.8% 89.8%, 75.0% 93.3%, 70.5% 94.0%, 65.6% 92.8%, 61.4% 92.6%, 57.9% 94.9%, 54.2% 98.3%, 50.0% 100.0%, 45.8% 98.3%, 42.1% 94.9%, 38.6% 92.6%, 34.4% 92.8%, 29.5% 94.0%, 25.0% 93.3%, 22.2% 89.8%, 20.7% 84.9%, 18.8% 81.2%, 15.1% 79.3%, 10.2% 77.8%, 6.7% 75.0%, 6.0% 70.5%, 7.2% 65.6%, 7.4% 61.4%, 5.1% 57.9%, 1.7% 54.2%, 0.0% 50.0%, 1.7% 45.8%, 5.1% 42.1%, 7.4% 38.6%, 7.2% 34.4%, 6.0% 29.5%, 6.7% 25.0%, 10.2% 22.2%, 15.1% 20.7%, 18.8% 18.8%, 20.7% 15.1%, 22.2% 10.2%, 25.0% 6.7%, 29.5% 6.0%, 34.4% 7.2%, 38.6% 7.4%, 42.1% 5.1%, 45.8% 1.7%);
@@ -113,7 +133,7 @@
 		inset 0 1px 0 rgb(255 255 255 / 0.06);
 	--sc-shadow-card: inset 0 1px 0 rgb(255 255 255 / 0.12), inset 0 -1px 0 rgb(0 0 0 / 0.8),
 		0 40px 80px -30px rgb(0 0 0 / 1), 0 0 0 1px rgb(0 0 0 / 0.6), 0 0 120px -40px rgb(255 255 255 / 0.12);
-	--sc-glow: 0 8px 30px -10px rgb(255 255 255 / 0.35);
+	--sc-glow: none;
 	--sc-blur: blur(14px) saturate(140%);
 
 	/* ---------- Motion ---------- */
@@ -122,8 +142,8 @@
 	--sc-ease-linear: linear;
 	--sc-dur-instant: 120ms; /* hovers, color */
 	--sc-dur-quick: 200ms; /* borders, lifts */
-	--sc-dur-base: 360ms; /* panels, tilt */
-	--sc-dur-slow: 700ms; /* reveals, sheen sweeps */
+	--sc-dur-base: 260ms; /* panels */
+	--sc-dur-slow: 320ms; /* reveals: a quick fade, never a performance */
 }
 
 @media (prefers-reduced-motion: reduce) {
