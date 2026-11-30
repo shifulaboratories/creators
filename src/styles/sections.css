@@ -17,6 +17,8 @@
 	--sc-paywall: color-mix(in srgb, var(--sc-rose) 65%, var(--sc-amethyst));
 	/* Strategy: cyan leaning toward champagne, so it reads apart from Stack and Reviews. */
 	--sc-strategy: color-mix(in srgb, var(--sc-cyan) 70%, var(--sc-champagne));
+	/* Insider: warm champagne leaning to brass, the color of the desk lamp. */
+	--sc-insider: color-mix(in srgb, var(--sc-champagne) 70%, var(--sc-brass));
 }
 
 [data-section='grow'] { --accent: var(--sc-grow); }
@@ -34,6 +36,7 @@
 [data-section='paywall'] { --accent: var(--sc-paywall); }
 /* Strategy (clipping, fan pages, multiple impressions): the cyan of reach. */
 [data-section='strategy'] { --accent: var(--sc-strategy); }
+[data-section='insider'] { --accent: var(--sc-insider); }
 [data-section='glossary'] { --accent: var(--sc-ion); }
 /* Free tools: the warm champagne of the brand's aurora gradient. */
 [data-section='tools'] { --accent: var(--sc-champagne); }

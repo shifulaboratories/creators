@@ -15,6 +15,26 @@ const guideFields = z.object({
 	reviewers: z.array(z.string()).default([]),
 	lastReviewed: z.coerce.date().optional(),
 	confidence: z.enum(['verified', 'practitioner-view', 'speculative']).optional(),
+	// This guide needs a licensed expert's review (src/data/people.ts EXPERT_FIELDS).
+	// Shows "Tax-reviewed" or "Lawyer-reviewed" once a credentialed reviewer signs off,
+	// and "Awaiting CPA/lawyer review" until then.
+	expertReview: z.enum(['tax', 'legal']).optional(),
+	// Insider pages (src/content/docs/insider/, docs/insider.md). `column` is "From the
+	// desk" (William's own words only), `interview` ends in exactly five takeaways,
+	// `teardown` is a campaign or launch broken down with sourced numbers.
+	insider: z
+		.object({
+			kind: z.enum(['column', 'interview', 'teardown', 'contract', 'report']),
+			date: z.coerce.date(),
+			// Interviews: who the guest is, as they agreed to be described ("Talent manager, 12 years").
+			guest: z.string().max(80).optional(),
+			anonymous: z.boolean().default(false),
+			takeaways: z.array(z.string().max(220)).optional(),
+		})
+		.refine((i) => i.kind !== 'interview' || (i.guest && i.takeaways?.length === 5), {
+			message: 'an interview needs a guest description and exactly five takeaways',
+		})
+		.optional(),
 	status: z.enum(['outline', 'draft', 'published']).default('outline'),
 	// Underground pages must never carry affiliate links or sponsors.
 	noAffiliates: z.boolean().default(false),
@@ -63,6 +83,10 @@ const docs = defineCollection({
 				for (const id of d[key]) {
 					if (!people[id]) ctx.addIssue({ code: 'custom', path: [key], message: `"${id}" is not in src/data/people.ts` });
 				}
+			}
+			// A column is William's own words, so it has to carry his byline.
+			if (d.insider?.kind === 'column' && !d.authors.includes('william-lee')) {
+				ctx.addIssue({ code: 'custom', path: ['authors'], message: 'a From the desk column must list william-lee in authors' });
 			}
 			// "Fact-checked" is a promise: a named reviewer and a review date. See docs/publishing.md.
 			if (d.status === 'published' && (d.reviewers.length === 0 || !d.lastReviewed)) {
