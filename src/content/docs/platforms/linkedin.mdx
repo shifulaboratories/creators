@@ -1,20 +1,20 @@
 ---
 title: "LinkedIn"
-description: "Why LinkedIn now rewards real expertise over engagement bait, which formats travel, and how creators actually make money there."
+description: "How LinkedIn's 2026 feed reads your post and your headline, what it counts as a long read, what it is cutting, and how creators make money there."
 payoff: "How to get seen on LinkedIn by the people who can hire you, buy from you or sponsor you."
 moves:
-  - do: "Rewrite your headline and About so they match what you post about."
-    why: "LinkedIn uses your profile to decide who your posts are relevant to."
+  - do: "Rewrite your headline so it names the field you post about."
+    why: "LinkedIn's ranking model reads your name, headline, company and industry alongside the post text."
+    source: "LinkedIn Engineering, 2026"
+  - do: "Write one post this week from something you actually did at work."
+    why: "LinkedIn said it is cutting recycled, generic posts and showing more genuine insight."
     source: "LinkedIn, 2026"
-  - do: "Turn one real lesson from your own work into a short document carousel."
-    why: "The feed now reads the post and favors genuine insight. Carousels got about 3× the engagement of video in Buffer's data."
-    source: "LinkedIn, 2026; Buffer"
   - do: "Quit engagement pods and “comment YES” prompts today."
-    why: "LinkedIn named both as things it's working to make ineffective."
+    why: "LinkedIn named both as things it is working to make ineffective."
     source: "LinkedIn, 2026"
 status: draft
 confidence: verified
-lastReviewed: 2026-11-26
+lastReviewed: 2026-11-30
 cover:
   label: LinkedIn
   tint: linkedin
@@ -26,58 +26,52 @@ import BeforeAfter from '../../../components/guide/BeforeAfter.astro';
 import QuickCheck from '../../../components/guide/QuickCheck.astro';
 import DeepDive from '../../../components/guide/DeepDive.astro';
 
-**The short version:** LinkedIn's feed tries to match posts to each member's professional interests, and in 2026 it said it's actively fighting pods, comment bots and bait. It rarely pays you directly. It pays you in clients, jobs, speaking gigs and brand deals with companies that sell to professionals.
+**The short version:** LinkedIn is the one big feed that has explained, in its own engineering posts, roughly how it decides what to show. The short version: it reads your post and your profile as text, matches them to what each member has been engaging with lately, and then predicts whether they'll stop, read and react. It rarely pays you directly. It pays you in clients, jobs, speaking gigs and brand deals with companies that sell to professionals.
 
-## Expertise wins now
+## Your profile is part of every post
 
-In March 2026 LinkedIn said its feed uses AI that reads what a post is actually about, and that it wants “genuine insight, actionable ideas, and thoughtful perspectives.” It also said it's working against the tricks people used to game it.
+In March 2026 LinkedIn rebuilt its feed around a large language model. Each post is turned into a block of text the model reads: its format, **your name, headline, company and industry**, how it's doing so far, and what it says. Each member gets the same treatment: their profile plus the posts they've recently engaged with. The feed then finds posts whose meaning sits close to the member's, including from people they don't follow.
+
+So your headline isn't decoration. If it says "Founder | Dreamer | Coffee lover" and you post about B2B pricing, you're giving the model less to match on than "Pricing lead at a B2B software company."
+
+<BeforeAfter
+  illustration
+  before={{ title: "“Helping people unlock their potential 🚀”", note: "Says nothing the model can match to a field." }}
+  after={{ title: "“Head of partnerships at a creator agency · brand deals and contracts”", note: "Names the field you post about, in words members in that field use." }}
+  caption="Same person, same posts. One headline tells the feed who should see them."
+/>
+
+## Write what you actually know
+
+LinkedIn said in the same announcement that it is reducing "repetitive, low-substance posts and engagement bait, such as 'comment to agree' prompts or videos that don't match the text," and working to make engagement pods and comment automation ineffective. What it wants instead, in its words: "genuine insight, actionable ideas, and thoughtful perspectives."
 
 <figure class="sc-figure">
 <div class="sc-compare">
-<div class="sc-compare__side is-jade"><h3>What LinkedIn wants</h3><ul><li>Insight from your own experience</li><li>Ideas people can use at work</li><li>Thoughtful perspectives, not a popularity contest</li></ul></div>
-<div class="sc-compare__side is-rose"><h3>What it's working against</h3><ul><li>Engagement pods and comment bots</li><li>“Comment to agree” bait</li><li>Recycled, click-driven posts</li><li>Videos that don't match the text</li></ul></div>
+<div class="sc-compare__side is-jade"><h3>What LinkedIn says it wants</h3><ul><li>Insight from your own work</li><li>Ideas people can use</li><li>Relevance, “not a popularity contest”</li></ul></div>
+<div class="sc-compare__side is-rose"><h3>What it says it's cutting</h3><ul><li>Engagement pods and comment bots</li><li>“Comment to agree” bait</li><li>Recycled, click-driven posts</li><li>Videos that don't match the text</li></ul></div>
 </div>
 <figcaption>From LinkedIn's announcement on improving the feed, March 12, 2026</figcaption>
 </figure>
 
-## Write from what you've done
+## Earn the long read
 
-A specific lesson from a real project beats a generic list, because the feed now reads the post and matches it to people whose work it fits.
-
-<BeforeAfter
-  illustration
-  before={{ title: "“7 tips to grow your personal brand 🚀 Agree? Comment YES”", note: "Generic advice plus bait LinkedIn says it's working against." }}
-  after={{ title: "“We cut our product launch from 6 weeks to 3. Here's the one meeting we dropped.”", note: "A real result from your work, which the feed can match to people in your field." }}
-  caption="Same author, same week. One reads like experience."
-/>
+LinkedIn's feed model predicts two kinds of response: passive ones (clicking, skipping, and a "long dwell") and active ones (liking, commenting, sharing). Its engineers have published how long dwell works: a post counts as a long read when someone spends longer on it than most people spend on that kind of post in that spot in the feed, around the 90th percentile. It's measured against similar posts on purpose, so a short post that holds people beats a long one they skim.
 
 <QuickCheck
   title="Post check"
   id="li-post"
   items={[
     { text: "It comes from something you actually did" },
-    { text: "Someone could use it at work this week" },
-    { text: "No “comment YES” or “agree?” bait" },
-    { text: "If it's a video, it matches the caption", hint: "LinkedIn called out mismatched videos." },
-    { text: "Your headline says you'd know about this" },
-    { text: "You'll reply to comments in the first hour", hint: "Buffer's data: replying lifts engagement about 30%." },
+    { text: "Someone in your field could use it this week" },
+    { text: "The first two lines make them stop", hint: "Skips and long reads are both predicted." },
+    { text: "No “comment YES” or “agree?” bait", hint: "LinkedIn named this as something it's reducing." },
+    { text: "If it's a video, it matches the text" },
+    { text: "Your headline says why you'd know this" },
   ]}
   done="Ready to post."
 />
 
-## Pick the format
-
-<figure class="sc-figure">
-<ul class="sc-bars">
-<li class="sc-bar is-ion" style="--v:90;--i:0"><div class="sc-bar__head">Document carousels<b>~3× video</b></div><div class="sc-bar__track"><div class="sc-bar__fill"></div></div></li>
-<li class="sc-bar is-jade" style="--v:32;--i:1"><div class="sc-bar__head">Video<b>baseline</b></div><div class="sc-bar__track"><div class="sc-bar__fill"></div></div></li>
-<li class="sc-bar is-champagne" style="--v:30;--i:2"><div class="sc-bar__head">Images<b>~1/3 of carousels</b></div><div class="sc-bar__track"><div class="sc-bar__fill"></div></div></li>
-<li class="sc-bar is-rose" style="--v:16;--i:3"><div class="sc-bar__head">Text only<b>~1/6 of carousels</b></div><div class="sc-bar__track"><div class="sc-bar__fill"></div></div></li>
-</ul>
-<figcaption>Relative engagement by format, from Buffer's analysis (Dec 2025), not LinkedIn data. Your audience may differ.</figcaption>
-</figure>
-
-Carousels suit frameworks and breakdowns. LinkedIn newsletters notify subscribers each time you publish, which makes a weekly “what I learned” easy. Posts with outside links tend to get less engagement in Buffer's data, though LinkedIn hasn't said it penalizes them. Two to five posts a week is plenty.
+There's no published LinkedIn data on which format (document, video, text) gets the most reach, and engagement studies from social-media tool vendors don't agree, so pick the format that suits the idea. Newsletters are the exception worth knowing: LinkedIn notifies subscribers when you publish one.
 
 ## How you get paid
 
@@ -89,26 +83,36 @@ LinkedIn has no open ad-revenue program. The money is indirect, and often bigger
 | **B2B brand deals** | Software, finance and recruiting brands pay to reach professionals. See [Brand deals 101](/deals/brand-deals/) |
 | **BrandLink** | Since April 2025, brands sponsor video series from invited creators. LinkedIn hasn't published how creators are paid |
 
-<DeepDive title="What LinkedIn has said, in its own words" hint="How the 2026 feed works, profile signals, crackdowns">
+<DeepDive title="What LinkedIn has said, in its own words" hint="How the 2026 feed works, from its engineering team">
 
-### What LinkedIn says it uses (March 2026)
+### How the feed is built (LinkedIn Engineering, March 2026)
 
-- **AI that reads the post.** The feed uses "Generative Recommenders," augmented with large language models, to understand what a post is actually about and how each member's interests change over time.
-- **Your profile is a signal.** What members share about themselves (industry, skills, experience, location) and how they engage over time shape what they see.
-- **Relevance over popularity.** LinkedIn says it wants posts that offer "genuine insight, actionable ideas, and thoughtful perspectives."
-- **Crackdowns:** comment automation, engagement pods, and unauthorized third-party tools, which LinkedIn says it's working to make ineffective.
-- **New members** are being asked to pick interests at sign-up, so the feed has something to match from day one.
+- **One retrieval system.** The feed used to pull candidates from several sources (your network's activity, trending posts in your region, collaborative filtering, embedding systems). It now uses one LLM that turns members and posts into embeddings and finds the closest matches, including posts from people you aren't connected to.
+- **What the model reads about a post:** format, author information (name, headline, company, industry), engagement counts, article details and the post text. Engagement counts are given as percentiles ("this post is in the 71st percentile of views"), refreshed within minutes as a post gains traction.
+- **What it reads about you:** your profile, skills, work history, education, and the posts you've recently engaged with, in order. Posts you scrolled past were taken out of that history because they made the model worse.
+- **Ranking** uses a "Generative Recommender" that reads more than a thousand of your past interactions as a sequence, then predicts passive actions (click, skip, long dwell) and active ones (like, comment, share).
+- **Audits.** LinkedIn says it regularly checks that "posts from different creators compete on equal footing," and that ranking uses professional signals and engagement, "never demographic attributes."
 
-LinkedIn's editors have also described the feed in interviews. Buffer collected those quotes (December 2025): your connections and followers see your posts first, and knowledge-rich posts can travel beyond them.
+### What "long dwell" means (LinkedIn's LiRank paper, 2024)
+
+The feed model predicts like, comment, share, vote, click and long dwell for each member and post, and combines them into one score. Long dwell is a yes/no prediction of whether someone spends more time on a post than a set percentile (for example the 90th) for posts like it, grouped by feed position, content type and platform. LinkedIn built it that way so the signal wouldn't favor long content.
+
+### What LinkedIn announced (March 2026)
+
+- Generative Recommenders augmented with LLMs, using what members share about themselves (industry, skills, experience, location) and how they engage over time.
+- Action against comment automation, engagement pods and unauthorized third-party tools.
+- Fewer recycled and click-driven posts; "not a popularity contest."
+- An Interest Picker at sign-up for new members.
 
 BrandLink launch partners LinkedIn named: Steven Bartlett, Gary Vaynerchuk, Guy Raz and Allie K. Miller.
 
 </DeepDive>
 
-<DeepDive title="Sources" hint="3 sources">
+<DeepDive title="Sources" hint="4 sources">
 
-- LinkedIn, [How LinkedIn is improving the feed to show more relevant, authentic professional content](https://news.linkedin.com/2026/ImprovingTheFeed), March 12, 2026.
-- LinkedIn, [Helping brands expand their reach in new ways with video from top creators and publishers](https://news.linkedin.com/2025/helping-brands-expand-their-reach-in-new-ways-with-video-from-to), April 30, 2025.
-- Shivani Shah, [How LinkedIn's algorithm works in 2026, according to the LinkedIn team](https://buffer.com/resources/linkedin-algorithm/), Buffer, Dec 19, 2025.
+- Hristo Danchev, [Engineering the next generation of LinkedIn's Feed](https://www.linkedin.com/blog/engineering/feed/engineering-the-next-generation-of-linkedins-feed), LinkedIn Engineering, Mar 12, 2026.
+- LinkedIn, [How LinkedIn is improving the feed to show more relevant, authentic professional content](https://news.linkedin.com/2026/ImprovingTheFeed), Mar 12, 2026.
+- Fedor Borisyuk et al., [LiRank: Industrial large scale ranking models at LinkedIn](https://arxiv.org/abs/2402.06859), arXiv, 2024.
+- LinkedIn, [Helping brands expand their reach in new ways with video from top creators and publishers](https://news.linkedin.com/2025/helping-brands-expand-their-reach-in-new-ways-with-video-from-to), Apr 30, 2025.
 
 </DeepDive>
