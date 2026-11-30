@@ -1,0 +1,52 @@
+---
+title: "The Creator Rate Report"
+description: "What creators were actually paid for brand deals, shared anonymously: medians by platform and size, how much negotiating moved the fee, usage, exclusivity, payment times and manager cuts."
+payoff: "See what creators like you were actually paid, and how the deal around the fee usually looks."
+moves:
+  - do: "Share your last brand deal on Rate Check, with the optional detail."
+    why: "Every answer fills in a figure for everyone. Nothing identifies you or the brand."
+    source: "Our method"
+  - do: "Before you accept, compare the offer with the median for your size."
+    why: "A first offer is an opening number. The report shows how often it moved."
+    source: "Rate Check data"
+  - do: "Price usage and exclusivity as separate lines."
+    why: "They’re where the extra money is, and the report shows how long they usually run."
+    source: "SAG-AFTRA"
+status: draft
+confidence: verified
+lastReviewed: 2026-11-30
+authors: [william-lee]
+insider:
+  kind: report
+  date: 2026-11-30
+cover:
+  label: Rate report
+sidebar:
+  order: 3
+---
+
+import RateReport from '../../../components/insider/RateReport.astro';
+import DeepDive from '../../../components/guide/DeepDive.astro';
+import Sources from '../../../components/insider/Sources.astro';
+
+Published rate guides mostly come from agencies and platforms selling something. This one comes from creators. Share what a brand paid you on [Rate Check](/rate-check/) and the numbers below fill in as people answer. Once a year we freeze them into a dated report you can cite.
+
+<RateReport />
+
+## How to read it
+
+The median is the middle answer: half of creators were paid more, half less. A thin group swings a lot, so each card says how many answers it’s built on. For ranges by platform and size from published sources, see [creator rates](/rates/).
+
+The questions under the fee are the parts that change what a deal is worth: whether the brand could run your post as an ad and for how long, how long you couldn’t work with competitors, and how long payment took. A $2,000 fee with 90 days of ad usage and 60 days of exclusivity is a different deal from $2,000 for one organic post.
+
+<DeepDive title="Method and privacy" hint="How the numbers are made">
+
+- **Who answers:** creators who choose to share on Rate Check. That’s a self-selected group, not a random sample, so treat the figures as a reality check rather than a market price.
+- **What we store:** platform, format, follower count, the fee, the month, and any optional answers. No name, handle, email, brand or IP address. [Privacy details](/about/privacy/#rate-check-sharing-a-rate).
+- **Thresholds:** the live Rate Check shows a range once a group has 5 rates. Report figures wait for 10 answers each. Fees are rounded.
+- **Bots and spam:** submissions count once Cloudflare Turnstile confirms a person sent them. We flag entries that look wrong (a nano account reporting a mega fee) so they stop counting.
+- **The yearly edition:** each year’s report covers rates shared in that calendar year, published the following January with the sample size for every figure.
+
+<Sources bare ids={['sag', 'sag101']} />
+
+</DeepDive>

@@ -34,6 +34,13 @@ const icons: Record<PersonLink['kind'], string> = {
 			<p class="cc-role">{person.role}</p>
 		</div>
 	</div>
+	{person.credentials && person.credentials.length > 0 && (
+		<ul class="cc-creds">
+			{person.credentials.map((c) => (
+				<li><a href={c.verify} rel="noopener" target="_blank">{c.title}</a> <span>· verify the license</span></li>
+			))}
+		</ul>
+	)}
 	<div class="cc-bio">
 		{person.bio.map((p) => <p>{p}</p>)}
 	</div>
@@ -56,6 +63,29 @@ const icons: Record<PersonLink['kind'], string> = {
 </article>
 
 <style>
+	.cc-creds {
+		list-style: none;
+		margin: 0.75rem 0 0;
+		padding: 0;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem;
+	}
+	.cc-creds li {
+		margin: 0;
+		padding: 0.15rem 0.6rem;
+		border-radius: 999px;
+		border: 1px solid color-mix(in srgb, var(--sc-jade) 55%, transparent);
+		color: var(--sc-jade);
+		font-size: 0.75rem;
+	}
+	.cc-creds a {
+		color: inherit;
+		font-weight: 600;
+	}
+	.cc-creds span {
+		color: var(--sc-steel);
+	}
 	.cc {
 		position: relative;
 		margin-block: 1.5rem 2rem;

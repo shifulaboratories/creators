@@ -1,0 +1,45 @@
+---
+/** Starter questions for each kind of interview guest. Data: src/lib/insider-data.ts. */
+import { INTERVIEW_KITS } from '../../lib/insider-data';
+---
+
+<div class="ik not-content">
+	{INTERVIEW_KITS.map((k) => (
+		<section class="ik-card">
+			<h3>{k.who}</h3>
+			<ol>{k.questions.map((q) => <li>{q}</li>)}</ol>
+		</section>
+	))}
+</div>
+
+<style>
+	.ik {
+		display: grid;
+		gap: 0.75rem;
+		margin-block: 1rem;
+	}
+	@media (min-width: 56rem) {
+		.ik {
+			grid-template-columns: repeat(3, 1fr);
+		}
+	}
+	.ik-card {
+		padding: 1rem;
+		border-radius: var(--sc-radius-lg);
+		border: 1px solid var(--sc-line);
+	}
+	.ik-card h3 {
+		margin: 0 0 0.5rem;
+		font-size: var(--sc-text-sm);
+		color: var(--sc-ivory);
+	}
+	.ik-card ol {
+		margin: 0;
+		padding-left: 1.1rem;
+		display: grid;
+		gap: 0.4rem;
+		font-size: var(--sc-text-sm);
+		color: var(--sc-silver);
+		line-height: 1.45;
+	}
+</style>

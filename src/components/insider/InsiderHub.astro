@@ -1,0 +1,158 @@
+---
+/**
+ * The Insider front page: every page with `insider:` frontmatter, newest first,
+ * grouped by kind. Kinds with nothing published yet show what's coming instead,
+ * so new columns and interviews appear here the moment their file lands.
+ */
+import { getCollection } from 'astro:content';
+import { personName } from '../../data/people';
+
+type Kind = 'column' | 'teardown' | 'contract' | 'report' | 'interview';
+const KINDS: { kind: Kind; title: string; text: string; empty?: string }[] = [
+	{ kind: 'contract', title: 'Contracts, explained', text: 'Whole agreements, clause by clause: what it means, what’s normal, what to ask for.' },
+	{ kind: 'teardown', title: 'Teardowns', text: 'Real launches and campaigns broken down with the numbers, every one sourced.' },
+	{ kind: 'report', title: 'The Creator Rate Report', text: 'What creators were actually paid, shared anonymously, published every year.' },
+	{
+		kind: 'column',
+		title: 'From the desk',
+		text: 'One sharp, opinionated note at a time from William Lee, from years of running deals for creators.',
+		empty: 'The first column is being written.',
+	},
+	{
+		kind: 'interview',
+		title: 'Interviews',
+		text: 'Creators, managers and the people who buy creator deals, each boiled down to five takeaways.',
+		empty: 'The first interviews are being recorded. Want to be one? Email support@creators.select.',
+	},
+];
+
+const docs = (await getCollection('docs')).filter((d) => !/^(es|pt-br)\//.test(d.id) && (d.data as any).insider);
+const fmt = (d: Date) => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+const groups = KINDS.map((k) => ({
+	...k,
+	items: docs
+		.filter((d) => (d.data as any).insider.kind === k.kind)
+		.sort((a, b) => (b.data as any).insider.date - (a.data as any).insider.date)
+		.map((d) => {
+			const i = (d.data as any).insider;
+			return {
+				href: `/${d.id.replace(/\/index$/, '')}/`,
+				title: d.data.title,
+				text: (d.data as any).payoff ?? d.data.description ?? '',
+				meta: [fmt(i.date), i.guest ?? (d.data as any).authors?.map(personName).join(', ')].filter(Boolean).join(' · '),
+			};
+		}),
+}));
+---
+
+<div class="ih not-content">
+	{groups.map((g) => (
+		<section class="ih-group" id={g.kind}>
+			<div class="ih-head">
+				<h2>{g.title}</h2>
+				<p>{g.text}</p>
+			</div>
+			{g.items.length > 0 ? (
+				<ul class="ih-list">
+					{g.items.map((x) => (
+						<li>
+							<a href={x.href}>
+								<span class="ih-t">{x.title}</span>
+								{x.text && <span class="ih-x">{x.text}</span>}
+								<span class="ih-m">{x.meta}</span>
+							</a>
+						</li>
+					))}
+				</ul>
+			) : (
+				<p class="ih-empty"><span class="ih-pill">Coming</span> {g.empty}</p>
+			)}
+		</section>
+	))}
+</div>
+
+<style>
+	.ih {
+		display: grid;
+		gap: 2rem;
+		margin-block: 1.5rem 2rem;
+	}
+	.ih-head h2 {
+		margin: 0;
+		font-family: var(--sc-font-display);
+		font-size: var(--sc-text-xl);
+		color: var(--sc-ivory);
+	}
+	.ih-head p {
+		margin: 0.25rem 0 0.8rem;
+		color: var(--sc-silver);
+		font-size: var(--sc-text-sm);
+		max-width: 38rem;
+	}
+	.ih-list {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		gap: 0.6rem;
+	}
+	@media (min-width: 48rem) {
+		.ih-list {
+			grid-template-columns: repeat(2, 1fr);
+		}
+	}
+	.ih-list li {
+		margin: 0;
+	}
+	.ih-list a {
+		display: grid;
+		gap: 0.3rem;
+		height: 100%;
+		padding: 1rem 1.1rem;
+		border-radius: var(--sc-radius-lg);
+		border: 1px solid var(--sc-line);
+		background: var(--sc-card-bg);
+		text-decoration: none;
+		transition: border-color 0.2s, transform 0.2s;
+	}
+	.ih-list a:hover {
+		border-color: var(--sc-line-bright);
+	}
+	.ih-t {
+		font-weight: 700;
+		color: var(--sc-ivory);
+		font-size: 1.05rem;
+	}
+	.ih-x {
+		color: var(--sc-silver);
+		font-size: var(--sc-text-sm);
+		line-height: 1.45;
+	}
+	.ih-m {
+		color: var(--sc-steel);
+		font-size: var(--sc-text-xs);
+	}
+	.ih-empty {
+		margin: 0;
+		padding: 0.9rem 1rem;
+		border-radius: var(--sc-radius-lg);
+		border: 1px dashed var(--sc-line-strong);
+		color: var(--sc-silver);
+		font-size: var(--sc-text-sm);
+	}
+	.ih-pill {
+		display: inline-block;
+		margin-right: 0.4rem;
+		padding: 1px 9px;
+		border-radius: 999px;
+		background: var(--sc-lime);
+		color: #111;
+		font-size: var(--sc-text-xs);
+		font-weight: 700;
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.ih-list a {
+			transition: none;
+		}
+	}
+</style>
