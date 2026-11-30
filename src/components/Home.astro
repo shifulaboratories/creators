@@ -168,7 +168,9 @@ const homeJsonLd = {
 				<a href={L('/about/')}>{T.footer.about}</a>
 				<a href={L('/about/editorial-standards/')}>{T.footer.standards}</a>
 				<a href={L('/about/corrections/')}>{T.footer.corrections}</a>
-				<a href="/about/contributors/" hreflang={locale === 'en' ? undefined : 'en'}>Contributors</a>
+				<a href="/about/contributors/">Contributors</a>
+				<a href="/office-hours/">Office hours</a>
+				<a href="/weekly/">The Select Weekly</a>
 				<a href={REPO_URL}>GitHub</a>
 				<a href="https://www.instagram.com/selectcreators/">Instagram</a>
 				{otherLocales.map((l) => (
@@ -218,9 +220,9 @@ const homeJsonLd = {
 		z-index: -1;
 		pointer-events: none;
 		background:
-			radial-gradient(70vmax 50vmax at 10% -20%, rgb(255 134 184 / 0.12), transparent 60%),
+			radial-gradient(70vmax 50vmax at 10% -20%, rgb(221 208 255 / 0.12), transparent 60%),
 			radial-gradient(70vmax 50vmax at 95% -15%, rgb(195 166 255 / 0.13), transparent 60%),
-			radial-gradient(60vmax 40vmax at 50% 110%, rgb(255 180 126 / 0.06), transparent 60%);
+			radial-gradient(60vmax 40vmax at 50% 110%, rgb(233 227 218 / 0.06), transparent 60%);
 	}
 
 	.site-header {
@@ -363,7 +365,7 @@ const homeJsonLd = {
 		text-decoration: none;
 	}
 	.stages a:hover {
-		border-color: var(--sc-ion, #c3a6ff);
+		border-color: var(--sc-accent, #c3a6ff);
 		color: var(--sc-ivory);
 	}
 
@@ -390,15 +392,16 @@ const homeJsonLd = {
 		align-content: start;
 		gap: 0.4rem;
 		height: 100%;
-		padding: 1.25rem;
-		border: 1px solid var(--sc-line);
-		border-radius: 20px;
-		background: linear-gradient(160deg, color-mix(in srgb, var(--tint) 10%, transparent), rgb(255 255 255 / 0.015) 60%);
+		padding: var(--sc-card-pad, 1.25rem);
+		border: 1px solid var(--sc-card-border, var(--sc-line));
+		border-radius: var(--sc-card-radius, 20px);
+		background: var(--sc-card-bg, #0f0e11);
 		text-decoration: none;
 		transition: border-color 0.2s, background-color 0.2s;
 	}
 	.topics a:hover {
-		border-color: color-mix(in srgb, var(--tint) 55%, transparent);
+		background: var(--sc-card-bg-hover, #141317);
+		border-color: var(--sc-card-border-hover, rgb(255 255 255 / 0.2));
 	}
 	.topics strong {
 		margin-top: 0.5rem;

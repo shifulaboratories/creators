@@ -14,7 +14,7 @@ export async function ogPages() {
 	return [
 		{
 			params: { slug: 'home' },
-			props: { title: 'The creator playbook, minus the gurus.', description: 'How the algorithm picks what gets seen, what deals should pay, and the setups real creators use. Every claim sourced.', kicker: undefined, accent: '#ff86b8' },
+			props: { title: 'The creator playbook, minus the gurus.', description: 'How the algorithm picks what gets seen, what deals should pay, and the setups real creators use. Every claim sourced.', kicker: undefined, accent: '#ddd0ff' },
 		},
 		{
 			params: { slug: 'guides' },

@@ -1,0 +1,91 @@
+---
+/**
+ * Contract red-flag checker. Paste a clause or a whole contract; rules in
+ * src/lib/contract-check.ts run in the browser and nothing is uploaded.
+ */
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import '../components/tools/tools.css';
+import '../components/community/community.css';
+---
+
+<StarlightPage
+	frontmatter={{
+		title: 'Contract red-flag checker',
+		description: 'Paste a brand deal or management contract and see the clauses creators most often regret signing, in plain English, with what to ask for instead. Runs in your browser.',
+		tableOfContents: false,
+		prev: false,
+		next: false,
+	}}
+>
+	<div class="cm not-content" data-cc>
+		<p class="cm-lede">Paste a clause or the whole contract. We highlight the wording creators most often regret, explain it in plain English, and show what to ask for instead. It runs on your device; the text never leaves your browser.</p>
+
+		<section class="sc-widget">
+			<label class="tw-field">
+				<span>Contract text</span>
+				<textarea data-text rows="9" placeholder="Paste a brand agreement, a management contract, or just the clause you’re unsure about."></textarea>
+			</label>
+			<div class="tw-actions">
+				<button class="tw-btn is-primary" type="button" data-run>Check it</button>
+				<button class="tw-btn" type="button" data-sample>Try a sample</button>
+			</div>
+			<p class="tw-privacy">Nothing you paste is sent anywhere. Not even to us.</p>
+		</section>
+
+		<div data-out aria-live="polite"></div>
+
+		<p class="cm-fine">This is a pattern check, not legal advice. It can miss problems written in unusual words and flag wording that’s fine in context. For anything you’re about to sign that matters, have an entertainment lawyer read it; many review a single contract for a flat fee. The plain-English explanations come from our <a href="/deals/clause-library/">contract clause guide</a>, where each one is sourced.</p>
+	</div>
+</StarlightPage>
+
+<script>
+	import { checkContract, missing } from '../lib/contract-check';
+	import { esc } from '../components/community/form';
+
+	const root = document.querySelector<HTMLElement>('[data-cc]')!;
+	const text = root.querySelector<HTMLTextAreaElement>('[data-text]')!;
+	const out = root.querySelector<HTMLElement>('[data-out]')!;
+
+	const SAMPLE = `License. Creator grants Brand the right to use the Content in perpetuity, throughout the universe, in any and all media now known or hereafter devised.
+Payment. Brand shall pay Creator within ninety (90) days following Brand's receipt of payment from its client.
+Exclusivity. During the Term and for twelve (12) months after, Creator shall not promote any competitive products.
+Termination. Brand may terminate this Agreement at any time, for any reason, without liability to Creator.
+Revisions. Creator will make revisions until Brand is satisfied.`;
+
+	function run() {
+		const t = text.value;
+		if (t.trim().length < 20) {
+			out.innerHTML = '<p class="cm-empty">Paste at least a sentence of the contract.</p>';
+			return;
+		}
+		const hits = checkContract(t);
+		const gaps = missing(t);
+		const head = hits.length
+			? `<p class="cm-row" style="margin-top:1.5rem"><b>${hits.length} thing${hits.length === 1 ? '' : 's'} to look at</b><span class="cm-meta">Most serious first</span></p>`
+			: `<p class="cm-empty" style="margin-top:1.5rem">No common red flags found in this text. That isn’t the same as “safe”: read the payment, usage and termination sections yourself.</p>`;
+		const cards = hits
+			.map(
+				(h) => `<article class="cm-card">
+					<div class="cm-row"><h3>${esc(h.name)}</h3><span class="cm-pill is-${h.flag.level}">${h.flag.level === 'high' ? 'Push back' : 'Check this'}</span></div>
+					<p>${esc(h.flag.why)}</p>
+					<blockquote class="cm-quote">${esc(h.quote)}</blockquote>
+					<p><b>Ask for instead:</b> ${esc(h.fix)}</p>
+					<p><b>Ask them:</b> “${esc(h.ask)}”</p>
+				</article>`,
+			)
+			.join('');
+		const gapHtml = gaps.length
+			? `<div class="cm-section"><h2>What we didn’t see</h2><p>Fair contracts usually cover these. If they’re not in what you pasted, ask for them.</p><ul class="cm-list">${gaps
+					.map((g) => `<li class="cm-card"><h3>${esc(g.name)}</h3><p>${esc(g.why)}</p></li>`)
+					.join('')}</ul></div>`
+			: '';
+		out.innerHTML = head + `<div class="cm-list">${cards}</div>` + gapHtml;
+		out.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+	}
+
+	root.querySelector('[data-run]')!.addEventListener('click', run);
+	root.querySelector('[data-sample]')!.addEventListener('click', () => {
+		text.value = SAMPLE;
+		run();
+	});
+</script>

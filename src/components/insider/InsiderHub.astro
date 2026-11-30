@@ -111,13 +111,12 @@ const groups = KINDS.map((k) => ({
 		padding: 1rem 1.1rem;
 		border-radius: var(--sc-radius-lg);
 		border: 1px solid var(--sc-line);
-		background: radial-gradient(120% 100% at 0% 0%, color-mix(in srgb, var(--accent, var(--sc-champagne)) 12%, transparent), transparent 65%);
+		background: var(--sc-card-bg);
 		text-decoration: none;
 		transition: border-color 0.2s, transform 0.2s;
 	}
 	.ih-list a:hover {
 		border-color: var(--sc-line-bright);
-		transform: translateY(-2px);
 	}
 	.ih-t {
 		font-weight: 700;

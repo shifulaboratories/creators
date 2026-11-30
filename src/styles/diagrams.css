@@ -204,7 +204,7 @@
 	--c: var(--sc-steel);
 	padding: var(--sc-space-3) var(--sc-space-4);
 	border-radius: var(--sc-radius-sm);
-	border: 1px solid color-mix(in srgb, var(--c) 45%, transparent);
+	border: 1px solid var(--sc-card-border);
 	background: var(--t, rgb(255 255 255 / 0.03));
 	font: 500 var(--sc-text-sm) / 1.3 var(--sc-font-sans);
 	color: var(--sc-ivory);
@@ -215,7 +215,7 @@
 	width: 2px;
 	height: 28px;
 	background: repeating-linear-gradient(180deg, var(--sc-line-bright) 0 4px, transparent 4px 8px) 0 0 / 2px 8px;
-	animation: sc-march-y 0.8s linear infinite;
+	animation: none;
 }
 @keyframes sc-march-y { to { background-position: 0 8px; } }
 @keyframes sc-march-x { to { background-position: 8px 0; } }

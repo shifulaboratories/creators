@@ -32,6 +32,7 @@ export const NAV: NavGroup[] = [
 		emoji: 'money-with-wings',
 		links: [
 			{ label: 'Brand deals', href: '/get-paid/brand-deals/', text: 'Price, negotiate, sign, and who to sign with', emoji: 'handshake' },
+			{ label: 'Check an offer', href: '/rate-check/', text: 'Paste a brand offer or a contract and see if it’s fair', emoji: 'magnifying-glass' },
 			{ label: 'Insider', href: '/insider/', text: 'Real contracts explained, teardowns, the rate report', emoji: 'briefcase' },
 			{ label: 'What creators charge', href: '/rates/', text: 'Rates by platform and audience size', emoji: 'receipt' },
 			{ label: 'Paywall and subscriptions', href: '/paywall/', text: 'Fanfix, OnlyFans, Patreon, Fanvue', emoji: 'locked-with-key' },
@@ -56,7 +57,7 @@ export const NAV: NavGroup[] = [
 export const groupFor = (path: string): string | undefined => {
 	const p = path.replace(/\/?$/, '/');
 	if (/^\/(directory|creators|team\/agency-directory|team\/rosters|stack\/directory|reviews|jobs)\//.test(p)) return 'directory';
-	if (/^\/(get-paid|deals|insider|rates|paywall|earn|money|tools|team)\//.test(p)) return 'paid';
+	if (/^\/(get-paid|rate-check|contract-check|brands-paying|deals|insider|rates|paywall|earn|money|tools|team)\//.test(p)) return 'paid';
 	if (/^\/(learn|start|guides|platforms|grow|strategy|algorithms|case-studies|shortlist|stack|protect|underground|news|glossary)\//.test(p)) return 'learn';
 	return undefined;
 };

@@ -7,13 +7,14 @@
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import { RC_MIN_BUCKET, RC_NICHES, RC_PLATFORMS, RC_REGIONS, RC_SURVEY, RC_TIERS, SURVEY_KEYS } from '../lib/rate-check';
 import '../components/tools/tools.css';
+import '../components/community/community.css';
 const cfg = { platforms: RC_PLATFORMS, tiers: RC_TIERS, min: RC_MIN_BUCKET };
 ---
 
 <StarlightPage
 	frontmatter={{
 		title: 'Rate Check',
-		description: 'What creators were actually paid for brand deals, shared anonymously by creators. Share yours in 30 seconds, no signup.',
+		description: 'Paste a brand offer and see if it’s fair. Compare it with published rates and what creators were actually paid, shared anonymously.',
 		tableOfContents: false,
 		pagefind: false,
 		prev: false,
@@ -22,14 +23,31 @@ const cfg = { platforms: RC_PLATFORMS, tiers: RC_TIERS, min: RC_MIN_BUCKET };
 	}}
 >
 	<div class="rc not-content" data-section="rates" data-rc data-cfg={JSON.stringify(cfg)}>
-		<p class="rc-lede">Real rates from real deals, shared anonymously by creators. No names, no handles, no brands. A group only shows once it has {RC_MIN_BUCKET} rates, so no single deal can be picked out.</p>
+		<p class="rc-lede">Got an offer? Paste it and see if it’s fair. We compare it with published rate studies and with real rates shared anonymously by creators. No names, no handles, no brands.</p>
 
 		<div class="rc-tabs" role="tablist">
-			<button role="tab" aria-selected="true" data-tab="see">See rates</button>
+			<button role="tab" aria-selected="true" data-tab="offer">Check an offer</button>
+			<button role="tab" aria-selected="false" data-tab="see">See rates</button>
 			<button role="tab" aria-selected="false" data-tab="share">Share a rate</button>
 		</div>
 
-		<section class="sc-widget" data-panel="see">
+		<section class="sc-widget" data-panel="offer" data-offer>
+			<label class="tw-field">
+				<span>The offer</span>
+				<textarea data-offer-text rows="6" placeholder="Paste the brand’s email or DM. For example: “We’d love 1 Reel and 3 Stories for $800, with 3 months of usage rights. Payment Net 60.”"></textarea>
+			</label>
+			<div class="tw-grid" style="margin-top:0.75rem">
+				<label class="tw-field"><span>Your followers</span><input data-offer-followers inputmode="numeric" placeholder="25,000" /><small>On the main platform in the offer.</small></label>
+				<label class="tw-field"><span>Fee offered (USD)</span><input data-offer-fee inputmode="numeric" placeholder="We’ll read it from the offer" /></label>
+			</div>
+			<div class="tw-actions">
+				<button class="tw-btn is-primary" type="button" data-offer-run>Check this offer</button>
+			</div>
+			<p class="tw-privacy">The offer is read on your device and never sent to us.</p>
+			<div data-offer-out aria-live="polite"></div>
+		</section>
+
+		<section class="sc-widget" data-panel="see" hidden>
 			<div class="tw-grid">
 				<label class="tw-field"><span>Platform</span><select data-q="platform">{RC_PLATFORMS.map((p) => <option value={p.key}>{p.name}</option>)}</select></label>
 				<label class="tw-field"><span>Format</span><select data-q="format"></select></label>
@@ -93,6 +111,99 @@ const cfg = { platforms: RC_PLATFORMS, tiers: RC_TIERS, min: RC_MIN_BUCKET };
 			if (b.dataset.tab === 'share') loadTurnstile();
 		}),
 	);
+
+	// Check an offer: read in the browser, compared with published bands and, where there are enough, shared rates.
+	import { parseOffer, rangeFor, ADD_ON_RANGE } from '../lib/offer-check';
+	const offer = root.querySelector<HTMLElement>('[data-offer]')!;
+	const oText = offer.querySelector<HTMLTextAreaElement>('[data-offer-text]')!;
+	const oFollowers = offer.querySelector<HTMLInputElement>('[data-offer-followers]')!;
+	const oFee = offer.querySelector<HTMLInputElement>('[data-offer-fee]')!;
+	const oOut = offer.querySelector<HTMLElement>('[data-offer-out]')!;
+	const escH = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+	const crowd = new Map<string, Tier[]>();
+	async function crowdFor(platform: string, format: string) {
+		const fmt = platform === 'youtube' && format === 'integration' ? 'integration' : format;
+		const k = platform + ':' + fmt;
+		if (!crowd.has(k)) {
+			try {
+				const d = await (await fetch(`/api/rate-check?platform=${platform}&format=${fmt}`)).json();
+				crowd.set(k, d.tiers ?? []);
+			} catch {
+				crowd.set(k, []);
+			}
+		}
+		return crowd.get(k)!;
+	}
+	oText.addEventListener('input', () => {
+		const fee = parseOffer(oText.value).fee;
+		oFee.placeholder = fee ? usd(fee) + ' (from the offer)' : 'We’ll read it from the offer';
+	});
+	offer.querySelector('[data-offer-run]')!.addEventListener('click', async () => {
+		const o = parseOffer(oText.value);
+		const followers = num(oFollowers.value);
+		const fee = num(oFee.value) || o.fee;
+		const problems: string[] = [];
+		if (!o.deliverables.length) problems.push('We couldn’t find the deliverables. Mention them like “1 Reel and 2 Stories” or “a TikTok”.');
+		if (!(followers >= 1000)) problems.push('Add your follower count (1,000 or more).');
+		if (!fee && !o.product) problems.push('We couldn’t find a fee. Type it in the fee box.');
+		if (problems.length) {
+			oOut.innerHTML = `<div class="cm-empty" style="margin-top:1rem">${problems.map(escH).join('<br>')}</div>`;
+			return;
+		}
+		let lo = 0;
+		let hi = 0;
+		let estimate = false;
+		const rows: string[] = [];
+		for (const d of o.deliverables) {
+			const r = rangeFor(d.platform, d.format, followers);
+			if (!r) continue;
+			lo += r.lo * d.count;
+			hi += r.hi * d.count;
+			estimate ||= r.estimate;
+			const tierKey = followers < 1e4 ? 'nano' : followers < 1e5 ? 'micro' : followers < 1e6 ? 'macro' : 'mega';
+			const c = (await crowdFor(d.platform, d.format)).find((x) => x.tier === tierKey && x.shown);
+			rows.push(`<div><span>${d.count} × ${escH(d.label)}</span><b>${usd(r.lo)}–${usd(r.hi)}</b>${c ? `<span>Creators shared: ${usd(c.p25!)}–${usd(c.p75!)} (${c.n})</span>` : ''}</div>`);
+		}
+		const extra = o.terms.filter((t) => t.key === 'usage' || t.key === 'ads').length;
+		const fairLo = Math.round(lo * (1 + ADD_ON_RANGE.lo * extra));
+		const fairHi = Math.round(hi * (1 + ADD_ON_RANGE.hi * extra));
+		let verdict = '';
+		let tone = '';
+		if (!fee) {
+			verdict = 'Product only. Published rates for this work are below; product is a fine trade only if you’d have bought it anyway.';
+			tone = 'is-warn';
+		} else {
+			const mid = Math.round((fairLo + fairHi) / 2 / 50) * 50;
+			if (fee < fairLo * 0.9) {
+				verdict = `Low. The published range for this package is ${usd(fairLo)}–${usd(fairHi)}. Counter near ${usd(mid)}, or cut deliverables to fit their budget.`;
+				tone = 'is-high';
+			} else if (fee < mid * 0.8) {
+				verdict = `At the low end of the published range (${usd(fairLo)}–${usd(fairHi)}). There’s usually room to counter toward ${usd(mid)}, especially for the usage and ad rights.`;
+				tone = 'is-warn';
+			} else if (fee > fairHi * 1.15) {
+				verdict = `Above the published range (${usd(fairLo)}–${usd(fairHi)}). A good offer; check the terms below before you say yes.`;
+				tone = 'is-ok';
+			} else {
+				verdict = `Fair. The published range for this package is ${usd(fairLo)}–${usd(fairHi)}.`;
+				tone = 'is-ok';
+			}
+		}
+		const terms = o.terms
+			.map((t) => `<article class="cm-card"><div class="cm-row"><h3>${escH(t.label)}</h3><span class="cm-pill ${t.tone === 'warn' ? 'is-high' : t.tone === 'add' ? 'is-warn' : 'is-ok'}">${t.tone === 'warn' ? 'Push back' : t.tone === 'add' ? 'Price it' : 'Fine'}</span></div><p>${escH(t.detail)}</p><p><b>What to do:</b> ${escH(t.ask)}</p></article>`)
+			.join('');
+		oOut.innerHTML = `
+			<div class="tw-result">
+				<span class="tw-label">Offer</span>
+				<span class="tw-big">${fee ? usd(fee) : 'Product'}</span>
+				<p class="tw-sub"><span class="cm-pill ${tone}">${tone === 'is-high' ? 'Low' : tone === 'is-ok' ? 'Fair or better' : fee ? 'Low end' : 'Unpaid'}</span> ${escH(verdict)}</p>
+				<div class="tw-split">${rows.join('')}</div>
+			</div>
+			${extra ? `<p class="cm-fine">The range adds ${Math.round(ADD_ON_RANGE.lo * 100)}–${Math.round(ADD_ON_RANGE.hi * 100)}% for each of usage rights and paid ads, the add-on Later published for 2026.</p>` : ''}
+			${estimate ? '<p class="cm-fine">Stories at this size have no published band, so they’re estimated at 30–50% of a feed post.</p>' : ''}
+			${terms ? `<div class="cm-section"><h2>Terms in the offer</h2><div class="cm-list">${terms}</div></div>` : ''}
+			<p class="cm-fine">Ranges are the middle of the published rate studies on <a href="/rates/">our rates page</a> for your follower count, per deliverable. They’re a starting point: niche, audience location and engagement move real prices a lot. Before you sign, run the contract through the <a href="/contract-check/">red-flag checker</a>.</p>`;
+	});
+	oFollowers.addEventListener('blur', () => oFollowers.value && (oFollowers.value = num(oFollowers.value).toLocaleString('en-US')));
 
 	// See rates
 	const qp = root.querySelector<HTMLSelectElement>('[data-q="platform"]')!;

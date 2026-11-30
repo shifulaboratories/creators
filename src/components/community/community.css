@@ -1,0 +1,221 @@
+/* Shared parts for the community pages: one card style, one accent, lots of room. */
+.cm {
+	--cm-gap: 1rem;
+}
+.cm [hidden] {
+	display: none !important;
+}
+.cm-lede {
+	color: var(--sc-silver);
+	max-width: 40rem;
+	line-height: 1.6;
+	font-size: 1.05rem;
+}
+.cm-card {
+	padding: 1.1rem 1.15rem;
+	border-radius: var(--sc-radius-md);
+	border: 1px solid var(--sc-line);
+	background: var(--sc-fill-subtle);
+}
+.cm-card + .cm-card {
+	margin-top: 0.75rem;
+}
+.cm-card h3 {
+	margin: 0;
+	font-size: 1.05rem;
+	color: var(--sc-ivory);
+}
+.cm-card p {
+	margin: 0.35rem 0 0;
+	color: var(--sc-silver);
+	line-height: 1.55;
+	font-size: 0.92rem;
+}
+.cm-meta {
+	font-size: 0.78rem;
+	color: var(--sc-steel);
+}
+.cm-pill {
+	display: inline-block;
+	padding: 0.15rem 0.55rem;
+	border-radius: 999px;
+	font-size: 0.72rem;
+	font-weight: 600;
+	border: 1px solid var(--sc-line-strong);
+	color: var(--sc-platinum);
+	white-space: nowrap;
+}
+.cm-pill.is-high {
+	border-color: color-mix(in srgb, var(--sc-rose) 55%, transparent);
+	color: var(--sc-rose);
+}
+.cm-pill.is-medium,
+.cm-pill.is-warn {
+	border-color: color-mix(in srgb, var(--sc-ember) 55%, transparent);
+	color: var(--sc-ember);
+}
+.cm-pill.is-ok {
+	border-color: color-mix(in srgb, var(--sc-jade) 55%, transparent);
+	color: var(--sc-jade);
+}
+.cm-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.5rem;
+}
+.cm-list {
+	list-style: none;
+	padding: 0;
+	margin: 1rem 0 0;
+	display: grid;
+	gap: 0.75rem;
+}
+.cm-list > li {
+	margin: 0;
+}
+.cm-empty {
+	padding: 1.4rem 1.1rem;
+	border-radius: var(--sc-radius-md);
+	border: 1px dashed var(--sc-line-strong);
+	color: var(--sc-silver);
+	text-align: center;
+	font-size: 0.92rem;
+}
+.cm-section {
+	margin-top: 2.25rem;
+}
+.cm-section > h2 {
+	font-size: 1.3rem;
+	margin: 0 0 0.35rem;
+}
+.cm-section > p {
+	color: var(--sc-silver);
+	margin: 0 0 0.9rem;
+}
+.cm-check {
+	display: flex;
+	gap: 0.55rem;
+	align-items: flex-start;
+	margin: 0.9rem 0 0;
+	font-size: 0.9rem;
+	color: var(--sc-platinum);
+}
+.cm-check input {
+	margin-top: 0.2rem;
+	accent-color: var(--accent);
+}
+.cm-hp {
+	position: absolute;
+	left: -9999px;
+}
+.cm-ts {
+	margin-top: 0.9rem;
+}
+.cm-msg {
+	margin: 0.7rem 0 0;
+	font-size: 0.9rem;
+	color: var(--sc-silver);
+	min-height: 1.3em;
+}
+.cm-msg.is-ok {
+	color: var(--sc-jade);
+}
+.cm-msg.is-err {
+	color: var(--sc-rose);
+}
+.cm-quote {
+	margin: 0.6rem 0 0;
+	padding: 0.55rem 0.75rem;
+	border-left: 3px solid color-mix(in srgb, var(--accent) 60%, transparent);
+	background: color-mix(in srgb, var(--accent) 6%, transparent);
+	border-radius: 0 var(--sc-radius-sm) var(--sc-radius-sm) 0;
+	font-size: 0.86rem;
+	color: var(--sc-platinum);
+	line-height: 1.5;
+}
+.cm-fine {
+	font-size: 0.78rem;
+	color: var(--sc-steel);
+	line-height: 1.5;
+	margin-top: 1rem;
+}
+.cm-scores {
+	display: grid;
+	gap: 0.4rem;
+	margin-top: 0.75rem;
+}
+.cm-score {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 6rem 2rem;
+	align-items: center;
+	gap: 0.6rem;
+	font-size: 0.82rem;
+	color: var(--sc-silver);
+}
+.cm-score b {
+	text-align: right;
+	color: var(--sc-ivory);
+	font-variant-numeric: tabular-nums;
+}
+.cm-bar {
+	height: 0.4rem;
+	border-radius: 99px;
+	background: var(--sc-fill-muted);
+	overflow: hidden;
+}
+.cm-bar > i {
+	display: block;
+	height: 100%;
+	background: var(--accent);
+	border-radius: inherit;
+}
+.cm-rate {
+	display: grid;
+	gap: 0.35rem;
+	margin-top: 0.7rem;
+}
+.cm-rate > span {
+	font-size: 0.85rem;
+	color: var(--sc-platinum);
+}
+.cm-stars {
+	display: flex;
+	gap: 0.35rem;
+}
+.cm-stars label {
+	position: relative;
+}
+.cm-stars input {
+	position: absolute;
+	opacity: 0;
+	inset: 0;
+}
+.cm-stars span {
+	display: grid;
+	place-items: center;
+	width: 2.6rem;
+	height: 2.6rem;
+	border-radius: 999px;
+	border: 1px solid var(--sc-line-strong);
+	color: var(--sc-silver);
+	font-weight: 600;
+	cursor: pointer;
+}
+.cm-stars input:checked + span {
+	background: color-mix(in srgb, var(--accent) 25%, transparent);
+	border-color: color-mix(in srgb, var(--accent) 70%, transparent);
+	color: var(--sc-ivory);
+}
+.cm-stars input:focus-visible + span {
+	outline: 2px solid var(--accent);
+	outline-offset: 2px;
+}
+details.cm-form > summary {
+	cursor: pointer;
+	list-style: none;
+}
+details.cm-form > summary::-webkit-details-marker {
+	display: none;
+}

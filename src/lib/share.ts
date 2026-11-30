@@ -32,11 +32,11 @@ export const SECTION_LABELS: Record<string, string> = {
 
 const C = {
 	ion: '#c3a6ff',
-	jade: '#5fe3b0',
-	champagne: '#ffb47e',
-	rose: '#ff86b8',
-	cyan: '#7cc8ff',
-	amethyst: '#a58bff',
+	jade: '#c3a6ff',
+	champagne: '#e9e3da',
+	rose: '#ddd0ff',
+	cyan: '#b7b3c2',
+	amethyst: '#c3a6ff',
 	brass: '#c9a25a',
 	ember: '#d0705f',
 	silver: '#bdbdbc',
