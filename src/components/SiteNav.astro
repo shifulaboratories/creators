@@ -129,6 +129,7 @@ const linkIcon = (href: string) => {
 
 	<div class="sn-right">
 		<div class="sn-search"><slot name="search" /></div>
+		{langs.length > 1 && (
 		<div class="sn-item sn-lang" data-item>
 			<button type="button" class="sn-top" aria-expanded="false" aria-label={`${langs.find((x) => x.l === locale)?.short} · ${T.language}`} data-trigger>
 				{langs.find((x) => x.l === locale)?.short}
@@ -148,6 +149,7 @@ const linkIcon = (href: string) => {
 				</ul>
 			</div>
 		</div>
+		)}
 		<button type="button" class="sn-menu" aria-label={T.openMenu} aria-haspopup="dialog" data-open-menu>
 			<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
 		</button>
@@ -249,13 +251,12 @@ const linkIcon = (href: string) => {
 		<p class="sm-foot">
 			<a href="/glossary/" hreflang={locale === 'en' ? undefined : 'en'}>{T.glossary}</a>
 			<a href={L('/about/')}>{T.about}</a>
-			<a href="/changelog/" hreflang={locale === 'en' ? undefined : 'en'}>What’s new</a>
 		</p>
-		<nav class="sm-lang" aria-label={T.language}>
+		{langs.length > 1 && <nav class="sm-lang" aria-label={T.language}>
 			{langs.map((x) => (
 				<a href={x.href} hreflang={HTML_LANG[x.l]} lang={HTML_LANG[x.l]} aria-current={x.l === locale ? 'true' : undefined}>{x.name}</a>
 			))}
-		</nav>
+		</nav>}
 	</div>
 </dialog>
 
