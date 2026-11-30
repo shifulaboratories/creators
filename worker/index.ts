@@ -71,8 +71,17 @@ const COLUMN: Record<string, keyof ReportRow> = { usageTerm: 'usage_term', exclT
 async function report(url: URL, env: Env) {
 	const year = /^\d{4}$/.test(url.searchParams.get('year') ?? '') ? url.searchParams.get('year')! : null;
 	const sql = `SELECT platform, tier, rate_usd, first_offer_usd, usage_term, excl_term, paid_within, rep, rep_pct FROM rates WHERE status = 'ok'${year ? ' AND month LIKE ?1' : ''} ORDER BY rate_usd`;
-	const stmt = env.DB!.prepare(sql);
-	const rows = (await (year ? stmt.bind(`${year}-%`) : stmt).all<ReportRow>()).results ?? [];
+	const run = async (q: string) => {
+		const stmt = env.DB!.prepare(q);
+		return (await (year ? stmt.bind(`${year}-%`) : stmt).all<ReportRow>()).results ?? [];
+	};
+	let rows: ReportRow[];
+	try {
+		rows = await run(sql);
+	} catch {
+		// Before migration 0002 the survey columns don't exist: report the fees only.
+		rows = await run(sql.replace('first_offer_usd, usage_term, excl_term, paid_within, rep, rep_pct', 'NULL AS first_offer_usd, NULL AS usage_term, NULL AS excl_term, NULL AS paid_within, NULL AS rep, NULL AS rep_pct'));
+	}
 	const med = (xs: number[]) => pct([...xs].sort((a, b) => a - b), 0.5);
 	const round = (n: number) => (n >= 1000 ? Math.round(n / 50) * 50 : Math.round(n / 10) * 10);
 
@@ -131,11 +140,19 @@ async function submit(req: Request, env: Env) {
 		status = 'ok';
 	}
 	const month = new Date().toISOString().slice(0, 7);
-	await env.DB!.prepare(
-		'INSERT INTO rates (platform, format, tier, followers, rate_usd, usage_rights, niche, region, month, source, status, first_offer_usd, usage_term, excl_term, paid_within, rep, rep_pct) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16, ?17)',
-	)
-		.bind(s.platform, s.format, tierFor(s.followers), s.followers, s.rate, s.usage ? 1 : 0, s.niche, s.region, month, 'community', status, s.firstOffer, s.usageTerm, s.exclTerm, s.paidWithin, s.rep, s.repPct)
-		.run();
+	const base = [s.platform, s.format, tierFor(s.followers), s.followers, s.rate, s.usage ? 1 : 0, s.niche, s.region, month, 'community', status];
+	try {
+		await env.DB!.prepare(
+			'INSERT INTO rates (platform, format, tier, followers, rate_usd, usage_rights, niche, region, month, source, status, first_offer_usd, usage_term, excl_term, paid_within, rep, rep_pct) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16, ?17)',
+		)
+			.bind(...base, s.firstOffer, s.usageTerm, s.exclTerm, s.paidWithin, s.rep, s.repPct)
+			.run();
+	} catch {
+		// Survey columns not added yet (migrations/0002_rate_survey.sql): keep the rate, drop the extras.
+		await env.DB!.prepare('INSERT INTO rates (platform, format, tier, followers, rate_usd, usage_rights, niche, region, month, source, status) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11)')
+			.bind(...base)
+			.run();
+	}
 	return json({ ok: true, counted: status === 'ok' });
 }
 
