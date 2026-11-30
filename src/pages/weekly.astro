@@ -27,7 +27,7 @@ const latest = (await getChangelog()).sort((a, b) => b.sortDate.localeCompare(a.
 
 		<section class="cm-section">
 			<h2>What an issue looks like</h2>
-			<p>These are the five most recent changes from our <a href="/news/timeline/">platform changelog</a>, as they’d appear in the email.</p>
+			<p>These are the five most recent changes from our <a href="/news/">platform changelog</a>, as they’d appear in the email.</p>
 			<ol class="cm-list">
 				{
 					latest.map((x, i) => (

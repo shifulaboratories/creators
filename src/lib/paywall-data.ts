@@ -34,6 +34,22 @@ export const sources: Record<string, Source> = {
 		url: 'https://en.wikipedia.org/wiki/Fanfix',
 		method: 'Summary with citations: SuperOrdinary acquisition (2022), Sunroom acquisition (Aug 2025), 63M+ users (Jun 2026), $300M+ paid out (Jun 2026).',
 	},
+	ofFenix25: {
+		id: 'ofFenix25',
+		name: 'Fenix International Limited: annual report and consolidated financial statements, year ended 30 November 2025',
+		publisher: 'Companies House (UK), company 10354575',
+		date: 'Filed Sep 20, 2026',
+		url: 'https://find-and-update.company-information.service.gov.uk/company/10354575/filing-history',
+		method: 'OnlyFans’ parent company’s audited accounts. The filing is a scanned PDF; figures on this site are as reported from it by IBTimes UK.',
+	},
+	ofIbt: {
+		id: 'ofIbt',
+		name: 'The average OnlyFans creator earned about $1,250 last year, accounts show',
+		publisher: 'IBTimes UK',
+		date: 'Nov 2026',
+		url: 'https://www.ibtimes.co.uk/erika-eleniak-reported-onlyfans-earnings-1828676',
+		method: 'Reporting on Fenix’s FY2025 accounts: fans spent $7.84bn, creators got ~$6.29bn, 5.06M creator accounts (~2.5M active), 437M fan accounts (~132M paid).',
+	},
 	ofEuronews: {
 		id: 'ofEuronews',
 		name: 'OnlyFans takes $7.2bn from subscribers in 2024 as adult site booms',
@@ -223,10 +239,11 @@ export const platforms: Platform[] = [
 	},
 ];
 
-/** OnlyFans 2024 accounts, as reported. Used for the "average vs typical" stat. */
-export const onlyfans2024 = {
-	fanPaymentsBn: 7.2,
-	paidToCreatorsBn: 5.8,
-	creatorAccountsM: 4.6,
-	fanAccountsM: 377.5,
+/** OnlyFans FY2025 accounts (year to Nov 30, 2025), as reported. Used for the "average vs typical" stat. */
+export const onlyfans2025 = {
+	fanPaymentsBn: 7.84,
+	paidToCreatorsBn: 6.29,
+	creatorAccountsM: 5.06,
+	activeCreatorAccountsM: 2.5,
+	fanAccountsM: 437,
 };

@@ -14,7 +14,7 @@ moves:
     source: "Instagram, 2023"
 status: draft
 confidence: verified
-lastReviewed: 2026-11-26
+lastReviewed: 2026-11-30
 cover:
   label: Instagram
   tint: instagram
@@ -61,6 +61,15 @@ Then check whether it worked. Instagram doesn't publish a “good” send rate, 
   result="of people who saw it sent it on"
   note="Both numbers are in the Reel's Insights. Instagram publishes no benchmark, so compare against your own Reels."
 />
+
+## Win the first three seconds, then the last one
+
+Meta publishes the predictions behind the Reels tab. Two of them are about watching, and both are stricter than "watch time":
+
+- **Will you watch less than three seconds?** Its signals include how often a Reel was skipped within two seconds of opening, how often it was dismissed, and how often it was watched with the sound on.
+- **Will you watch more of it than 95% of people who watched Reels of the same length?** Compared against Reels of equal length, so a 60-second Reel isn't punished for being long and a 7-second one doesn't win just for being short. It has to hold people better than its peers.
+
+The rest are actions: commenting, resharing, sharing off Instagram, following you, tapping "Interested," and using your audio in their own Reel. Each one is a separate prediction, so a Reel can travel on any of them. A lightweight model first picks about 100 candidate Reels for each viewer, then the full models score and order them.
 
 ## Before you post a Reel
 
@@ -112,7 +121,8 @@ Subscription payouts land on the 21st of the following month. For brand money, s
 
 - **Feed** signals, roughly in order of importance: your activity (likes, shares, saves, comments), information about the post (including how quickly people engage), information about the poster, and your history with them.
 - **Explore** predicts likes, saves and shares, and popularity “matter[s] much more” than in Feed or Stories.
-- **Reels** predicts reshares, watching all the way through, likes, and visits to the audio page.
+- **Reels** (2023 explainer) predicts reshares, watching all the way through, likes, and visits to the audio page.
+- **Reels tab** (Transparency Center, updated Nov 11, 2025): predictions include watching under three seconds, watching more than 95% of viewers of same-length Reels, commenting, resharing, sharing off Instagram, following the author, tapping "Interested," using the audio, and opening a Reel from Explore full screen. A lightweight model picks about 100 candidates first. Following on the Reels tab shows followed accounts newest first.
 - **What limits a Reel's reach:** low resolution or watermarks from other apps, muted audio or borders, mostly-text Reels, and reposts of other people's content.
 - **Recommendation guidelines** apply to Explore, Reels, Search and suggested posts. Accounts that repeatedly break them can lose eligibility for a while. **Account Status** shows whether you're eligible.
 - **No pay-to-play suppression:** Instagram says it doesn't hold content back to push people to buy ads.
@@ -130,13 +140,14 @@ Adam Mosseri, head of Instagram, answers ranking questions in his own videos and
 - **Adam Mosseri ([@mosseri](https://www.instagram.com/mosseri/))** posts regular Q&As about ranking. It's the closest thing to an official changelog.
 - **[Instagram for Creators](https://creators.instagram.com/)**: Instagram's own blog for new tools like Trial Reels.
 
-More on the why: [Why the algorithm exists](/algorithms/how-recommenders-work/) and [What to optimize for](/algorithms/what-to-optimize/).
+More on the why: [How recommendation feeds work](/algorithms/how-recommenders-work/) and [What to optimize for](/algorithms/what-to-optimize/).
 
 </DeepDive>
 
-<DeepDive title="Sources" hint="6 sources, checked Nov 26, 2026">
+<DeepDive title="Sources" hint="7 sources">
 
 - Adam Mosseri, [Instagram Ranking Explained](https://about.instagram.com/blog/announcements/instagram-ranking-explained), Instagram, May 31, 2023.
+- Meta Transparency Center, [Instagram Reels Chaining AI system](https://transparency.meta.com/features/explaining-ranking/ig-reels-chaining/), updated Nov 11, 2025 (read Nov 30, 2026).
 - Andrew Hutchinson, [Instagram chief says post share rates are now a key driver of reach](https://www.socialmediatoday.com/news/instagram-chief-post-share-rates-key-driver-reach/716540/), Social Media Today, May 19, 2024.
 - Andrew Hutchinson, [Instagram chief shares insights into its algorithms and creator monetization](https://www.socialmediatoday.com/news/instagram-chief-shares-insights-into-its-algorithms-creator-monetization/718540/), Social Media Today, June 10, 2024.
 - Andrew Hutchinson, [Instagram shares algorithm insights for 2025](https://www.socialmediatoday.com/news/instagram-shares-algorithm-2025/738034/), Social Media Today, Jan 22, 2025.

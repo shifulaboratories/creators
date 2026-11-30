@@ -31,10 +31,10 @@ export const reach: ReachPlatform[] = [
 			{ name: 'Following', lean: 8 },
 			{ name: 'For You', lean: 85 },
 		],
-		proof: 'For You is built from each viewer’s own interactions. TikTok says “neither follower count nor whether the account has had previous high-performing videos are direct factors.”',
+		proof: 'For You is built from each viewer’s own interactions. TikTok says interactions, “which may include the time spent watching a video, are generally weighted more heavily” than video or device information.',
 		src: 'platform',
-		cite: 'TikTok Newsroom, How TikTok recommends videos #ForYou, June 2020',
-		href: 'https://newsroom.tiktok.com/en-us/how-tiktok-recommends-videos-for-you/',
+		cite: 'TikTok Help Center, How TikTok recommends content, read Nov 2026',
+		href: 'https://support.tiktok.com/en/using-tiktok/exploring-videos/how-tiktok-recommends-content',
 	},
 	{
 		key: 'youtube',
