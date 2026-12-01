@@ -5,6 +5,7 @@ platform: x
 kind: monetization
 announced: 2026-11-25
 published: 2026-11-28
+updated: 2026-12-01
 confirmed: official
 impact: medium
 whoItAffects: "Creators who post short video on X, or post vertical video elsewhere and could post it on X too."
@@ -16,6 +17,7 @@ forYou:
 doThis:
   - "Check Creator Studio for a Video Kickstart Bonus invite under Programs."
   - "Save watermark-free 9:16 masters of your short videos so you can post them on X."
+  - "Try the new editor, 20-item carousels and clipping now. Since November 27 they're open to everyone, no invite needed."
 sources:
   - title: "Video Kickstart Bonus"
     url: https://help.x.com/en/using-x/video-kickstart-bonus
@@ -29,6 +31,10 @@ sources:
     url: https://www.tubefilter.com/2026/11/25/x-doubles-down-on-short-form-vertical-video/
     publisher: Tubefilter
     date: 2026-11-25
+  - title: "X expands access to video creation features"
+    url: https://www.socialmediatoday.com/news/x-expands-access-to-video-creation-features/875824/
+    publisher: Social Media Today
+    date: 2026-11-28
 guide: /platforms/x/
 ---
 
@@ -39,3 +45,5 @@ X's help center describes the **Video Kickstart Bonus** as "an invite-only pilot
 "Your bonus amount is shown in your invitation and in Creator Studio," and it's paid in your next Original Content Rewards payout. It's separate from those rewards and doesn't change them. Invited creators are also enrolled in Original Content Rewards automatically, and get Premium+ free for one year if they don't have it. X "may change or end the program at any time."
 
 This follows X's clipping feature earlier in November: clips credit and link back to the original, and per X, "Both the original creator and the clipper can earn from views on the clip through Original Content Rewards."
+
+**Update, November 27:** X said its video updates "are now available to all users," as Social Media Today reported. That covers the upgraded editor, carousel posts with "up to 20 images or videos in a side-scrolling display," and clipping, which lets anyone copy a "five-second to 60-second moment from any video clip longer than two minutes." X also added scheduling, chat permissions and analytics to its live studio. The Video Kickstart Bonus itself is still invite-only.
