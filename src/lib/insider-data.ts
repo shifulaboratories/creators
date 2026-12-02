@@ -137,6 +137,39 @@ export const sources: Record<string, Source> = {
 		url: 'https://www.retaildive.com/news/elf-beauty-acquires-hailey-bieber-rhode-beauty-brand/749266/',
 		method: 'Reporting, including the CEO’s remarks on the earnings call.',
 	},
+	// Teardown: Kylie Cosmetics and Coty
+	cotyRelease: {
+		id: 'cotyRelease',
+		name: 'Coty and Kylie Jenner announce strategic partnership to expand beauty brands',
+		publisher: 'Coty (press release)',
+		date: 'Nov 18, 2019',
+		url: 'https://v2.coty.com/news/coty-and-kylie-jenner-announce-strategic-partnership-to-expand-beauty-brands',
+		method: 'The buyer’s own announcement.',
+	},
+	cotyDeck: {
+		id: 'cotyDeck',
+		name: 'Coty investor presentation on Kylie Beauty (Form 8-K, Exhibit 99.2)',
+		publisher: 'Coty, filed with the SEC',
+		date: 'Nov 18, 2019',
+		url: 'https://www.sec.gov/Archives/edgar/data/1024305/000119312519294319/d837125dex992.htm',
+		method: 'The buyer’s presentation to investors, filed with regulators.',
+	},
+	retailDiveKylie: {
+		id: 'retailDiveKylie',
+		name: 'Coty acquires majority stake in Kylie Beauty for $600M',
+		publisher: 'Retail Dive',
+		date: 'Nov 18, 2019',
+		url: 'https://www.retaildive.com/news/coty-acquires-majority-stake-in-kylie-beauty-for-600m/567525/',
+		method: 'Reporting, including Coty’s CFO on the investor call.',
+	},
+	axiosKylie: {
+		id: 'axiosKylie',
+		name: 'Forbes says Kylie Jenner isn’t a billionaire',
+		publisher: 'Axios',
+		date: 'May 29, 2020',
+		url: 'https://www.axios.com/2020/05/29/kylie-jenner-not-a-billionaire-forbes',
+		method: 'Reporting on Forbes’s findings and Jenner’s response.',
+	},
 };
 
 /* ------------------------------------------------------------------ */
@@ -404,7 +437,106 @@ export const managementAgreement: Contract = {
 	],
 };
 
-export const CONTRACTS = { 'brand-deal': brandDeal, 'management-agreement': managementAgreement } as const;
+export const ugcAgreement: Contract = {
+	id: 'ugc-agreement',
+	title: 'UGC Content Creation Agreement',
+	parties: 'Between [Brand, Inc.] (“Brand”) and [Creator] (“Creator”)',
+	intro: 'A made-up but typical first draft for user-generated content: videos the brand posts and runs as ads, not posts on your own account. Because the brand’s ads are the whole point, the rights clauses matter even more than in a sponsored post.',
+	clauses: [
+		{
+			id: 'deliverables',
+			heading: '1. Deliverables',
+			text: 'Creator will deliver three (3) videos of 15–30 seconds featuring the Product, each with three (3) alternate opening hooks, plus all raw footage, within fourteen (14) days of receiving the Product.',
+			flag: 'push',
+			plain: 'Three videos turn into nine hook versions plus every clip you shot. Raw footage lets them cut new ads from your work without paying you again.',
+			ask: 'Price each asset: a fee per video, a smaller fee per extra hook, and raw footage as a paid add-on or not at all.',
+			src: ['sag'],
+		},
+		{
+			id: 'fee',
+			heading: '2. Fee',
+			text: 'Brand will pay Creator a flat fee of [$1,500] for all Deliverables, payable net thirty (30) days after Brand’s final approval of the Deliverables.',
+			flag: 'push',
+			plain: '“After final approval” means the 30 days don’t start until they say they’re happy, which they control.',
+			ask: 'Net 30 from delivery, not approval, or 50% up front. New York’s Freelance Isn’t Free Act requires payment by the contract date, or within 30 days of finishing when there isn’t one.',
+			src: ['nyFifa'],
+		},
+		{
+			id: 'revisions',
+			heading: '3. Revisions and reshoots',
+			text: 'Creator will make revisions and reshoot any Deliverable as Brand requests until Brand is satisfied, at no additional cost.',
+			flag: 'walk',
+			plain: 'Unlimited edits and reshoots for one fee. A reshoot can cost you a full day.',
+			ask: 'Two rounds of edits included. Reshoots only if you missed the brief, otherwise paid at a set rate.',
+			src: ['revision'],
+		},
+		{
+			id: 'ownership',
+			heading: '4. Ownership',
+			text: 'All Deliverables and raw footage are works made for hire and the exclusive property of Brand.',
+			flag: 'push',
+			plain: 'They’d own the videos outright, including footage they never used.',
+			ask: 'You keep ownership and grant a license for set uses and a set time. If they insist on owning it, that’s a buyout: price it well above a license.',
+			src: ['sag', 'revision'],
+		},
+		{
+			id: 'usage',
+			heading: '5. Usage',
+			text: 'Brand may use the Deliverables in paid and organic media on all platforms worldwide in perpetuity.',
+			flag: 'walk',
+			plain: 'Your face in their ads, everywhere, forever, for the same $1,500.',
+			ask: 'Paid usage for a set term (for example 3 or 6 months), named channels, and a renewal fee to extend. Organic posting on their own accounts can run longer.',
+			src: ['sag', 'sag101'],
+		},
+		{
+			id: 'whitelisting',
+			heading: '6. Creator account access',
+			text: 'Upon request, Creator will grant Brand advertising access to Creator’s social accounts (including Spark Ads codes and Meta partnership ads) for the duration of the usage period.',
+			flag: 'push',
+			plain: 'Ads would run from your handle, to your audience’s feeds, under your name. That’s worth more than an ad from the brand’s account.',
+			ask: 'A separate fee for ads from your account, your approval of each ad, and access that ends on a set date and that you can revoke.',
+			src: ['sag', 'revision'],
+		},
+		{
+			id: 'edits',
+			heading: '7. Edits, voice and AI',
+			text: 'Brand may edit, cut, re-voice, translate and alter the Deliverables, including using artificial intelligence to modify Creator’s likeness or voice.',
+			flag: 'walk',
+			plain: 'They could make you say things you never said, in languages you don’t speak.',
+			ask: 'Normal cutting and captions are fine. No changes to what you say, no dubbing or AI versions of your face or voice without separate written consent and pay.',
+			src: ['sag', 'revision'],
+		},
+		{
+			id: 'exclusivity',
+			heading: '8. Exclusivity',
+			text: 'For six (6) months after delivery, Creator will not create content for any company in the [skin care] category.',
+			flag: 'push',
+			plain: 'Six months out of a whole category, for a one-off UGC job. For UGC creators, other brands in your category are most of your clients.',
+			ask: 'No exclusivity for content you don’t post yourself, or a short list of named competitors for the paid-usage window, priced in.',
+			src: ['sag', 'revision'],
+		},
+		{
+			id: 'disclosure',
+			heading: '9. Disclosure',
+			text: 'If any Deliverable is posted on Creator’s own accounts, Creator will disclose the relationship as required by the FTC.',
+			flag: 'fair',
+			plain: 'If you post it yourself, say it’s paid. When the brand runs it as its own ad, it’s clearly an ad already.',
+			ask: 'Nothing to change. Use the platform’s paid-partnership label plus a clear “ad” in the post.',
+			src: ['ftc101'],
+		},
+		{
+			id: 'product',
+			heading: '10. Product',
+			text: 'Brand will ship the Product to Creator at no cost. Creator may keep the Product.',
+			flag: 'fair',
+			plain: 'You keep what they send. Free product is not the fee.',
+			ask: 'Fine. Make sure the 14-day clock starts when the product arrives, not when it ships.',
+			src: ['sag'],
+		},
+	],
+};
+
+export const CONTRACTS = { 'brand-deal': brandDeal, 'management-agreement': managementAgreement, 'ugc-agreement': ugcAgreement } as const;
 
 /* ------------------------------------------------------------------ */
 /* Teardowns                                                           */
@@ -456,6 +588,28 @@ export const rhode = {
 		{ when: 'Year to Mar 2025', what: '$212M in net sales with about 10 products, and its customer base more than doubles.', src: ['elfRhode', 'retailDiveRhode'] },
 		{ when: 'May 28, 2025', what: 'e.l.f. Beauty agrees to buy rhode for up to $1B, about 3.8 times the last 12 months of sales at closing.', src: ['elfRhode'] },
 		{ when: 'After the deal', what: 'Bieber stays as founder, becomes Chief Creative Officer and Head of Innovation, and advises e.l.f. rhode plans its first store launch, at Sephora in North America and the UK.', src: ['elfRhode', 'retailDiveRhode'] },
+	] as Beat[],
+};
+
+
+export const kylie = {
+	figures: [
+		{ value: '$600M', label: 'What Coty paid for 51% of Kylie Jenner’s beauty business, Nov 2019', src: 'cotyRelease' },
+		{ value: '~$177M', label: 'Kylie Cosmetics’ estimated net revenue over the prior 12 months, per Coty', src: 'cotyRelease' },
+		{ value: '270M+', label: 'Followers across Kylie’s personal and brand accounts at the time', src: 'cotyRelease' },
+		{ value: '~50/50', label: 'Sales split between her own site and retail (Ulta), per Coty’s CFO', src: 'retailDiveKylie' },
+	] as Figure[],
+	/** What Forbes said it had been told vs what it said Coty's filings showed, 2018 revenue, $M. */
+	compare: [
+		{ label: 'What Forbes says it was led to believe', usd: 360 },
+		{ label: 'What Forbes says Coty’s filings showed', usd: 125 },
+	],
+	beats: [
+		{ when: '2018', what: 'Kylie Cosmetics adds an exclusive retail partnership with Ulta on top of its own website. A year later, Coty’s CFO puts sales at about half online, half retail.', src: ['retailDiveKylie'] },
+		{ when: 'May 2019', what: 'Kylie Skin launches on kylieskin.com and, per Coty, sells out in 10 hours. It reaches Ulta in September.', src: ['cotyDeck'] },
+		{ when: 'Nov 18, 2019', what: 'Coty agrees to pay $600 million for 51%. Kylie and her team keep leading creative; Coty runs the portfolio’s development and plans skin care, fragrance and nail products and international expansion.', src: ['cotyRelease', 'retailDiveKylie'] },
+		{ when: 'Same day', what: 'Analysts question the growth and the price. Coty’s CFO answers: “We don’t see weakness. We see strength everywhere.”', src: ['retailDiveKylie'] },
+		{ when: 'May 29, 2020', what: 'Forbes drops Jenner from its billionaires list, saying Coty’s filings showed about $125 million of 2018 revenue, not the $360 million it had been led to believe. Jenner calls the article inaccurate and based on unproven assumptions.', src: ['axiosKylie'] },
 	] as Beat[],
 };
 
@@ -513,6 +667,7 @@ const contractText = (c: Contract) =>
 export const insiderWidgetText: Record<string, string> = {
 	BrandDealContract: contractText(brandDeal),
 	ManagementContract: contractText(managementAgreement),
+	UgcContract: contractText(ugcAgreement),
 	StanleyNumbers:
 		stanley.figures.map((f) => `${f.value}: ${f.label}`).join('. ') +
 		'. Revenue by year (CNBC, $M): ' +
@@ -525,6 +680,12 @@ export const insiderWidgetText: Record<string, string> = {
 		rhode.deal.map((d) => `${d.label} ${d.usd}`).join(', ') +
 		'.\n\nTimeline:\n' +
 		rhode.beats.map((b) => `- ${b.when}: ${b.what}`).join('\n'),
+	KylieNumbers:
+		kylie.figures.map((f) => `${f.value}: ${f.label}`).join('. ') +
+		'. 2018 revenue ($M), per Forbes as reported by Axios: ' +
+		kylie.compare.map((c) => `${c.label} ${c.usd}`).join(', ') +
+		'.\n\nTimeline:\n' +
+		kylie.beats.map((b) => `- ${b.when}: ${b.what}`).join('\n'),
 	InterviewKits: INTERVIEW_KITS.map((k) => `${k.who}:\n${k.questions.map((q) => `- ${q}`).join('\n')}`).join('\n\n'),
 	RateReport:
 		'The Creator Rate Report: a yearly summary of anonymous rates shared through Rate Check (creators.select/rate-check/). It shows medians by platform and size, how much first offers move in negotiation, how long usage and exclusivity run, how fast brands pay, and what managers take. Each figure appears only once enough creators have shared it.',
