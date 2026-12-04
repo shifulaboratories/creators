@@ -5,6 +5,7 @@ platform: instagram
 kind: policy
 announced: 2026-12-02
 published: 2026-12-03
+updated: 2026-12-04
 confirmed: reported
 impact: medium
 whoItAffects: "Instagram and Facebook creators who use AI to make or heavily edit realistic photos, video or voices."
@@ -30,9 +31,14 @@ sources:
     url: https://www.thurrott.com/a-i/344433/instagram-and-facebook-now-exclude-unlabeled-realistic-ai-content-from-recommendations
     publisher: Thurrott
     date: 2026-12-02
+  - title: "Evolving Our Approach to Labeling AI-Generated Content on Facebook"
+    url: https://creators.facebook.com/blog/evolving-our-approach-to-labeling-ai-generated-content
+    publisher: Facebook for Creators
+    date: 2026-12-02
+    official: true
 ---
 
-On Dec 2, 2026 Instagram said on its @creators account that it is "rolling out changes to make unlabeled realistic AI content" ineligible for recommendations, according to Net Influencer. Facebook for Creators announced the same rule for Facebook that day. We couldn't open the post or Meta's Transparency Center page ourselves, so this update is marked reported.
+On Dec 2, 2026 Instagram said on its @creators account that it is "rolling out changes to make unlabeled realistic AI content" ineligible for recommendations, according to Net Influencer. Facebook announced the same rule for Facebook that day, and we read that post ([our Facebook update](/news/facebook/facebook-ai-labels/)). We couldn't open Instagram's post or Meta's Transparency Center page ourselves, so this Instagram update stays marked reported.
 
 The test, as quoted by Net Influencer: "if someone could reasonably mistake AI-generated content for a real photo, video, or audio recording, it needs a label." A post Meta detects without one "will not appear on surfaces such as Explore, Reels suggestions, or Feed recommendations," but stays visible to existing followers. Profiles that repeatedly post undisclosed AI content lose recommendation eligibility, TechCrunch reports. Meta didn't say how many times counts as "repeatedly."
 
