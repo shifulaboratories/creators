@@ -104,7 +104,7 @@ export const CHOICES: ResourceChoice[] = [
 		glyph: line('deals'),
 		groups: [
 			{ icon: 'handshake', id: 'deals', title: 'Pitch, price, negotiate', text: 'Pitching, pricing, negotiating, contracts', href: '/deals/', match: sec('deals') },
-			{ icon: 'briefcase', id: 'insider', title: 'Insider', text: 'Contracts explained, teardowns, the rate report', href: '/insider/', match: sec('insider') },
+			{ icon: 'briefcase', id: 'insider', title: 'Insider', text: 'Contracts explained and teardowns', href: '/insider/', match: sec('insider') },
 			{ icon: 'necktie', id: 'team', title: 'Managers and agents', text: 'Who to sign with, what they take, first hires', href: '/team/', match: sec('team') },
 		],
 	},

@@ -87,7 +87,7 @@ Experts review in their own name and can't be paid by a company the guide covers
 
 We use AI tools to help research, draft and check pages, the same way many newsrooms do. The rules don't change because a tool was involved: every source is opened and read by a person, every claim must trace to a real source, and a human is responsible for everything we publish. AI never invents quotes, numbers or case studies here. If you find something that looks like it did, [report it](/about/corrections/) and we'll treat it as a serious error.
 
-We also make pages easy to hand to AI: every guide has a plain-text version and an **Ask AI** button, so you can ask follow-up questions about your own situation. AI answers can be wrong, so check anything important against the sources on the page.
+We also make pages easy to hand to AI: every guide has a plain-text version (add `.md` to its address) that you can paste into an AI assistant. AI answers can be wrong, so check anything important against the sources on the page.
 
 ## The Underground section
 
