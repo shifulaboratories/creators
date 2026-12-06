@@ -32,6 +32,7 @@ export const NAV: NavGroup[] = [
 		emoji: 'money-with-wings',
 		links: [
 			{ label: 'Brand deals', href: '/get-paid/brand-deals/', text: 'Price, negotiate, sign, and who to sign with', emoji: 'handshake' },
+			{ label: 'Check an offer', href: '/rate-check/', text: 'Paste a brand offer or contract and see if it’s fair', emoji: 'magnifying-glass' },
 			{ label: 'Insider', href: '/insider/', text: 'Real contracts explained, and teardowns with numbers', emoji: 'briefcase' },
 			{ label: 'Paywall and subscriptions', href: '/paywall/', text: 'Fanfix, OnlyFans, Patreon, Fanvue', emoji: 'locked-with-key' },
 			{ label: 'Money and taxes', href: '/get-paid/money/', text: 'Ways to earn, set-asides, LLC vs S corp', emoji: 'bank' },

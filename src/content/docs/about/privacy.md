@@ -7,7 +7,7 @@ sidebar:
   order: 7
 ---
 
-**The short version:** no accounts, no ads, no tracking pixels, no analytics scripts, and we don't sell or share data about you. The only things that touch your data are the company that hosts the site, YouTube or TikTok when you play a video and services you choose to click through to. The site has no forms: nothing you type is sent to us. Here's the full list.
+**The short version:** no accounts, no ads, no tracking pixels, no analytics scripts, and we don't sell or share data about you. The only things that touch your data are the company that hosts the site, YouTube or TikTok when you play a video and services you choose to click through to. Nothing you type on this site is sent to us. Here's the full list.
 
 <figure class="sc-figure">
 <div class="sc-compare">
@@ -28,6 +28,7 @@ sidebar:
 <li>Video thumbnails load from YouTube</li>
 <li>Videos play from YouTube when you tap them</li>
 <li>TikToks load from TikTok only when you tap them</li>
+<li>The offer and contract checkers read what you paste on your device only</li>
 <li>Saved guides and checkmarks stay in your own browser</li>
 </ul>
 </div>
@@ -66,6 +67,10 @@ When you tap **Save** on a guide or **Mark as done** at the end of one, the site
 ## Free tools
 
 The [free tools](/tools/) run entirely in your browser. What you type into them is never uploaded.
+
+## Checking an offer or a contract
+
+The [offer checker](/rate-check/) and the [contract red-flag checker](/contract-check/) read what you paste in your browser, on your device. Nothing you paste is sent to us or anyone else.
 
 ## Fonts and images
 
