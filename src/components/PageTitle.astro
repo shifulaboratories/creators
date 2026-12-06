@@ -108,7 +108,7 @@ const fmtDay = (d: Date) => d.toLocaleDateString('en-US', { month: 'short', day:
 		{!tool && showTime && <li class="chip time">{L.page.minRead(minutes)}</li>}
 		{insider && <li class="chip insider">{INSIDER_KIND[insider.kind]} · {insiderDate}</li>}
 		{insider?.guest && <li class="chip">{insider.anonymous ? 'Anonymous: ' : 'With '}{insider.guest}</li>}
-		{!tool && data.status && data.status !== "draft" && <li class={`chip status-${data.status}`}>{statusText[data.status]}</li>}
+		{!tool && data.status && data.status !== "draft" && data.status !== "outline" && <li class={`chip status-${data.status}`}>{statusText[data.status]}</li>}
 		{!tool && data.confidence && <li class="chip">{confidenceText[data.confidence]}</li>}
 		{fresh?.checked && <li class={`chip checked is-${fresh.state}`}><time datetime={fresh.checked.toISOString().slice(0, 10)}>Sources checked {fmtDay(fresh.checked)}</time></li>}
 		{data.authors && data.authors.length > 0 && (

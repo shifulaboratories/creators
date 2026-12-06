@@ -8,7 +8,6 @@ import '../styles/widgets.css';
 import SiteNav from '../components/SiteNav.astro';
 import TabBar from '../components/TabBar.astro';
 import Seal3D from '../components/Seal3D.astro';
-import Icon3D from '../components/Icon3D.astro';
 import lockup from '../assets/logo-lockup.svg';
 import { SITE_NAME, REPO_URL } from '../site.mjs';
 import { home } from '../i18n/home';
@@ -16,8 +15,8 @@ import { localeOfPath, localize, HTML_LANG, OG_LOCALE, LOCALES, t, withFallback,
 import { getCollection } from 'astro:content';
 import { HAS_VIDEO } from '../lib/og-video';
 import { ogVideoTags } from '../lib/share';
-import { CHOICES, hubPath } from '../lib/resources-hub';
 import { STAGES } from '../lib/start-path';
+import { loadGuides } from '../lib/resources-hub';
 
 // One home page per language: /, /es/, /pt-br/ (copy in src/i18n/home.ts).
 const locale = localeOfPath(Astro.url.pathname);
@@ -28,11 +27,28 @@ const pageUrl = `https://creators.select${L('/')}`;
 const ogImage = `https://creators.select/og/${locale === 'en' ? 'home' : `${locale}/home`}.png`;
 const otherLocales = LOCALES.filter((l) => l !== locale);
 
-// One sentence, one search bar, six big topics (William, 2026-11-30).
-// The six come from the Learn and Get Paid choices (src/lib/resources-hub.ts).
-const TOPICS = ['grow', 'algorithm', 'platforms', 'brand-deals', 'paywall', 'money'];
-const topics = TOPICS.map((id) => CHOICES.find((c) => c.id === id)!).map((c) => ({ ...c, href: hubPath(c) }));
+// Home = three jobs a creator comes for (2026-12-06): check an offer, see the
+// next move for your size, ask anything. Everything else is one tap away.
 const docs = withFallback(await getCollection('docs'), locale);
+// "What should I do next?": the first three guides of each Start-here path.
+const allGuides = await loadGuides();
+const stagePlans = STAGES.map((st) => ({
+	...st,
+	moves: st.guides.slice(0, 3).map((id) => {
+		const g = allGuides.find((x) => x.id === id);
+		if (!g) throw new Error(`Home: Start-here guide "${id}" not found`);
+		return { title: g.title, href: g.href, minutes: `${g.minutes} min` };
+	}),
+}));
+// The questions creators actually ask, each to its one canonical answer.
+const ASKS: [string, string][] = [
+	['What should I charge?', '/deals/pricing/'],
+	['How do I land my first brand deal?', '/deals/pitching-brands/'],
+	['Do I need a manager?', '/team/when-to-get-a-manager/'],
+	['Is this contract safe?', '/contract-check/'],
+	['How much tax should I set aside?', '/money/set-aside/'],
+	['How does the algorithm pick who sees me?', '/algorithms/how-recommenders-work/'],
+];
 const guideCount = docs.filter((d) => d.base.includes('/') && !d.base.endsWith('/index') && !d.base.startsWith('about/')).length;
 
 // Structured data so search engines show the site name, logo and search box.
@@ -113,34 +129,57 @@ const homeJsonLd = {
 				<div class="hero-3d">
 					<Seal3D />
 				</div>
-				<h1 id="hero-h">Straight answers on growing an audience and getting paid for it.</h1>
-				<form class="hero-search" role="search" action={L('/guides/')}>
-					<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
-					<input type="search" name="q" placeholder="Try “what should I charge?”" aria-label={`Search ${guideCount} guides`} autocomplete="off" enterkeyhint="search" />
-				</form>
-				<nav class="stages" aria-label="Start here">
-					<span>Start here:</span>
-					{STAGES.map((st) => <a href={`/start/#${st.id}`}>{st.short}</a>)}
-				</nav>
+				<h1 id="hero-h">Free help from people who run creator deals.</h1>
+				<p class="hero-sub">Check a brand offer, see your next move, or ask anything.</p>
 			</section>
 
-			<section class="topics" aria-label="Topics">
-				<ul>
-					{
-						topics.map((c) => (
-							<li style={`--tint:${c.tint}`}>
-								<a href={c.href}>
-									<Icon3D name={c.icon} size={3.25} />
-									<strong>{c.title}</strong>
-									<span>{c.text}</span>
-								</a>
-							</li>
-						))
-					}
+			<!-- Three jobs, in the order creators ask (2026-12-06 simplification). -->
+			<section class="job job-offer" aria-labelledby="job-offer-h">
+				<p class="job-n">1</p>
+				<h2 id="job-offer-h">Got a brand offer?</h2>
+				<p class="job-text">Paste it. We’ll tell you if it’s fair and what to push back on.</p>
+				<form class="offer-form" action="/rate-check/" data-home-offer>
+					<textarea name="offer" rows="3" required placeholder="“We’d love 1 Reel and 3 Stories for $800, 3 months usage, Net 60.”" aria-label="The brand’s offer"></textarea>
+					<div class="offer-row">
+						<input name="followers" inputmode="numeric" placeholder="Your followers" aria-label="Your followers" autocomplete="off" />
+						<button type="submit">Is it fair?</button>
+					</div>
+					<p class="job-fine">Read on your phone, never sent to us. Got a contract instead? <a href="/contract-check/">Check a contract</a></p>
+				</form>
+			</section>
+
+			<section class="job job-next" aria-labelledby="job-next-h">
+				<p class="job-n">2</p>
+				<h2 id="job-next-h">What should I do next?</h2>
+				<p class="job-text">How many followers on your biggest account?</p>
+				<div class="stage-pick" role="tablist" aria-label="Your size">
+					{STAGES.map((st, i) => <button type="button" role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-stage={st.id}>{st.short}</button>)}
+				</div>
+				{stagePlans.map((st, i) => (
+					<div class="stage-plan" data-plan={st.id} hidden={i !== 0}>
+						<p class="stage-focus">{st.focus}</p>
+						<ol>
+							{st.moves.map((m) => <li><a href={m.href}><strong>{m.title}</strong><span>{m.minutes}</span></a></li>)}
+						</ol>
+						<a class="job-link" href={`/start/#${st.id}`}>Your full path →</a>
+					</div>
+				))}
+			</section>
+
+			<section class="job job-ask" aria-labelledby="job-ask-h">
+				<p class="job-n">3</p>
+				<h2 id="job-ask-h">Ask anything</h2>
+				<form class="hero-search" role="search" action={L('/guides/')}>
+					<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+					<input type="search" name="q" placeholder="Try “do I need a manager?”" aria-label={`Search ${guideCount} guides`} autocomplete="off" enterkeyhint="search" />
+				</form>
+				<ul class="asks">
+					{ASKS.map(([q, href]) => <li><a href={href}>{q}</a></li>)}
 				</ul>
 				<p class="more">
-					<a href="/learn/">Everything in Learn</a>
-					<a href="/get-paid/">Everything in Get Paid</a>
+					<span>Or browse:</span>
+					<a href="/learn/">Grow</a>
+					<a href="/get-paid/">Get paid</a>
 					<a href="/directory/">Directory</a>
 				</p>
 			</section>
@@ -180,6 +219,26 @@ const homeJsonLd = {
 			<p>{T.footer.disclaimer}</p>
 		</footer>
 		<TabBar variant="landing" />
+		<script>
+			// Stage picker: show one plan at a time.
+			document.querySelectorAll<HTMLButtonElement>('[data-stage]').forEach((b) =>
+				b.addEventListener('click', () => {
+					document.querySelectorAll('[data-stage]').forEach((x) => x.setAttribute('aria-selected', String(x === b)));
+					document.querySelectorAll<HTMLElement>('[data-plan]').forEach((p) => (p.hidden = p.dataset.plan !== b.dataset.stage));
+				}),
+			);
+			// Offer box: hand the text to Rate Check in this tab only, so it never
+			// reaches a server log (the page promises it isn't sent to us).
+			const f = document.querySelector<HTMLFormElement>('[data-home-offer]');
+			f?.addEventListener('submit', (e) => {
+				e.preventDefault();
+				const d = new FormData(f);
+				try {
+					sessionStorage.setItem('sc-offer', JSON.stringify({ offer: d.get('offer'), followers: d.get('followers') }));
+				} catch {}
+				location.href = '/rate-check/#offer';
+			});
+		</script>
 	</body>
 </html>
 
@@ -347,82 +406,192 @@ const homeJsonLd = {
 		outline: 2px solid var(--sc-ion, #c3a6ff);
 		outline-offset: 2px;
 	}
-	.stages {
-		display: flex;
-		flex-wrap: wrap;
-		justify-content: center;
-		align-items: center;
-		gap: 0.5rem;
-		margin-top: 1rem;
-		font-size: 0.9rem;
-		color: var(--sc-steel, #8f8e94);
+	.hero-3d {
+		width: min(58vw, 15rem);
 	}
-	.stages a {
-		padding: 0.35rem 0.8rem;
-		border-radius: var(--sc-radius-pill, 999px);
-		border: 1px solid var(--sc-line-strong);
-		color: var(--sc-platinum);
-		text-decoration: none;
-	}
-	.stages a:hover {
-		border-color: var(--sc-accent, #c3a6ff);
-		color: var(--sc-ivory);
+	.hero-sub {
+		margin: -0.75rem 0 0;
+		color: var(--sc-silver);
+		font-size: 1.08rem;
+		line-height: 1.5;
 	}
 
-	/* Six big topic cards. */
-	.topics {
-		padding: 1.5rem 0 3rem;
-	}
-	.topics ul {
-		display: grid;
-		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: 1rem;
-		margin: 0;
-		padding: 0;
-		list-style: none;
-	}
-	@media (max-width: 47.99rem) {
-		.topics ul {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-			gap: 0.75rem;
-		}
-	}
-	.topics a {
-		display: grid;
-		align-content: start;
-		gap: 0.4rem;
-		height: 100%;
-		padding: var(--sc-card-pad, 1.25rem);
+	/* The three jobs: one card each, numbered. */
+	.job {
+		position: relative;
+		width: min(100%, 40rem);
+		margin: 0 auto 1rem;
+		padding: 1.4rem 1.25rem 1.5rem;
 		border: 1px solid var(--sc-card-border, var(--sc-line));
 		border-radius: var(--sc-card-radius, 20px);
 		background: var(--sc-card-bg, #0f0e11);
-		text-decoration: none;
-		transition: border-color 0.2s, background-color 0.2s;
 	}
-	.topics a:hover {
-		background: var(--sc-card-bg-hover, #141317);
-		border-color: var(--sc-card-border-hover, rgb(255 255 255 / 0.2));
+	.job-offer {
+		border-color: var(--sc-accent-line, rgb(195 166 255 / 0.4));
 	}
-	.topics strong {
-		margin-top: 0.5rem;
-		color: var(--sc-ivory);
+	.job-n {
+		position: absolute;
+		top: 1.35rem;
+		right: 1.25rem;
+		margin: 0;
+		color: var(--sc-accent, #c3a6ff);
 		font-family: var(--sc-font-display);
-		font-size: clamp(1.05rem, 2.4vw, 1.3rem);
 		font-weight: 700;
-		line-height: 1.2;
 	}
-	.topics a span {
+	.job h2 {
+		margin: 0;
+		font-family: var(--sc-font-display);
+		font-size: clamp(1.35rem, 4.5vw, 1.6rem);
+		letter-spacing: -0.02em;
+		color: var(--sc-ivory);
+	}
+	.job-text {
+		margin: 0.35rem 0 1rem;
 		color: var(--sc-silver);
-		font-size: 0.9rem;
-		line-height: 1.45;
+		line-height: 1.5;
 	}
-	@media (max-width: 30rem) {
-		.topics a {
-			padding: 1rem;
-		}
-		.topics a span {
-			display: none;
-		}
+	.offer-form textarea,
+	.offer-form input {
+		width: 100%;
+		padding: 0.85rem 1rem;
+		border-radius: 14px;
+		border: 1px solid var(--sc-line-strong);
+		background: rgb(255 255 255 / 0.04);
+		color: var(--sc-ivory);
+		font: inherit;
+		font-size: 1rem;
+		resize: vertical;
+	}
+	.offer-row {
+		display: flex;
+		gap: 0.6rem;
+		margin-top: 0.6rem;
+	}
+	.offer-row input {
+		flex: 1;
+		min-width: 0;
+	}
+	.offer-form button,
+	.stage-pick button[aria-selected='true'] {
+		background: var(--sc-ivory, #f4f1ec);
+		color: #050505;
+	}
+	.offer-form button {
+		flex: none;
+		padding: 0 1.2rem;
+		border: 0;
+		border-radius: 999px;
+		font: inherit;
+		font-weight: 600;
+		cursor: pointer;
+	}
+	.job-fine {
+		margin: 0.75rem 0 0;
+		color: var(--sc-steel, #8f8e94);
+		font-size: 0.85rem;
+		line-height: 1.5;
+	}
+	.job-fine a,
+	.job-link {
+		color: var(--sc-ivory);
+		text-decoration: underline;
+		text-decoration-color: var(--sc-line-strong);
+		text-underline-offset: 4px;
+	}
+	.stage-pick {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 0.4rem;
+		padding: 0.3rem;
+		border: 1px solid var(--sc-line);
+		border-radius: 999px;
+	}
+	.stage-pick button {
+		padding: 0.55rem 0.25rem;
+		border: 0;
+		border-radius: 999px;
+		background: none;
+		color: var(--sc-silver);
+		font: inherit;
+		font-size: 0.92rem;
+		cursor: pointer;
+	}
+	.stage-focus {
+		margin: 1rem 0 0.75rem;
+		color: var(--sc-platinum);
+		line-height: 1.55;
+	}
+	.stage-plan ol {
+		display: grid;
+		gap: 0.5rem;
+		margin: 0 0 1rem;
+		padding: 0;
+		list-style: none;
+		counter-reset: move;
+	}
+	.stage-plan li a {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		padding: 0.8rem 0.9rem;
+		border: 1px solid var(--sc-line);
+		border-radius: 14px;
+		text-decoration: none;
+		counter-increment: move;
+	}
+	.stage-plan li a::before {
+		content: counter(move);
+		display: grid;
+		place-items: center;
+		flex: none;
+		width: 1.6rem;
+		height: 1.6rem;
+		border-radius: 50%;
+		background: var(--sc-accent-tint, rgb(195 166 255 / 0.14));
+		color: var(--sc-accent, #c3a6ff);
+		font-size: 0.85rem;
+		font-weight: 600;
+	}
+	.stage-plan li strong {
+		flex: 1;
+		color: var(--sc-ivory);
+		font-weight: 600;
+	}
+	.stage-plan li span {
+		color: var(--sc-steel, #8f8e94);
+		font-size: 0.82rem;
+	}
+	.asks {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+		margin: 1rem 0 0;
+		padding: 0;
+		list-style: none;
+	}
+	.asks a {
+		display: block;
+		padding: 0.5rem 0.85rem;
+		border: 1px solid var(--sc-line-strong);
+		border-radius: 999px;
+		color: var(--sc-platinum);
+		font-size: 0.92rem;
+		text-decoration: none;
+	}
+	.asks a:hover,
+	.stage-plan li a:hover {
+		border-color: var(--sc-accent, #c3a6ff);
+	}
+	.job .more {
+		justify-content: flex-start;
+		margin-top: 1.25rem;
+		color: var(--sc-steel, #8f8e94);
+	}
+	.job .more + * {
+		margin: 0;
+	}
+	main > .trust {
+		margin-top: 2rem;
 	}
 	.more {
 		display: flex;
