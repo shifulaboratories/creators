@@ -687,6 +687,4 @@ export const insiderWidgetText: Record<string, string> = {
 		'.\n\nTimeline:\n' +
 		kylie.beats.map((b) => `- ${b.when}: ${b.what}`).join('\n'),
 	InterviewKits: INTERVIEW_KITS.map((k) => `${k.who}:\n${k.questions.map((q) => `- ${q}`).join('\n')}`).join('\n\n'),
-	RateReport:
-		'The Creator Rate Report: a yearly summary of anonymous rates shared through Rate Check (creators.select/rate-check/). It shows medians by platform and size, how much first offers move in negotiation, how long usage and exclusivity run, how fast brands pay, and what managers take. Each figure appears only once enough creators have shared it.',
 };

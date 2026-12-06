@@ -1,7 +1,6 @@
 ---
 // Guide header: colored section kicker, title, lead, trust chips, one "Ask AI"
 // and one "Share" button (each opens a sheet), and the answer in 3 lines.
-import AskAI from './AskAI.astro';
 import ShareBar from './ShareBar.astro';
 import { personName, CONTRIBUTORS_PATH, EXPERT_FIELDS, expertsFor } from '../data/people';
 import Tldr from './Tldr.astro';
@@ -149,7 +148,6 @@ const fmtDay = (d: Date) => d.toLocaleDateString('en-US', { month: 'short', day:
 	)}
 	{base !== '404' && !bare && (
 		<div class="actions">
-			<AskAI variant="sheet" mdPath={`/${entry.id}.md`} title={data.title} />
 			<ShareBar title={data.title} description={data.description} section={section} />
 			{isGuide && <LibraryButton kind="save" id={base} title={data.title} section={section} />}
 		</div>

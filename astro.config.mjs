@@ -138,6 +138,15 @@ const REDIRECTS = {
 	'/reviews/passionfroot-vs-collabstr': '/reviews/passionfroot/',
 	'/reviews/stan-vs-gumroad': '/reviews/stan-store/',
 	'/tools/creator-tax-calculator': '/money/set-aside/',
+	// Read-only site (2026-12-06): forms, submissions and AI answers removed.
+	'/rate-check': '/deals/pricing/',
+	'/contract-check': '/deals/redline-a-contract/',
+	'/agency-reviews': '/team/agency-directory/',
+	'/brands-paying': '/get-paid/brand-deals/',
+	'/office-hours': '/about/',
+	'/weekly': '/about/',
+	'/moderate': '/',
+	'/insider/rate-report': '/deals/pricing/',
 };
 // Addresses that leave the site or need a wildcard, so they live only in _redirects.
 // The Spanish and Portuguese editions were removed on 2026-11-30: send every

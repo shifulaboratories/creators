@@ -1,5 +1,8 @@
 # Community features
 
+> **Removed 2026-12-06.** William: no forms, submissions or AI answers on the public site for now. The pages, API routes and libraries below were deleted; restore them from git history (before PR "Static, read-only site") if they come back. The D1 data was left in place.
+
+
 Pages that take input from creators, and how the team runs them. Storage is the
 same D1 database as Rate Check (`creators-rate-check`); schema in `migrations/`.
 API: `worker/index.ts`. Validation shared by page and API: `src/lib/community.ts`.

@@ -29,7 +29,7 @@ type Topic = { id: string; title: string; text: string };
 const topicsEn: Topic[] = [
 	{ id: 'algorithms', title: 'Make content that travels', text: 'Stop, stay, send, come back: what feeds reward and how to make it' },
 	{ id: 'grow', title: 'Grow', text: 'Niche, hooks, formats, cadence, analytics and clipping' },
-	{ id: 'insider', title: 'Insider', text: 'Contracts explained, teardowns with numbers, the rate report' },
+	{ id: 'insider', title: 'Insider', text: 'Contracts explained and teardowns with numbers' },
 	{ id: 'paywall', title: 'Paywall', text: 'Fanfix, OnlyFans, Patreon, Fanvue and chatting agencies' },
 	{ id: 'deals', title: 'Brand deals', text: 'Agencies, commissions, pricing, negotiating, contracts' },
 	{ id: 'tools', title: 'Free tools', text: 'Sponsorship price and engagement rate' },
@@ -106,7 +106,6 @@ const suggestions = L.suggestions;
 	data-prefix={prefix}
 	data-count-one={L.count(1, '{q}')}
 	data-count-many={L.count(2, '{q}').replace('2', '{n}')}
-	data-ask-prompt={L.askPrompt('{origin}', '{q}')}
 	data-min={L.min}
 	data-clear-label={LB.clear}
 	data-clear-confirm={LB.clearConfirm}
@@ -289,7 +288,6 @@ const suggestions = L.suggestions;
 		</ol>
 		<div class="gi-empty" data-empty hidden>
 			<p>{L.none}</p>
-			<a data-ask href="https://claude.ai/new" target="_blank" rel="noopener">{L.askClaude}</a>
 		</div>
 	</div>
 </div>
@@ -305,7 +303,6 @@ const suggestions = L.suggestions;
 		const list = root.querySelector<HTMLElement>('[data-list]')!;
 		const count = root.querySelector<HTMLElement>('[data-count]')!;
 		const empty = root.querySelector<HTMLElement>('[data-empty]')!;
-		const ask = root.querySelector<HTMLAnchorElement>('[data-ask]')!;
 		const items = [...list.querySelectorAll<HTMLElement>('li')];
 		let ft = new Map<string, string>();
 		let token = 0;
@@ -366,7 +363,6 @@ const suggestions = L.suggestions;
 			scored.forEach(({ el }) => list.appendChild(el));
 			count.textContent = (scored.length === 1 ? root.dataset.countOne! : root.dataset.countMany!).replace('{n}', String(scored.length)).replace('{q}', raw);
 			empty.hidden = scored.length > 0;
-			ask.href = 'https://claude.ai/new?q=' + encodeURIComponent(root.dataset.askPrompt!.replace('{origin}', location.origin).replace('{q}', raw));
 		};
 
 		const fullText = async () => {

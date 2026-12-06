@@ -7,7 +7,7 @@ sidebar:
   order: 7
 ---
 
-**The short version:** no accounts, no ads, no tracking pixels, no analytics scripts, and we don't sell or share data about you. The only things that touch your data are the company that hosts the site, YouTube or TikTok when you play a video, the forms you choose to send us (an anonymous rate, review or brand report, an office-hours request, or your email for the weekly email), and services you choose to click through to. Here's the full list.
+**The short version:** no accounts, no ads, no tracking pixels, no analytics scripts, and we don't sell or share data about you. The only things that touch your data are the company that hosts the site, YouTube or TikTok when you play a video and services you choose to click through to. The site has no forms: nothing you type is sent to us. Here's the full list.
 
 <figure class="sc-figure">
 <div class="sc-compare">
@@ -28,10 +28,6 @@ sidebar:
 <li>Video thumbnails load from YouTube</li>
 <li>Videos play from YouTube when you tap them</li>
 <li>TikToks load from TikTok only when you tap them</li>
-<li>Rate Check, reviews and brand reports store only what you send, with no name, handle or IP</li>
-<li>Office hours and the weekly email keep your email so we can reply</li>
-<li>The offer and contract checkers read what you paste on your device only</li>
-<li>Ask AI buttons open the AI site you pick</li>
 <li>Saved guides and checkmarks stay in your own browser</li>
 </ul>
 </div>
@@ -61,7 +57,7 @@ The small app and website icons in tool lists and creator setups are served from
 
 ## Search
 
-The site's search runs entirely in your browser. What you type isn't sent to us or anyone else, unless you tap a button to ask an AI, below.
+The site's search runs entirely in your browser. What you type isn't sent to us or anyone else.
 
 ## Saved guides and progress
 
@@ -70,46 +66,6 @@ When you tap **Save** on a guide or **Mark as done** at the end of one, the site
 ## Free tools
 
 The [free tools](/tools/) run entirely in your browser. What you type into them is never uploaded.
-
-## Checking an offer or a contract
-
-**Check an offer** on [Rate Check](/rate-check/) and the [contract red-flag checker](/contract-check/) read what you paste in your browser, on your device. The text is never sent to us or anyone else. To compare an offer with shared rates, your browser asks our server for the published ranges for a platform and format; the offer itself and your follower count stay on your device.
-
-## Reviews and brand reports
-
-[Agency and manager reviews](/agency-reviews/) and [Who's paying creators right now](/brands-paying/) are sent to us only when you tap **Send**.
-
-- **What we store:** your answers to the form and the month (for brand reports, the date, so reports can drop off after 90 days; only the month is ever shown). For a review that's the company name, its type, your follower range, the year you started, your scores, whether you'd recommend them, the commission if you give it, and what you wrote. For a brand report, the brand, category, platform, your follower range, how they paid, how the deal came and whether they paid on time.
-- **What we don't store:** your name, handle, email or IP address. There's no account and no cookie of ours.
-- **Who reads it:** a person on our team reads every submission before it's published, and may remove details or reject it.
-- **What others see:** for reviews, the company's average scores, share who'd recommend, commission range, and the text of each review with its month, only once the company has at least 3 published reviews. Your follower range and start year are never shown. For brand reports, the brand, category, platforms, how creators were paid and the latest month.
-- **Bot check and deleting:** the same Turnstile check and one-minute rate count as Rate Check, below. Because we don't know who wrote what, email [support@creators.select](mailto:support@creators.select) with the company and month and we'll remove matching entries.
-
-## Office hours
-
-When you [ask for a seat at office hours](/office-hours/), we store your first name, email, the handle if you give one, where you are, the topic, your question and the month. We use them only to choose questions and email you about office hours. Only our team sees them. We delete a request 90 days after it's marked done, or sooner if you ask at [support@creators.select](mailto:support@creators.select).
-
-## The weekly email
-
-If you add your email to [The Select Weekly](/weekly/), we store the address and the month you signed up, marked unconfirmed. Before the first issue we'll send one email asking you to confirm; if you don't, we delete your address. Every issue will have a one-tap unsubscribe. We never sell or share the list. When sending starts, the list moves to the email service named here, and this page will be updated first.
-
-## Rate Check: sharing a rate
-
-[Rate Check](/rate-check/) lets you share what a brand paid you, anonymously, so other creators can see real ranges. It's the one place on this site where something you type is sent to us, and only when you tap **Share my rate**.
-
-- **What we store:** the platform, format, your follower count, the rate, whether usage rights were included, and, if you pick them, your niche and region. If you open **Add a bit more detail**, we also store whatever you answer there: the brand's first offer, how long usage and exclusivity ran, how long payment took, who negotiated it and their percentage. We also record the month you shared it, not the exact date or time.
-- **What we don't store:** your name, handle, email, brand name or IP address. There's no account and no cookie of ours.
-- **Bot check:** the form uses [Cloudflare Turnstile](https://www.cloudflare.com/privacypolicy/), which checks your browser for signs of automation and doesn't use cookies to track you. To stop spam, Cloudflare also counts recent submissions from your connection for about a minute; that count isn't saved.
-- **What others see:** only the 25th percentile, median and 75th percentile for a group, rounded, and only once that group has at least 5 rates, so no single deal can be picked out. The yearly [Creator Rate Report](/insider/rate-report/) shows only totals, medians and percentages, each once at least 10 creators have answered that question.
-- **Deleting a rate:** because we don't know who shared what, we can't find your rate later. Email [support@creators.select](mailto:support@creators.select) with the details and the month, and we'll remove matching rows.
-
-The data is stored in Cloudflare D1, Cloudflare's database, under our account.
-
-## Ask AI buttons
-
-Pages have buttons to open Claude, ChatGPT or Perplexity. When you tap one, your browser opens that site with a prompt that includes the page's address and title, or the question you typed into our search box. What happens next is covered by that company's privacy policy. Nothing is sent until you tap.
-
-The **Copy for AI** button copies the page's text to your clipboard from our own site. It doesn't send anything anywhere.
 
 ## Fonts and images
 
@@ -131,7 +87,7 @@ This site is meant for a general audience and isn't directed at children under 1
 
 ## Your rights
 
-Because we don't run accounts or analytics, we don't hold a profile about you. If you've joined the weekly email or asked for office hours, you can ask us what we hold and to delete it. If you've contacted us and want what you sent deleted, or you have a question about your data, email [support@creators.select](mailto:support@creators.select). Requests about data Cloudflare, YouTube, TikTok or GitHub hold are best sent to them directly, through the links above.
+Because we don't run accounts or analytics, we don't hold a profile about you. If you've contacted us and want what you sent deleted, or you have a question about your data, email [support@creators.select](mailto:support@creators.select). Requests about data Cloudflare, YouTube, TikTok or GitHub hold are best sent to them directly, through the links above.
 
 ## If this changes
 
