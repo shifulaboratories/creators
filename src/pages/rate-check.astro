@@ -203,6 +203,18 @@ const cfg = { platforms: RC_PLATFORMS, tiers: RC_TIERS, min: RC_MIN_BUCKET };
 			${terms ? `<div class="cm-section"><h2>Terms in the offer</h2><div class="cm-list">${terms}</div></div>` : ''}
 			<p class="cm-fine">Ranges are the middle of the published rate studies on <a href="/rates/">our rates page</a> for your follower count, per deliverable. They’re a starting point: niche, audience location and engagement move real prices a lot. Before you sign, run the contract through the <a href="/contract-check/">red-flag checker</a>.</p>`;
 	});
+	// Handed off from the home page's offer box (same tab, never in the URL).
+	try {
+		const h = JSON.parse(sessionStorage.getItem('sc-offer') ?? 'null');
+		if (h?.offer) {
+			sessionStorage.removeItem('sc-offer');
+			oText.value = String(h.offer);
+			if (h.followers) oFollowers.value = String(h.followers);
+			oText.dispatchEvent(new Event('input'));
+			offer.querySelector<HTMLButtonElement>('[data-offer-run]')!.click();
+			setTimeout(() => oOut.scrollIntoView({ block: 'start', behavior: 'smooth' }), 400);
+		}
+	} catch {}
 	oFollowers.addEventListener('blur', () => oFollowers.value && (oFollowers.value = num(oFollowers.value).toLocaleString('en-US')));
 
 	// See rates
