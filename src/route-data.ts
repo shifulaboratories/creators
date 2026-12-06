@@ -15,6 +15,11 @@ import { toolBySlug } from './lib/free-tools';
 import { getCollection } from 'astro:content';
 import { splitId, localize, sectionLabel, HTML_LANG, OG_LOCALE, LOCALES, type Locale } from './i18n';
 import { freshness } from './lib/freshness';
+import { isPublic } from './lib/markdown';
+
+// Ids with a Markdown copy at /<id>.md (src/pages/[...slug].md.ts).
+let mdIds: Promise<Set<string>> | undefined;
+const loadMdIds = () => (mdIds ??= getCollection('docs').then((d) => new Set(d.filter(isPublic).map((e) => e.id))));
 
 // Which base ids have a real translation, per locale (for hreflang).
 let translations: Promise<Map<string, Set<Locale>>> | undefined;
@@ -55,6 +60,8 @@ export const onRequest = defineRouteMiddleware(async (context) => {
 	route.head = route.head.filter((h) => !(h.tag === 'meta' && h.attrs?.property === 'og:locale'));
 	route.head.push({ tag: 'meta', attrs: { property: 'og:locale', content: OG_LOCALE[isFallback ? 'en' : locale] } });
 	if (!isFallback) for (const l of langs) if (l !== locale) route.head.push({ tag: 'meta', attrs: { property: 'og:locale:alternate', content: OG_LOCALE[l] } });
+	// Point people's own AI tools and agents at the clean Markdown copy (no API on our side).
+	if ((await loadMdIds()).has(id)) route.head.push({ tag: 'link', attrs: { rel: 'alternate', type: 'text/markdown', href: `/${id}.md`, title: 'Markdown version' } });
 	const head = route.head;
 
 	// Keep only the section you're in (the phone menu lists it).
