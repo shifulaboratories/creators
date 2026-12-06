@@ -68,6 +68,16 @@ Select Creators is built by the team behind a new, tech-forward talent agency fo
 4. **Disclosed.** Every affiliate link and sponsor is labeled where it appears.
 5. **Safe.** We cover the gray market as journalism so you can protect yourself. We never link to sellers or help anyone use them.
 
+## Use it with your own AI
+
+Everything here is easy for your own AI assistant or agent to read, with nothing to sign up for:
+
+- **One guide:** add `.md` to any page address for a clean text copy. For example, [creators.select/deals/pricing.md](/deals/pricing.md).
+- **The whole library:** [creators.select/llms-full.txt](/llms-full.txt) is every guide in one file. Paste the link into Claude, ChatGPT or any assistant and ask about your own situation.
+- **A map of the site:** [creators.select/llms.txt](/llms.txt) lists every guide with a one-line summary, for agents that browse.
+
+AI answers can be wrong, so check anything important against the sources on the page.
+
 ## The fine print
 
 This is educational information, not legal, tax or financial advice. Read the [Disclaimers](/about/disclaimers/) and our [Privacy](/about/privacy/) page, which is short because we collect very little.
