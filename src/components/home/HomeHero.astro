@@ -1,0 +1,367 @@
+---
+/**
+ * Home hero (2026-12-06, William: "should show what sections there are, with
+ * visuals and animations"). The 3D seal sits in the middle of a stage, and a
+ * ring of floating 3D-icon stickers around it links straight to the main
+ * sections. Stickers bob on staggered timers and lean toward the pointer on
+ * laptops. Everything holds still for people who prefer reduced motion.
+ */
+import Seal3D from '../Seal3D.astro';
+import Icon3D from '../Icon3D.astro';
+
+interface Props {
+	guideCount: number;
+	newsCount: number;
+}
+const { guideCount, newsCount } = Astro.props;
+
+// x/y: position on the stage in %, z: parallax depth, phone: shown on phones too.
+const STICKERS = [
+	{ label: 'Brand deals', href: '/get-paid/brand-deals/', icon: 'handshake', x: 14, y: 16, z: 1.2, phone: true },
+	{ label: 'The algorithm', href: '/algorithms/', icon: 'crystal-ball', x: 86, y: 12, z: 0.8, phone: true },
+	{ label: 'Grow', href: '/learn/grow/', icon: 'rocket', x: 8, y: 62, z: 0.9, phone: false },
+	{ label: 'Taxes', href: '/get-paid/money/', icon: 'money-bag', x: 90, y: 60, z: 1.3, phone: false },
+	{ label: 'Paywall', href: '/paywall/', icon: 'locked-with-key', x: 20, y: 88, z: 1, phone: true },
+	{ label: 'Who reps who', href: '/team/agency-directory/', icon: 'glowing-star', x: 80, y: 92, z: 0.7, phone: true },
+];
+---
+
+<section class="hero" aria-labelledby="hero-h" data-hero>
+	<div class="copy">
+		<p class="eyebrow reveal">Free, sourced, written by people who run creator deals</p>
+		<h1 id="hero-h" class="reveal" style="--i:1">
+			Grow your audience.<br /><span class="shine">Get paid what you’re worth.</span>
+		</h1>
+		<p class="sub reveal" style="--i:2">Plain-English guides on algorithms, brand deals, contracts, money and the people who rep creators.</p>
+		<div class="ctas reveal" style="--i:3">
+			<a class="btn primary" href="#start">Find your next move</a>
+			<a class="btn ghost" href="#inside">See what’s inside</a>
+		</div>
+		<ul class="stats reveal" style="--i:4" aria-label="What’s on the site">
+			<li><b data-count={guideCount}>{guideCount}</b><span>guides</span></li>
+			<li><b data-count="7">7</b><span>platforms</span></li>
+			<li><b data-count={newsCount}>{newsCount}</b><span>platform changes tracked</span></li>
+		</ul>
+	</div>
+
+	<div class="stage" data-stage-3d>
+		<svg class="rings" viewBox="0 0 400 400" aria-hidden="true">
+			<ellipse cx="200" cy="200" rx="188" ry="70" />
+			<ellipse cx="200" cy="200" rx="150" ry="150" class="r2" />
+		</svg>
+		<div class="seal"><Seal3D /></div>
+		{
+			STICKERS.map((s, i) => (
+				<a class:list={['sticker', { 'no-phone': !s.phone }]} href={s.href} style={`--x:${s.x}%;--y:${s.y}%;--z:${s.z};--d:${-i * 0.9}s`}>
+					<span class="bob">
+						<Icon3D name={s.icon} size={2.1} />
+						<span>{s.label}</span>
+					</span>
+				</a>
+			))
+		}
+	</div>
+</section>
+
+<script>
+	// Stickers lean toward the pointer (laptops only; transforms only, so it's cheap).
+	const stage = document.querySelector<HTMLElement>('[data-stage-3d]');
+	const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+	const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+	if (stage && fine && !still) {
+		let raf = 0;
+		stage.closest('[data-hero]')?.addEventListener('pointermove', (e) => {
+			const ev = e as PointerEvent;
+			cancelAnimationFrame(raf);
+			raf = requestAnimationFrame(() => {
+				const r = stage.getBoundingClientRect();
+				stage.style.setProperty('--px', String((ev.clientX - r.left) / r.width - 0.5));
+				stage.style.setProperty('--py', String((ev.clientY - r.top) / r.height - 0.5));
+			});
+		});
+	}
+</script>
+
+<style>
+	.hero {
+		position: relative;
+		display: grid;
+		gap: 0.5rem;
+		align-items: center;
+		padding: clamp(1.25rem, 4vw, 3rem) 0 clamp(2rem, 5vw, 4rem);
+	}
+	@media (min-width: 60rem) {
+		.hero {
+			grid-template-columns: 1.05fr 1fr;
+			gap: 2rem;
+			min-height: min(44rem, calc(100svh - 4rem));
+		}
+	}
+	/* A faint dot grid that fades out around the stage, for depth. */
+	.hero::before {
+		content: '';
+		position: absolute;
+		inset: -4rem calc(-1 * clamp(1rem, 4vw, 2rem)) 0;
+		z-index: -1;
+		background: radial-gradient(circle at 1px 1px, rgb(255 255 255 / 0.08) 1px, transparent 0) 0 0 / 22px 22px;
+		-webkit-mask-image: radial-gradient(50% 60% at 70% 45%, #000 10%, transparent 75%);
+		mask-image: radial-gradient(50% 60% at 70% 45%, #000 10%, transparent 75%);
+		pointer-events: none;
+	}
+
+	.copy {
+		order: 2;
+		text-align: center;
+	}
+	@media (min-width: 60rem) {
+		.copy {
+			order: 0;
+			text-align: left;
+		}
+	}
+	.eyebrow {
+		margin: 0 0 1rem;
+		color: var(--sc-accent);
+		font-size: 0.9rem;
+		font-weight: 500;
+	}
+	h1 {
+		margin: 0;
+		font-family: var(--sc-font-display);
+		font-size: clamp(2.2rem, 7.2vw, 4.1rem);
+		font-weight: 700;
+		line-height: 1.02;
+		letter-spacing: -0.035em;
+		color: var(--sc-ivory);
+		text-wrap: balance;
+	}
+	/* A slow light sweep across the second line. */
+	.shine {
+		background: linear-gradient(100deg, var(--sc-ivory) 0%, var(--sc-ivory) 38%, var(--sc-accent-soft) 46%, #fff 50%, var(--sc-accent) 54%, var(--sc-ivory) 62%, var(--sc-ivory) 100%) 0 0 / 250% 100%;
+		-webkit-background-clip: text;
+		background-clip: text;
+		color: transparent;
+		animation: sweep 7s ease-in-out 1.2s infinite;
+	}
+	@keyframes sweep {
+		0%,
+		55% {
+			background-position: 100% 0;
+		}
+		100% {
+			background-position: -50% 0;
+		}
+	}
+	.sub {
+		max-width: 34rem;
+		margin: 1.1rem auto 0;
+		color: var(--sc-silver);
+		font-size: clamp(1.02rem, 2.6vw, 1.15rem);
+		line-height: 1.55;
+	}
+	@media (min-width: 60rem) {
+		.sub {
+			margin-left: 0;
+		}
+	}
+	.ctas {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 0.6rem;
+		margin-top: 1.6rem;
+	}
+	@media (min-width: 60rem) {
+		.ctas {
+			justify-content: flex-start;
+		}
+	}
+	.btn {
+		display: inline-flex;
+		align-items: center;
+		height: 3rem;
+		padding: 0 1.4rem;
+		border-radius: 999px;
+		font-weight: 600;
+		text-decoration: none;
+		transition:
+			background 0.2s,
+			border-color 0.2s,
+			transform 0.2s;
+	}
+	.btn.primary {
+		background: var(--sc-ivory);
+		color: #050505;
+		box-shadow:
+			0 0 0 1px rgb(255 255 255 / 0.2),
+			0 10px 30px -8px rgb(195 166 255 / 0.55);
+	}
+	.btn.primary:hover {
+		background: #fff;
+	}
+	.btn.ghost {
+		border: 1px solid var(--sc-line-strong);
+		color: var(--sc-ivory);
+	}
+	.btn.ghost:hover {
+		border-color: var(--sc-accent);
+	}
+	.btn:active {
+		transform: scale(0.97);
+	}
+	.stats {
+		display: flex;
+		justify-content: center;
+		gap: 1.75rem;
+		margin: 2rem 0 0;
+		padding: 0;
+		list-style: none;
+	}
+	@media (min-width: 60rem) {
+		.stats {
+			justify-content: flex-start;
+		}
+	}
+	.stats li {
+		display: grid;
+		gap: 0.15rem;
+	}
+	.stats b {
+		font-family: var(--sc-font-display);
+		font-size: 1.6rem;
+		color: var(--sc-ivory);
+		letter-spacing: -0.02em;
+		font-variant-numeric: tabular-nums;
+	}
+	.stats span {
+		max-width: 9rem;
+		color: var(--sc-steel);
+		font-size: 0.82rem;
+		line-height: 1.3;
+	}
+
+	/* The stage: seal in the middle, stickers around it. */
+	.stage {
+		--px: 0;
+		--py: 0;
+		position: relative;
+		width: min(100%, 34rem);
+		aspect-ratio: 1 / 0.92;
+		margin: 0 auto;
+	}
+	.rings {
+		position: absolute;
+		inset: 4% 2%;
+		width: 96%;
+		height: 92%;
+		overflow: visible;
+		fill: none;
+		stroke: rgb(195 166 255 / 0.22);
+		stroke-width: 1;
+		stroke-dasharray: 2 7;
+		animation: turn 60s linear infinite;
+	}
+	.rings .r2 {
+		stroke: rgb(255 255 255 / 0.07);
+		stroke-dasharray: none;
+	}
+	@keyframes turn {
+		to {
+			transform: rotate(360deg);
+		}
+	}
+	.rings {
+		transform-origin: 50% 50%;
+	}
+	.seal {
+		position: absolute;
+		left: 50%;
+		top: 50%;
+		width: 62%;
+		transform: translate(-50%, -52%);
+	}
+	.sticker {
+		position: absolute;
+		left: var(--x);
+		top: var(--y);
+		z-index: 2;
+		text-decoration: none;
+		transform: translate(calc(-50% + var(--px) * var(--z) * 26px), calc(-50% + var(--py) * var(--z) * 26px));
+		transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+	}
+	.bob {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.45rem;
+		padding: 0.3rem 0.85rem 0.3rem 0.35rem;
+		border: 1px solid rgb(255 255 255 / 0.12);
+		border-radius: 999px;
+		background: rgb(20 18 24 / 0.72);
+		box-shadow:
+			inset 0 1px 0 rgb(255 255 255 / 0.08),
+			0 12px 30px -10px rgb(0 0 0 / 0.8);
+		-webkit-backdrop-filter: blur(10px);
+		backdrop-filter: blur(10px);
+		color: var(--sc-ivory);
+		font-size: 0.86rem;
+		font-weight: 600;
+		white-space: nowrap;
+		animation: bob 5.5s ease-in-out var(--d) infinite;
+		transition:
+			border-color 0.2s,
+			background 0.2s;
+	}
+	.sticker:hover .bob {
+		border-color: var(--sc-accent);
+		background: rgb(30 26 38 / 0.9);
+	}
+	.sticker:hover :global(.i3d) {
+		transform: rotate(-8deg) scale(1.08);
+	}
+	@keyframes bob {
+		0%,
+		100% {
+			transform: translateY(0) rotate(-1.5deg);
+		}
+		50% {
+			transform: translateY(-10px) rotate(1.5deg);
+		}
+	}
+	@media (max-width: 40rem) {
+		.stage {
+			width: 100%;
+			aspect-ratio: 1 / 0.72;
+			margin-bottom: 0.5rem;
+		}
+		.seal {
+			width: 50%;
+		}
+		.sticker {
+			left: clamp(4.6rem, var(--x), calc(100% - 4.6rem));
+		}
+		.no-phone {
+			display: none;
+		}
+		.bob {
+			font-size: 0.78rem;
+			padding-right: 0.7rem;
+		}
+		.bob :global(.i3d) {
+			--s: 1.7rem !important;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.bob,
+		.rings,
+		.shine {
+			animation: none;
+		}
+		.shine {
+			color: var(--sc-ivory);
+		}
+		.sticker {
+			transition: none;
+		}
+	}
+</style>

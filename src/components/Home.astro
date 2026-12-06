@@ -7,7 +7,10 @@ import '../styles/sections.css';
 import '../styles/widgets.css';
 import SiteNav from '../components/SiteNav.astro';
 import TabBar from '../components/TabBar.astro';
-import Seal3D from '../components/Seal3D.astro';
+import Icon3D from '../components/Icon3D.astro';
+import HomeHero from './home/HomeHero.astro';
+import Inside from './home/Inside.astro';
+import { getNews } from '../lib/news';
 import lockup from '../assets/logo-lockup.svg';
 import { SITE_NAME, REPO_URL } from '../site.mjs';
 import { home } from '../i18n/home';
@@ -40,14 +43,15 @@ const stagePlans = STAGES.map((st) => ({
 	}),
 }));
 // The questions creators actually ask, each to its one canonical answer.
-const ASKS: [string, string][] = [
-	['What should I charge?', '/deals/pricing/'],
-	['How do I land my first brand deal?', '/deals/pitching-brands/'],
-	['Do I need a manager?', '/team/when-to-get-a-manager/'],
-	['Is this contract safe?', '/contract-check/'],
-	['How much tax should I set aside?', '/money/set-aside/'],
-	['How does the algorithm pick who sees me?', '/algorithms/how-recommenders-work/'],
+const ASKS: [string, string, string][] = [
+	['What should I charge?', '/deals/pricing/', 'money-bag'],
+	['How do I land my first brand deal?', '/deals/pitching-brands/', 'handshake'],
+	['Do I need a manager?', '/team/when-to-get-a-manager/', 'briefcase'],
+	['Is this contract safe?', '/contract-check/', 'memo'],
+	['How much tax should I set aside?', '/money/set-aside/', 'bank'],
+	['How does the algorithm pick who sees me?', '/algorithms/how-recommenders-work/', 'crystal-ball'],
 ];
+const newsCount = (await getNews()).length;
 const guideCount = docs.filter((d) => d.base.includes('/') && !d.base.endsWith('/index') && !d.base.startsWith('about/')).length;
 
 // Structured data so search engines show the site name, logo and search box.
@@ -124,18 +128,13 @@ const homeJsonLd = {
 		</header>
 
 		<main>
-			<section class="hero" aria-labelledby="hero-h">
-				<div class="hero-3d">
-					<Seal3D />
-				</div>
-				<h1 id="hero-h">Free help from people who run creator deals.</h1>
-				<p class="hero-sub">Plain-English guides on growing an audience and getting paid for it.</p>
-			</section>
+			<HomeHero guideCount={guideCount} newsCount={newsCount} />
 
 			<!-- 2026-12-06: no submissions or AI; the offer check runs on the phone only. -->
-			<section class="job job-offer" aria-labelledby="job-offer-h">
-				<h2 id="job-offer-h">Got a brand offer?</h2>
-				<p class="job-text">Paste it. We’ll tell you if it’s fair and what to push back on.</p>
+			<section class="job job-offer reveal" aria-labelledby="job-offer-h">
+				<p class="eyebrow">Free offer check</p>
+				<h2 id="job-offer-h">Got a brand offer? See if it’s fair.</h2>
+				<p class="job-text">Paste it. You’ll see a fair range and what to push back on.</p>
 				<form class="offer-form" action="/rate-check/" data-home-offer>
 					<textarea name="offer" rows="3" required placeholder="“We’d love 1 Reel and 3 Stories for $800, 3 months usage, Net 60.”" aria-label="The brand’s offer"></textarea>
 					<div class="offer-row">
@@ -146,11 +145,19 @@ const homeJsonLd = {
 				</form>
 			</section>
 
-			<section class="job job-next" aria-labelledby="job-next-h">
-				<h2 id="job-next-h">Start here</h2>
-				<p class="job-text">Pick your size for the three guides to read first.</p>
+
+			<Inside />
+
+			<section class="job job-next reveal" id="start" aria-labelledby="job-next-h">
+				<p class="eyebrow">Start here</p>
+				<h2 id="job-next-h">Your next three reads, by size.</h2>
 				<div class="stage-pick" role="tablist" aria-label="Your size">
-					{STAGES.map((st, i) => <button type="button" role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-stage={st.id}>{st.short}</button>)}
+					{STAGES.map((st, i) => (
+						<button type="button" role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-stage={st.id}>
+							<Icon3D name={st.icon} size={1.5} />
+							{st.short}
+						</button>
+					))}
 				</div>
 				{stagePlans.map((st, i) => (
 					<div class="stage-plan" data-plan={st.id} hidden={i !== 0}>
@@ -163,20 +170,22 @@ const homeJsonLd = {
 				))}
 			</section>
 
-			<section class="job" aria-labelledby="job-ask-h">
-				<h2 id="job-ask-h">Most read</h2>
+			<section class="popular-wrap" aria-labelledby="job-ask-h">
+				<p class="eyebrow reveal">Most read</p>
+				<h2 id="job-ask-h" class="reveal">The questions creators ask us most.</h2>
 				<ol class="popular">
-					{ASKS.map(([q, href]) => <li><a href={href}>{q}</a></li>)}
+					{ASKS.map(([q, href, icon], i) => (
+						<li class="reveal" style={`--i:${i}`}>
+							<a href={href}>
+								<Icon3D name={icon} size={2} />
+								<span>{q}</span>
+							</a>
+						</li>
+					))}
 				</ol>
-				<p class="more">
-					<span>Browse:</span>
-					<a href="/learn/">Grow</a>
-					<a href="/get-paid/">Get paid</a>
-					<a href="/directory/">Directory</a>
-				</p>
 			</section>
 
-			<section class="trust" aria-labelledby="trust-h">
+			<section class="trust reveal" aria-labelledby="trust-h">
 				<h2 id="trust-h">{T.trustTitle}</h2>
 				<ul>
 					{T.trust.map(([h, p]) => (
@@ -210,6 +219,35 @@ const homeJsonLd = {
 		</footer>
 		<TabBar variant="landing" />
 		<script>
+			// Reveal on scroll: `in` once (entrances), `live` while on screen (loops).
+			const els = document.querySelectorAll<HTMLElement>('.reveal');
+			const count = (root: Element) =>
+				root.querySelectorAll<HTMLElement>('[data-count]').forEach((n) => {
+					if (n.dataset.done || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+					n.dataset.done = '1';
+					const end = Number(n.dataset.count);
+					const t0 = performance.now();
+					const step = (t: number) => {
+						const k = Math.min(1, (t - t0) / 1100);
+						n.textContent = String(Math.round(end * (1 - Math.pow(1 - k, 3))));
+						if (k < 1) requestAnimationFrame(step);
+					};
+					requestAnimationFrame(step);
+				});
+			if ('IntersectionObserver' in window) {
+				const io = new IntersectionObserver(
+					(es) =>
+						es.forEach((e) => {
+							e.target.classList.toggle('live', e.isIntersecting);
+							if (e.isIntersecting) {
+								e.target.classList.add('in');
+								count(e.target);
+							}
+						}),
+					{ rootMargin: '0px 0px -8% 0px' },
+				);
+				els.forEach((el) => io.observe(el));
+			} else els.forEach((el) => el.classList.add('in', 'live'));
 			// Stage picker: show one plan at a time.
 			document.querySelectorAll<HTMLButtonElement>('[data-stage]').forEach((b) =>
 				b.addEventListener('click', () => {
@@ -327,89 +365,15 @@ const homeJsonLd = {
 	}
 
 	main {
-		width: min(100%, 64rem);
+		width: min(100%, 72rem);
 		margin: 0 auto;
 		padding: 0 clamp(1rem, 4vw, 2rem);
-	}
-
-	/* Hero: the seal big and centered on every screen, the promise under it. */
-	.hero {
-		position: relative;
-		display: grid;
-		justify-items: center;
-		text-align: center;
-		padding: clamp(0.5rem, 3vw, 1.5rem) 0 clamp(1rem, 3vw, 2rem);
-	}
-	/* A faint dot grid that fades out around the seal, for depth. */
-	.hero::before {
-		content: '';
-		position: absolute;
-		inset: -4rem calc(-1 * clamp(1rem, 4vw, 2rem)) 0;
-		z-index: -1;
-		background: radial-gradient(circle at 1px 1px, rgb(255 255 255 / 0.09) 1px, transparent 0) 0 0 / 22px 22px;
-		-webkit-mask-image: radial-gradient(60% 55% at 50% 30%, #000 10%, transparent 75%);
-		mask-image: radial-gradient(60% 55% at 50% 30%, #000 10%, transparent 75%);
-		pointer-events: none;
-	}
-	.hero-3d {
-		width: min(80vw, 21rem);
-		margin: -1rem 0 -1.5rem;
-	}
-	.hero h1 {
-		max-width: 20ch;
-		margin: 0 0 1.5rem;
-		font-family: var(--sc-font-display);
-		font-size: clamp(1.9rem, 5.5vw, 3.1rem);
-		font-weight: 700;
-		line-height: 1.08;
-		letter-spacing: -0.025em;
-		color: var(--sc-ivory);
-		text-wrap: balance;
-	}
-	.hero-search {
-		position: relative;
-		width: min(100%, 36rem);
-	}
-	.hero-search svg {
-		position: absolute;
-		left: 1.1rem;
-		top: 50%;
-		width: 1.2rem;
-		height: 1.2rem;
-		transform: translateY(-50%);
-		fill: none;
-		stroke: var(--sc-steel, #8a8a89);
-		stroke-width: 2;
-		stroke-linecap: round;
-	}
-	.hero-search input {
-		width: 100%;
-		padding: 1rem 1.25rem 1rem 3rem;
-		border-radius: var(--sc-radius-pill, 999px);
-		border: 1px solid var(--sc-line-strong);
-		background: rgb(255 255 255 / 0.05);
-		color: var(--sc-ivory);
-		font: inherit;
-		font-size: 1.05rem;
-	}
-	.hero-search input:focus {
-		outline: 2px solid var(--sc-ion, #c3a6ff);
-		outline-offset: 2px;
-	}
-	.hero-3d {
-		width: min(58vw, 15rem);
-	}
-	.hero-sub {
-		margin: -0.75rem 0 0;
-		color: var(--sc-silver);
-		font-size: 1.08rem;
-		line-height: 1.5;
 	}
 
 	/* The three jobs: one card each, numbered. */
 	.job {
 		position: relative;
-		width: min(100%, 40rem);
+		width: min(100%, 44rem);
 		margin: 0 auto 1rem;
 		padding: 1.4rem 1.25rem 1.5rem;
 		border: 1px solid var(--sc-card-border, var(--sc-line));
@@ -427,13 +391,6 @@ const homeJsonLd = {
 		color: var(--sc-accent, #c3a6ff);
 		font-family: var(--sc-font-display);
 		font-weight: 700;
-	}
-	.job h2 {
-		margin: 0;
-		font-family: var(--sc-font-display);
-		font-size: clamp(1.35rem, 4.5vw, 1.6rem);
-		letter-spacing: -0.02em;
-		color: var(--sc-ivory);
 	}
 	.job-text {
 		margin: 0.35rem 0 1rem;
@@ -497,7 +454,11 @@ const homeJsonLd = {
 		border-radius: 999px;
 	}
 	.stage-pick button {
-		padding: 0.55rem 0.25rem;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.4rem;
+		padding: 0.4rem 0.25rem;
 		border: 0;
 		border-radius: 999px;
 		background: none;
@@ -551,24 +512,77 @@ const homeJsonLd = {
 		color: var(--sc-steel, #8f8e94);
 		font-size: 0.82rem;
 	}
+	.popular-wrap {
+		padding: clamp(3rem, 7vw, 5rem) 0 2rem;
+	}
+	.popular-wrap h2,
+	.job h2 {
+		margin: 0 0 1.25rem;
+		font-family: var(--sc-font-display);
+		font-size: clamp(1.6rem, 4.6vw, 2.3rem);
+		line-height: 1.1;
+		letter-spacing: -0.03em;
+		color: var(--sc-ivory);
+		text-wrap: balance;
+	}
+	.eyebrow {
+		margin: 0 0 0.6rem;
+		color: var(--sc-accent);
+		font-size: 0.9rem;
+		font-weight: 500;
+	}
 	.popular {
 		display: grid;
-		gap: 0;
-		margin: 0.75rem 0 0;
+		gap: 0.6rem;
+		margin: 0;
 		padding: 0;
 		list-style: none;
 	}
-	.popular a {
-		display: block;
-		padding: 0.85rem 0;
-		border-bottom: 1px solid var(--sc-line);
-		color: var(--sc-ivory);
-		font-weight: 500;
-		text-decoration: none;
+	@media (min-width: 48rem) {
+		.popular {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
 	}
-	.popular a::after {
-		content: ' →';
-		color: var(--sc-accent, #c3a6ff);
+	.popular a {
+		display: flex;
+		align-items: center;
+		gap: 0.85rem;
+		height: 100%;
+		padding: 1rem 1.1rem;
+		border: 1px solid var(--sc-card-border, var(--sc-line));
+		border-radius: 16px;
+		background: var(--sc-card-bg, #0f0e11);
+		color: var(--sc-ivory);
+		font-weight: 550;
+		line-height: 1.35;
+		text-decoration: none;
+		transition: border-color 0.2s;
+	}
+	.popular a:hover {
+		border-color: rgb(195 166 255 / 0.45);
+	}
+	.popular a:hover :global(.i3d) {
+		transform: rotate(-8deg) scale(1.08);
+	}
+
+	/* Entrances: rise in once, staggered. Hidden only when JS is on to reveal them. */
+	:global(html.js) :global(.reveal) {
+		opacity: 0;
+		transform: translateY(18px);
+	}
+	:global(html.js) :global(.reveal.in) {
+		opacity: 1;
+		transform: none;
+		transition:
+			opacity 0.6s ease calc(var(--i, 0) * 70ms),
+			transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--i, 0) * 70ms);
+	}
+	@media (prefers-reduced-motion: reduce) {
+		:global(html.js) :global(.reveal) {
+			opacity: 1;
+			transform: none;
+			transition: none;
+		}
 	}
 	.asks {
 		display: flex;
@@ -600,7 +614,7 @@ const homeJsonLd = {
 		margin: 0;
 	}
 	main > .trust {
-		margin-top: 2rem;
+		margin-top: 3rem;
 	}
 	.more {
 		display: flex;
@@ -676,7 +690,7 @@ const homeJsonLd = {
 		display: grid;
 		gap: 1rem;
 		justify-items: start;
-		width: min(100%, 64rem);
+		width: min(100%, 72rem);
 		margin: 0 auto;
 		padding: 2rem clamp(1rem, 4vw, 2rem) 2.5rem;
 		border-top: 1px solid var(--sc-line);
