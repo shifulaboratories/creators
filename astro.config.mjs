@@ -138,9 +138,8 @@ const REDIRECTS = {
 	'/reviews/passionfroot-vs-collabstr': '/reviews/passionfroot/',
 	'/reviews/stan-vs-gumroad': '/reviews/stan-store/',
 	'/tools/creator-tax-calculator': '/money/set-aside/',
-	// Read-only site (2026-12-06): forms, submissions and AI answers removed.
-	'/rate-check': '/deals/pricing/',
-	'/contract-check': '/deals/redline-a-contract/',
+	// Read-only site (2026-12-06): submissions and AI answers removed. The offer
+	// and contract checkers came back as browser-only tools the same day.
 	'/agency-reviews': '/team/agency-directory/',
 	'/brands-paying': '/get-paid/brand-deals/',
 	'/office-hours': '/about/',

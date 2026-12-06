@@ -1,0 +1,271 @@
+---
+/**
+ * Check an offer: paste a brand offer, see if it's fair against the published
+ * rate studies, and which terms to push back on. Runs entirely in the browser:
+ * no server call, no submissions (William, 2026-12-06: browser-only tools only).
+ */
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import '../components/tools/tools.css';
+import '../components/community/community.css';
+---
+
+<StarlightPage
+	frontmatter={{
+		title: 'Is this offer fair?',
+		description: 'Paste a brand offer and see how it compares with published creator rates, plus which terms to push back on. Free, and nothing you paste leaves your phone.',
+		status: 'draft',
+		tableOfContents: false,
+		prev: false,
+		next: false,
+		editUrl: false,
+	}}
+>
+	<div class="rc not-content" data-section="rates" data-rc>
+		<p class="rc-lede">Paste the brand’s email or DM. We compare the fee with the published rate studies for your size and flag the terms worth pricing or pushing back on.</p>
+
+		<section class="sc-widget" data-offer>
+			<label class="tw-field">
+				<span>The offer</span>
+				<textarea data-offer-text rows="6" placeholder="Paste the brand’s email or DM. For example: “We’d love 1 Reel and 3 Stories for $800, with 3 months of usage rights. Payment Net 60.”"></textarea>
+			</label>
+			<div class="tw-grid" style="margin-top:0.75rem">
+				<label class="tw-field"><span>Your followers</span><input data-offer-followers inputmode="numeric" placeholder="25,000" /><small>On the main platform in the offer.</small></label>
+				<label class="tw-field"><span>Fee offered (USD)</span><input data-offer-fee inputmode="numeric" placeholder="We’ll read it from the offer" /></label>
+			</div>
+			<div class="tw-actions">
+				<button class="tw-btn is-primary" type="button" data-offer-run>Check this offer</button>
+			</div>
+			<p class="tw-privacy">Checked on your device. Nothing you paste is sent anywhere.</p>
+			<div data-offer-out aria-live="polite"></div>
+		</section>
+	</div>
+</StarlightPage>
+
+<script>
+	const root = document.querySelector<HTMLElement>('[data-rc]')!;
+	const usd = (n: number) => '$' + n.toLocaleString('en-US');
+	const num = (s: string) => Number(String(s).replace(/[^0-9.]/g, ''));
+
+	// Check an offer: read in the browser and compared with published rate bands only.
+	import { parseOffer, rangeFor, ADD_ON_RANGE } from '../lib/offer-check';
+	const offer = root.querySelector<HTMLElement>('[data-offer]')!;
+	const oText = offer.querySelector<HTMLTextAreaElement>('[data-offer-text]')!;
+	const oFollowers = offer.querySelector<HTMLInputElement>('[data-offer-followers]')!;
+	const oFee = offer.querySelector<HTMLInputElement>('[data-offer-fee]')!;
+	const oOut = offer.querySelector<HTMLElement>('[data-offer-out]')!;
+	const escH = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+	oText.addEventListener('input', () => {
+		const fee = parseOffer(oText.value).fee;
+		oFee.placeholder = fee ? usd(fee) + ' (from the offer)' : 'We’ll read it from the offer';
+	});
+	offer.querySelector('[data-offer-run]')!.addEventListener('click', async () => {
+		const o = parseOffer(oText.value);
+		const followers = num(oFollowers.value);
+		const fee = num(oFee.value) || o.fee;
+		const problems: string[] = [];
+		if (!o.deliverables.length) problems.push('We couldn’t find the deliverables. Mention them like “1 Reel and 2 Stories” or “a TikTok”.');
+		if (!(followers >= 1000)) problems.push('Add your follower count (1,000 or more).');
+		if (!fee && !o.product) problems.push('We couldn’t find a fee. Type it in the fee box.');
+		if (problems.length) {
+			oOut.innerHTML = `<div class="cm-empty" style="margin-top:1rem">${problems.map(escH).join('<br>')}</div>`;
+			return;
+		}
+		let lo = 0;
+		let hi = 0;
+		let estimate = false;
+		const rows: string[] = [];
+		for (const d of o.deliverables) {
+			const r = rangeFor(d.platform, d.format, followers);
+			if (!r) continue;
+			lo += r.lo * d.count;
+			hi += r.hi * d.count;
+			estimate ||= r.estimate;
+			rows.push(`<div><span>${d.count} × ${escH(d.label)}</span><b>${usd(r.lo)}–${usd(r.hi)}</b></div>`);
+		}
+		const extra = o.terms.filter((t) => t.key === 'usage' || t.key === 'ads').length;
+		const fairLo = Math.round(lo * (1 + ADD_ON_RANGE.lo * extra));
+		const fairHi = Math.round(hi * (1 + ADD_ON_RANGE.hi * extra));
+		let verdict = '';
+		let tone = '';
+		if (!fee) {
+			verdict = 'Product only. Published rates for this work are below; product is a fine trade only if you’d have bought it anyway.';
+			tone = 'is-warn';
+		} else {
+			const mid = Math.round((fairLo + fairHi) / 2 / 50) * 50;
+			if (fee < fairLo * 0.9) {
+				verdict = `Low. The published range for this package is ${usd(fairLo)}–${usd(fairHi)}. Counter near ${usd(mid)}, or cut deliverables to fit their budget.`;
+				tone = 'is-high';
+			} else if (fee < mid * 0.8) {
+				verdict = `At the low end of the published range (${usd(fairLo)}–${usd(fairHi)}). There’s usually room to counter toward ${usd(mid)}, especially for the usage and ad rights.`;
+				tone = 'is-warn';
+			} else if (fee > fairHi * 1.15) {
+				verdict = `Above the published range (${usd(fairLo)}–${usd(fairHi)}). A good offer; check the terms below before you say yes.`;
+				tone = 'is-ok';
+			} else {
+				verdict = `Fair. The published range for this package is ${usd(fairLo)}–${usd(fairHi)}.`;
+				tone = 'is-ok';
+			}
+		}
+		const terms = o.terms
+			.map((t) => `<article class="cm-card"><div class="cm-row"><h3>${escH(t.label)}</h3><span class="cm-pill ${t.tone === 'warn' ? 'is-high' : t.tone === 'add' ? 'is-warn' : 'is-ok'}">${t.tone === 'warn' ? 'Push back' : t.tone === 'add' ? 'Price it' : 'Fine'}</span></div><p>${escH(t.detail)}</p><p><b>What to do:</b> ${escH(t.ask)}</p></article>`)
+			.join('');
+		oOut.innerHTML = `
+			<div class="tw-result">
+				<span class="tw-label">Offer</span>
+				<span class="tw-big">${fee ? usd(fee) : 'Product'}</span>
+				<p class="tw-sub"><span class="cm-pill ${tone}">${tone === 'is-high' ? 'Low' : tone === 'is-ok' ? 'Fair or better' : fee ? 'Low end' : 'Unpaid'}</span> ${escH(verdict)}</p>
+				<div class="tw-split">${rows.join('')}</div>
+			</div>
+			${extra ? `<p class="cm-fine">The range adds ${Math.round(ADD_ON_RANGE.lo * 100)}–${Math.round(ADD_ON_RANGE.hi * 100)}% for each of usage rights and paid ads, the add-on Later published for 2026.</p>` : ''}
+			${estimate ? '<p class="cm-fine">Stories at this size have no published band, so they’re estimated at 30–50% of a feed post.</p>' : ''}
+			${terms ? `<div class="cm-section"><h2>Terms in the offer</h2><div class="cm-list">${terms}</div></div>` : ''}
+			<p class="cm-fine">Ranges are the middle of the published rate studies on <a href="/deals/pricing/">our rates page</a> for your follower count, per deliverable. They’re a starting point: niche, audience location and engagement move real prices a lot. Before you sign, run the contract through the <a href="/contract-check/">red-flag checker</a>.</p>`;
+	});
+	// Handed off from the home page's offer box (same tab, never in the URL).
+	try {
+		const h = JSON.parse(sessionStorage.getItem('sc-offer') ?? 'null');
+		if (h?.offer) {
+			sessionStorage.removeItem('sc-offer');
+			oText.value = String(h.offer);
+			if (h.followers) oFollowers.value = String(h.followers);
+			oText.dispatchEvent(new Event('input'));
+			offer.querySelector<HTMLButtonElement>('[data-offer-run]')!.click();
+			setTimeout(() => oOut.scrollIntoView({ block: 'start', behavior: 'smooth' }), 400);
+		}
+	} catch {}
+	oFollowers.addEventListener('blur', () => oFollowers.value && (oFollowers.value = num(oFollowers.value).toLocaleString('en-US')));
+
+</script>
+
+<style>
+	.rc-lede {
+		color: var(--sc-silver);
+		max-width: 40rem;
+		line-height: 1.55;
+	}
+	.rc-tabs {
+		display: inline-flex;
+		gap: 0.25rem;
+		padding: 0.25rem;
+		margin: 1rem 0 0.9rem;
+		border-radius: 999px;
+		border: 1px solid var(--sc-line);
+		background: var(--sc-fill-subtle);
+	}
+	.rc-tabs button {
+		border: 0;
+		background: none;
+		color: var(--sc-silver);
+		font: inherit;
+		font-weight: 600;
+		font-size: 0.88rem;
+		padding: 0.5rem 1rem;
+		min-height: 2.4rem;
+		border-radius: 999px;
+		cursor: pointer;
+	}
+	.rc-tabs button[aria-selected='true'] {
+		background: color-mix(in srgb, var(--accent) 22%, transparent);
+		color: var(--sc-ivory);
+	}
+	.rc [hidden] {
+		display: none !important;
+	}
+	.rc-tiers {
+		list-style: none;
+		padding: 0;
+		margin: 1.1rem 0 0;
+		display: grid;
+		gap: 0.6rem;
+	}
+	.rc-tiers :global(li) {
+		margin: 0;
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		gap: 0.8rem;
+		padding: 0.75rem 0.9rem;
+		border-radius: var(--sc-radius-md);
+		border: 1px solid var(--sc-line);
+	}
+	.rc-tiers :global(li.is-empty) {
+		border-style: dashed;
+	}
+	.rc-tiers :global(.rc-tier) {
+		font-weight: 650;
+		color: var(--sc-ivory);
+	}
+	.rc-tiers :global(small) {
+		display: block;
+		font-weight: 400;
+		font-size: 0.74rem;
+		color: var(--sc-steel);
+	}
+	.rc-tiers :global(.rc-range) {
+		text-align: right;
+		font-variant-numeric: tabular-nums;
+	}
+	.rc-tiers :global(.rc-range b) {
+		color: var(--sc-ivory);
+		font-size: 1.05rem;
+	}
+	.rc-tiers :global(.rc-need),
+	.rc-tiers :global(.rc-loading) {
+		color: var(--sc-steel);
+		font-size: 0.85rem;
+	}
+	.rc-more {
+		margin: 0.9rem 0 0.25rem;
+		padding: 0.75rem 0.9rem;
+		border-radius: 14px;
+		border: 1px dashed var(--sc-line-strong);
+	}
+	.rc-more summary {
+		cursor: pointer;
+		font-weight: 600;
+		color: var(--sc-ivory);
+	}
+	.rc-more summary small {
+		display: block;
+		font-weight: 400;
+		color: var(--sc-steel);
+		margin-top: 0.15rem;
+	}
+	.rc-more summary small a {
+		color: var(--sc-silver);
+	}
+	.rc-more .tw-grid {
+		margin-top: 0.75rem;
+	}
+	.rc-check {
+		display: flex;
+		gap: 0.55rem;
+		align-items: flex-start;
+		margin: 1rem 0 0;
+		font-size: 0.9rem;
+		color: var(--sc-platinum);
+	}
+	.rc-check input {
+		margin-top: 0.2rem;
+		accent-color: var(--accent);
+	}
+	.rc-hp {
+		position: absolute;
+		left: -9999px;
+	}
+	.rc-ts {
+		margin-top: 1rem;
+	}
+	.rc-msg {
+		margin: 0.7rem 0 0;
+		font-size: 0.9rem;
+		color: var(--sc-silver);
+		min-height: 1.3em;
+	}
+	.rc-msg.is-ok {
+		color: var(--sc-jade);
+	}
+	.rc-msg.is-err {
+		color: var(--sc-rose);
+	}
+</style>

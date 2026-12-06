@@ -1,6 +1,24 @@
 ---
-/** Get Paid: brand deals, paywalls, money and taxes. */
+/** Get Paid: brand deals, paywalls, money and taxes, plus the browser-only checks. */
 import PillarPage from '../../components/PillarPage.astro';
+import type { Choice } from '../../components/ChoiceGrid.astro';
+
+const extra: Choice[] = [
+	{
+		id: 'checks',
+		title: 'Check an offer or contract',
+		text: 'Paste a brand offer to see if it’s fair, or a contract to see the clauses creators regret',
+		href: '/rate-check/',
+		tint: 'var(--sc-accent)',
+		icon: 'magnifying-glass',
+		count: 'Free, on your phone',
+		peek: [
+			{ label: 'Is this offer fair?', href: '/rate-check/' },
+			{ label: 'Contract red-flag checker', href: '/contract-check/' },
+		],
+		open: 'Check an offer',
+	},
+];
 ---
 
-<PillarPage pillar="paid" />
+<PillarPage pillar="paid" extra={extra} />

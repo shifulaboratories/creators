@@ -27,7 +27,7 @@ const pageUrl = `https://creators.select${L('/')}`;
 const ogImage = `https://creators.select/og/${locale === 'en' ? 'home' : `${locale}/home`}.png`;
 const otherLocales = LOCALES.filter((l) => l !== locale);
 
-// Home (2026-12-06): read-only. Start here by size, the most-read guides, browse.
+// Home (2026-12-06): check an offer (browser-only), start here by size, most-read guides.
 const docs = withFallback(await getCollection('docs'), locale);
 // "What should I do next?": the first three guides of each Start-here path.
 const allGuides = await loadGuides();
@@ -44,7 +44,7 @@ const ASKS: [string, string][] = [
 	['What should I charge?', '/deals/pricing/'],
 	['How do I land my first brand deal?', '/deals/pitching-brands/'],
 	['Do I need a manager?', '/team/when-to-get-a-manager/'],
-	['How do I read a brand contract?', '/deals/redline-a-contract/'],
+	['Is this contract safe?', '/contract-check/'],
 	['How much tax should I set aside?', '/money/set-aside/'],
 	['How does the algorithm pick who sees me?', '/algorithms/how-recommenders-work/'],
 ];
@@ -132,7 +132,20 @@ const homeJsonLd = {
 				<p class="hero-sub">Plain-English guides on growing an audience and getting paid for it.</p>
 			</section>
 
-			<!-- Read-only home (2026-12-06): no forms, no questions to answer. -->
+			<!-- 2026-12-06: no submissions or AI; the offer check runs on the phone only. -->
+			<section class="job job-offer" aria-labelledby="job-offer-h">
+				<h2 id="job-offer-h">Got a brand offer?</h2>
+				<p class="job-text">Paste it. We’ll tell you if it’s fair and what to push back on.</p>
+				<form class="offer-form" action="/rate-check/" data-home-offer>
+					<textarea name="offer" rows="3" required placeholder="“We’d love 1 Reel and 3 Stories for $800, 3 months usage, Net 60.”" aria-label="The brand’s offer"></textarea>
+					<div class="offer-row">
+						<input name="followers" inputmode="numeric" placeholder="Your followers" aria-label="Your followers" autocomplete="off" />
+						<button type="submit">Is it fair?</button>
+					</div>
+					<p class="job-fine">Checked on your phone, never sent anywhere. Got a contract instead? <a href="/contract-check/">Check a contract</a></p>
+				</form>
+			</section>
+
 			<section class="job job-next" aria-labelledby="job-next-h">
 				<h2 id="job-next-h">Start here</h2>
 				<p class="job-text">Pick your size for the three guides to read first.</p>
@@ -204,6 +217,17 @@ const homeJsonLd = {
 					document.querySelectorAll<HTMLElement>('[data-plan]').forEach((p) => (p.hidden = p.dataset.plan !== b.dataset.stage));
 				}),
 			);
+			// Offer box: hand the text to Rate Check in this tab only, so it never
+			// reaches a server log (the page promises it isn't sent to us).
+			const f = document.querySelector<HTMLFormElement>('[data-home-offer]');
+			f?.addEventListener('submit', (e) => {
+				e.preventDefault();
+				const d = new FormData(f);
+				try {
+					sessionStorage.setItem('sc-offer', JSON.stringify({ offer: d.get('offer'), followers: d.get('followers') }));
+				} catch {}
+				location.href = '/rate-check/#offer';
+			});
 		</script>
 	</body>
 </html>
