@@ -53,7 +53,7 @@ const cfg = { platforms: RC_PLATFORMS, tiers: RC_TIERS, min: RC_MIN_BUCKET };
 				<label class="tw-field"><span>Format</span><select data-q="format"></select></label>
 			</div>
 			<ol class="rc-tiers" data-tiers aria-live="polite"></ol>
-			<p class="sc-widget__note">Middle 50% of shared rates (25th to 75th percentile) per sponsored post, rounded. Self-reported and not verified, so read it next to the <a href="/rates/">published benchmarks</a>.</p>
+			<p class="sc-widget__note">Middle 50% of shared rates (25th to 75th percentile) per sponsored post, rounded. Self-reported and not verified, so read it next to the <a href="/deals/pricing/">published benchmarks</a>.</p>
 		</section>
 
 		<section class="sc-widget" data-panel="share" hidden>
@@ -201,7 +201,7 @@ const cfg = { platforms: RC_PLATFORMS, tiers: RC_TIERS, min: RC_MIN_BUCKET };
 			${extra ? `<p class="cm-fine">The range adds ${Math.round(ADD_ON_RANGE.lo * 100)}–${Math.round(ADD_ON_RANGE.hi * 100)}% for each of usage rights and paid ads, the add-on Later published for 2026.</p>` : ''}
 			${estimate ? '<p class="cm-fine">Stories at this size have no published band, so they’re estimated at 30–50% of a feed post.</p>' : ''}
 			${terms ? `<div class="cm-section"><h2>Terms in the offer</h2><div class="cm-list">${terms}</div></div>` : ''}
-			<p class="cm-fine">Ranges are the middle of the published rate studies on <a href="/rates/">our rates page</a> for your follower count, per deliverable. They’re a starting point: niche, audience location and engagement move real prices a lot. Before you sign, run the contract through the <a href="/contract-check/">red-flag checker</a>.</p>`;
+			<p class="cm-fine">Ranges are the middle of the published rate studies on <a href="/deals/pricing/">our rates page</a> for your follower count, per deliverable. They’re a starting point: niche, audience location and engagement move real prices a lot. Before you sign, run the contract through the <a href="/contract-check/">red-flag checker</a>.</p>`;
 	});
 	// Handed off from the home page's offer box (same tab, never in the URL).
 	try {

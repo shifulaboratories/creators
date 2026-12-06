@@ -22,7 +22,7 @@ export const STAGES: Stage[] = [
 		focus: 'Money is small at this size. Your job is to find a format people finish and share, then post it on a schedule you can keep.',
 		icon: 'seedling',
 		tint: 'var(--sc-grow)',
-		guides: ['grow/niche', 'grow/hooks', 'algorithms/how-recommenders-work', 'grow/formats', 'grow/cadence', 'grow/analytics', 'protect/account-security', 'earn/monetization-paths'],
+		guides: ['grow/niche', 'grow/hooks', 'algorithms/how-recommenders-work', 'grow/formats', 'grow/cadence', 'grow/analytics', 'protect/account-security', 'money/monetization-paths'],
 	},
 	{
 		id: '10k-500k',
@@ -40,6 +40,6 @@ export const STAGES: Stage[] = [
 		focus: 'The risk now is bad contracts, the wrong team and tax you didn’t plan for. Protect the business you already have.',
 		icon: 'deciduous-tree',
 		tint: 'var(--sc-earn)',
-		guides: ['team/manager-vs-agent-vs-lawyer', 'team/vetting-a-manager', 'deals/redline-a-contract', 'deals/exclusivity', 'money/llc-vs-s-corp', 'team/hiring', 'strategy/clipping', 'protect/brand-management'],
+		guides: ['team/manager-vs-agent-vs-lawyer', 'team/vetting-a-manager', 'deals/redline-a-contract', 'deals/exclusivity', 'money/llc-vs-s-corp', 'team/hiring', 'grow/clipping', 'protect/brand-management'],
 	},
 ];

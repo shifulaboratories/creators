@@ -36,10 +36,30 @@ const others = choices.filter((x) => x.id !== c.id && x.pillar === c.pillar);
 		</a>
 		<header class="hb-head">
 			<Icon3D name={c.icon} size={4.5} />
-			<p><span>{c.total} guides and tools, grouped below</span></p>
+			<p><span>{c.coreItems.length ? `Start with these ${c.coreItems.length}. The other ${c.total - c.coreItems.length} are folded below.` : `${c.total} guides and tools, grouped below`}</span></p>
 		</header>
 		{
-			c.groups.length > 1 && (
+			c.coreItems.length > 0 && (
+				<section class="hb-group" aria-labelledby="core-h">
+					<h2 id="core-h" class="sr-only">Start with these</h2>
+					<ol class="hb-list hb-core">
+						{c.coreItems.map((x) => (
+							<li>
+								<a href={x.href}>
+									<span class="hb-t">{x.title}</span>
+									<span class="hb-d">{x.description}</span>
+									<span class="hb-m">{x.minutes} min</span>
+								</a>
+							</li>
+						))}
+					</ol>
+				</section>
+			)
+		}
+		<details class="hb-all" open={c.coreItems.length === 0}>
+		<summary>{c.coreItems.length ? `Everything else in ${c.title} (${c.total - c.coreItems.length})` : 'Every guide'}</summary>
+		{
+			c.groups.length > 1 && !c.coreItems.length && (
 				<nav class="hb-jump" aria-label="Jump to">
 					{c.groups.map((g) => (
 						<a href={`#${g.id}`}>
@@ -51,7 +71,7 @@ const others = choices.filter((x) => x.id !== c.id && x.pillar === c.pillar);
 			)
 		}
 		{
-			c.groups.map((g) => (
+			c.groups.map((g) => ({ ...g, items: g.items.filter((x) => !c.coreItems.some((k) => k.id === x.id)) })).filter((g) => g.items.length).map((g) => (
 				<section class="hb-group" id={g.id} aria-labelledby={`${g.id}-h`}>
 					<div class="hb-gh">
 						<h2 id={`${g.id}-h`}>
@@ -75,6 +95,7 @@ const others = choices.filter((x) => x.id !== c.id && x.pillar === c.pillar);
 				</section>
 			))
 		}
+		</details>
 		<nav class="hb-others" aria-label={`More in ${P.title}`}>
 			<p>More in {P.title}</p>
 			<div>
@@ -92,6 +113,33 @@ const others = choices.filter((x) => x.id !== c.id && x.pillar === c.pillar);
 </StarlightPage>
 
 <style>
+	.hb-all > summary {
+		cursor: pointer;
+		padding: 0.9rem 1.1rem;
+		border: 1px solid var(--sc-line-strong, rgb(255 255 255 / 0.14));
+		border-radius: 999px;
+		color: var(--sc-platinum, #e6e4df);
+		font-weight: 600;
+		list-style: none;
+		text-align: center;
+	}
+	.hb-all > summary::-webkit-details-marker {
+		display: none;
+	}
+	.hb-all[open] > summary {
+		margin-bottom: 1.25rem;
+	}
+	.hb-all {
+		display: grid;
+		gap: 1.25rem;
+	}
+	.sr-only {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip: rect(0 0 0 0);
+	}
 	.hb {
 		display: grid;
 		gap: 1.25rem;

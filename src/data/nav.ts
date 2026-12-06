@@ -17,7 +17,7 @@ export const NAV: NavGroup[] = [
 		href: '/learn/',
 		emoji: 'books',
 		links: [
-			{ label: 'Grow your audience', href: '/learn/grow/', text: 'Niche, hooks, formats, strategy, case studies', emoji: 'rocket' },
+			{ label: 'Grow your audience', href: '/learn/grow/', text: 'Niche, hooks, formats, clipping, case studies', emoji: 'rocket' },
 			{ label: 'How the algorithm works', href: '/algorithms/', text: 'What feeds reward, from primary sources', emoji: 'crystal-ball' },
 			{ label: 'Platforms', href: '/platforms/', text: 'Instagram, TikTok, YouTube, LinkedIn, X and more', emoji: 'mobile-phone' },
 			{ label: 'Account safety', href: '/learn/safety/', text: 'Hacked, banned, impersonated or scammed', emoji: 'shield' },
@@ -34,7 +34,6 @@ export const NAV: NavGroup[] = [
 			{ label: 'Brand deals', href: '/get-paid/brand-deals/', text: 'Price, negotiate, sign, and who to sign with', emoji: 'handshake' },
 			{ label: 'Check an offer', href: '/rate-check/', text: 'Paste a brand offer or a contract and see if it’s fair', emoji: 'magnifying-glass' },
 			{ label: 'Insider', href: '/insider/', text: 'Real contracts explained, teardowns, the rate report', emoji: 'briefcase' },
-			{ label: 'What creators charge', href: '/rates/', text: 'Rates by platform and audience size', emoji: 'receipt' },
 			{ label: 'Paywall and subscriptions', href: '/paywall/', text: 'Fanfix, OnlyFans, Patreon, Fanvue', emoji: 'locked-with-key' },
 			{ label: 'Money and taxes', href: '/get-paid/money/', text: 'Ways to earn, set-asides, LLC vs S corp', emoji: 'bank' },
 		],

@@ -28,6 +28,8 @@ export type ResourceChoice = {
 	icon: string;
 	/** An existing page to open instead of a hub. */
 	page?: string;
+	/** The few guides to read first; the rest fold away under "Everything else". */
+	core?: string[];
 	groups: HubGroup[];
 };
 
@@ -43,17 +45,16 @@ export const CHOICES: ResourceChoice[] = [
 	{
 		id: 'grow',
 		pillar: 'learn',
+		core: ['grow/niche', 'grow/hooks', 'grow/formats', 'grow/cadence', 'grow/analytics', 'grow/clipping'],
 		icon: 'rocket',
 		title: 'Grow your audience',
-		text: 'Niche, hooks, formats and strategy, with real case studies',
+		text: 'Niche, hooks, formats and clipping, with real case studies',
 		tint: 'var(--sc-grow)',
 		glyph: line('grow'),
 		groups: [
-			{ icon: 'chart-increasing', id: 'grow', title: 'The basics', text: 'Niche, hooks, formats, cadence and analytics', href: '/grow/', match: sec('grow') },
-			{ icon: 'bullseye', id: 'strategy', title: 'Strategy', text: 'Clipping, fan pages, turning views into sales', href: '/strategy/', match: sec('strategy') },
+			{ icon: 'chart-increasing', id: 'grow', title: 'The basics', text: 'Niche, hooks, formats, cadence, analytics, clipping and fan pages', href: '/grow/', match: sec('grow') },
 			{ icon: 'movie-camera', id: 'case-studies', title: 'Case studies', text: 'How top creators grew, in their own words', href: '/case-studies/', match: sec('case-studies') },
-			{ icon: 'camera', id: 'stack', title: 'Gear and software', text: 'What to buy at every budget', href: '/stack/', match: sec('stack') },
-			{ icon: 'star', id: 'shortlist', title: 'The Shortlist', text: 'The few outside resources worth your time', href: '/shortlist/', match: sec('shortlist') },
+			{ icon: 'camera', id: 'stack', title: 'Gear and software', text: 'What to buy at every budget', href: '/stack/directory/', match: sec('stack') },
 		],
 	},
 	{
@@ -81,6 +82,7 @@ export const CHOICES: ResourceChoice[] = [
 	{
 		id: 'safety',
 		pillar: 'learn',
+		core: ['protect/account-security', 'protect/hacked', 'protect/banned', 'protect/scams'],
 		icon: 'shield',
 		title: 'Account safety',
 		text: 'Hacked, banned, impersonated or scammed, plus the gray markets to avoid',
@@ -94,6 +96,7 @@ export const CHOICES: ResourceChoice[] = [
 	{
 		id: 'brand-deals',
 		pillar: 'paid',
+		core: ['deals/brand-deals', 'deals/pitching-brands', 'deals/pricing', 'deals/negotiation', 'deals/usage-and-whitelisting', 'deals/redline-a-contract', 'deals/getting-paid', 'team/when-to-get-a-manager'],
 		icon: 'handshake',
 		title: 'Brand deals',
 		text: 'What to charge, how to negotiate, what to sign, and who to sign with',
@@ -102,7 +105,6 @@ export const CHOICES: ResourceChoice[] = [
 		groups: [
 			{ icon: 'handshake', id: 'deals', title: 'Pitch, price, negotiate', text: 'Pitching, pricing, negotiating, contracts', href: '/deals/', match: sec('deals') },
 			{ icon: 'briefcase', id: 'insider', title: 'Insider', text: 'Contracts explained, teardowns, the rate report', href: '/insider/', match: sec('insider') },
-			{ icon: 'receipt', id: 'rates', title: 'What creators charge', text: 'Rates by platform and audience size', href: '/rates/', match: sec('rates') },
 			{ icon: 'necktie', id: 'team', title: 'Managers and agents', text: 'Who to sign with, what they take, first hires', href: '/team/', match: sec('team') },
 		],
 	},
@@ -120,14 +122,14 @@ export const CHOICES: ResourceChoice[] = [
 	{
 		id: 'money',
 		pillar: 'paid',
+		core: ['money/monetization-paths', 'money/taxes-101', 'money/set-aside', 'money/llc-vs-s-corp', 'money/write-offs'],
 		icon: 'money-with-wings',
 		title: 'Money and taxes',
 		text: 'Every way to earn, what it pays, and what to set aside for tax',
 		tint: 'var(--sc-earn)',
 		glyph: line('earn'),
 		groups: [
-			{ icon: 'money-bag', id: 'earn', title: 'Ways to earn', text: 'Every income stream and what it really pays', href: '/earn/', match: sec('earn') },
-			{ icon: 'bank', id: 'money', title: 'Taxes and business', text: 'Set-asides, LLC vs S corp, banking', href: '/money/', match: sec('money') },
+			{ icon: 'bank', id: 'money', title: 'Earn and keep it', text: 'Ways to earn, set-asides, LLC vs S corp, banking', href: '/money/', match: sec('money') },
 			{ icon: 'hammer-and-wrench', id: 'tools', title: 'Calculators', text: 'Rate and tax calculators', href: '/tools/', match: sec('tools') },
 		],
 	},
@@ -171,7 +173,12 @@ export async function loadChoices() {
 			})
 			.filter((g) => g.items.length);
 		const total = new Set(groups.flatMap((g) => g.items.map((x) => x.id))).size;
-		return { ...c, href: hubPath(c), groups, total };
+		const core = (c.core ?? []).map((id) => {
+			const g = guides.find((x) => x.id === id);
+			if (!g) throw new Error(`Hub "${c.id}": core guide "${id}" doesn't exist (src/lib/resources-hub.ts)`);
+			return g;
+		});
+		return { ...c, href: hubPath(c), groups, total, coreItems: core };
 	});
 	const lost = [...new Set(guides.filter((g) => !homed.has(g.id)).map((g) => g.id.split('/')[0]))].filter((s) => SECTION_LABELS[s]);
 	if (lost.length) throw new Error(`Learn/Get Paid: section(s) ${lost.join(', ')} are not in any choice in src/lib/resources-hub.ts`);
