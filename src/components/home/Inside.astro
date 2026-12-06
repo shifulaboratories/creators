@@ -1,0 +1,1000 @@
+---
+/**
+ * "What's inside": the three places on the site (Learn, Get Paid, Directory),
+ * each as a bento of its sections with a 3D icon and, for the lead tile, a
+ * small live visual of what you'll find there. Links come from src/data/nav.ts
+ * so the home page never drifts from the menu. On phones each place becomes a
+ * swipe rail. Visuals only move while on screen and hold still for reduced motion.
+ */
+import Icon3D from '../Icon3D.astro';
+import { NAV } from '../../data/nav';
+import { getNews, newsPath } from '../../lib/news';
+import { loadDirectory, initials } from '../../lib/creators';
+import { getCollection } from 'astro:content';
+import { agencies } from '../../data/rosters';
+
+const news = (await getNews()).slice(0, 2);
+const creators = await loadDirectory();
+const tools = await getCollection('tools');
+const faces = creators.slice(0, 5).map((c) => initials(c.name));
+const agencyNames = Object.values(agencies).map((a) => a.name.replace(/ \/.*/, ''));
+
+const byHref = (href: string) => NAV.flatMap((g) => g.links ?? []).find((l) => l.href === href)!;
+const learn = NAV.find((g) => g.id === 'learn')!;
+const paid = NAV.find((g) => g.id === 'paid')!;
+const dir = NAV.find((g) => g.id === 'directory')!;
+
+// The icon's personality when it's on screen: float, wobble, pulse, spin, flap.
+const MOTION: Record<string, string> = {
+	rocket: 'launch',
+	'crystal-ball': 'pulse',
+	'mobile-phone': 'wobble',
+	shield: 'pulse',
+	newspaper: 'wobble',
+	sparkles: 'spin',
+	handshake: 'wobble',
+	briefcase: 'float',
+	'magnifying-glass': 'wobble',
+	'locked-with-key': 'wobble',
+	bank: 'float',
+	'glowing-star': 'spin',
+	'office-building': 'float',
+	toolbox: 'wobble',
+	books: 'float',
+	'money-with-wings': 'flap',
+	'card-index-dividers': 'float',
+};
+const PLATFORM_TILES = ['instagram', 'tiktok', 'youtube', 'facebook', 'linkedin', 'x'];
+const fmtDay = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+
+const doors = [
+	{ g: learn, blurb: 'How feeds pick what people see, how to grow on each platform, and what to do when an account gets hit.' },
+	{ g: paid, blurb: 'What to charge, how to counter, what to cut from a contract, and how much to keep for tax.' },
+	{ g: dir, blurb: 'Who reps who, what top creators actually use, and the tools worth paying for.' },
+];
+const smallOf = (g: typeof learn, skip: string[]) => (g.links ?? []).filter((l) => !skip.includes(l.href));
+---
+
+<section class="inside" id="inside" aria-labelledby="inside-h">
+	<header class="head reveal">
+		<p class="eyebrow">What’s inside</p>
+		<h2 id="inside-h">Three places. Everything a creator business needs.</h2>
+	</header>
+
+	{
+		doors.map(({ g, blurb }, di) => (
+			<div class="door" data-door={g.id}>
+				<div class="door-head reveal">
+					<span class={`fx m-${MOTION[g.emoji!] ?? 'float'}`}>
+						<Icon3D name={g.emoji!} size={3.4} />
+					</span>
+					<div>
+						<h3>
+							<span class="n">0{di + 1}</span>
+							{g.label}
+						</h3>
+						<p>{blurb}</p>
+					</div>
+					<a class="open" href={g.href}>
+						Open {g.label} <span aria-hidden="true">→</span>
+					</a>
+				</div>
+
+				<ul class="bento" role="list">
+					{g.id === 'learn' && (
+						<>
+							<li class="tile feature reveal" style="--i:0">
+								<a href="/learn/grow/">
+									<div class="viz grow" aria-hidden="true">
+										<svg viewBox="0 0 320 140" preserveAspectRatio="none">
+											<defs>
+												<linearGradient id="gArea" x1="0" x2="0" y1="0" y2="1">
+													<stop offset="0" stop-color="#c3a6ff" stop-opacity="0.35" />
+													<stop offset="1" stop-color="#c3a6ff" stop-opacity="0" />
+												</linearGradient>
+											</defs>
+											<path class="area" d="M0 130 C40 126 60 120 90 112 S140 104 170 84 S230 60 260 34 S300 14 320 8 L320 140 L0 140Z" fill="url(#gArea)" />
+											<path class="line" pathLength="1" d="M0 130 C40 126 60 120 90 112 S140 104 170 84 S230 60 260 34 S300 14 320 8" />
+										</svg>
+										<span class="dot" />
+										<span class="pill">Finished, shared, followed</span>
+									</div>
+									<span class="fx m-launch">
+										<Icon3D name="rocket" size={2.6} />
+									</span>
+									<strong>Grow your audience</strong>
+									<span class="t">{byHref('/learn/grow/').text}</span>
+								</a>
+							</li>
+							<li class="tile feature reveal" style="--i:1">
+								<a href="/algorithms/">
+									<div class="viz signals" aria-hidden="true">
+										{[
+											['Watched to the end', 92],
+											['Shared', 74],
+											['Saved', 58],
+											['Swiped away fast', 14],
+										].map(([l, w], i) => (
+											<div class:list={['bar', { neg: i === 3 }]} style={`--w:${w}%;--i:${i}`}>
+												<span>{l}</span>
+												<i />
+											</div>
+										))}
+									</div>
+									<span class="fx m-pulse">
+										<Icon3D name="crystal-ball" size={2.6} />
+									</span>
+									<strong>How the algorithm works</strong>
+									<span class="t">{byHref('/algorithms/').text}</span>
+								</a>
+							</li>
+							<li class="tile reveal" style="--i:2">
+								<a href="/platforms/">
+									<div class="fan" aria-hidden="true">
+										{PLATFORM_TILES.map((p, i) => (
+											<span style={`--i:${i}`}>
+												<Icon3D name={p} size={2.2} />
+											</span>
+										))}
+									</div>
+									<strong>Platforms</strong>
+									<span class="t">{byHref('/platforms/').text}</span>
+								</a>
+							</li>
+							<li class="tile news reveal" style="--i:3">
+								<a href="/news/">
+									<span class="fx m-wobble">
+										<Icon3D name="newspaper" size={2.3} />
+									</span>
+									<strong>What changed this month</strong>
+									<ul class="heads" aria-label="Latest changes">
+										{news.map((n) => (
+											<li>
+												<time datetime={n.data.announced.toISOString()}>{fmtDay.format(n.data.announced)}</time>
+												{n.data.title}
+											</li>
+										))}
+									</ul>
+								</a>
+							</li>
+							{smallOf(learn, ['/learn/grow/', '/algorithms/', '/platforms/', '/news/', '/start/']).map((l, i) => (
+								<li class="tile small reveal" style={`--i:${4 + i}`}>
+									<a href={l.href}>
+										<span class={`fx m-${MOTION[l.emoji!] ?? 'float'}`}>
+											<Icon3D name={l.emoji!} size={2.3} />
+										</span>
+										<strong>{l.label}</strong>
+										<span class="t">{l.text}</span>
+									</a>
+								</li>
+							))}
+						</>
+					)}
+
+					{g.id === 'paid' && (
+						<>
+							<li class="tile feature wide reveal" style="--i:0">
+								<a href="/get-paid/brand-deals/">
+									<div class="viz deal" aria-hidden="true">
+										<div class="offer">
+											<span class="k">Brand offer</span>
+											<span class="what">1 Reel + 3 Stories</span>
+											<span class="was">$800</span>
+											<span class="now">$1,400</span>
+											<span class="tags">
+												<i>Usage priced separately</i>
+												<i>Net 30, not Net 90</i>
+											</span>
+										</div>
+										<span class="note">Example counter</span>
+									</div>
+									<span class="fx m-wobble">
+										<Icon3D name="handshake" size={2.6} />
+									</span>
+									<strong>Brand deals</strong>
+									<span class="t">{byHref('/get-paid/brand-deals/').text}</span>
+								</a>
+							</li>
+							<li class="tile money reveal" style="--i:1">
+								<a href="/get-paid/money/">
+									<div class="viz split" aria-hidden="true">
+										<div class="bar2">
+											<i class="keep" />
+											<i class="tax" />
+										</div>
+										<div class="legend">
+											<span>Yours to spend</span>
+											<span>Set aside for tax</span>
+										</div>
+									</div>
+									<span class="fx m-float">
+										<Icon3D name="bank" size={2.3} />
+									</span>
+									<strong>Money and taxes</strong>
+									<span class="t">{byHref('/get-paid/money/').text}</span>
+								</a>
+							</li>
+							{smallOf(paid, ['/get-paid/brand-deals/', '/get-paid/money/']).map((l, i) => (
+								<li class:list={['tile small reveal', { 'wide-small': l.href === '/rate-check/' }]} style={`--i:${2 + i}`}>
+									<a href={l.href}>
+										<span class={`fx m-${MOTION[l.emoji!] ?? 'float'}`}>
+											<Icon3D name={l.emoji!} size={2.3} />
+										</span>
+										<strong>{l.label}</strong>
+										<span class="t">{l.text}</span>
+									</a>
+								</li>
+							))}
+						</>
+					)}
+
+					{g.id === 'directory' && (
+						<>
+							<li class="tile feature reveal" style="--i:0">
+								<a href="/creators/">
+									<div class="viz faces" aria-hidden="true">
+										<div class="stack">
+											{faces.map((f, i) => (
+												<span style={`--i:${i}`}>{f}</span>
+											))}
+										</div>
+										<p>
+											<b data-count={creators.length}>{creators.length}</b> creators and what they use
+										</p>
+									</div>
+									<span class="fx m-spin">
+										<Icon3D name="glowing-star" size={2.6} />
+									</span>
+									<strong>Creators</strong>
+									<span class="t">{byHref('/creators/').text}</span>
+								</a>
+							</li>
+							<li class="tile feature reveal" style="--i:1">
+								<a href="/team/agency-directory/">
+									<div class="viz marquee" aria-hidden="true">
+										<div class="track">
+											{[...agencyNames, ...agencyNames].map((n) => (
+												<span>{n}</span>
+											))}
+										</div>
+									</div>
+									<span class="fx m-float">
+										<Icon3D name="office-building" size={2.6} />
+									</span>
+									<strong>Companies</strong>
+									<span class="t">{byHref('/team/agency-directory/').text}</span>
+								</a>
+							</li>
+							<li class="tile small reveal" style="--i:2">
+								<a href="/stack/directory/">
+									<span class="fx m-wobble">
+										<Icon3D name="toolbox" size={2.3} />
+									</span>
+									<strong>
+										Tools <em>{tools.length}</em>
+									</strong>
+									<span class="t">{byHref('/stack/directory/').text}</span>
+								</a>
+							</li>
+						</>
+					)}
+				</ul>
+			</div>
+		))
+	}
+</section>
+
+<style>
+	.inside {
+		padding: clamp(2.5rem, 6vw, 5rem) 0 1rem;
+	}
+	.head {
+		max-width: 40rem;
+		margin-bottom: clamp(1.5rem, 4vw, 2.5rem);
+	}
+	.eyebrow {
+		margin: 0 0 0.6rem;
+		color: var(--sc-accent);
+		font-size: 0.9rem;
+		font-weight: 500;
+	}
+	.head h2 {
+		margin: 0;
+		font-family: var(--sc-font-display);
+		font-size: clamp(1.75rem, 5vw, 2.7rem);
+		line-height: 1.08;
+		letter-spacing: -0.03em;
+		color: var(--sc-ivory);
+		text-wrap: balance;
+	}
+
+	.door {
+		margin-bottom: clamp(2.5rem, 6vw, 4rem);
+	}
+	.door-head {
+		display: grid;
+		grid-template-columns: auto 1fr;
+		gap: 0.25rem 1rem;
+		align-items: center;
+		margin-bottom: 1.1rem;
+	}
+	@media (min-width: 48rem) {
+		.door-head {
+			grid-template-columns: auto 1fr auto;
+		}
+	}
+	.door-head h3 {
+		display: flex;
+		align-items: baseline;
+		gap: 0.6rem;
+		margin: 0;
+		font-family: var(--sc-font-display);
+		font-size: clamp(1.5rem, 4.5vw, 2rem);
+		letter-spacing: -0.025em;
+		color: var(--sc-ivory);
+	}
+	.door-head .n {
+		color: var(--sc-accent);
+		font-size: 0.8rem;
+		letter-spacing: 0;
+	}
+	.door-head p {
+		max-width: 36rem;
+		margin: 0.25rem 0 0;
+		color: var(--sc-silver);
+		line-height: 1.5;
+	}
+	.open {
+		grid-column: 1 / -1;
+		justify-self: start;
+		margin-top: 0.5rem;
+		padding: 0.55rem 1rem;
+		border: 1px solid var(--sc-line-strong);
+		border-radius: 999px;
+		color: var(--sc-ivory);
+		font-size: 0.9rem;
+		font-weight: 600;
+		text-decoration: none;
+		white-space: nowrap;
+		transition: border-color 0.2s;
+	}
+	@media (min-width: 48rem) {
+		.open {
+			grid-column: auto;
+			margin: 0;
+		}
+	}
+	.open:hover {
+		border-color: var(--sc-accent);
+	}
+
+	/* Bento on laptops, swipe rail on phones. */
+	.bento {
+		display: grid;
+		gap: 0.75rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	@media (min-width: 48rem) {
+		.bento {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
+		.feature {
+			grid-column: span 2;
+		}
+		.feature.wide {
+			grid-row: span 3;
+		}
+		[data-door='paid'] .bento > .money,
+		[data-door='paid'] .bento > .wide-small {
+			grid-column: span 2;
+		}
+		[data-door='directory'] .feature {
+			grid-column: span 2;
+		}
+		[data-door='directory'] .small {
+			grid-column: span 4;
+		}
+		[data-door='learn'] .news {
+			grid-column: span 2;
+		}
+	}
+	@media (max-width: 47.99rem) {
+		.bento {
+			grid-auto-flow: column;
+			grid-auto-columns: 78%;
+			overflow-x: auto;
+			scroll-snap-type: x mandatory;
+			scroll-padding-inline: clamp(1rem, 4vw, 2rem);
+			margin-inline: calc(-1 * clamp(1rem, 4vw, 2rem));
+			padding: 0.25rem clamp(1rem, 4vw, 2rem) 0.75rem;
+			scrollbar-width: none;
+			overscroll-behavior-x: contain;
+		}
+		.bento::-webkit-scrollbar {
+			display: none;
+		}
+		.tile {
+			scroll-snap-align: start;
+		}
+	}
+
+	.tile > a {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		gap: 0.35rem;
+		height: 100%;
+		padding: 1.15rem 1.15rem 1.25rem;
+		border: 1px solid var(--sc-card-border, var(--sc-line));
+		border-radius: var(--sc-card-radius, 20px);
+		background: var(--sc-card-bg, #0f0e11);
+		text-decoration: none;
+		overflow: hidden;
+		transition:
+			border-color 0.25s,
+			background 0.25s;
+	}
+	/* A soft light that follows nothing: it just sits under the icon. */
+	.tile > a::before {
+		content: '';
+		position: absolute;
+		inset: -40% -20% auto auto;
+		width: 60%;
+		aspect-ratio: 1;
+		border-radius: 50%;
+		background: radial-gradient(closest-side, rgb(195 166 255 / 0.12), transparent);
+		opacity: 0;
+		transition: opacity 0.4s;
+		pointer-events: none;
+	}
+	.tile > a:hover {
+		border-color: rgb(195 166 255 / 0.45);
+	}
+	.tile > a:hover::before {
+		opacity: 1;
+	}
+	.tile strong {
+		margin-top: 0.4rem;
+		color: var(--sc-ivory);
+		font-size: 1.08rem;
+		font-weight: 650;
+		letter-spacing: -0.01em;
+	}
+	.tile strong em {
+		margin-left: 0.35rem;
+		color: var(--sc-accent);
+		font-style: normal;
+		font-size: 0.85rem;
+	}
+	.tile .t {
+		color: var(--sc-silver);
+		font-size: 0.92rem;
+		line-height: 1.45;
+	}
+	.tile strong::after {
+		content: ' →';
+		color: var(--sc-accent);
+		opacity: 0;
+		transition: opacity 0.2s;
+	}
+	.tile > a:hover strong::after {
+		opacity: 1;
+	}
+
+	/* 3D icons with a personality, only while on screen. */
+	.fx {
+		display: inline-flex;
+		width: fit-content;
+	}
+	:global(.live) .fx.m-float,
+	.door-head:global(.live) .fx,
+	:global(.live) .fx.m-float {
+		animation: float 4.5s ease-in-out infinite;
+	}
+	:global(.live) .fx.m-launch {
+		animation: launch 3.2s ease-in-out infinite;
+	}
+	:global(.live) .fx.m-pulse {
+		animation: pulse 2.8s ease-in-out infinite;
+	}
+	:global(.live) .fx.m-wobble {
+		animation: wobble 4s ease-in-out infinite;
+	}
+	:global(.live) .fx.m-spin {
+		animation: spin 6s ease-in-out infinite;
+	}
+	:global(.live) .fx.m-flap {
+		animation: flap 3s ease-in-out infinite;
+	}
+	.tile > a:hover .fx {
+		animation-duration: 1.4s !important;
+	}
+	@keyframes float {
+		0%,
+		100% {
+			transform: translateY(0);
+		}
+		50% {
+			transform: translateY(-6px);
+		}
+	}
+	@keyframes launch {
+		0%,
+		100% {
+			transform: translate(0, 0) rotate(0);
+		}
+		45% {
+			transform: translate(4px, -8px) rotate(4deg);
+		}
+		55% {
+			transform: translate(5px, -9px) rotate(4deg);
+		}
+	}
+	@keyframes pulse {
+		0%,
+		100% {
+			transform: scale(1);
+			filter: drop-shadow(0 0 0 rgb(195 166 255 / 0));
+		}
+		50% {
+			transform: scale(1.06);
+			filter: drop-shadow(0 0 14px rgb(195 166 255 / 0.55));
+		}
+	}
+	@keyframes wobble {
+		0%,
+		60%,
+		100% {
+			transform: rotate(0);
+		}
+		70% {
+			transform: rotate(-9deg);
+		}
+		80% {
+			transform: rotate(7deg);
+		}
+		90% {
+			transform: rotate(-3deg);
+		}
+	}
+	@keyframes spin {
+		0%,
+		100% {
+			transform: perspective(300px) rotateY(0) translateY(0);
+		}
+		50% {
+			transform: perspective(300px) rotateY(180deg) translateY(-4px);
+		}
+	}
+	@keyframes flap {
+		0%,
+		100% {
+			transform: translateY(0) rotate(-4deg);
+		}
+		50% {
+			transform: translateY(-8px) rotate(4deg);
+		}
+	}
+
+	/* Visuals. */
+	.viz {
+		position: relative;
+		height: 8.5rem;
+		margin: -0.15rem -0.15rem 0.6rem;
+		border-radius: 14px;
+		background: rgb(255 255 255 / 0.025);
+		border: 1px solid var(--sc-line);
+		overflow: hidden;
+	}
+	.feature .fx {
+		position: absolute;
+		top: 1rem;
+		right: 1rem;
+		z-index: 2;
+	}
+	.feature .viz {
+		margin-right: 3.5rem;
+	}
+	@media (max-width: 47.99rem) {
+		.feature .viz {
+			margin-right: 2.75rem;
+		}
+	}
+
+	/* Grow: a follower curve draws itself in. */
+	.grow svg {
+		position: absolute;
+		inset: 1rem 0 0;
+		width: 100%;
+		height: calc(100% - 1rem);
+	}
+	.grow .line {
+		fill: none;
+		stroke: var(--sc-accent);
+		stroke-width: 2.5;
+		stroke-linecap: round;
+		vector-effect: non-scaling-stroke;
+		stroke-dasharray: 1;
+		stroke-dashoffset: 1;
+	}
+	.grow .area {
+		opacity: 0;
+	}
+	:global(.in) .grow .line {
+		stroke-dashoffset: 0;
+		transition: stroke-dashoffset 1.6s cubic-bezier(0.6, 0, 0.2, 1) 0.2s;
+	}
+	:global(.in) .grow .area {
+		opacity: 1;
+		transition: opacity 0.8s 1.2s;
+	}
+	.grow .dot {
+		position: absolute;
+		right: 6px;
+		top: calc(1rem + 2px);
+		width: 10px;
+		height: 10px;
+		border-radius: 50%;
+		background: #fff;
+		box-shadow: 0 0 0 0 rgb(195 166 255 / 0.6);
+		opacity: 0;
+	}
+	:global(.in) .grow .dot {
+		opacity: 1;
+		transition: opacity 0.3s 1.7s;
+	}
+	:global(.live) .grow .dot {
+		animation: ping 2s ease-out 1.8s infinite;
+	}
+	@keyframes ping {
+		to {
+			box-shadow: 0 0 0 14px rgb(195 166 255 / 0);
+		}
+	}
+	.grow .pill,
+	.deal .note {
+		position: absolute;
+		left: 0.75rem;
+		top: 0.7rem;
+		padding: 0.2rem 0.6rem;
+		border-radius: 999px;
+		background: rgb(195 166 255 / 0.14);
+		color: var(--sc-accent-soft);
+		font-size: 0.75rem;
+		font-weight: 500;
+	}
+
+	/* Algorithm: what the feed counts, as bars that fill in. */
+	.signals {
+		display: grid;
+		align-content: center;
+		gap: 0.55rem;
+		padding: 0.9rem 1rem;
+	}
+	.bar {
+		display: grid;
+		grid-template-columns: 8.5rem 1fr;
+		align-items: center;
+		gap: 0.6rem;
+		color: var(--sc-silver);
+		font-size: 0.75rem;
+		white-space: nowrap;
+	}
+	.bar i {
+		height: 7px;
+		border-radius: 99px;
+		background: rgb(255 255 255 / 0.06);
+		position: relative;
+		overflow: hidden;
+	}
+	.bar i::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		width: var(--w);
+		border-radius: inherit;
+		background: linear-gradient(90deg, var(--sc-accent-deep, #8d6be0), var(--sc-accent));
+		transform: scaleX(0);
+		transform-origin: left;
+	}
+	.bar.neg i::after {
+		background: rgb(255 255 255 / 0.25);
+	}
+	:global(.in) .bar i::after {
+		transform: scaleX(1);
+		transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) calc(0.25s + var(--i) * 0.12s);
+	}
+
+	/* Platforms: glossy app tiles fanned out. */
+	.fan {
+		display: flex;
+		padding: 0.25rem 0 0.4rem 0.2rem;
+	}
+	.fan > span {
+		margin-left: -0.55rem;
+		transform: rotate(calc((var(--i) - 2.5) * 5deg)) translateY(calc(var(--i) * var(--i) * 0.4px));
+		transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.3);
+	}
+	.fan > span:first-child {
+		margin-left: 0;
+	}
+	:global(.live) .fan > span {
+		animation: float 4s ease-in-out calc(var(--i) * -0.6s) infinite;
+	}
+	.tile > a:hover .fan > span {
+		margin-left: 0.1rem;
+	}
+
+	/* News: the two newest real headlines. */
+	.heads {
+		display: grid;
+		gap: 0.45rem;
+		margin: 0.2rem 0 0;
+		padding: 0;
+		list-style: none;
+	}
+	.heads li {
+		color: var(--sc-silver);
+		font-size: 0.9rem;
+		line-height: 1.4;
+	}
+	.heads time {
+		display: inline-block;
+		margin-right: 0.5rem;
+		color: var(--sc-accent);
+		font-size: 0.78rem;
+		font-weight: 600;
+	}
+
+	/* Brand deals: an offer gets countered. */
+	.deal {
+		display: grid;
+		place-items: center;
+		height: 12.5rem;
+	}
+	.offer {
+		display: grid;
+		grid-template-columns: auto auto;
+		gap: 0.15rem 0.9rem;
+		align-items: baseline;
+		width: min(88%, 19rem);
+		padding: 1rem 1.1rem;
+		border: 1px solid var(--sc-line-strong);
+		border-radius: 16px;
+		background: #141218;
+		box-shadow: 0 20px 40px -20px rgb(0 0 0 / 0.9);
+	}
+	.offer .k {
+		grid-column: 1 / -1;
+		color: var(--sc-steel);
+		font-size: 0.75rem;
+	}
+	.offer .what {
+		grid-column: 1 / -1;
+		color: var(--sc-ivory);
+		font-weight: 600;
+		margin-bottom: 0.4rem;
+	}
+	.offer .was {
+		position: relative;
+		color: var(--sc-steel);
+		font-size: 1.15rem;
+	}
+	.offer .was::after {
+		content: '';
+		position: absolute;
+		left: -2px;
+		right: -2px;
+		top: 52%;
+		height: 2px;
+		background: var(--sc-ember, #ff7a59);
+		transform: scaleX(0);
+		transform-origin: left;
+	}
+	.offer .now {
+		font-family: var(--sc-font-display);
+		font-size: 1.9rem;
+		font-weight: 700;
+		color: var(--sc-ivory);
+		letter-spacing: -0.02em;
+		opacity: 0;
+		transform: translateY(10px);
+	}
+	.offer .tags {
+		grid-column: 1 / -1;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.3rem;
+		margin-top: 0.6rem;
+	}
+	.offer .tags i {
+		padding: 0.18rem 0.55rem;
+		border-radius: 999px;
+		background: rgb(195 166 255 / 0.14);
+		color: var(--sc-accent-soft);
+		font-size: 0.72rem;
+		font-style: normal;
+		opacity: 0;
+		transform: scale(0.8);
+	}
+	:global(.in) .offer .was::after {
+		transform: scaleX(1);
+		transition: transform 0.45s ease-out 0.5s;
+	}
+	:global(.in) .offer .now {
+		opacity: 1;
+		transform: none;
+		transition:
+			opacity 0.4s 0.95s,
+			transform 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.3) 0.95s;
+	}
+	:global(.in) .offer .tags i {
+		opacity: 1;
+		transform: none;
+		transition:
+			opacity 0.3s 1.4s,
+			transform 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.4) 1.4s;
+	}
+	:global(.in) .offer .tags i + i {
+		transition-delay: 1.6s;
+	}
+	.deal .note {
+		left: auto;
+		right: 0.7rem;
+		top: auto;
+		bottom: 0.6rem;
+		background: none;
+		color: var(--sc-steel);
+	}
+
+	/* Money: a split bar fills in. */
+	.split {
+		display: grid;
+		align-content: center;
+		gap: 0.6rem;
+		height: 5.5rem;
+		padding: 0 1rem;
+	}
+	.bar2 {
+		display: flex;
+		gap: 4px;
+		height: 12px;
+	}
+	.bar2 i {
+		border-radius: 99px;
+		transform: scaleX(0);
+		transform-origin: left;
+	}
+	.bar2 .keep {
+		flex: 7;
+		background: linear-gradient(90deg, var(--sc-accent-deep, #8d6be0), var(--sc-accent));
+	}
+	.bar2 .tax {
+		flex: 3;
+		background: rgb(255 255 255 / 0.22);
+	}
+	:global(.in) .bar2 i {
+		transform: scaleX(1);
+		transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.3s;
+	}
+	:global(.in) .bar2 .tax {
+		transition-delay: 0.8s;
+	}
+	.legend {
+		display: flex;
+		justify-content: space-between;
+		color: var(--sc-steel);
+		font-size: 0.75rem;
+	}
+
+	/* Creators: a stack of faces and a count. */
+	.faces {
+		display: grid;
+		align-content: center;
+		justify-items: start;
+		gap: 0.7rem;
+		padding: 0 1rem;
+	}
+	.stack {
+		display: flex;
+	}
+	.stack span {
+		display: grid;
+		place-items: center;
+		width: 2.6rem;
+		height: 2.6rem;
+		margin-left: -0.6rem;
+		border-radius: 50%;
+		border: 2px solid #0f0e11;
+		background: linear-gradient(150deg, #2a2433, #17141c);
+		color: var(--sc-ivory);
+		font-size: 0.8rem;
+		font-weight: 700;
+		opacity: 0;
+		transform: translateX(-8px);
+	}
+	.stack span:first-child {
+		margin-left: 0;
+	}
+	.stack span:nth-child(2n) {
+		background: linear-gradient(150deg, #3b2f55, #1d1828);
+	}
+	:global(.in) .stack span {
+		opacity: 1;
+		transform: none;
+		transition:
+			opacity 0.3s calc(0.2s + var(--i) * 0.08s),
+			transform 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.3) calc(0.2s + var(--i) * 0.08s);
+	}
+	.faces p {
+		margin: 0;
+		color: var(--sc-silver);
+		font-size: 0.85rem;
+	}
+	.faces b {
+		color: var(--sc-ivory);
+		font-family: var(--sc-font-display);
+		font-size: 1.3rem;
+		margin-right: 0.2rem;
+	}
+
+	/* Companies: agency names scroll by. */
+	.marquee {
+		display: flex;
+		align-items: center;
+		-webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+		mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+	}
+	.track {
+		display: flex;
+		gap: 0.5rem;
+		width: max-content;
+		padding-left: 0.5rem;
+	}
+	:global(.live) .track {
+		animation: slide 30s linear infinite;
+	}
+	.track span {
+		padding: 0.45rem 0.85rem;
+		border: 1px solid var(--sc-line-strong);
+		border-radius: 999px;
+		color: var(--sc-platinum);
+		font-size: 0.85rem;
+		font-weight: 600;
+		white-space: nowrap;
+	}
+	@keyframes slide {
+		to {
+			transform: translateX(-50%);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.inside :global(*) {
+			animation: none !important;
+			transition: none !important;
+		}
+		.grow .line {
+			stroke-dashoffset: 0;
+		}
+		.grow .area,
+		.grow .dot,
+		.offer .now,
+		.offer .tags i,
+		.stack span {
+			opacity: 1;
+			transform: none;
+		}
+		.bar i::after,
+		.bar2 i,
+		.offer .was::after {
+			transform: none;
+		}
+		.track {
+			flex-wrap: wrap;
+			width: auto;
+		}
+	}
+</style>
