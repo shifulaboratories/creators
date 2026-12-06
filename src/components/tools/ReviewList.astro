@@ -6,7 +6,8 @@ interface Props {
 }
 const { only } = Astro.props;
 const reviews = REVIEWS.filter((r) => !only || r.slug !== only);
-const pairs = VERSUS.filter(([a, b]) => !only || a === only || b === only);
+// Head-to-head pages were folded into the single reviews (2026-12-06).
+const pairs: typeof VERSUS = [];
 const kindLabel = { storefront: 'Store and link in bio', 'brand-deals': 'Brand deals' };
 ---
 

@@ -28,22 +28,16 @@ const prefix = locale === 'en' ? '' : `/${locale}`;
 type Topic = { id: string; title: string; text: string };
 const topicsEn: Topic[] = [
 	{ id: 'algorithms', title: 'Make content that travels', text: 'Stop, stay, send, come back: what feeds reward and how to make it' },
-	{ id: 'grow', title: 'Grow', text: 'Niche, hooks, formats, cadence and analytics' },
-	{ id: 'strategy', title: 'Strategy', text: 'Clipping, fan pages and why one viral post rarely sells' },
+	{ id: 'grow', title: 'Grow', text: 'Niche, hooks, formats, cadence, analytics and clipping' },
 	{ id: 'insider', title: 'Insider', text: 'Contracts explained, teardowns with numbers, the rate report' },
 	{ id: 'paywall', title: 'Paywall', text: 'Fanfix, OnlyFans, Patreon, Fanvue and chatting agencies' },
 	{ id: 'deals', title: 'Brand deals', text: 'Agencies, commissions, pricing, negotiating, contracts' },
-	{ id: 'earn', title: 'Earn', text: 'Every income stream and what it really pays' },
-	{ id: 'rates', title: 'Creator rates', text: 'What creators charge, by platform and follower count' },
-	{ id: 'reviews', title: 'Tool reviews', text: 'Stan, Beacons, Linktree and more, with their real fees' },
-	{ id: 'tools', title: 'Free tools', text: 'Sponsorship price, engagement rate and tax set-aside' },
-	{ id: 'money', title: 'Money basics', text: 'Taxes, set-asides, LLC vs S corp, banking' },
+	{ id: 'tools', title: 'Free tools', text: 'Sponsorship price and engagement rate' },
+	{ id: 'money', title: 'Money', text: 'Ways to earn, taxes, set-asides, LLC vs S corp' },
 	{ id: 'team', title: 'Team', text: 'Managers, agents, lawyers and first hires' },
 	{ id: 'protect', title: 'Protect', text: 'Hacked, banned, impersonated or scammed' },
 	{ id: 'case-studies', title: 'Case studies', text: 'How top creators grew, in their own words' },
-	{ id: 'stack', title: 'Stack', text: 'Gear and software at every budget' },
 	{ id: 'underground', title: 'Underground', text: 'Gray markets, reported as journalism' },
-	{ id: 'shortlist', title: 'The Shortlist', text: 'The few resources worth your time' },
 ];
 const topics = topicsEn.map((tp) => {
 	const tr = L.topicText[tp.id];

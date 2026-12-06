@@ -24,7 +24,6 @@ export type FreeTool = {
 export const TOOL_GROUPS: { id: ToolGroup; label: string; text: string }[] = [
 	{ id: 'paid', label: 'Get paid', text: 'Price a sponsored post' },
 	{ id: 'grow', label: 'Grow', text: 'Check the number brands look at' },
-	{ id: 'business', label: 'Business', text: 'Know what to put aside for taxes' },
 ];
 
 export const FREE_TOOLS: FreeTool[] = [
@@ -45,15 +44,6 @@ export const FREE_TOOLS: FreeTool[] = [
 		tint: 'grow',
 		glyph: '↗',
 		guide: { label: 'Read your analytics', href: '/grow/analytics/' },
-	},
-	{
-		slug: 'creator-tax-calculator',
-		name: 'Creator tax calculator',
-		blurb: 'How much of every payment to put aside for taxes, and your quarterly payment.',
-		group: 'business',
-		tint: 'money',
-		glyph: '¢',
-		guide: { label: 'Set aside and pay quarterly', href: '/money/set-aside/' },
 	},
 ];
 

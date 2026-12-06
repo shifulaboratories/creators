@@ -1,5 +1,5 @@
 /**
- * Neutral tool reviews (/reviews/). Every number here comes from the tool's own
+ * Neutral tool reviews (/stack/directory/). Every number here comes from the tool's own
  * pricing page or help center, linked in `sources`, and was checked on `checked`.
  * No affiliate links, nobody paid for placement. When a tool changes its prices,
  * update the plan here and the date; every review and comparison page reads this file.

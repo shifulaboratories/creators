@@ -407,7 +407,7 @@ export const paths: Path[] = [
 		ceiling: 2,
 		bestFor: 'Long-form creators with lots of watch time.',
 		watch: 'Rates swing with ad seasons and the platform can change terms. YouTube’s terms change on Feb 1, 2027.',
-		href: '/earn/monetization-paths/#platform-payouts',
+		href: '/money/monetization-paths/#platform-payouts',
 	},
 	{
 		key: 'brand',
@@ -439,7 +439,7 @@ export const paths: Path[] = [
 		ceiling: 2,
 		bestFor: 'Educators, writers, podcasters, community-led creators.',
 		watch: 'You owe members new value every month. Churn is the number to watch.',
-		href: '/earn/paywalls-and-memberships/',
+		href: '/paywall/',
 	},
 	{
 		key: 'products',
@@ -471,7 +471,7 @@ export const paths: Path[] = [
 		ceiling: 2,
 		bestFor: 'Reviews, tutorials, “what’s in my bag” and gear content.',
 		watch: 'Cookie windows are short and programs cut rates without warning. Always disclose.',
-		href: '/earn/affiliate-links/',
+		href: '/money/affiliate-links/',
 	},
 ];
 
