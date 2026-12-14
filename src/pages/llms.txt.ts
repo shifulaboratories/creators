@@ -5,6 +5,7 @@ import { SITE, isPublic } from '../lib/markdown';
 import { SITE_NAME, SITE_DESCRIPTION } from '../site.mjs';
 import { sortedTerms } from '../lib/glossary';
 import { getNews, newsPath, isoDate } from '../lib/news';
+import { STAGES, stagePath } from '../lib/start-path';
 
 // https://llmstxt.org: a map of the site for AI assistants.
 export const GET: APIRoute = async () => {
@@ -15,6 +16,15 @@ export const GET: APIRoute = async () => {
 		groups.set(k, [...(groups.get(k) ?? []), d]);
 	}
 	let out = `# ${SITE_NAME}\n\n> ${SITE_DESCRIPTION}\n\nFree, open-source creator economy handbook. Claims are sourced and tagged: From the code (published source code), From the platform (the platform's own explainers), Creator-tested (named people on the record). Every page has a Markdown copy at the same path with .md. The whole library in one file: ${SITE}/llms-full.txt\n`;
+	out += `\n## Start here: what to read first, by follower count\n\n`;
+	for (const s of STAGES) {
+		out += `### ${s.range}: ${s.title} (${SITE}${stagePath(s.id)})\n\n${s.focus}\n\n`;
+		s.guides.forEach((id, i) => {
+			const d = docs.find((x) => x.id === id);
+			if (d) out += `${i + 1}. [${d.data.title}](${SITE}/${id}.md)\n`;
+		});
+		out += `\nSkip for now: ${s.skip.map((x) => `${x.what} (${x.why})`).join('; ')}\n\n`;
+	}
 	for (const [k, list] of groups) {
 		out += `\n## ${k.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase())}\n\n`;
 		for (const d of list) out += `- [${d.data.title}](${SITE}/${d.id}.md): ${d.data.description ?? ''}\n`;
