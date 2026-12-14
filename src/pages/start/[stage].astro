@@ -1,0 +1,515 @@
+---
+/**
+ * One Start-here path: chapters of guides in reading order, what to skip at
+ * this size, and how to tell you've outgrown it (src/lib/start-path.ts).
+ * Done ticks come from the reader's own browser (src/scripts/library.ts).
+ */
+import type { GetStaticPaths } from 'astro';
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import Icon3D from '../../components/Icon3D.astro';
+import { STAGES, stagePath, type Stage } from '../../lib/start-path';
+import { loadGuides } from '../../lib/resources-hub';
+import { SITE_NAME } from '../../site.mjs';
+
+export const getStaticPaths = (() => STAGES.map((stage) => ({ params: { stage: stage.id }, props: { stage } }))) satisfies GetStaticPaths;
+
+const { stage } = Astro.props as { stage: Stage };
+const guides = await loadGuides();
+const find = (id: string) => {
+	const g = guides.find((x) => x.id === id);
+	if (!g) throw new Error(`Start here: guide "${id}" in src/lib/start-path.ts doesn't exist`);
+	return g;
+};
+let step = 0;
+const chapters = stage.chapters.map((c) => ({ ...c, items: c.guides.map((id) => ({ ...find(id), step: ++step })) }));
+const total = step;
+const minutes = chapters.flatMap((c) => c.items).reduce((n, g) => n + g.minutes, 0);
+const at = STAGES.indexOf(stage);
+const nextStage = STAGES[at + 1];
+const first = chapters[0].items[0];
+const description = `${total} guides to read in order, about ${minutes} minutes, plus what to skip and how to tell you’ve outgrown ${stage.short}.`;
+---
+
+<StarlightPage
+	frontmatter={{
+		title: `${stage.short}: ${stage.title}`,
+		description,
+		status: 'draft',
+		head: [{ tag: 'title', content: `Start here, ${stage.short} followers: ${stage.title.toLowerCase()} | ${SITE_NAME}` }],
+		tableOfContents: false,
+		prev: false,
+		next: false,
+		editUrl: false,
+	}}
+>
+	<div class="sp not-content" style={`--tint:${stage.tint}`} data-stage-page={stage.id} data-guides={stage.guides.join(' ')}>
+		<nav class="sp-switch" aria-label="Other sizes">
+			{
+				STAGES.map((s) => (
+					<a href={stagePath(s.id)} aria-current={s.id === stage.id ? 'page' : undefined}>
+						<Icon3D name={s.icon} size={1.3} />
+						{s.short}
+					</a>
+				))
+			}
+		</nav>
+
+		<header class="sp-head">
+			<span class="sp-icon" aria-hidden="true"><Icon3D name={stage.icon} size={3.2} /></span>
+			<div>
+				<p class="sp-range">{stage.range}</p>
+				<p class="sp-focus">{stage.focus}</p>
+			</div>
+		</header>
+
+		<div class="sp-progress">
+			<div class="sp-bar" aria-hidden="true"><i data-bar></i></div>
+			<p><strong data-done-n>0</strong> of {total} done · about {minutes} min in all</p>
+			<a class="sp-begin" href={first.href} data-begin>
+				<span data-begin-label>Begin with step 1</span>
+				<span class="sp-begin-t" data-begin-title>{first.title}</span>
+			</a>
+		</div>
+
+		{
+			chapters.map((c, n) => (
+				<section class="sp-ch" aria-labelledby={`ch-${n + 1}`}>
+					<h2 id={`ch-${n + 1}`}>
+						<span>Part {n + 1}</span>
+						{c.title}
+					</h2>
+					<ol>
+						{c.items.map((g) => (
+							<li>
+								<a href={g.href} data-step={g.step} data-id={g.id}>
+									<span class="sp-n" aria-hidden="true">
+										<b>{g.step}</b>
+										<svg viewBox="0 0 24 24">
+											<path d="M5 12.5l4.5 4.5L19 7.5" />
+										</svg>
+									</span>
+									<span class="sp-t">{g.title}</span>
+									<span class="sp-d">{g.description}</span>
+									<span class="sp-m">
+										{g.minutes} min<span class="sp-donelabel"> · done</span>
+									</span>
+								</a>
+							</li>
+						))}
+					</ol>
+				</section>
+			))
+		}
+
+		<div class="sp-pair">
+			<section class="sp-box" aria-labelledby="skip-h">
+				<h2 id="skip-h">Skip for now</h2>
+				<ul class="sp-skip">
+					{
+						stage.skip.map((s) => (
+							<li>
+								<strong>{s.href ? <a href={s.href}>{s.what}</a> : s.what}</strong>
+								<span>{s.why}</span>
+							</li>
+						))
+					}
+				</ul>
+			</section>
+			<section class="sp-box" aria-labelledby="ready-h">
+				<h2 id="ready-h">{nextStage ? 'Ready for the next stage when' : 'You’ve got this stage when'}</h2>
+				<ul class="sp-ready">{stage.ready.map((r) => <li>{r}</li>)}</ul>
+				{
+					nextStage ? (
+						<a class="sp-next" href={stagePath(nextStage.id)}>
+							<Icon3D name={nextStage.icon} size={1.6} />
+							<span>
+								Next: {nextStage.short}, {nextStage.title.toLowerCase()}
+							</span>
+						</a>
+					) : (
+						<a class="sp-next" href="/insider/">
+							<Icon3D name="briefcase" size={1.6} />
+							<span>Go deeper: real contracts and teardowns in Insider</span>
+						</a>
+					)
+				}
+			</section>
+		</div>
+	</div>
+</StarlightPage>
+
+<script>
+	import { read, onChange } from '../../scripts/library';
+	import { setStage } from '../../scripts/stage';
+	const root = document.querySelector<HTMLElement>('[data-stage-page]');
+	if (root) {
+		setStage(root.dataset.stagePage!);
+		const paint = () => {
+			const done = read().done;
+			const steps = [...root.querySelectorAll<HTMLAnchorElement>('[data-step]')];
+			let n = 0;
+			for (const a of steps) {
+				const d = !!done[a.dataset.id!];
+				a.toggleAttribute('data-done', d);
+				if (d) n++;
+			}
+			root.querySelector('[data-done-n]')!.textContent = String(n);
+			root.querySelector<HTMLElement>('[data-bar]')!.style.transform = `scaleX(${n / steps.length})`;
+			const nextUp = steps.find((a) => !a.hasAttribute('data-done'));
+			const begin = root.querySelector<HTMLAnchorElement>('[data-begin]')!;
+			if (!nextUp) {
+				begin.hidden = true;
+			} else if (n > 0) {
+				begin.href = nextUp.href;
+				begin.querySelector('[data-begin-label]')!.textContent = `Continue with step ${nextUp.dataset.step}`;
+				begin.querySelector('[data-begin-title]')!.textContent = nextUp.querySelector('.sp-t')!.textContent;
+			}
+		};
+		paint();
+		onChange(paint);
+	}
+</script>
+
+<style>
+	.sp {
+		display: grid;
+		gap: 2rem;
+	}
+	.sp-switch {
+		display: flex;
+		gap: 0.4rem;
+		overflow-x: auto;
+		scrollbar-width: none;
+	}
+	.sp-switch a {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+		flex: none;
+		padding: 0.4rem 0.85rem 0.4rem 0.55rem;
+		border-radius: 999px;
+		border: 1px solid var(--sc-line);
+		color: var(--sc-silver);
+		font-size: 0.9rem;
+		text-decoration: none;
+	}
+	.sp-switch a:hover {
+		border-color: var(--sc-line-strong);
+		color: var(--sc-ivory);
+	}
+	.sp-switch a[aria-current='page'] {
+		border-color: color-mix(in srgb, var(--tint) 60%, transparent);
+		background: color-mix(in srgb, var(--tint) 14%, transparent);
+		color: var(--sc-ivory);
+		font-weight: 600;
+	}
+	.sp-head {
+		display: flex;
+		align-items: flex-start;
+		gap: 1rem;
+	}
+	.sp-icon {
+		display: grid;
+		place-items: center;
+		flex: none;
+		width: 4.4rem;
+		height: 4.4rem;
+		border-radius: 50%;
+		background: radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--tint) 30%, #111), #0b0a0d 70%);
+		box-shadow: 0 0 0 1px color-mix(in srgb, var(--tint) 45%, transparent);
+	}
+	.sp-range {
+		margin: 0.2rem 0 0.3rem;
+		color: var(--tint);
+		font-weight: 600;
+	}
+	.sp-focus {
+		margin: 0;
+		max-width: 38rem;
+		color: var(--sc-platinum);
+		font-size: var(--sc-text-lg, 1.2rem);
+		line-height: 1.5;
+	}
+	.sp-progress {
+		display: grid;
+		grid-template-columns: 1fr auto;
+		align-items: center;
+		gap: 0.6rem 1.25rem;
+		padding: 1rem 1.1rem;
+		border-radius: var(--sc-card-radius, 20px);
+		border: 1px solid var(--sc-card-border);
+		background: var(--sc-card-bg);
+	}
+	.sp-bar {
+		grid-column: 1;
+		height: 6px;
+		border-radius: 6px;
+		background: var(--sc-fill-muted);
+		overflow: hidden;
+	}
+	.sp-bar i {
+		display: block;
+		height: 100%;
+		background: linear-gradient(90deg, var(--sc-accent-soft), var(--tint));
+		transform: scaleX(0);
+		transform-origin: left;
+		transition: transform 0.6s ease;
+	}
+	.sp-progress p {
+		grid-column: 1;
+		margin: 0;
+		color: var(--sc-steel);
+		font-size: 0.88rem;
+	}
+	.sp-progress strong {
+		color: var(--sc-ivory);
+	}
+	.sp-begin {
+		grid-column: 2;
+		grid-row: 1 / 3;
+		display: grid;
+		gap: 0.1rem;
+		max-width: 18rem;
+		padding: 0.7rem 1.1rem;
+		border-radius: 14px;
+		background: var(--sc-ivory);
+		color: #050505;
+		text-decoration: none;
+		box-shadow: 0 10px 30px -10px rgb(195 166 255 / 0.5);
+	}
+	.sp-begin[hidden] {
+		display: none;
+	}
+	.sp-begin span:first-child {
+		font-weight: 700;
+	}
+	.sp-begin-t {
+		font-size: 0.82rem;
+		opacity: 0.7;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+	.sp-ch h2 {
+		display: flex;
+		align-items: baseline;
+		gap: 0.6rem;
+		margin: 0 0 0.75rem;
+		padding: 0;
+		border: 0;
+		font-family: var(--sc-font-display);
+		font-size: clamp(1.2rem, 3vw, 1.45rem);
+		color: var(--sc-ivory);
+	}
+	.sp-ch h2 span {
+		color: var(--sc-steel);
+		font-family: var(--sc-font-sans);
+		font-size: 0.8rem;
+		font-weight: 500;
+	}
+	.sp-ch ol {
+		position: relative;
+		display: grid;
+		gap: 0.5rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	/* A thin line joining the step numbers. */
+	.sp-ch ol::before {
+		content: '';
+		position: absolute;
+		top: 1.6rem;
+		bottom: 1.6rem;
+		left: calc(1rem + 1rem - 1px);
+		width: 2px;
+		background: color-mix(in srgb, var(--tint) 30%, transparent);
+	}
+	.sp-ch li {
+		position: relative;
+		margin: 0;
+	}
+	.sp-ch li a {
+		display: grid;
+		grid-template-columns: 2rem 1fr auto;
+		gap: 0.15rem 0.85rem;
+		padding: 0.85rem 1rem;
+		border-radius: 16px;
+		border: 1px solid var(--sc-card-border);
+		background: var(--sc-card-bg);
+		color: inherit;
+		text-decoration: none;
+		transition:
+			border-color 0.2s ease,
+			background 0.2s ease;
+	}
+	.sp-ch li a:hover {
+		background: var(--sc-card-bg-hover);
+		border-color: var(--sc-card-border-hover);
+	}
+	.sp-n {
+		grid-row: 1 / 3;
+		align-self: center;
+		display: grid;
+		place-items: center;
+		width: 2rem;
+		height: 2rem;
+		border-radius: 50%;
+		background: color-mix(in srgb, var(--tint) 18%, #0f0e11);
+		box-shadow: 0 0 0 1px color-mix(in srgb, var(--tint) 40%, transparent);
+		color: var(--sc-ivory);
+		font-size: 0.9rem;
+	}
+	.sp-n svg {
+		display: none;
+		width: 1.1rem;
+		height: 1.1rem;
+		fill: none;
+		stroke: #050505;
+		stroke-width: 2.6;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+	a[data-done] .sp-n {
+		background: var(--tint);
+	}
+	a[data-done] .sp-n b {
+		display: none;
+	}
+	a[data-done] .sp-n svg {
+		display: block;
+	}
+	.sp-donelabel {
+		display: none;
+	}
+	a[data-done] .sp-donelabel {
+		display: inline;
+	}
+	.sp-t {
+		font-weight: 600;
+		color: var(--sc-ivory);
+	}
+	.sp-m {
+		grid-row: 1;
+		grid-column: 3;
+		color: var(--sc-steel);
+		font-size: 0.75rem;
+		white-space: nowrap;
+	}
+	.sp-d {
+		grid-column: 2 / -1;
+		color: var(--sc-silver);
+		font-size: 0.86rem;
+		line-height: 1.4;
+		display: -webkit-box;
+		-webkit-line-clamp: 2;
+		-webkit-box-orient: vertical;
+		overflow: hidden;
+	}
+	.sp-pair {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 1rem;
+	}
+	.sp-box {
+		display: flex;
+		flex-direction: column;
+		gap: 0.75rem;
+		padding: var(--sc-card-pad, 1.4rem);
+		border-radius: var(--sc-card-radius, 20px);
+		border: 1px solid var(--sc-card-border);
+		background: var(--sc-card-bg);
+	}
+	.sp-box h2 {
+		margin: 0;
+		padding: 0;
+		border: 0;
+		font-family: var(--sc-font-display);
+		font-size: 1.15rem;
+		color: var(--sc-ivory);
+	}
+	.sp-box ul {
+		display: grid;
+		gap: 0.7rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.sp-box li {
+		margin: 0;
+		line-height: 1.45;
+	}
+	.sp-skip li {
+		display: grid;
+		gap: 0.15rem;
+		padding-left: 1.6rem;
+		position: relative;
+	}
+	.sp-skip li::before {
+		content: '';
+		position: absolute;
+		left: 0.15rem;
+		top: 0.55rem;
+		width: 0.8rem;
+		height: 2px;
+		border-radius: 2px;
+		background: var(--sc-steel);
+	}
+	.sp-skip strong,
+	.sp-skip strong a {
+		color: var(--sc-ivory);
+	}
+	.sp-skip span {
+		color: var(--sc-silver);
+		font-size: 0.9rem;
+	}
+	.sp-ready li {
+		position: relative;
+		padding-left: 1.6rem;
+		color: var(--sc-platinum);
+	}
+	.sp-ready li::before {
+		content: '';
+		position: absolute;
+		left: 0.1rem;
+		top: 0.3rem;
+		width: 0.85rem;
+		height: 0.85rem;
+		border-radius: 50%;
+		border: 2px solid var(--tint);
+	}
+	.sp-next {
+		display: flex;
+		align-items: center;
+		gap: 0.6rem;
+		margin-top: auto;
+		padding: 0.7rem 0.9rem;
+		border-radius: 14px;
+		border: 1px solid var(--sc-line-strong);
+		color: var(--sc-ivory);
+		font-weight: 600;
+		text-decoration: none;
+	}
+	.sp-next:hover {
+		background: var(--sc-fill-muted);
+	}
+	@media (max-width: 50rem) {
+		.sp-pair {
+			grid-template-columns: 1fr;
+		}
+		.sp-progress {
+			grid-template-columns: 1fr;
+		}
+		.sp-begin {
+			grid-column: 1;
+			grid-row: auto;
+			max-width: none;
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.sp-bar i,
+		.sp-ch li a {
+			transition: none;
+		}
+	}
+</style>

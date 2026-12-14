@@ -1,0 +1,280 @@
+---
+/**
+ * Start here: pick your follower count, then read one short path in order
+ * (src/lib/start-path.ts). Each stage has its own page at /start/<id>/.
+ * Progress and "your stage" come from this browser only (localStorage).
+ */
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import Icon3D from '../../components/Icon3D.astro';
+import { STAGES, OLD_STAGE_IDS, stagePath } from '../../lib/start-path';
+import { loadGuides } from '../../lib/resources-hub';
+import { SITE_NAME } from '../../site.mjs';
+
+const guides = await loadGuides();
+const stages = STAGES.map((s) => {
+	const items = s.guides.map((id) => {
+		const g = guides.find((x) => x.id === id);
+		if (!g) throw new Error(`Start here: guide "${id}" in src/lib/start-path.ts doesn't exist`);
+		return g;
+	});
+	return { ...s, href: stagePath(s.id), items, minutes: items.reduce((n, g) => n + g.minutes, 0) };
+});
+const hashes = Object.fromEntries([...STAGES.map((s) => [s.id, stagePath(s.id)]), ...Object.entries(OLD_STAGE_IDS).map(([o, n]) => [o, stagePath(n)])]);
+---
+
+<StarlightPage
+	frontmatter={{
+		title: 'Start here',
+		description: 'New to creating, or stuck? Pick your follower count and read one short path of guides in order: what matters at your size, and what to skip.',
+		status: 'draft',
+		head: [{ tag: 'title', content: `Start here: what to read first at your size | ${SITE_NAME}` }],
+		tableOfContents: false,
+		prev: false,
+		next: false,
+		editUrl: false,
+	}}
+>
+	<script is:inline define:vars={{ hashes }}>
+		// Old links like /start/#under-10k open that stage's own page.
+		const to = hashes[location.hash.slice(1)];
+		if (to) location.replace(to);
+	</script>
+	<div class="st not-content">
+		<p class="st-lead">Count followers on your biggest platform. Each path is eight or nine guides, read in order, and says what to ignore for now.</p>
+		<ol class="st-route" aria-label="Pick your size">
+			{
+				stages.map((s, i) => (
+					<li style={`--tint:${s.tint}`}>
+						<a href={s.href} data-stage-card={s.id} data-guides={s.guides.join(' ')}>
+							<span class="st-stop" aria-hidden="true">
+								<Icon3D name={s.icon} size={2.6} />
+							</span>
+							<span class="st-range">
+								{s.short} followers <span class="st-you" hidden>Your stage</span>
+							</span>
+							<span class="st-title">{s.title}</span>
+							<span class="st-focus">{s.focus}</span>
+							<span class="st-chapters">
+								{s.chapters.map((c, n) => (
+									<span>
+										{n + 1}. {c.title}
+									</span>
+								))}
+							</span>
+							<span class="st-meta">
+								<span>
+									{s.items.length} guides · about {s.minutes} min
+								</span>
+								<span class="st-done" data-done-of hidden />
+							</span>
+							<span class="st-bar" aria-hidden="true">
+								<i data-bar />
+							</span>
+							<span class="st-go">
+								{i === 0 ? 'Start this path' : 'Open this path'} <span aria-hidden="true">→</span>
+							</span>
+						</a>
+					</li>
+				))
+			}
+		</ol>
+		<p class="st-note">Already past 100K? The <a href="/insider/">Insider</a> section has real contracts explained and teardowns with numbers.</p>
+	</div>
+</StarlightPage>
+
+<script>
+	import { read } from '../../scripts/library';
+	import { getStage } from '../../scripts/stage';
+	const done = read().done;
+	const mine = getStage();
+	document.querySelectorAll<HTMLAnchorElement>('[data-stage-card]').forEach((a) => {
+		const ids = a.dataset.guides!.split(' ');
+		const n = ids.filter((id) => done[id]).length;
+		if (n) {
+			const out = a.querySelector<HTMLElement>('[data-done-of]')!;
+			out.textContent = `${n} of ${ids.length} done`;
+			out.hidden = false;
+			a.querySelector<HTMLElement>('[data-bar]')!.style.transform = `scaleX(${n / ids.length})`;
+		}
+		if (a.dataset.stageCard === mine) {
+			a.classList.add('is-mine');
+			a.querySelector<HTMLElement>('.st-you')!.hidden = false;
+		}
+	});
+</script>
+
+<style>
+	.st {
+		display: grid;
+		gap: 1.5rem;
+	}
+	.st-lead {
+		margin: 0;
+		max-width: 40rem;
+		color: var(--sc-platinum);
+		font-size: var(--sc-text-lg, 1.2rem);
+		line-height: 1.5;
+	}
+	.st-route {
+		position: relative;
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 1rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	/* The route: one line through the three stops. */
+	.st-route::before {
+		content: '';
+		position: absolute;
+		top: 2.85rem;
+		left: 16%;
+		right: 16%;
+		height: 2px;
+		background: linear-gradient(90deg, var(--sc-accent-soft), var(--sc-accent), var(--sc-accent-deep));
+		opacity: 0.45;
+	}
+	.st-route li {
+		position: relative;
+		margin: 0;
+	}
+	.st-route a {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		gap: 0.55rem;
+		height: 100%;
+		padding: 1.25rem 1.25rem 1.1rem;
+		border-radius: var(--sc-card-radius, 20px);
+		border: 1px solid var(--sc-card-border);
+		background: var(--sc-card-bg);
+		color: inherit;
+		text-decoration: none;
+		transition:
+			border-color 0.2s ease,
+			transform 0.2s ease,
+			background 0.2s ease;
+	}
+	.st-route a:hover {
+		border-color: color-mix(in srgb, var(--tint) 55%, transparent);
+		background: var(--sc-card-bg-hover);
+		transform: translateY(-2px);
+	}
+	.st-route a.is-mine {
+		border-color: color-mix(in srgb, var(--tint) 70%, transparent);
+		box-shadow: 0 0 0 1px color-mix(in srgb, var(--tint) 35%, transparent), 0 18px 40px -24px var(--tint);
+	}
+	.st-stop {
+		display: grid;
+		place-items: center;
+		width: 3.4rem;
+		height: 3.4rem;
+		margin-bottom: 0.2rem;
+		border-radius: 50%;
+		background: radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--tint) 30%, #111), #0b0a0d 70%);
+		box-shadow: 0 0 0 1px color-mix(in srgb, var(--tint) 45%, transparent);
+	}
+	.st-range {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		color: var(--tint);
+		font-size: var(--sc-text-sm, 0.94rem);
+		font-weight: 600;
+	}
+	.st-you {
+		padding: 0.1rem 0.5rem;
+		border-radius: 999px;
+		background: color-mix(in srgb, var(--tint) 20%, transparent);
+		color: var(--sc-ivory);
+		font-size: 0.72rem;
+		font-weight: 600;
+	}
+	.st-you[hidden] {
+		display: none;
+	}
+	.st-title {
+		font-family: var(--sc-font-display);
+		font-size: clamp(1.3rem, 2.4vw, 1.55rem);
+		font-weight: 700;
+		line-height: 1.15;
+		color: var(--sc-ivory);
+	}
+	.st-focus {
+		color: var(--sc-silver);
+		font-size: 0.95rem;
+		line-height: 1.5;
+	}
+	.st-chapters {
+		display: grid;
+		gap: 0.2rem;
+		margin-top: 0.15rem;
+		color: var(--sc-platinum);
+		font-size: 0.88rem;
+	}
+	.st-meta {
+		display: flex;
+		justify-content: space-between;
+		gap: 0.5rem;
+		margin-top: auto;
+		padding-top: 0.6rem;
+		color: var(--sc-steel);
+		font-size: 0.8rem;
+	}
+	.st-done {
+		color: var(--sc-ivory);
+	}
+	.st-bar {
+		height: 4px;
+		border-radius: 4px;
+		background: var(--sc-fill-muted);
+		overflow: hidden;
+	}
+	.st-bar i {
+		display: block;
+		height: 100%;
+		background: var(--tint);
+		transform: scaleX(0);
+		transform-origin: left;
+		transition: transform 0.6s ease;
+	}
+	.st-go {
+		color: var(--sc-ivory);
+		font-weight: 600;
+		font-size: 0.95rem;
+	}
+	.st-note {
+		margin: 0;
+		color: var(--sc-steel);
+		font-size: 0.9rem;
+	}
+	.st-note a {
+		color: var(--sc-platinum);
+	}
+	@media (max-width: 50rem) {
+		.st-route {
+			grid-template-columns: 1fr;
+			gap: 0.85rem;
+			padding-left: 0;
+		}
+		.st-route::before {
+			top: 2rem;
+			bottom: 2rem;
+			left: 2.95rem;
+			right: auto;
+			width: 2px;
+			height: auto;
+			background: linear-gradient(180deg, var(--sc-accent-soft), var(--sc-accent), var(--sc-accent-deep));
+		}
+		.st-chapters {
+			display: none;
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.st-route a,
+		.st-bar i {
+			transition: none;
+		}
+	}
+</style>
