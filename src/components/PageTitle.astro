@@ -22,6 +22,7 @@ const data = entry.data as typeof entry.data & {
 	lastReviewed?: Date;
 	tldr?: string[];
 	news?: { platform: string; announced: Date; published: Date; updated?: Date; confirmed: 'official' | 'reported' };
+	roundup?: { month: string };
 	payoff?: string;
 	moves?: { do: string; why: string; source?: string }[];
 	translation?: { review: 'machine' | 'native' };
@@ -95,7 +96,7 @@ const fmtDay = (d: Date) => d.toLocaleDateString('en-US', { month: 'short', day:
 ---
 
 <header class="guide-head" data-section={section}>
-	{labels[section] && <p class="kicker"><span class="swatch"></span>{news && newsPlatform ? <><a href="/news/">What changed</a><span aria-hidden="true">·</span>{newsPlatform.name}</> : labels[section]}</p>}
+	{labels[section] && <p class="kicker"><span class="swatch"></span>{news && newsPlatform ? <><a href="/news/">What changed</a><span aria-hidden="true">·</span>{newsPlatform.name}</> : data.roundup ? <><a href="/news/">What changed</a><span aria-hidden="true">·</span>Monthly roundup</> : labels[section]}</p>}
 	<h1 id={PAGE_TITLE_ID}>{tool?.name ?? data.title}</h1>
 	{(data.payoff || data.description) && <p class={data.payoff ? 'lead payoff' : 'lead'}>{data.payoff ?? data.description}</p>}
 	{news && <ul class="chips">

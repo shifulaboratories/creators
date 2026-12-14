@@ -6,6 +6,7 @@ import { SITE_NAME, SITE_DESCRIPTION } from '../site.mjs';
 import { sortedTerms, termPath } from '../lib/glossary';
 import { getNews, newsPath, isoDate } from '../lib/news';
 import { loadDirectory, creatorPath } from '../lib/creators';
+import { getRoundups } from '../lib/roundups';
 import { STAGES, stagePath } from '../lib/start-path';
 
 // https://llmstxt.org: a map of the site for AI assistants.
@@ -35,6 +36,8 @@ export const GET: APIRoute = async () => {
 	for (const t of sortedTerms) out += `- [${t.term}](${SITE}${termPath(t.slug)}): ${t.short}\n`;
 	out += `\n## Creator profiles\n\nWhat named creators have said about their work, the software and gear they use, each line linked to where they said it.\n\n`;
 	for (const c of await loadDirectory()) out += `- [${c.name}](${SITE}${creatorPath(c.id).slice(0, -1)}.md): ${c.known}\n`;
+	out += `\n## Monthly roundups: what changed on the platforms\n\n`;
+	for (const r of await getRoundups()) out += `- [${r.entry.data.title}](${SITE}/news/${r.month}.md): ${r.entry.data.summary}\n`;
 	out += `\n## Platform news updates\n\n`;
 	for (const n of await getNews()) out += `- [${n.data.title}](${SITE}${newsPath(n).slice(0, -1)}.md): ${isoDate(n.data.announced)}, ${n.data.summary}\n`;
 	const translated = (await getCollection('docs')).filter((e) => isPublic(e) && splitId(e.id).locale !== 'en');

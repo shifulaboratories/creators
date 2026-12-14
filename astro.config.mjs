@@ -242,6 +242,8 @@ addEventListener('pageswap',function(e){try{if(!e.viewTransition||!e.activation|
 				},
 			],
 			components: {
+				Head: './src/components/Head.astro',
+				Search: './src/components/Search.astro',
 				ThemeSelect: './src/components/ThemeSelect.astro',
 				PageTitle: './src/components/PageTitle.astro',
 				SkipLink: './src/components/SkipLink.astro',

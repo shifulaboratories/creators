@@ -6,6 +6,7 @@
  */
 import { getChangelog, NEWS_PLATFORM_INFO, KIND_LABEL, type ChangelogItem } from '../../lib/timeline';
 import PlatformChangelog from './PlatformChangelog.astro';
+import { getRoundups } from '../../lib/roundups';
 
 const all = await getChangelog();
 const month = (i: ChangelogItem) => i.sortDate.slice(0, 7);
@@ -18,9 +19,33 @@ const recent = rest.slice(0, 2);
 const items = (m: string) => all.filter((i) => month(i) === m);
 const href = (i: ChangelogItem) => i.newsHref ?? i.sources[0]?.url;
 const name = (i: ChangelogItem) => NEWS_PLATFORM_INFO[i.platform]?.name ?? i.platform;
+// Monthly roundups: the newest one leads the page, older ones are a row of links.
+const roundups = await getRoundups();
+const [lead, ...pastRoundups] = roundups;
+const roundupFor = (m: string) => roundups.find((r) => r.month === m);
 ---
 
 <div class="mc not-content">
+	{
+		lead && (
+			<a class="mc-lead" href={lead.path}>
+				<span class="mc-lead__kicker">The {lead.label} roundup{lead.inProgress ? ' · in progress' : ''}</span>
+				<span class="mc-lead__title">{lead.entry.data.title.replace(/^[A-Z][a-z]+ \d{4}: (.)/, (_, c: string) => c.toUpperCase())}</span>
+				<span class="mc-lead__meta">
+					{lead.items.length} changes · {lead.official} confirmed by the platform · the ones that matter and what to do
+				</span>
+				<span class="mc-lead__go">Read the roundup <span aria-hidden="true">→</span></span>
+			</a>
+		)
+	}
+	{
+		pastRoundups.length > 0 && (
+			<nav class="mc-past" aria-label="Past monthly roundups">
+				<span>Past roundups</span>
+				{pastRoundups.map((r) => <a href={r.path}>{r.label}</a>)}
+			</nav>
+		)
+	}
 	<section aria-labelledby="mc-now">
 		<h2 id="mc-now">{latest === now ? `This month: ${label(latest)}` : `Latest: ${label(latest)}`}</h2>
 		<ul class="mc-list">
@@ -43,7 +68,9 @@ const name = (i: ChangelogItem) => NEWS_PLATFORM_INFO[i.platform]?.name ?? i.pla
 	{
 		recent.map((m) => (
 			<section aria-labelledby={`mc-${m}`}>
-				<h2 id={`mc-${m}`}>{label(m)}</h2>
+				<h2 id={`mc-${m}`}>
+					{roundupFor(m) ? <a href={roundupFor(m)!.path}>{label(m)}</a> : label(m)}
+				</h2>
 				<ul class="mc-short">
 					{items(m).map((i) => (
 						<li>
@@ -140,6 +167,73 @@ const name = (i: ChangelogItem) => NEWS_PLATFORM_INFO[i.platform]?.name ?? i.pla
 		flex: none;
 		min-width: 5.5rem;
 		font-size: 0.85rem;
+	}
+	.mc-lead {
+		display: grid;
+		gap: 0.45rem;
+		padding: 1.35rem 1.4rem 1.25rem;
+		border-radius: var(--sc-radius-lg, 20px);
+		border: 1px solid var(--sc-accent-line);
+		background: linear-gradient(160deg, var(--sc-accent-tint), transparent 70%), var(--sc-fill-subtle);
+		text-decoration: none;
+		transition: border-color 0.2s ease, transform 0.2s ease;
+	}
+	.mc-lead:hover {
+		border-color: var(--sc-accent);
+		transform: translateY(-1px);
+	}
+	.mc-lead__kicker {
+		font-size: 0.78rem;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		color: var(--sc-accent-soft);
+	}
+	.mc-lead__title {
+		font-family: var(--sc-font-display);
+		font-size: clamp(1.25rem, 3.5vw, 1.6rem);
+		font-weight: 700;
+		line-height: 1.2;
+		color: var(--sc-ivory);
+	}
+	.mc-lead__meta {
+		font-size: 0.9rem;
+		color: var(--sc-silver);
+	}
+	.mc-lead__go {
+		margin-top: 0.2rem;
+		font-weight: 600;
+		color: var(--sc-accent);
+	}
+	.mc-past {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.4rem 0.6rem;
+		margin-top: -1rem;
+		font-size: 0.85rem;
+		color: var(--sc-steel);
+	}
+	.mc-past a {
+		padding: 0.25rem 0.65rem;
+		border-radius: 999px;
+		border: 1px solid var(--sc-line-strong);
+		color: var(--sc-platinum);
+		text-decoration: none;
+	}
+	.mc-past a:hover {
+		border-color: var(--sc-accent-line);
+	}
+	.mc h2 a {
+		color: inherit;
+		text-decoration: none;
+	}
+	.mc h2 a:hover {
+		text-decoration: underline;
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.mc-lead {
+			transition: none;
+		}
 	}
 	.mc-all summary {
 		cursor: pointer;
