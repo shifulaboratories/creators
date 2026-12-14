@@ -44,7 +44,7 @@ const PRIMARY = [
 	/(^|\.)substack\.com$/, /(^|\.)beehiiv\.com$/, /(^|\.)spotify\.com$/, /(^|\.)apple\.com$/, /(^|\.)patreon\.com$/, /(^|\.)onlyfans\.com$/,
 	/(^|\.)fanfix\.io$/, /(^|\.)fanvue\.com$/, /(^|\.)ko-fi\.com$/, /(^|\.)stripe\.com$/, /(^|\.)paypal\.com$/,
 	/^arxiv\.org$/, /(^|\.)acm\.org$/, /^doi\.org$/, /(^|\.)ieee\.org$/, /(^|\.)nber\.org$/, /(^|\.)ssrn\.com$/, /(^|\.)jstor\.org$/,
-	/(^|\.)pewresearch\.org$/, /(^|\.)\.edu$/, /\.edu$/, /\.gov$/, /\.gov\.[a-z]{2}$/, /\.gc\.ca$/, /(^|\.)europa\.eu$/, /(^|\.)legislation\.gov\.uk$/,
+	/(^|\.)pewresearch\.org$/, /(^|\.)\.edu$/, /\.edu$/, /\.gov$/, /\.gov\.[a-z]{2}$/, /\.gc\.ca$/, /(^|\.)europa\.eu$/, /(^|\.)legislation\.gov\.uk$/, /^gov\.uk$/,
 	/(^|\.)nysenate\.gov$/, /(^|\.)sagaftra\.org$/, /(^|\.)sec\.gov$/, /(^|\.)q4cdn\.com$/, /^investor\./, /^ir\./, /^investors\./,
 	/(^|\.)asa\.org\.uk$/, /(^|\.)cap\.org\.uk$/, /(^|\.)adstandards\.ca$/, /(^|\.)copyright\.gov$/, /(^|\.)uspto\.gov$/,
 ];
