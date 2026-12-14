@@ -3,6 +3,7 @@ import { SECTION_LABELS, accentFor } from './share';
 import { terms, seoTitle } from './glossary';
 import { splitId, sectionLabel } from '../i18n';
 import { getNews, newsId, NEWS_PLATFORM_INFO } from './news';
+import { getRoundups } from './roundups';
 
 // Every page that gets a preview image (and animated preview): guides, news, glossary, homes, gallery.
 export async function ogPages() {
@@ -10,6 +11,10 @@ export async function ogPages() {
 	const news = (await getNews()).map((n) => ({
 		params: { slug: newsId(n) },
 		props: { title: n.data.title, description: n.data.summary, kicker: `News · ${NEWS_PLATFORM_INFO[n.data.platform].name}`, accent: accentFor(`news/${n.data.platform}`) },
+	}));
+	const roundups = (await getRoundups()).map((r) => ({
+		params: { slug: `news/${r.month}` },
+		props: { title: r.entry.data.title, description: r.entry.data.summary, kicker: `What changed · ${r.label}`, accent: accentFor('news') },
 	}));
 	return [
 		{
@@ -44,5 +49,6 @@ export async function ogPages() {
 				};
 			}),
 		...news,
+		...roundups,
 	];
 }

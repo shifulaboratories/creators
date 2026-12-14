@@ -42,3 +42,19 @@ When a change also makes a platform guide wrong, fix the guide in the same pull 
 - Shorter entries in `src/data/timeline.ts`, for older or smaller changes that don't need a full write-up. Each needs an `id` (the `#anchor`, never rename it), `date` (`YYYY-MM-DD`, or `YYYY-MM` when no source gives the day), `platform`, `kind`, a `title` under 80 characters, one or two plain sentences in `what`, and at least one source. Mark a source `official: true` only if it's the platform's own page or code. Don't add an entry that already has a full update.
 
 The build checks every entry (`src/lib/timeline.ts`) and fails on a missing source, a bad date or a duplicate id. The daily check adds full updates; when it finds a smaller change, it can add a timeline entry instead.
+
+## Monthly roundup
+
+`/news/YYYY-MM/` is the month in one page: the big picture, the ones that matter, what to do, everything that changed by platform, what we're watching but can't confirm, and every source. It also has a Markdown copy (`/news/YYYY-MM.md`), a preview image, an RSS item and an `llms.txt` line. The newest roundup leads `/news/`.
+
+The list of changes is built from News and the timeline automatically, so a change added on the 20th shows up in that month's roundup without touching it. The editor's layer lives in `src/data/roundups/YYYY-MM.md` (schema in `src/content.config.ts`):
+
+- `title`, `summary` (70 to 160 characters), `theme` (a few words), `published`, `updated`.
+- `through`: set it while the month is still running (the day the roundup covers up to). Remove it when the month is closed.
+- `top`: up to three changelog ids from that month, each with one or two lines on why it matters. Full News updates use `news-<slug>`; timeline entries use their `id`. The build fails if an id isn't from that month.
+- `doThis`: up to five concrete moves.
+- `alsoWorth`: things that aren't platform changes but creators should know (an official policy push, say). Needs a source.
+- `watching`: talked about, not confirmed. Never written as fact.
+- Body: "The big picture", two or three short paragraphs. Only claims the month's sources support, and name the quiet platforms.
+
+When the daily check adds a big change, it should also update the current month's roundup (`through`, and `top` or the big picture if the change belongs there). On the first days of a new month, close the last one (drop `through`, set `updated`) and start the new file.
