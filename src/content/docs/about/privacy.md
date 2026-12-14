@@ -62,7 +62,7 @@ The site's search runs entirely in your browser. What you type isn't sent to us 
 
 ## Saved guides and progress
 
-When you tap **Save** on a guide or **Mark as done** at the end of one, the site remembers it in your browser's own storage (`localStorage`) on that device. A few interactive tools keep small settings the same way, like the platform you picked or the items you've ticked on a checklist. This isn't a cookie: it's never sent to us or anyone else, we can't see it, and it doesn't follow you to other devices or browsers. To delete it, tap **Clear my guides** on the [Guides page](/guides/#mine), or clear this site's data in your browser settings.
+When you tap **Save** on a guide or **Mark as done** at the end of one, the site remembers it in your browser's own storage (`localStorage`) on that device. A few interactive tools keep small settings the same way, like the platform you picked, your size on Start here, or the items you've ticked on a checklist. This isn't a cookie: it's never sent to us or anyone else, we can't see it, and it doesn't follow you to other devices or browsers. To delete it, tap **Clear my guides** on the [Guides page](/guides/#mine), or clear this site's data in your browser settings.
 
 ## Free tools
 

@@ -6,15 +6,15 @@ moves:
   - do: "Open your last five posts and note tap rate, watch time, sends and follows for each."
     why: "Those four line up with what the platforms say they rank on."
     source: "Instagram, YouTube"
-  - do: "Compare each post with your own recent average, not someone else's account."
-    why: "Your own posts are the only fair benchmark."
-    source: "Creator-tested"
+  - do: "Compare each post with your own median of the last ten, not someone else's account."
+    why: "YouTube says half of all channels sit anywhere between 2% and 10% CTR, and the gap is often the traffic source, not the thumbnail."
+    source: "YouTube Help"
   - do: "Block 15 minutes every week for the review below."
     why: "A small weekly habit beats a big monthly deep dive."
     source: "Creator-tested"
 status: draft
 confidence: verified
-lastReviewed: 2026-11-26
+lastReviewed: 2026-12-14
 cover:
   label: Analytics
 sidebar:
@@ -25,7 +25,7 @@ import MetricDoctor from '../../../components/grow/MetricDoctor.astro';
 import QuickCheck from '../../../components/guide/QuickCheck.astro';
 import DeepDive from '../../../components/guide/DeepDive.astro';
 
-**The short version:** views tell you *what* happened; the numbers underneath tell you *why*. Learn four of them: how often people tap (click-through), how long they stay (retention), whether they pass it on (sends and shares), and whether they come back (follows and returning viewers). Compare each post with your own recent posts, not with someone else's account.
+**The short version:** views tell you *what* happened; the numbers underneath tell you *why*. Read every post as a funnel with four steps: how many tapped (click-through), how many stayed (retention), how many passed it on (sends and shares), and how many came back for more (follows and returning viewers). Find the step that dropped most against your own last ten posts, and fix that one thing.
 
 ## Diagnose a post that flopped
 
@@ -48,6 +48,17 @@ import DeepDive from '../../../components/guide/DeepDive.astro';
 
 ## Watch four numbers
 
+<figure class="sc-figure">
+<ul class="sc-bars">
+<li class="sc-bar is-cyan" style="--v:100;--i:0"><div class="sc-bar__head"><span>Shown the cover or thumbnail</span><b>10,000</b></div><div class="sc-bar__track"><div class="sc-bar__fill"></div></div></li>
+<li class="sc-bar is-champagne" style="--v:50;--i:1"><div class="sc-bar__head"><span>Tapped (5% click-through)</span><b>500</b></div><div class="sc-bar__track"><div class="sc-bar__fill"></div></div></li>
+<li class="sc-bar is-jade" style="--v:30;--i:2"><div class="sc-bar__head"><span>Still watching at 30 seconds (60%)</span><b>300</b></div><div class="sc-bar__track"><div class="sc-bar__fill"></div></div></li>
+<li class="sc-bar is-rose" style="--v:6;--i:3"><div class="sc-bar__head"><span>Sent it to someone</span><b>12</b></div><div class="sc-bar__track"><div class="sc-bar__fill"></div></div></li>
+<li class="sc-bar is-amethyst" style="--v:3;--i:4"><div class="sc-bar__head"><span>Followed</span><b>6</b></div><div class="sc-bar__track"><div class="sc-bar__fill"></div></div></li>
+</ul>
+<figcaption>One post as a funnel (made-up numbers, bars not to scale at the bottom). Each step is one of the four numbers below; the step with the biggest drop versus your usual post is the one to fix. <span class="sc-tag is-illustrative">Example</span></figcaption>
+</figure>
+
 <div class="sc-stats">
 <div class="sc-stat is-champagne"><span class="sc-stat__value">Tap</span><span class="sc-stat__label">Click-through rate: of the people shown your thumbnail or cover, how many tapped</span></div>
 <div class="sc-stat is-jade"><span class="sc-stat__value">Stay</span><span class="sc-stat__label">Retention and average watch time: did they keep watching</span></div>
@@ -55,7 +66,7 @@ import DeepDive from '../../../components/guide/DeepDive.astro';
 <div class="sc-stat is-cyan"><span class="sc-stat__value">Return</span><span class="sc-stat__label">Follows per view and returning viewers: do they want the next one</span></div>
 </div>
 
-These line up with what platforms say they rank on. Mosseri told creators in January 2025 to "pay close attention to average watch time, likes per reach, and sends per reach," and added that likes matter slightly more for reaching followers while sends matter slightly more for reaching new people. YouTube describes clicks, watch time, satisfaction surveys, shares, likes and dislikes. [What each platform optimizes for →](/algorithms/what-to-optimize/)
+These line up with what platforms say they rank on. Mosseri told creators in January 2025 to "pay close attention to average watch time, likes per reach, and sends per reach," and added that likes matter slightly more for reaching followers while sends matter slightly more for reaching new people. YouTube’s help center lists clicks, how long and how much people watch, likes, shares, comments, “not interested” and survey responses, with the goal to “maximize long-term viewer satisfaction.” [What each platform optimizes for →](/algorithms/what-to-optimize/)
 
 ## Stop staring at these
 
@@ -72,10 +83,11 @@ These line up with what platforms say they rank on. Mosseri told creators in Jan
 
 **TikTok.** Watch *average watch time*, *watched full video*, and the *traffic source* split (For You vs. Following vs. search). Since TikTok doesn't weigh follower count directly in For You, the share of views from For You tells you whether the feed is testing you with new people.
 
-<DeepDive title="Sources" hint="7 sources">
+<DeepDive title="Sources" hint="8 sources">
 
 - YouTube Help, [Impressions and click-through rate FAQ](https://support.google.com/youtube/answer/7628154).
 - YouTube Help, [Measure key moments for audience retention](https://support.google.com/youtube/answer/9314415).
+- YouTube Help, [YouTube's recommendation system](https://support.google.com/youtube/answer/16533387), checked Dec 14, 2026: clicks, how long and how much people watch, likes, shares, comments, “not interested” and survey responses, with the stated goal to “maximize long-term viewer satisfaction.”
 - YouTube, [Algorithm-based recommendations on YouTube](https://www.youtube.com/howyoutubeworks/recommendations/), How YouTube Works.
 - Social Media Today, [Instagram updates metrics to focus creators on views](https://www.socialmediatoday.com/news/instagram-updates-metrics-to-focus-creators-on-views/723645/), Aug 7, 2024.
 - Social Media Today, [Instagram shares algorithm insights for 2025](https://www.socialmediatoday.com/news/instagram-shares-algorithm-insights-2025/738034/), Jan 22, 2025.

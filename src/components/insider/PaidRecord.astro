@@ -1,0 +1,240 @@
+---
+/**
+ * What brands paid, on the public record: a log-scale strip of every payment a
+ * regulator or court wrote down, then one card per case. William's own ranges
+ * appear below only once he has given them (deskRanges in src/lib/insider-data.ts).
+ */
+import { paidRecord, deskRanges, deskRangesAsOf, sources } from '../../lib/insider-data';
+
+const MIN = 100;
+const MAX = 1_000_000;
+const pos = (v: number) => ((Math.log10(v) - Math.log10(MIN)) / (Math.log10(MAX) - Math.log10(MIN))) * 100;
+const ticks = [100, 1000, 10_000, 100_000, 1_000_000];
+const money = (v: number) => (v >= 1_000_000 ? `$${v / 1_000_000}M` : v >= 1000 ? `$${v / 1000}K` : `$${v}`);
+const src = (s: string) => sources[s];
+---
+
+<section class="pr not-content">
+	<figure class="pr-strip">
+		<figcaption>What each creator was paid, per campaign (log scale)</figcaption>
+		<ol class="pr-rows">
+			{paidRecord.map((c) => (
+				<li>
+					<span class="pr-who">{c.who.split(',')[0]} <small>{c.when}</small></span>
+					<span class="pr-track" aria-label={`${c.who}: ${c.paid}`} role="img">
+						{c.hi ? (
+							<span class={`pr-range${c.open ? ' open' : ''}`} style={`left:${pos(c.lo)}%;width:${pos(c.hi) - pos(c.lo)}%`}></span>
+						) : (
+							<span class="pr-dot" style={`left:${pos(c.lo)}%`}></span>
+						)}
+					</span>
+				</li>
+			))}
+		</ol>
+		<div class="pr-axis" aria-hidden="true">
+			{ticks.map((t) => <span style={`left:${pos(t)}%`}>{money(t)}</span>)}
+		</div>
+		<p class="pr-note">Dashed end: the source says “tens of thousands” with no upper figure. Sources are linked on each card.</p>
+	</figure>
+
+	<ul class="pr-cards">
+		{paidRecord.map((c) => (
+			<li id={`paid-${c.id}`}>
+				<span class="pr-when">{c.when} · {c.brand}</span>
+				<span class="pr-paid">{c.paid}</span>
+				<p class="pr-d"><b>{c.who}.</b> {c.deliverable}.</p>
+				<p class="pr-d">{c.result}</p>
+				<p class="pr-lesson">{c.lesson}</p>
+				<span class="pr-src">{c.src.map((s, i) => <>{i > 0 && ', '}<a href={src(s).url} rel="noopener">{src(s).publisher}, {src(s).date}</a></>)}</span>
+			</li>
+		))}
+	</ul>
+
+	{deskRanges.length > 0 && (
+		<figure class="pr-desk">
+			<figcaption>From the desk: what William has seen brands pay{deskRangesAsOf && `, ${deskRangesAsOf}`}</figcaption>
+			<table>
+				<thead><tr><th>Platform</th><th>Size</th><th>Deliverable</th><th>Range</th></tr></thead>
+				<tbody>
+					{deskRanges.map((r) => (
+						<tr>
+							<td>{r.platform}</td>
+							<td>{r.size}</td>
+							<td>{r.deliverable}{r.note && <small> {r.note}</small>}</td>
+							<td><b>${r.lo.toLocaleString('en-US')}–${r.hi.toLocaleString('en-US')}</b></td>
+						</tr>
+					))}
+				</tbody>
+			</table>
+			<p class="pr-note">One practitioner’s view from deals he worked on or reviewed, not a survey.</p>
+		</figure>
+	)}
+</section>
+
+<style>
+	.pr {
+		margin-block: 1.5rem 2rem;
+		display: grid;
+		gap: 1.25rem;
+	}
+	.pr-strip,
+	.pr-desk {
+		margin: 0;
+		padding: 1rem 1.1rem 1.1rem;
+		border-radius: var(--sc-radius-lg);
+		border: 1px solid var(--sc-line);
+	}
+	figcaption {
+		font-weight: 600;
+		color: var(--sc-ivory);
+		font-size: var(--sc-text-sm);
+		margin-bottom: 0.85rem;
+	}
+	.pr-rows {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		gap: 0.7rem;
+	}
+	.pr-rows li {
+		margin: 0;
+		display: grid;
+		gap: 0.3rem;
+	}
+	.pr-who {
+		font-size: var(--sc-text-xs);
+		color: var(--sc-platinum);
+		font-weight: 600;
+	}
+	.pr-who small {
+		color: var(--sc-steel);
+		font-weight: 400;
+		margin-left: 0.3rem;
+	}
+	.pr-track {
+		position: relative;
+		height: 12px;
+		border-radius: 99px;
+		background: var(--sc-line);
+	}
+	.pr-range {
+		position: absolute;
+		top: 0;
+		bottom: 0;
+		min-width: 12px;
+		border-radius: 99px;
+		background: var(--accent, var(--sc-champagne));
+	}
+	.pr-range.open {
+		background: linear-gradient(90deg, var(--accent, var(--sc-champagne)) 70%, transparent);
+		border-right: 2px dashed var(--accent, var(--sc-champagne));
+		border-radius: 99px 0 0 99px;
+	}
+	.pr-dot {
+		position: absolute;
+		top: -2px;
+		width: 16px;
+		height: 16px;
+		margin-left: -8px;
+		border-radius: 50%;
+		background: var(--accent, var(--sc-champagne));
+		box-shadow: 0 0 0 3px var(--sc-card-bg, transparent);
+	}
+	.pr-axis {
+		position: relative;
+		height: 1.4rem;
+		margin-top: 0.5rem;
+		font-size: var(--sc-text-xs);
+		color: var(--sc-steel);
+	}
+	.pr-axis span {
+		position: absolute;
+		transform: translateX(-50%);
+	}
+	.pr-axis span:first-child {
+		transform: none;
+	}
+	.pr-axis span:last-child {
+		transform: translateX(-100%);
+	}
+	.pr-note {
+		margin: 0.5rem 0 0;
+		font-size: var(--sc-text-xs);
+		color: var(--sc-steel);
+	}
+	.pr-cards {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		gap: 0.75rem;
+	}
+	@media (min-width: 50rem) {
+		.pr-cards {
+			grid-template-columns: 1fr 1fr;
+		}
+	}
+	.pr-cards li {
+		margin: 0;
+		padding: 1rem;
+		display: grid;
+		align-content: start;
+		gap: 0.4rem;
+		border-radius: var(--sc-radius-lg);
+		border: 1px solid var(--sc-line);
+		background: var(--sc-card-bg);
+	}
+	.pr-when {
+		font-size: var(--sc-text-xs);
+		color: var(--accent, var(--sc-champagne));
+		font-weight: 700;
+	}
+	.pr-paid {
+		font-family: var(--sc-font-display);
+		font-size: 1.25rem;
+		font-weight: 700;
+		color: var(--sc-ivory);
+		line-height: 1.2;
+	}
+	.pr-d {
+		margin: 0;
+		font-size: var(--sc-text-sm);
+		color: var(--sc-silver);
+		line-height: 1.5;
+	}
+	.pr-d b {
+		color: var(--sc-platinum);
+	}
+	.pr-lesson {
+		margin: 0.2rem 0 0;
+		padding-left: 0.7rem;
+		border-left: 2px solid var(--accent, var(--sc-champagne));
+		font-size: var(--sc-text-sm);
+		color: var(--sc-platinum);
+		line-height: 1.5;
+	}
+	.pr-src {
+		font-size: var(--sc-text-xs);
+		color: var(--sc-steel);
+	}
+	.pr-src a {
+		color: var(--sc-silver);
+	}
+	.pr-desk table {
+		width: 100%;
+		font-size: var(--sc-text-sm);
+		border-collapse: collapse;
+	}
+	.pr-desk th,
+	.pr-desk td {
+		text-align: left;
+		padding: 0.45rem 0.4rem;
+		border-bottom: 1px solid var(--sc-line);
+		color: var(--sc-silver);
+	}
+	.pr-desk td b {
+		color: var(--sc-ivory);
+		white-space: nowrap;
+	}
+</style>

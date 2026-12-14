@@ -18,7 +18,7 @@ import { localeOfPath, localize, HTML_LANG, OG_LOCALE, LOCALES, t, withFallback,
 import { getCollection } from 'astro:content';
 import { HAS_VIDEO } from '../lib/og-video';
 import { ogVideoTags } from '../lib/share';
-import { STAGES } from '../lib/start-path';
+import { STAGES, stagePath } from '../lib/start-path';
 import { loadGuides } from '../lib/resources-hub';
 
 // One home page per language: /, /es/, /pt-br/ (copy in src/i18n/home.ts).
@@ -36,6 +36,8 @@ const docs = withFallback(await getCollection('docs'), locale);
 const allGuides = await loadGuides();
 const stagePlans = STAGES.map((st) => ({
 	...st,
+	href: stagePath(st.id),
+	minutes: st.guides.reduce((n, id) => n + (allGuides.find((x) => x.id === id)?.minutes ?? 0), 0),
 	moves: st.guides.slice(0, 3).map((id) => {
 		const g = allGuides.find((x) => x.id === id);
 		if (!g) throw new Error(`Home: Start-here guide "${id}" not found`);
@@ -150,7 +152,8 @@ const homeJsonLd = {
 
 			<section class="job job-next reveal" id="start" aria-labelledby="job-next-h">
 				<p class="eyebrow">Start here</p>
-				<h2 id="job-next-h">Your next three reads, by size.</h2>
+				<h2 id="job-next-h">Where are you right now?</h2>
+				<p class="job-sub">Pick your follower count. You get one short reading path, in order, and nothing you don’t need yet.</p>
 				<div class="stage-pick" role="tablist" aria-label="Your size">
 					{STAGES.map((st, i) => (
 						<button type="button" role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-stage={st.id}>
@@ -165,7 +168,7 @@ const homeJsonLd = {
 						<ol>
 							{st.moves.map((m) => <li><a href={m.href}><strong>{m.title}</strong><span>{m.minutes}</span></a></li>)}
 						</ol>
-						<a class="job-link" href={`/start/#${st.id}`}>Your full path →</a>
+						<a class="job-cta" href={st.href}>See your full path <span>{st.guides.length} guides · about {st.minutes} min</span></a>
 					</div>
 				))}
 			</section>
@@ -219,6 +222,7 @@ const homeJsonLd = {
 		</footer>
 		<TabBar variant="landing" />
 		<script>
+			import { getStage, setStage } from '../scripts/stage';
 			// Reveal on scroll: `in` once (entrances), `live` while on screen (loops).
 			const els = document.querySelectorAll<HTMLElement>('.reveal');
 			const count = (root: Element) =>
@@ -248,13 +252,16 @@ const homeJsonLd = {
 				);
 				els.forEach((el) => io.observe(el));
 			} else els.forEach((el) => el.classList.add('in', 'live'));
-			// Stage picker: show one plan at a time.
-			document.querySelectorAll<HTMLButtonElement>('[data-stage]').forEach((b) =>
-				b.addEventListener('click', () => {
-					document.querySelectorAll('[data-stage]').forEach((x) => x.setAttribute('aria-selected', String(x === b)));
-					document.querySelectorAll<HTMLElement>('[data-plan]').forEach((p) => (p.hidden = p.dataset.plan !== b.dataset.stage));
-				}),
-			);
+			// Stage picker: show one plan at a time, and remember it (this browser only).
+			const pick = (id: string | null, save = false) => {
+				const b = [...document.querySelectorAll<HTMLButtonElement>('[data-stage]')].find((x) => x.dataset.stage === id);
+				if (!b) return;
+				document.querySelectorAll('[data-stage]').forEach((x) => x.setAttribute('aria-selected', String(x === b)));
+				document.querySelectorAll<HTMLElement>('[data-plan]').forEach((p) => (p.hidden = p.dataset.plan !== id));
+				if (save) setStage(id!);
+			};
+			pick(getStage());
+			document.querySelectorAll<HTMLButtonElement>('[data-stage]').forEach((b) => b.addEventListener('click', () => pick(b.dataset.stage!, true)));
 			// Offer box: hand the text to Rate Check in this tab only, so it never
 			// reaches a server log (the page promises it isn't sent to us).
 			const f = document.querySelector<HTMLFormElement>('[data-home-offer]');
@@ -466,6 +473,41 @@ const homeJsonLd = {
 		font: inherit;
 		font-size: 0.92rem;
 		cursor: pointer;
+	}
+	.job-sub {
+		margin: -0.6rem 0 1.1rem;
+		color: var(--sc-silver);
+		line-height: 1.5;
+	}
+	.job-cta {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 0.25rem 1rem;
+		padding: 0.95rem 1.1rem;
+		border-radius: 14px;
+		background: var(--sc-ivory, #f5f5f4);
+		color: #050505;
+		font-weight: 650;
+		text-decoration: none;
+		transition: transform 0.2s ease;
+	}
+	.job-cta span {
+		font-weight: 500;
+		font-size: 0.85rem;
+		opacity: 0.65;
+	}
+	.job-cta:hover {
+		transform: translateY(-1px);
+	}
+	.stage-pick button {
+		white-space: nowrap;
+	}
+	@media (max-width: 26rem) {
+		.stage-pick button :global(.i3d) {
+			display: none;
+		}
 	}
 	.stage-focus {
 		margin: 1rem 0 0.75rem;

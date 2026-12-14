@@ -170,6 +170,62 @@ export const sources: Record<string, Source> = {
 		url: 'https://www.axios.com/2020/05/29/kylie-jenner-not-a-billionaire-forbes',
 		method: 'Reporting on Forbes’s findings and Jenner’s response.',
 	},
+	ftcLordTaylor: {
+		id: 'ftcLordTaylor',
+		name: 'Lord & Taylor settles FTC charges it deceived consumers through paid article in an online fashion magazine and paid Instagram posts by 50 “fashion influencers”',
+		publisher: 'Federal Trade Commission',
+		date: 'Mar 15, 2016',
+		url: 'https://www.ftc.gov/news-events/news/press-releases/2016/03/lord-taylor-settles-ftc-charges-it-deceived-consumers-through-paid-article-online-fashion-magazine',
+		method: 'The regulator’s findings from a settled case.',
+	},
+	ftcWarner: {
+		id: 'ftcWarner',
+		name: 'Warner Bros. settles FTC charges it failed to adequately disclose it paid online influencers to post gameplay videos',
+		publisher: 'Federal Trade Commission',
+		date: 'Jul 11, 2016',
+		url: 'https://www.ftc.gov/news-events/press-releases/2016/07/warner-bros-settles-ftc-charges-it-failed-adequately-disclose-it',
+		method: 'The regulator’s findings from a settled case.',
+	},
+	secMayweather: {
+		id: 'secMayweather',
+		name: 'Two celebrities charged with unlawfully touting coin offerings',
+		publisher: 'U.S. Securities and Exchange Commission',
+		date: 'Nov 29, 2018',
+		url: 'https://www.sec.gov/newsroom/press-releases/2018-268',
+		method: 'The regulator’s findings; settled without admitting or denying them.',
+	},
+	nbcJenner: {
+		id: 'nbcJenner',
+		name: 'Kendall Jenner to pay $90,000 settlement for promoting Fyre Festival',
+		publisher: 'NBC News',
+		date: 'May 2020',
+		url: 'https://www.nbcnews.com/pop-culture/pop-culture-news/kendall-jenner-pay-90-000-settlement-promoting-fyre-festival-n1212011',
+		method: 'Reporting on a bankruptcy court filing and the trustee’s lawsuit.',
+	},
+	secKardashian: {
+		id: 'secKardashian',
+		name: 'SEC charges Kim Kardashian for unlawfully touting crypto security',
+		publisher: 'U.S. Securities and Exchange Commission',
+		date: 'Oct 3, 2022',
+		url: 'https://www.sec.gov/news/press-release/2022-183',
+		method: 'The regulator’s findings; settled without admitting or denying them.',
+	},
+	later26: {
+		id: 'later26',
+		name: 'Influencer pricing benchmarks: The complete 2026 guide',
+		publisher: 'Later',
+		date: 'Jul 7, 2026',
+		url: 'https://later.com/blog/influencer-pricing-benchmarks-the-complete-2026-guide/',
+		method: 'Influencer marketing platform’s published benchmarks (a seller’s number).',
+	},
+	irsSE: {
+		id: 'irsSE',
+		name: 'Self-employment tax (Social Security and Medicare taxes)',
+		publisher: 'IRS',
+		date: 'Updated Oct 30, 2026',
+		url: 'https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes',
+		method: 'The tax agency’s own page.',
+	},
 };
 
 /* ------------------------------------------------------------------ */
@@ -614,6 +670,152 @@ export const kylie = {
 };
 
 /* ------------------------------------------------------------------ */
+/* What brands paid: the public record, plus William's ranges          */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Creator payments that became public because a regulator or a court wrote
+ * them down. Only amounts stated in the source (or in reporting on a court
+ * filing). `hi` null = a single amount. `open` = the source gives no upper bound.
+ */
+export type PaidCase = {
+	id: string;
+	when: string;
+	brand: string;
+	who: string;
+	deliverable: string;
+	paid: string;
+	lo: number;
+	hi: number | null;
+	open?: boolean;
+	result: string;
+	lesson: string;
+	src: string[];
+};
+
+export const paidRecord: PaidCase[] = [
+	{
+		id: 'warner',
+		when: 'Late 2014',
+		brand: 'Warner Bros. (video game)',
+		who: 'Gaming YouTubers, including PewDiePie',
+		deliverable: 'A sponsored gameplay video, shared on Twitter and Facebook, with a free early copy of the game',
+		paid: 'From hundreds to tens of thousands of dollars each',
+		lo: 100,
+		hi: 10000,
+		open: true,
+		result: 'Over 5.5 million views; PewDiePie’s video alone passed 3.7 million. The FTC said the disclosures sat below “Show More.”',
+		lesson: 'One campaign, one brief, and fees that ranged ten times or more. Brands pay by creator, not by deliverable.',
+		src: ['ftcWarner'],
+	},
+	{
+		id: 'lordtaylor',
+		when: 'Mar 2015',
+		brand: 'Lord & Taylor (fashion retail)',
+		who: '50 fashion influencers',
+		deliverable: 'One photo wearing the same dress, tagged @lordandtaylor and #DesignLab, approved by the brand before posting',
+		paid: '$1,000 to $4,000 each, plus the dress',
+		lo: 1000,
+		hi: 4000,
+		result: 'About 11.4 million Instagram users reached over one weekend, and the dress sold out.',
+		lesson: 'The clearest public price for an ordinary sponsored post: one in-feed photo, a fixed caption, brand approval. Note the 4x spread inside one campaign.',
+		src: ['ftcLordTaylor'],
+	},
+	{
+		id: 'fyre',
+		when: '2017',
+		brand: 'Fyre Festival',
+		who: 'Kendall Jenner',
+		deliverable: 'Instagram promotion of the festival',
+		paid: '$275,000',
+		lo: 275000,
+		hi: null,
+		result: 'The festival collapsed. The bankruptcy trustee sued over undisclosed paid posts; Jenner agreed to pay back $90,000.',
+		lesson: 'A celebrity one-off is priced like a TV spot. It also came back: money from a deal that turns out to be a fraud can be clawed back.',
+		src: ['nbcJenner'],
+	},
+	{
+		id: 'centra',
+		when: '2017',
+		brand: 'Crypto token sales (ICOs)',
+		who: 'Floyd Mayweather Jr. and DJ Khaled',
+		deliverable: 'Posts and tweets promoting token sales',
+		paid: 'Khaled: $50,000. Mayweather: $300,000 across three issuers',
+		lo: 50000,
+		hi: 300000,
+		result: 'Both settled with the SEC, repaid what they were paid plus penalties, and were barred from promoting securities for two to three years.',
+		lesson: 'Financial products come with their own rules: promoting an investment means disclosing what you were paid, by whom and how much.',
+		src: ['secMayweather'],
+	},
+	{
+		id: 'emax',
+		when: '2021',
+		brand: 'EthereumMax (crypto token)',
+		who: 'Kim Kardashian',
+		deliverable: 'One Instagram post linking to the token’s website',
+		paid: '$250,000',
+		lo: 250000,
+		hi: null,
+		result: 'SEC settlement of $1.26 million, about five times the fee, and a three-year ban on promoting crypto securities.',
+		lesson: 'The fee was the smallest number in the story. Some categories (crypto, investments, health claims) cost more to get wrong than they pay.',
+		src: ['secKardashian'],
+	},
+];
+
+/**
+ * William's ranges from deals he has seen. EMPTY until he gives them. Never
+ * fill these in from public data or estimate them on his behalf.
+ */
+export type DeskRange = { platform: string; size: string; deliverable: string; lo: number; hi: number; note?: string };
+export const deskRanges: DeskRange[] = [];
+/** Month the desk ranges were last updated, e.g. 'Dec 2026'. */
+export const deskRangesAsOf = '';
+
+/* ------------------------------------------------------------------ */
+/* Deal teardown: a made-up but typical offer, countered and paid out  */
+/* ------------------------------------------------------------------ */
+
+export type DealLine = { label: string; usd: number; note: string; src: string[] };
+
+/** Illustrative. Every percentage comes from a source; the dollar amounts are ours. */
+export const dealAnatomy = {
+	offer: {
+		usd: 6000,
+		lines: [
+			'One TikTok and one Instagram Reel',
+			'Brand can run both as ads from your handle for 90 days',
+			'No other brand in the category for 60 days',
+			'Paid Net 60 after posting',
+		],
+	},
+	counter: [
+		{ label: 'The two videos', usd: 6000, note: 'Keep their number for the content itself.', src: [] },
+		{ label: 'Ads from your handle, 90 days', usd: 2400, note: '+40%: Later prints +30–50% for paid ads. 90 days sits mid-band in our rule of thumb.', src: ['later26'] },
+		{ label: 'Exclusivity, direct competitors only, 30 days', usd: 0, note: 'Narrowed instead of priced. An attorney suggests 30 to 90 days, against direct competitors only. Nobody publishes a price for it.', src: ['revision'] },
+		{ label: 'Payment: half on signing, the rest Net 30', usd: 0, note: 'What an attorney suggests instead of paying everything at the end.', src: ['revision'] },
+	] as DealLine[],
+	/** Where the countered fee goes. Manager commission on gross, then self-employment tax on what's left. */
+	waterfall: [
+		{ label: 'Manager, 20% of gross', usd: -1680, src: ['pfeiffer'] },
+		{ label: 'Self-employment tax, 15.3% on 92.35% of the rest', usd: -950, src: ['irsSE'] },
+	],
+	timeline: {
+		offer: [
+			{ day: 0, label: 'Sign' },
+			{ day: 14, label: 'Post' },
+			{ day: 74, label: 'All $6,000 due (Net 60)' },
+		],
+		counter: [
+			{ day: 7, label: '$4,200 deposit' },
+			{ day: 14, label: 'Post' },
+			{ day: 44, label: '$4,200 balance (Net 30)' },
+		],
+	},
+};
+export const dealCounterTotal = dealAnatomy.counter.reduce((a, l) => a + l.usd, 0);
+export const dealTakeHome = dealCounterTotal + dealAnatomy.waterfall.reduce((a, w) => a + w.usd, 0);
+
+/* ------------------------------------------------------------------ */
 /* Interviews and the column                                           */
 /* ------------------------------------------------------------------ */
 
@@ -686,5 +888,17 @@ export const insiderWidgetText: Record<string, string> = {
 		kylie.compare.map((c) => `${c.label} ${c.usd}`).join(', ') +
 		'.\n\nTimeline:\n' +
 		kylie.beats.map((b) => `- ${b.when}: ${b.what}`).join('\n'),
+	PaidRecord:
+		'Creator payments on the public record (from regulators and court filings):\n' +
+		paidRecord.map((c) => `- ${c.when}, ${c.brand}, ${c.who}: ${c.deliverable}. Paid: ${c.paid}. ${c.result} Lesson: ${c.lesson}`).join('\n') +
+		(deskRanges.length
+			? `\n\nWilliam Lee's ranges from deals he has seen (${deskRangesAsOf}):\n` + deskRanges.map((r) => `- ${r.platform}, ${r.size}, ${r.deliverable}: $${r.lo.toLocaleString('en-US')}–$${r.hi.toLocaleString('en-US')}${r.note ? ` (${r.note})` : ''}`).join('\n')
+			: ''),
+	DealAnatomy:
+		`Made-up but typical offer: $${dealAnatomy.offer.usd.toLocaleString('en-US')} for ${dealAnatomy.offer.lines.map((l) => l[0].toLowerCase() + l.slice(1)).join('; ')}.\n\nCounter:\n` +
+		dealAnatomy.counter.map((l) => `- ${l.label}: ${l.usd ? `$${l.usd.toLocaleString('en-US')}` : 'no charge'}. ${l.note}`).join('\n') +
+		`\nTotal: $${dealCounterTotal.toLocaleString('en-US')}.\n\nWhere it goes:\n` +
+		dealAnatomy.waterfall.map((w) => `- ${w.label}: -$${Math.abs(w.usd).toLocaleString('en-US')}`).join('\n') +
+		`\nLeft before income tax and costs: $${dealTakeHome.toLocaleString('en-US')}.`,
 	InterviewKits: INTERVIEW_KITS.map((k) => `${k.who}:\n${k.questions.map((q) => `- ${q}`).join('\n')}`).join('\n\n'),
 };
