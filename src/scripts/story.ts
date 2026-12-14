@@ -16,13 +16,15 @@ export interface StoryInput {
 	source?: string;
 	/** Page or guide title. */
 	title: string;
-	/** Section name for the pill, like "The algorithm". */
+	/** Section name shown above the title, like "The algorithm". */
 	kicker?: string;
-	/** Hex color for the section glow. */
+	/** Hex accent for the section label and the seal ornament. */
 	accent?: string;
 	/** Link printed on the card (defaults to this page). */
 	url?: string;
 }
+
+import { SEAL_POINTS } from '../lib/seal-shape';
 
 const W = 1080;
 const H = 1920;
@@ -51,12 +53,25 @@ function wrap(ctx: CanvasRenderingContext2D, text: string, max: number, maxLines
 	return lines;
 }
 
-function glow(ctx: CanvasRenderingContext2D, x: number, y: number, r: number, color: string, alpha: number) {
-	const g = ctx.createRadialGradient(x, y, 0, x, y, r);
-	g.addColorStop(0, hexA(color, alpha));
-	g.addColorStop(1, hexA(color, 0));
-	ctx.fillStyle = g;
-	ctx.fillRect(0, 0, W, H);
+/** The brand seal drawn as a thin line (scallops plus an inner ring), centred on cx, cy. */
+function sealOutline(ctx: CanvasRenderingContext2D, cx: number, cy: number, size: number, color: string, alpha: number) {
+	const k = size / 100;
+	const x0 = cx - size / 2;
+	const y0 = cy - size / 2;
+	ctx.save();
+	ctx.strokeStyle = hexA(color, alpha);
+	ctx.lineWidth = 3;
+	ctx.lineJoin = 'round';
+	ctx.beginPath();
+	SEAL_POINTS.forEach(([x, y], i) => (i ? ctx.lineTo(x0 + x * k, y0 + y * k) : ctx.moveTo(x0 + x * k, y0 + y * k)));
+	ctx.closePath();
+	ctx.stroke();
+	ctx.strokeStyle = hexA(color, alpha * 0.55);
+	ctx.lineWidth = 2;
+	ctx.beginPath();
+	ctx.arc(cx, cy, size * 0.33, 0, Math.PI * 2);
+	ctx.stroke();
+	ctx.restore();
 }
 
 function hexA(hex: string, a: number) {
@@ -111,13 +126,10 @@ export async function drawStory(input: StoryInput): Promise<Blob> {
 	c.height = H;
 	const ctx = c.getContext('2d')!;
 
-	// Canvas and sunset glows
+	// Flat warm black with the seal, line-drawn, running off the right edge (same look as link previews).
 	ctx.fillStyle = '#08070a';
 	ctx.fillRect(0, 0, W, H);
-	glow(ctx, W * 0.95, 260, 900, accent, 0.42);
-	glow(ctx, 120, H - 120, 1000, '#ddd0ff', 0.3);
-	glow(ctx, W + 60, H * 0.68, 760, '#e9e3da', 0.28);
-	glow(ctx, W * 0.4, H + 200, 900, '#c3a6ff', 0.26);
+	sealOutline(ctx, W + 40, 1060, 1000, accent, 0.4);
 
 	// Brand row (y 250 to 340)
 	try {
@@ -130,7 +142,9 @@ export async function drawStory(input: StoryInput): Promise<Blob> {
 
 	let y = 450;
 	if (input.kicker) {
-		pill(ctx, X, y, input.kicker, accent, hexA(accent, 0.16));
+		ctx.fillStyle = accent;
+		ctx.font = `600 40px ${SANS}`;
+		ctx.fillText(input.kicker, X, y + 48);
 		y += 140;
 	} else y += 60;
 
@@ -142,11 +156,7 @@ export async function drawStory(input: StoryInput): Promise<Blob> {
 			size -= 10;
 			ctx.font = `800 ${size}px ${DISPLAY}`;
 		}
-		const grad = ctx.createLinearGradient(X, 0, X + Math.min(INNER, ctx.measureText(input.value).width), 0);
-		grad.addColorStop(0, '#e9e3da');
-		grad.addColorStop(0.5, '#ddd0ff');
-		grad.addColorStop(1, '#c3a6ff');
-		ctx.fillStyle = grad;
+		ctx.fillStyle = accent;
 		y += size * 0.8;
 		ctx.fillText(input.value, X - size * 0.03, y);
 		y += size * 0.3 + 70;
@@ -202,14 +212,14 @@ export async function drawStory(input: StoryInput): Promise<Blob> {
 
 	// Link card, kept above Instagram's bottom bar where the text allows.
 	const cardY = Math.max(1330, y + 20);
-	ctx.fillStyle = 'rgba(255,255,255,0.06)';
-	ctx.strokeStyle = 'rgba(255,255,255,0.18)';
+	ctx.fillStyle = '#0f0e11';
+	ctx.strokeStyle = 'rgba(255,255,255,0.14)';
 	ctx.lineWidth = 2;
 	ctx.beginPath();
 	ctx.roundRect(X, cardY, INNER, 230, 44);
 	ctx.fill();
 	ctx.stroke();
-	pill(ctx, X + 40, cardY + 40, 'Free guide', '#08070a', '#c3a6ff', false);
+	pill(ctx, X + 40, cardY + 40, 'Free guide', '#08070a', accent, false);
 	ctx.fillStyle = '#f5f5f4';
 	ctx.font = `700 50px ${DISPLAY}`;
 	const shown = (url.host + url.pathname).replace(/\/$/, '');
@@ -217,14 +227,7 @@ export async function drawStory(input: StoryInput): Promise<Blob> {
 	while (ctx.measureText(linkText).width > INNER - 80 && linkText.length > 12) linkText = linkText.slice(0, -2);
 	if (linkText !== shown) linkText = linkText.slice(0, -1) + '…';
 	ctx.fillText(linkText, X + 40, cardY + 180);
-	const bar = ctx.createLinearGradient(X, 0, X + INNER, 0);
-	bar.addColorStop(0, '#e9e3da');
-	bar.addColorStop(0.5, '#ddd0ff');
-	bar.addColorStop(1, '#c3a6ff');
-	ctx.fillStyle = bar;
-	ctx.beginPath();
-	ctx.roundRect(X + INNER - 260, cardY + 68, 220, 10, 5);
-	ctx.fill();
+	sealOutline(ctx, X + INNER - 84, cardY + 72, 72, accent, 0.9);
 
 	return new Promise((res, rej) => c.toBlob((b) => (b ? res(b) : rej(new Error('toBlob failed'))), 'image/png'));
 }

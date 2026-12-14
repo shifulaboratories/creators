@@ -7,6 +7,7 @@ import { Resvg } from '@resvg/resvg-js';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import seal from '../assets/logo.svg?raw';
+import { sealOutlineSvg } from './seal-shape';
 
 const font = (pkg: string, file: string) => readFile(join(process.cwd(), 'node_modules/@fontsource', pkg, 'files', file));
 
@@ -33,6 +34,31 @@ const h = (type: string, style: Record<string, unknown>, ...children: unknown[])
 	props: { style: { display: 'flex', ...style }, children: children.length === 1 ? children[0] : children },
 });
 
+/**
+ * Biggest title size that fits in three lines of the 860px column. Syne 800 is wide:
+ * about 0.9em per character on average, so wrap words against that estimate.
+ */
+const TITLE_SIZES = [100, 88, 76, 66, 58, 52];
+function fitTitle(t: string, width = 860): number {
+	const words = t.split(/\s+/);
+	for (const size of TITLE_SIZES) {
+		const perLine = width / (size * 0.9);
+		let lines = 1;
+		let len = 0;
+		let fits = true;
+		for (const w of words) {
+			if (w.length > perLine) fits = false;
+			const next = len ? len + 1 + w.length : w.length;
+			if (next > perLine) {
+				lines++;
+				len = w.length;
+			} else len = next;
+		}
+		if (fits && lines <= 3) return size;
+	}
+	return TITLE_SIZES[TITLE_SIZES.length - 1];
+}
+
 const clamp = (s: string, n: number) => (s.length > n ? s.slice(0, n - 1).trimEnd() + '…' : s);
 
 export interface OgInput {
@@ -40,106 +66,117 @@ export interface OgInput {
 	description?: string;
 	kicker?: string;
 	accent: string;
+	/** Up to three short facts shown along the bottom, like "3 moves" or "Checked Nov 2026". */
+	meta?: string[];
 }
-
-const glows = (accent: string) =>
-	[
-		`radial-gradient(circle at 96% 4%, ${accent}66 0%, ${accent}00 40%)`,
-		'radial-gradient(circle at 86% 118%, #ddd0ff70 0%, #ddd0ff00 42%)',
-		'radial-gradient(circle at 108% 70%, #e9e3da5c 0%, #e9e3da00 34%)',
-		'radial-gradient(circle at 60% 130%, #c3a6ff3d 0%, #c3a6ff00 38%)',
-	].join(', ');
 
 const toPng = async (tree: Node, width: number, height: number) => {
 	const svg = await satori(tree as never, { width, height, fonts: await loadFonts() });
 	return new Resvg(svg, { fitTo: { mode: 'width', value: width } }).render().asPng();
 };
 
-/** The sunset glows alone, on a transparent canvas larger than the card so they can drift. */
-export const GLOW_W = 1600;
-export const GLOW_H = 900;
-export function renderGlowLayer(accent: string): Promise<Buffer> {
-	return toPng(h('div', { width: GLOW_W, height: GLOW_H, backgroundImage: glows(accent) }), GLOW_W, GLOW_H);
+/*
+ * The look (matches the calm site, docs/voice-and-design.md): flat warm black, one
+ * accent, the seal as the only ornament. A large line-drawn seal sits off the right
+ * edge; the animated preview turns it slowly (12 scallops, so a 30° turn loops cleanly).
+ */
+export const SEAL_SIZE = 600;
+export const SEAL_X = 790;
+export const SEAL_Y = 150;
+const sealDeco = (accent: string) =>
+	`data:image/svg+xml;base64,${Buffer.from(sealOutlineSvg(accent, SEAL_SIZE, { stroke: 2.5 })).toString('base64')}`;
+
+/** The decorative seal alone on a transparent square, for the video to rotate. */
+export function renderSealLayer(accent: string): Promise<Buffer> {
+	return toPng(
+		h('div', { width: SEAL_SIZE, height: SEAL_SIZE, opacity: 0.5 }, { type: 'img', props: { src: sealDeco(accent), width: SEAL_SIZE, height: SEAL_SIZE } }),
+		SEAL_SIZE,
+		SEAL_SIZE,
+	);
 }
 
 /**
  * The full card (`layer: 'full'`), or just its text and logo on a transparent
- * canvas (`layer: 'fg'`) for the animated preview to move the glows behind.
+ * canvas (`layer: 'fg'`) for the animated preview to turn the seal behind.
  */
 export async function renderOg(
-	{ title, description, kicker, accent }: OgInput,
+	{ title, description, kicker, accent, meta }: OgInput,
 	layer: 'full' | 'fg' = 'full',
 ): Promise<Buffer> {
 	const t = clamp(title, 80);
-	const titleSize = t.length > 44 ? 58 : t.length > 22 ? 70 : t.length > 12 ? 88 : 104;
+	const titleSize = fitTitle(t);
+	const facts = (meta ?? []).filter(Boolean).slice(0, 3);
 	const tree = h(
 		'div',
 		{
-			// Satori sizes boxes content-box: 1200x630 minus padding.
-			width: 1056,
-			height: 506,
-			flexDirection: 'column',
-			justifyContent: 'space-between',
-			paddingTop: 64,
-			paddingBottom: 60,
-			paddingLeft: 72,
-			paddingRight: 72,
-			...(layer === 'full' ? { backgroundColor: '#08070a', backgroundImage: glows(accent) } : {}),
+			position: 'relative',
+			width: 1200,
+			height: 630,
+			...(layer === 'full' ? { backgroundColor: '#08070a' } : {}),
 			color: '#f5f5f4',
 			fontFamily: 'Geist',
 		},
-		// Top: seal + wordmark, section pill
+		layer === 'full'
+			? h('div', { position: 'absolute', left: SEAL_X, top: SEAL_Y, width: SEAL_SIZE, height: SEAL_SIZE, opacity: 0.5 }, {
+					type: 'img',
+					props: { src: sealDeco(accent), width: SEAL_SIZE, height: SEAL_SIZE },
+				})
+			: h('div', {}),
 		h(
 			'div',
-			{ width: 1056, alignItems: 'center', justifyContent: 'space-between' },
+			{
+				position: 'absolute',
+				left: 72,
+				top: 60,
+				// Satori sizes boxes content-box: 1200x630 minus the 72px sides and 60px top/bottom.
+				width: 1056,
+				height: 510,
+				flexDirection: 'column',
+				justifyContent: 'space-between',
+			},
+			// Top: seal + wordmark, section label
 			h(
 				'div',
-				{ alignItems: 'center', gap: 18 },
-				{ type: 'img', props: { src: sealSrc, width: 60, height: 60 } },
-				h('div', { fontFamily: 'Syne', fontWeight: 700, fontSize: 34, letterSpacing: '-0.01em' }, 'Select Creators'),
+				{ width: 1056, alignItems: 'center', justifyContent: 'space-between' },
+				h(
+					'div',
+					{ alignItems: 'center', gap: 16 },
+					{ type: 'img', props: { src: sealSrc, width: 56, height: 56 } },
+					h('div', { fontFamily: 'Syne', fontWeight: 700, fontSize: 32, letterSpacing: '-0.01em' }, 'Select Creators'),
+				),
+				kicker ? h('div', { color: accent, fontSize: 28, fontWeight: 600 }, kicker) : h('div', {}),
 			),
-			kicker
-				? h(
-						'div',
-						{
-							alignItems: 'center',
-							gap: 12,
-							padding: '10px 22px 10px 18px',
-							borderRadius: 999,
-							backgroundColor: `${accent}26`,
-							color: accent,
-							fontSize: 26,
-							fontWeight: 600,
-						},
-						h('div', { width: 12, height: 12, borderRadius: 999, backgroundColor: accent }),
-						kicker,
-					)
-				: h('div', {}),
-		),
-		// Middle: title + description
-		h(
-			'div',
-			{ flexDirection: 'column', gap: 22, width: 1056 },
+			// Middle: title + one line on why to read it
 			h(
 				'div',
-				{ fontFamily: 'Syne', fontWeight: 800, fontSize: titleSize, lineHeight: 1.02, letterSpacing: '-0.03em' },
-				t,
+				{ flexDirection: 'column', gap: 24, width: 860 },
+				h(
+					'div',
+					{ fontFamily: 'Syne', fontWeight: 800, fontSize: titleSize, lineHeight: 1.04, letterSpacing: '-0.03em' },
+					t,
+				),
+				description
+					? h('div', { fontSize: 29, lineHeight: 1.4, color: '#bdbdbc', maxWidth: 760 }, clamp(description, 100))
+					: h('div', {}),
 			),
-			description
-				? h('div', { fontSize: 30, lineHeight: 1.4, color: '#bdbdbc', maxWidth: 940 }, clamp(description, 130))
-				: h('div', {}),
-		),
-		// Bottom: URL + sunset bar
-		h(
-			'div',
-			{ width: 1056, alignItems: 'center', justifyContent: 'space-between' },
-			h('div', { fontSize: 24, color: '#8a8a89', letterSpacing: '0.02em' }, 'Free and open source · creators.select'),
-			h('div', {
-				width: 220,
-				height: 8,
-				borderRadius: 999,
-				backgroundImage: 'linear-gradient(90deg, #e9e3da, #ddd0ff, #c3a6ff)',
-			}),
+			// Bottom: quick facts, address
+			h(
+				'div',
+				{ width: 1056, alignItems: 'center', justifyContent: 'space-between' },
+				h(
+					'div',
+					{ alignItems: 'center', gap: 28, fontSize: 24, color: '#e4e4e3' },
+					...(facts.length ? facts : ['Free', 'Sourced', 'Open source']).map((f) =>
+						h(
+							'div',
+							{ alignItems: 'center', gap: 10 },
+							h('div', { width: 10, height: 10, borderRadius: 999, backgroundColor: accent }),
+							f,
+						),
+					),
+				),
+				h('div', { fontSize: 24, color: '#8a8a89' }, 'creators.select'),
+			),
 		),
 	);
 	return toPng(tree, 1200, 630);

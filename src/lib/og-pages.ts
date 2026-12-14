@@ -3,6 +3,7 @@ import { SECTION_LABELS, accentFor } from './share';
 import { terms, seoTitle } from './glossary';
 import { splitId, sectionLabel } from '../i18n';
 import { getNews, newsId, NEWS_PLATFORM_INFO } from './news';
+import { STAGES } from './start-path';
 
 // Every page that gets a preview image (and animated preview): guides, news, glossary, homes, gallery.
 export async function ogPages() {
@@ -14,7 +15,7 @@ export async function ogPages() {
 	return [
 		{
 			params: { slug: 'home' },
-			props: { title: 'The creator playbook, minus the gurus.', description: 'How the algorithm picks what gets seen, what deals should pay, and the setups real creators use. Every claim sourced.', kicker: undefined, accent: '#ddd0ff' },
+			props: { title: 'The creator playbook, minus the gurus.', description: 'How the algorithm picks what gets seen, what deals should pay, and what real creators use.', kicker: undefined, accent: '#ddd0ff' },
 		},
 		{
 			params: { slug: 'guides' },
@@ -24,6 +25,14 @@ export async function ogPages() {
 			params: { slug: 'glossary' },
 			props: { title: 'The creator glossary', description: 'CPM, RPM, usage rights, exclusivity and more, in plain English with real numbers.', kicker: 'Glossary', accent: accentFor('glossary') },
 		},
+		{
+			params: { slug: 'start' },
+			props: { title: 'Start here: what to read first at your size', description: 'Pick your follower count. One short path of guides, in order, and what to skip for now.', kicker: 'Start here', accent: '#ddd0ff' },
+		},
+		...STAGES.map((s) => ({
+			params: { slug: `start/${s.id}` },
+			props: { title: `${s.short}: ${s.title}`, description: s.focus, kicker: 'Start here', accent: '#ddd0ff' },
+		})),
 		...terms.map((t) => ({
 			params: { slug: `glossary/${t.slug}` },
 			props: { title: seoTitle(t).includes('?') ? seoTitle(t).split('?')[0] + '?' : t.term, description: t.short, kicker: 'Glossary', accent: accentFor('glossary') },
@@ -31,18 +40,36 @@ export async function ogPages() {
 		...docs
 			.filter((d) => d.id !== 'guides')
 			.map((d) => {
-				const data = d.data as typeof d.data & { cover?: { tint?: string } };
+				const data = d.data as typeof d.data & {
+					cover?: { tint?: string };
+					payoff?: string;
+					moves?: unknown[];
+					lastReviewed?: Date;
+				};
 				const { locale, base } = splitId(d.id);
 				return {
 					params: { slug: d.id },
 					props: {
 						title: d.data.title,
-						description: d.data.description,
+						// The one-line payoff sells the click better than the summary, when a guide has one.
+						description: data.payoff ?? d.data.description,
 						kicker: sectionLabel(base.split('/')[0], locale),
 						accent: accentFor(base, data.cover?.tint),
+						meta: guideFacts(data),
 					},
 				};
 			}),
 		...news,
 	];
+}
+
+const MONTH = new Intl.DateTimeFormat('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+
+/** Quick facts for a guide's preview: how many moves, when it was last checked, that it's sourced. */
+function guideFacts(d: { moves?: unknown[]; lastReviewed?: Date }): string[] {
+	const facts: string[] = [];
+	if (d.moves?.length) facts.push(`${d.moves.length} moves to make today`);
+	if (d.lastReviewed) facts.push(`Checked ${MONTH.format(d.lastReviewed)}`);
+	facts.push('Every claim sourced');
+	return facts;
 }

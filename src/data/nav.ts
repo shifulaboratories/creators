@@ -17,12 +17,12 @@ export const NAV: NavGroup[] = [
 		href: '/learn/',
 		emoji: 'books',
 		links: [
+			{ label: 'Start here', href: '/start/', text: 'New? A short reading path for your follower count', emoji: 'seedling' },
 			{ label: 'Grow your audience', href: '/learn/grow/', text: 'Niche, hooks, formats, clipping, case studies', emoji: 'rocket' },
 			{ label: 'How the algorithm works', href: '/algorithms/', text: 'What feeds reward, from primary sources', emoji: 'crystal-ball' },
 			{ label: 'Platforms', href: '/platforms/', text: 'Instagram, TikTok, YouTube, LinkedIn, X and more', emoji: 'mobile-phone' },
 			{ label: 'Account safety', href: '/learn/safety/', text: 'Hacked, banned, impersonated or scammed', emoji: 'shield' },
 			{ label: 'What changed this month', href: '/news/', text: 'Platform changes in plain English', emoji: 'newspaper' },
-			{ label: 'Start here', href: '/start/', text: 'A short path for your follower count', emoji: 'sparkles' },
 		],
 	},
 	{
