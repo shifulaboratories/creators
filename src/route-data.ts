@@ -15,11 +15,19 @@ import { toolBySlug } from './lib/free-tools';
 import { getCollection } from 'astro:content';
 import { splitId, localize, sectionLabel, HTML_LANG, OG_LOCALE, LOCALES, type Locale } from './i18n';
 import { freshness } from './lib/freshness';
-import { isPublic } from './lib/markdown';
+import { isPublic, pageSources } from './lib/markdown';
 
 // Ids with a Markdown copy at /<id>.md (src/pages/[...slug].md.ts).
 let mdIds: Promise<Set<string>> | undefined;
-const loadMdIds = () => (mdIds ??= getCollection('docs').then((d) => new Set(d.filter(isPublic).map((e) => e.id))));
+const loadMdIds = () =>
+	(mdIds ??= Promise.all([getCollection('docs'), getCollection('news'), getCollection('roundups')]).then(
+		([d, n, r]) =>
+			new Set([
+				...d.filter(isPublic).map((e) => e.id),
+				...n.map((e) => `news/${e.data.platform}/${e.id.split('/').pop()!.replace(/\.md$/, '')}`),
+				...r.map((e) => `news/${e.id.split('/').pop()!.replace(/\.md$/, '')}`),
+			]),
+	));
 
 // Which base ids have a real translation, per locale (for hreflang).
 let translations: Promise<Map<string, Set<Locale>>> | undefined;
@@ -106,6 +114,9 @@ export const onRequest = defineRouteMiddleware(async (context) => {
 	if (titleTag?.content && titleTag.content.length > 65 && titleTag.content.endsWith(` | ${SITE_NAME}`)) {
 		titleTag.content = titleTag.content.slice(0, -` | ${SITE_NAME}`.length);
 	}
+	if (locale === 'en' && titleTag?.content && titleTag.content.length > 65) {
+		console.warn(`[seo] ${id}: search title is ${titleTag.content.length} characters; add a title under 60 to src/data/seo.ts`);
+	}
 	if (seo?.title) set((h) => h.attrs?.property === 'og:title', seo.title);
 	if (seo?.description) {
 		set((h) => h.attrs?.name === 'description', seo.description);
@@ -127,9 +138,11 @@ export const onRequest = defineRouteMiddleware(async (context) => {
 		lastReviewed?: Date;
 		status?: string;
 		news?: { platform: string; announced: Date; published: Date; updated?: Date };
+		roundup?: { month: string; published: Date; updated?: Date };
 		faq?: { q: string; a: string }[];
 	};
 	const news = data.news;
+	const roundup = data.roundup;
 	if (base.includes('/') && SECTION_LABELS[section]) crumbs.push({ name: sectionLabel(section, locale)!, url: `${SITE_ORIGIN}${localize(locale, `/${section}/`)}` });
 	if (news) crumbs.push({ name: NEWS_PLATFORM_INFO[news.platform]?.name ?? news.platform, url: `${SITE_ORIGIN}/news/` });
 	crumbs.push({ name: title, url });
@@ -150,8 +163,8 @@ export const onRequest = defineRouteMiddleware(async (context) => {
 
 	// Section front pages and the Guides index are collections, not articles.
 	// Per-platform news pages (news/instagram) are collections too.
-	const isCollection = base === 'guides' || (!base.includes('/') && base !== 'index') || (section === 'news' && base.split('/').length === 2 && !news);
-	const modified = news ? (news.updated ?? news.published) : (route.lastUpdated ?? data.lastReviewed);
+	const isCollection = base === 'guides' || (!base.includes('/') && base !== 'index') || (section === 'news' && base.split('/').length === 2 && !news && !roundup);
+	const modified = news ? (news.updated ?? news.published) : roundup ? (roundup.updated ?? roundup.published) : (route.lastUpdated ?? data.lastReviewed);
 	// Glossary: each term page is about one DefinedTerm in the site's DefinedTermSet.
 	const termSet = { '@type': 'DefinedTermSet', '@id': `${SITE_ORIGIN}/glossary/#set`, name: `${SITE_NAME} creator glossary`, url: `${SITE_ORIGIN}/glossary/` };
 	const term = id.startsWith('glossary/') ? getTerm(id.slice(9)) : undefined;
@@ -178,12 +191,17 @@ export const onRequest = defineRouteMiddleware(async (context) => {
 				]
 			: [];
 
+	// The sources a guide cites, so search engines and AI tools can see what backs it.
+	const citations = pageSources(entry as Parameters<typeof pageSources>[0]);
+	// Creator profiles publish their own ProfilePage + Person + breadcrumbs (src/pages/creators/[slug].astro).
+	const isProfile = base.startsWith('creators/');
 	const graph: Record<string, unknown>[] = [
 		...glossaryNodes,
-		{
-			'@type': term ? 'WebPage' : news ? 'NewsArticle' : isCollection ? 'CollectionPage' : 'Article',
+		...(isProfile ? [] : [{
+			'@type': term ? 'WebPage' : news || roundup ? 'NewsArticle' : isCollection ? 'CollectionPage' : 'Article',
 			...(term ? { about: { '@id': `${url}#term` }, mainEntity: { '@id': `${url}#term` } } : {}),
 			...(news ? { datePublished: news.published.toISOString(), articleSection: NEWS_PLATFORM_INFO[news.platform]?.name, about: { '@type': 'Organization', name: NEWS_PLATFORM_INFO[news.platform]?.name } } : {}),
+			...(roundup ? { datePublished: roundup.published.toISOString(), articleSection: 'Monthly roundup' } : {}),
 			headline: title,
 			description: seo?.description ?? entry.data.description,
 			image,
@@ -196,12 +214,14 @@ export const onRequest = defineRouteMiddleware(async (context) => {
 				? data.authors.map((a) => ({ '@type': 'Person', name: personName(a), url: `${SITE_ORIGIN}${CONTRIBUTORS_PATH}#${a}` }))
 				: { '@type': 'Organization', name: SITE_NAME, url: `${SITE_ORIGIN}/` },
 			publisher: { '@id': `${SITE_ORIGIN}/#org` },
+			isPartOf: { '@type': 'WebSite', '@id': `${SITE_ORIGIN}/#site`, name: SITE_NAME, url: `${SITE_ORIGIN}/` },
 			isAccessibleForFree: true,
-		},
-		{
+			...(citations.length ? { citation: citations.map((c) => ({ '@type': 'CreativeWork', name: c.name, url: c.url, publisher: { '@type': 'Organization', name: c.publisher } })) } : {}),
+		}]),
+		...(isProfile ? [] : [{
 			'@type': 'BreadcrumbList',
 			itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: c.url })),
-		},
+		}]),
 		{
 			'@type': 'Organization',
 			'@id': `${SITE_ORIGIN}/#org`,

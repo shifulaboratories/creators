@@ -1,0 +1,12 @@
+---
+/**
+ * Starlight's head plus font preloads and size-matched fallback fonts
+ * (src/components/FontPreload.astro). The home page adds the same component
+ * to its own head in src/components/Home.astro.
+ */
+import Default from '@astrojs/starlight/components/Head.astro';
+import FontPreload from './FontPreload.astro';
+---
+
+<Default />
+<FontPreload />

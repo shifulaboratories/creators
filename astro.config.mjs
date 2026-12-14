@@ -25,6 +25,23 @@ const noindex = new Set(
 		.filter((p) => p !== '/guides/'),
 );
 noindex.add('/404/');
+
+// <lastmod> for the sitemap: a guide's lastReviewed date, a news update's updated or
+// published date. Search engines use it to decide what to recrawl first.
+const fmDate = (fm, key) => fm.match(new RegExp(`^\\s*${key}:\\s*["']?(\\d{4}-\\d{2}-\\d{2})`, 'm'))?.[1];
+const lastmod = new Map();
+for (const f of walk(DOCS).filter((f) => /\.mdx?$/.test(f))) {
+	const fm = readFileSync(f, 'utf8').match(/^---\n([\s\S]*?)\n---/)?.[1] ?? '';
+	const d = fmDate(fm, 'lastReviewed');
+	const p = ('/' + relative(DOCS, f).replace(/\.mdx?$/, '').replace(/(^|\/)index$/, '') + '/').replace(/\/+/g, '/');
+	if (d) lastmod.set(p, d);
+}
+for (const f of walk('src/data/news').filter((f) => f.endsWith('.md'))) {
+	const fm = readFileSync(f, 'utf8').match(/^---\n([\s\S]*?)\n---/)?.[1] ?? '';
+	const platform = fm.match(/^platform:\s*["']?([\w-]+)/m)?.[1];
+	const d = fmDate(fm, 'updated') ?? fmDate(fm, 'published');
+	if (platform && d) lastmod.set(`/news/${platform}/${relative('src/data/news', f).replace(/\.md$/, '')}/`, d);
+}
 // Agency reviews stay out of search until enough reviews are published (docs/community.md); /moderate/ is team-only.
 noindex.add('/agency-reviews/');
 noindex.add('/moderate/');
@@ -192,6 +209,10 @@ export default defineConfig({
 		writeRedirects,
 		sitemap({
 			filter: (url) => !noindex.has(new URL(url).pathname),
+			serialize: (item) => {
+				const d = lastmod.get(new URL(item.url).pathname);
+				return d ? { ...item, lastmod: d } : item;
+			},
 		}),
 		starlight({
 			title: SITE_NAME,
@@ -219,6 +240,8 @@ addEventListener('pageswap',function(e){try{if(!e.viewTransition||!e.activation|
 				},
 			],
 			components: {
+				Head: './src/components/Head.astro',
+				Search: './src/components/Search.astro',
 				ThemeSelect: './src/components/ThemeSelect.astro',
 				PageTitle: './src/components/PageTitle.astro',
 				SkipLink: './src/components/SkipLink.astro',

@@ -38,6 +38,7 @@ jobs:
             --exclude '^https://www\.threads\.net/intent' --exclude '^https://wa\.me/'
             --exclude '^https://(www\.)?(instagram|tiktok|facebook|linkedin)\.com/'
             --exclude '^https://i\.ytimg\.com/' --exclude '^https://github\.com/shifulaboratories/creators/edit/'
+            --exclude '^https://www\.ftc\.gov/'
             'dist-links/**/*.html'
           format: markdown
           jobSummary: true

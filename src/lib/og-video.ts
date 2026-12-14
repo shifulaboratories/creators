@@ -3,9 +3,9 @@
  * iMessage autoplays a downloadable og:video inline; Discord shows it as an
  * inline player with the static PNG as its first frame. Everyone else keeps the PNG.
  *
- * Satori renders three still layers once (sunset glows, a light sweep, and the
- * text/logo), and ffmpeg moves them: the text rises in, the glows orbit, and a
- * soft light sweeps across. Discord and iMessage show the static PNG until it plays.
+ * Satori renders two still layers once (the line-drawn seal and the text/logo),
+ * and ffmpeg moves them: the text rises in and the seal turns slowly behind it.
+ * Discord and iMessage show the static PNG until it plays.
  *
  * ffmpeg comes from the ffmpeg-static package (or the system PATH). If neither
  * exists the build still passes: pages simply skip the video tags.
@@ -17,9 +17,7 @@ import { createHash } from 'node:crypto';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { promisify } from 'node:util';
-import satori from 'satori';
-import { Resvg } from '@resvg/resvg-js';
-import { GLOW_H, GLOW_W, renderGlowLayer, renderOg, type OgInput } from './og';
+import { SEAL_X, SEAL_Y, renderOg, renderSealLayer, type OgInput } from './og';
 
 const run = promisify(execFile);
 
@@ -39,33 +37,15 @@ export const HAS_VIDEO = Boolean(FFMPEG) && process.env.OG_VIDEO !== '0';
 const SECONDS = 4;
 const FPS = 20;
 
-// Glow layers depend only on the section color, so render each once per build.
-const glowCache = new Map<string, Promise<Buffer>>();
-const glowFor = (accent: string) => {
-	if (!glowCache.has(accent)) glowCache.set(accent, renderGlowLayer(accent));
-	return glowCache.get(accent)!;
+// The seal layer depends only on the accent color, so render each once per build.
+const sealCache = new Map<string, Promise<Buffer>>();
+const sealFor = (accent: string) => {
+	if (!sealCache.has(accent)) sealCache.set(accent, renderSealLayer(accent));
+	return sealCache.get(accent)!;
 };
 
-let sweep: Promise<Buffer> | undefined;
-const sweepLayer = () =>
-	(sweep ??= satori(
-		{
-			type: 'div',
-			props: {
-				style: {
-					display: 'flex',
-					width: 520,
-					height: 630,
-					backgroundImage:
-						'linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,236,230,0.16) 50%, rgba(255,255,255,0) 100%)',
-				},
-			},
-		} as never,
-		{ width: 520, height: 630, fonts: [] },
-	).then((svg) => new Resvg(svg).render().asPng()));
-
 // Bump when the animation changes, so cached videos are rebuilt.
-const VERSION = 5;
+const VERSION = 6;
 const CACHE = join(process.cwd(), 'node_modules/.cache/og-video');
 
 /** Cached by content: unchanged pages reuse last build's video when the cache survives. */
@@ -83,23 +63,15 @@ async function encode(input: OgInput): Promise<Buffer> {
 	if (!FFMPEG) throw new Error('ffmpeg not found');
 	const dir = await mkdtemp(join(tmpdir(), 'og-'));
 	try {
-		const [glow, fg, light] = await Promise.all([glowFor(input.accent), renderOg(input, 'fg'), sweepLayer()]);
-		await Promise.all([
-			writeFile(join(dir, 'glow.png'), glow),
-			writeFile(join(dir, 'fg.png'), fg),
-			writeFile(join(dir, 'sweep.png'), light),
-		]);
+		const [sealPng, fg] = await Promise.all([sealFor(input.accent), renderOg(input, 'fg')]);
+		await Promise.all([writeFile(join(dir, 'seal.png'), sealPng), writeFile(join(dir, 'fg.png'), fg)]);
 		// Each still is decoded once and repeated in the filter graph (cheaper than -loop 1).
 		const still = (f: string) => ['-i', join(dir, f)];
-		const hold = (i: number, label: string) => `[${i}]loop=loop=-1:size=1:start=0,setpts=N/(${FPS}*TB)[${label}];`
-		// Glows orbit within the oversized layer so no edge ever shows; one full orbit per loop.
-		const dx = (GLOW_W - 1200) / 2;
-		const dy = (GLOW_H - 630) / 2;
-		const glowX = `-${dx}+${dx - 20}*sin(2*PI*t/${SECONDS})`;
-		const glowY = `-${dy}+${dy - 15}*cos(2*PI*t/${SECONDS})`;
-		const sweepX = `if(between(t,1.6,3.0),-520+(t-1.6)/1.4*1720,-2000)`;
-		// Text rises 40px and fades in over the first 0.7s (ease-out), then holds.
-		const fgY = `40*pow(max(0,1-t/0.7),3)`;
+		const hold = (i: number, label: string) => `[${i}]loop=loop=-1:size=1:start=0,setpts=N/(${FPS}*TB)[${label}];`;
+		// The seal has 12 scallops, so one 30° turn per loop repeats seamlessly.
+		const turn = `PI/6*t/${SECONDS}`;
+		// Text rises 24px and fades in over the first 0.6s (ease-out), then holds.
+		const fgY = `24*pow(max(0,1-t/0.6),3)`;
 		const out = join(dir, 'out.mp4');
 		await run(
 			FFMPEG,
@@ -111,17 +83,15 @@ async function encode(input: OgInput): Promise<Buffer> {
 				'lavfi',
 				'-i',
 				`color=c=0x08070a:s=1200x630:r=${FPS}:d=${SECONDS}`,
-				...still('glow.png'),
-				...still('sweep.png'),
+				...still('seal.png'),
 				...still('fg.png'),
 				'-filter_complex',
-				hold(1, 'g') +
-					hold(2, 's') +
-					hold(3, 'f') +
-					`[0][g]overlay=x='${glowX}':y='${glowY}':eval=frame:shortest=1[a];` +
-					`[a][s]overlay=x='${sweepX}':y=0:eval=frame:shortest=1[b];` +
-					`[f]format=rgba,fade=t=in:st=0:d=0.6:alpha=1[t];` +
-					`[b][t]overlay=x=0:y='${fgY}':eval=frame:shortest=1,noise=alls=2:allf=t,format=yuv420p`,
+				hold(1, 's') +
+					hold(2, 'f') +
+					`[s]format=rgba,rotate=a='${turn}':c=none:ow=iw:oh=ih[r];` +
+					`[0][r]overlay=x=${SEAL_X}:y=${SEAL_Y}:shortest=1[b];` +
+					`[f]format=rgba,fade=t=in:st=0:d=0.5:alpha=1[t];` +
+					`[b][t]overlay=x=0:y='${fgY}':eval=frame:shortest=1,format=yuv420p`,
 				'-t',
 				String(SECONDS),
 				'-c:v',

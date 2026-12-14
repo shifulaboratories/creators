@@ -63,4 +63,26 @@ export const SEO: Record<string, { title?: string; description?: string }> = {
 	'about/disclaimers': {
 		description: 'What this site is and isn’t: educational information, not legal, tax or financial advice, and what to know before you act on anything here.',
 	},
+
+	// Long on-page titles (news headlines, hubs, teardowns): shorter for search results
+	learn: { title: 'Grow an audience: algorithms, platforms and account safety' },
+	'get-paid': { title: 'How creators get paid: brand deals, rates, paywalls, taxes' },
+	'tools/sponsorship-rate-calculator': { title: 'Sponsorship rate calculator: price a post from views' },
+	'insider/kylie-cosmetics': { title: 'Kylie Cosmetics teardown: the $600M sale, by the numbers' },
+	'insider/rhode': { title: 'rhode teardown: from 10 products to a $1 billion sale' },
+	'news/tiktok/us-joint-venture': { title: 'TikTok US joint venture: the algorithm gets retrained' },
+	'news/x/x-video-kickstart-bonus': { title: 'X Video Kickstart Bonus and new vertical video editor' },
+	'news/facebook/your-algorithm-controls': { title: 'Facebook lets people describe what they want in the feed' },
+	'news/facebook/fast-track-college': { title: 'Facebook Creator Fast Track opens to college creators' },
+	'news/facebook/creator-dashboard-web': { title: 'Facebook Creator Dashboard comes to the web' },
+	'news/facebook/facebook-ai-labels': { title: 'Facebook stops recommending unlabeled realistic AI' },
+	'news/linkedin/ai-slop-button': { title: 'LinkedIn adds a "seems like AI slop" button' },
+	'news/youtube/youtube-ai-music-payouts': { title: 'YouTube stops paying fully AI songs from subscriptions' },
+	'news/youtube/youtube-dynamic-thumbnails': { title: 'YouTube lets you test up to three thumbnails per video' },
+	'news/youtube/youtube-partner-program-2027': { title: 'YouTube Partner Program requirements change Feb 1, 2027' },
+	'news/instagram/instagram-teen-following-feed': { title: 'Instagram teens can switch to a following-only feed' },
+	'news/instagram/eu-reporting-appeals': { title: 'Meta must simplify reports and appeals in the EU' },
+	'news/instagram/instagram-unlabeled-ai-content': { title: 'Unlabeled realistic AI loses reach on Instagram and Facebook' },
+	'news/instagram/instagram-content-protection': { title: 'Instagram content protection opens to creators' },
+	'news/instagram/instagram-amazon-affiliate-links': { title: 'Instagram adds Amazon affiliate links to Reels and posts' },
 };

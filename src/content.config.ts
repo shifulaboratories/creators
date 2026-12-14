@@ -52,6 +52,8 @@ const guideFields = z.object({
 			confirmed: z.enum(['official', 'reported']),
 		})
 		.optional(),
+	// Set only on monthly roundup pages (src/pages/news/[month].astro).
+	roundup: z.object({ month: z.string(), published: z.coerce.date(), updated: z.coerce.date().optional() }).optional(),
 	// Action-first guides (docs/guide-format.md): what the reader walks away with,
 	// shown as the lead, and up to three "Do this today" moves that replace the short version.
 	payoff: z.string().max(140).optional(),
@@ -331,4 +333,30 @@ const news = defineCollection({
 // Overrides for Starlight's own UI strings per language (src/content/i18n/*.json).
 const i18n = defineCollection({ loader: i18nLoader(), schema: i18nSchema() });
 
-export const collections = { docs, i18n, tools, resources, videos, setups, news, creators };
+// Monthly "What changed" roundups (src/data/roundups/YYYY-MM.md), shown at /news/YYYY-MM/.
+// The month's changes come from News and the timeline automatically; this file
+// adds the editor's layer: the big picture (body), the ones that matter, what to
+// do, and what we're watching but can't confirm. Rules: docs/news.md.
+const roundupSource = z.object({ title: z.string(), url: z.url(), publisher: z.string(), date: z.coerce.date().optional(), official: z.boolean().default(false) });
+const roundups = defineCollection({
+	loader: glob({ pattern: '**/*.md', base: './src/data/roundups' }),
+	schema: z.object({
+		title: z.string().max(100),
+		summary: z.string().min(70).max(160),
+		published: z.coerce.date(),
+		updated: z.coerce.date().optional(),
+		// Set while the month is still running: covers changes announced up to this day.
+		through: z.coerce.date().optional(),
+		// The month's thread, in a few words. Shown as a chip.
+		theme: z.string().max(40),
+		// Changelog ids (timeline ids, or news-<slug> for full updates) from this month.
+		top: z.array(z.object({ id: z.string(), why: z.string().max(260) })).min(1).max(3),
+		doThis: z.array(z.string().max(220)).min(1).max(5),
+		// Not a platform change, but creators should know (official policy pushes, studies we trust).
+		alsoWorth: z.array(z.object({ title: z.string().max(100), what: z.string().max(320), sources: z.array(roundupSource).min(1) })).default([]),
+		// Talked about, not confirmed. Never presented as fact.
+		watching: z.array(z.object({ title: z.string().max(100), what: z.string().max(320), sources: z.array(roundupSource).default([]) })).default([]),
+	}),
+});
+
+export const collections = { docs, i18n, tools, resources, videos, setups, news, creators, roundups };
