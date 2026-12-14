@@ -50,6 +50,8 @@ Live links. Source files are under `src/content/docs/` in the repository unless 
 | Paywall platform guides | https://creators.select/paywall/ (Fanfix, OnlyFans, Fanvue, Patreon) | Adult platforms; Fanfix advisor disclosure | Spot check |
 | Vetting a manager, manager vs agent vs lawyer | https://creators.select/team/vetting-a-manager/ · https://creators.select/team/manager-vs-agent-vs-lawyer/ | Advice about our future competitors | Spot check |
 | Insider teardowns | https://creators.select/insider/ (Kylie Cosmetics, rhode, Stanley) | Company numbers from filings and press | Spot check |
+| What brands actually paid | https://creators.select/insider/what-brands-paid/ | Names brands, creators and fees from regulator and court records (added 2026-12-14) | Must review |
+| Deal teardown | https://creators.select/insider/anatomy-of-a-deal/ | A made-up offer countered line by line; negotiation advice | Spot check |
 | Offer check | https://creators.select/rate-check/ (`src/pages/rate-check.astro`, `src/lib/offer-check.ts`) | Compares a pasted offer with published rate studies, in the browser | Spot check |
 | Creator directory | https://creators.select/creators/ (`src/pages/creators/`) | Named creators' gear and advice, from their own posts; no photos hosted | Spot check |
 | Tool directory | https://creators.select/stack/directory/ | Named companies, prices from their pricing pages | Spot check |
@@ -134,4 +136,4 @@ Money and tax guides (`money/`) are going to a CPA separately and are out of sco
 - **2026-11-27:** privacy page updated; Fanfix advisor disclosure added; app icons moved behind our server. Tracked as [issue #55](https://github.com/shifulaboratories/creators/issues/55).
 - **2026-11-30:** "Ban and unban services" written; sample contracts and Insider teardowns added.
 - **2026-12-06:** all features that collected visitor input (Rate Check submissions, agency reviews, brand reports, office hours, weekly email) switched off. Offer check and contract checker rebuilt to run only in the browser.
-- **2026-12-14:** packet rewritten for launch: decisions up front, every page in scope with live links, retired features removed. **Nothing has been signed off by a lawyer yet.** William is arranging the lawyer.
+- **2026-12-14:** "What brands actually paid" and a deal teardown added to Insider. Packet rewritten for launch: decisions up front, every page in scope with live links, retired features removed. **Nothing has been signed off by a lawyer yet.** William is arranging the lawyer.
