@@ -7,6 +7,7 @@ Pages: `/news/` (all platforms), `/news/<platform>/` (Instagram, TikTok, YouTube
 Create `src/data/news/<short-slug>.md`. The slug becomes the URL, so keep it short and never rename it after publishing. Copy an existing file for the shape; the schema in `src/content.config.ts` fails the build if something is missing.
 
 - `title`: under 90 characters, says what changed in plain words.
+  If the title is over 65 characters, also add a search title of 60 characters or less to `src/data/seo.ts` under `news/<platform>/<file name>` (Google cuts longer titles). The build warns when one is missing.
 - `summary`: 70 to 160 characters. It's the lead and the search snippet.
 - `announced`: the day the platform announced it. `published`: the day we post it. `updated`: when we change it later.
 - `effective`: only when it takes effect on a different date ("Feb 1, 2027").

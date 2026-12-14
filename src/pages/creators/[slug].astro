@@ -52,7 +52,8 @@ const tt = c.videos.filter((v) => v.platform === 'tiktok');
 
 const what = [c.advice.length && 'advice', c.tools.length && 'software', c.gearCount && 'gear'].filter(Boolean) as string[];
 const whatText = what.length > 1 ? `${what.slice(0, -1).join(', ')} and ${what.at(-1)}` : (what[0] ?? 'profile');
-const title = `${c.name}: ${whatText}`;
+// Search title: who they are plus what the page has ("Airrack's advice, with sources").
+const title = `${c.name}'s ${whatText}, with sources`;
 const description = c.about;
 
 const ld = {
@@ -60,7 +61,18 @@ const ld = {
 	'@type': 'ProfilePage',
 	name: `${c.name} on ${SITE_NAME}`,
 	url: new URL(creatorPath(c.id), Astro.site).href,
+	description,
+	inLanguage: 'en',
+	isPartOf: { '@id': 'https://creators.select/#site' },
 	mainEntity: { '@type': 'Person', name: c.name, description: c.known, ...(c.site ? { url: c.site, sameAs: [c.site] } : {}) },
+	breadcrumb: {
+		'@type': 'BreadcrumbList',
+		itemListElement: [
+			{ '@type': 'ListItem', position: 1, name: SITE_NAME, item: 'https://creators.select/' },
+			{ '@type': 'ListItem', position: 2, name: 'Creator directory', item: 'https://creators.select/creators/' },
+			{ '@type': 'ListItem', position: 3, name: c.name, item: new URL(creatorPath(c.id), Astro.site).href },
+		],
+	},
 };
 ---
 
@@ -71,6 +83,7 @@ const ld = {
 		head: [
 			{ tag: 'title', content: `${title} | ${SITE_NAME}` },
 			{ tag: 'script', attrs: { type: 'application/ld+json' }, content: JSON.stringify(ld) },
+			{ tag: 'link', attrs: { rel: 'alternate', type: 'text/markdown', href: `/creators/${c.id}.md`, title: 'Markdown version' } },
 		],
 		tableOfContents: false,
 		prev: false,

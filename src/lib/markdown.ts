@@ -11,12 +11,33 @@ import { moneyWidgetText } from './money-markdown';
 import { strategyWidgetText } from './strategy-data';
 import { insiderWidgetText } from './insider-data';
 import { growWidgetText } from './grow-data';
+import { sources as moneySources } from './money-data';
+import { sources as taxSources } from './tax-data';
+import { sources as paywallSources } from './paywall-data';
+import { sources as insiderSources } from './insider-data';
+import { sources as strategySources } from './strategy-data';
+
+type Src = { name: string; publisher: string; url: string; date?: string };
+// <Sources> reads a different registry per section: pick it from the page's import path.
+const SOURCE_REGISTRIES: Record<string, Record<string, Src>> = {
+	money: moneySources,
+	basics: taxSources,
+	paywall: paywallSources,
+	insider: insiderSources,
+	strategy: strategySources,
+};
+import { reviewBySlug, REVIEWS } from './reviews-data';
 
 export const SITE = 'https://creators.select';
 
-export function toMarkdown(e: CollectionEntry<'docs'>): string {
+/**
+ * @param all Every docs entry, so section indexes (<GuideGrid>) can list their guides.
+ */
+export function toMarkdown(e: CollectionEntry<'docs'>, all: CollectionEntry<'docs'>[] = []): string {
 	const d = e.data as typeof e.data & { lastReviewed?: Date; confidence?: string; status?: string };
 	let body = e.body ?? '';
+	// Which folder each component is imported from (components/<folder>/Name.astro).
+	const from = new Map([...body.matchAll(/^import (\w+) from ['"][^'"]*components\/(?:(\w+)\/)?\w+\.astro['"]/gm)].map((m) => [m[1], m[2] ?? '']));
 	body = body
 		.replace(/^import .*$/gm, '')
 		.replace(/<style>[\s\S]*?<\/style>/g, '')
@@ -27,7 +48,9 @@ export function toMarkdown(e: CollectionEntry<'docs'>): string {
 		// guide-format components: keep every string they show
 		.replace(/<(BeforeAfter|QuickCheck|CopyBlock|RatioCheck)\b([\s\S]*?)\/>/g, (_m, name, props) => '\n' + guideText(name, props) + '\n')
 		// self-closing MDX components like <FeedSimulator />
-		.replace(/<([A-Z][A-Za-z]+)[^>]*\/>/g, (m, name) => '\n' + (widgetText[name] ?? protectWidgetMarkdown(name, m) ?? `> Interactive element on the web page: ${name}. See ${SITE}/${e.id}/`) + '\n')
+		.replace(/<([A-Z][A-Za-z]+)[^>]*\/>/g, (m, name) => '\n' + (widgetText[name] ?? propWidgetText(name, m, e, all, from.get(name)) ?? protectWidgetMarkdown(name, m) ?? `> Interactive element on the web page: ${name}. See ${SITE}/${e.id}/`) + '\n')
+		// links inside raw HTML keep their target
+		.replace(/<a\s[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g, (_m, href, text) => `[${text.replace(/<[^>]+>/g, '').trim()}](${href.startsWith('/') ? SITE + href : href})`)
 		// list items in diagrams keep their text
 		.replace(/<li[^>]*>/g, '\n- ')
 		.replace(/<(h4|strong)[^>]*>/g, '**')
@@ -40,6 +63,8 @@ export function toMarkdown(e: CollectionEntry<'docs'>): string {
 		.replace(/<\/?[a-z][^>]*>/g, ' ')
 		.replace(/[ \t]+\n/g, '\n')
 		.replace(/\n{3,}/g, '\n\n')
+		// site links as full addresses, so they still work when the text is pasted elsewhere
+		.replace(/\]\(\/(?!\/)/g, `](${SITE}/`)
 		.trim();
 	const meta = [
 		`Source: ${SITE}/${e.id}/`,
@@ -84,6 +109,116 @@ const widgetText: Record<string, string> = {
 		'| | ' + platforms.map((p) => p.name).join(' | ') + ' |\n|' + ' --- |'.repeat(platforms.length + 1) + '\n' +
 		rows.map((r) => `| ${r.label} | ` + platforms.map((p) => `${p.rows[r.key].t} [${p.rows[r.key].s}]`).join(' | ') + ' |').join('\n'),
 };
+
+/** Every source a page cites through its <Sources>/<TaxSources> lists, for JSON-LD `citation`. */
+export function pageSources(e: CollectionEntry<'docs'>): Src[] {
+	const body = e.body ?? '';
+	const from = new Map([...body.matchAll(/^import (\w+) from ['"][^'"]*components\/(?:(\w+)\/)?\w+\.astro['"]/gm)].map((m) => [m[1], m[2] ?? '']));
+	const out = new Map<string, Src>();
+	for (const m of body.matchAll(/<(Sources|TaxSources)\b[^>]*\/>/g)) {
+		const reg = m[1] === 'TaxSources' ? taxSources : SOURCE_REGISTRIES[from.get(m[1]) ?? ''];
+		if (!reg) continue;
+		for (const id of listProp(m[0], 'ids')) if (reg[id]) out.set(reg[id].url, reg[id]);
+	}
+	return [...out.values()];
+}
+
+/** Read one prop from a component tag: name="x", name={'x'}, name={9} or name={['a', 'b']}. */
+function prop(tag: string, name: string): string | undefined {
+	const m = tag.match(new RegExp(`\\b${name}=(?:"((?:[^"\\\\]|\\\\.)*)"|\\{([\\s\\S]*?)\\}(?=\\s+[a-zA-Z]+=|\\s*\\/>))`));
+	if (!m) return undefined;
+	if (m[1] !== undefined) return m[1];
+	return m[2].trim().replace(/^['"`]|['"`]$/g, '');
+}
+const listProp = (tag: string, name: string) => [...(prop(tag, name) ?? '').matchAll(/['"]([^'"]+)['"]/g)].map((m) => m[1]);
+
+/**
+ * Components whose content comes from their props or a data file: write that content
+ * out, so AI readers get the sources, answers and video titles, not a placeholder.
+ */
+function propWidgetText(name: string, tag: string, e: CollectionEntry<'docs'>, all: CollectionEntry<'docs'>[], folder = ''): string | undefined {
+	switch (name) {
+		case 'Sources':
+		case 'TaxSources': {
+			const reg = name === 'TaxSources' ? taxSources : SOURCE_REGISTRIES[folder];
+			if (!reg) return undefined;
+			const list = listProp(tag, 'ids').map((id) => reg[id]).filter(Boolean);
+			if (!list.length) return undefined;
+			return '**Sources**\n\n' + list.map((s, i) => `${i + 1}. [${s.name}](${s.url}), ${s.publisher}${s.date ? `, ${s.date}` : ''}`).join('\n');
+		}
+		case 'Faq': {
+			const faq = (e.data as { faq?: { q: string; a: string }[] }).faq ?? [];
+			return faq.length ? '## Questions people ask\n\n' + faq.map((f) => `**${f.q}**\n\n${f.a}`).join('\n\n') : '';
+		}
+		case 'YouTubeEmbed': {
+			const id = prop(tag, 'id');
+			if (!id) return undefined;
+			const caption = prop(tag, 'caption');
+			return `Video: [${prop(tag, 'title') ?? 'YouTube video'}](https://www.youtube.com/watch?v=${id})${caption ? `. ${caption}` : ''}`;
+		}
+		case 'TikTokEmbed': {
+			const id = prop(tag, 'id');
+			const handle = prop(tag, 'handle');
+			if (!id || !handle) return undefined;
+			const bits = [prop(tag, 'date'), prop(tag, 'stat'), prop(tag, 'caption')].filter(Boolean).join('. ');
+			return `TikTok by @${handle}: [${prop(tag, 'title') ?? 'video'}](https://www.tiktok.com/@${handle}/video/${id})${bits ? `. ${bits}` : ''}`;
+		}
+		case 'ShareStat': {
+			const value = prop(tag, 'value');
+			if (!value) return undefined;
+			const source = prop(tag, 'source');
+			return `- **${value}**: ${prop(tag, 'label') ?? ''}${source ? ` (Source: ${source})` : ''}`;
+		}
+		case 'GuideGrid': {
+			const section = prop(tag, 'section');
+			if (!section || !all.length) return undefined;
+			const from = Number(prop(tag, 'from') ?? -Infinity);
+			const to = Number(prop(tag, 'to') ?? Infinity);
+			const list = all
+				.filter((d) => isPublic(d) && d.id.startsWith(section + '/') && !/^(es|pt-br)\//.test(d.id))
+				.filter((d) => {
+					const o = d.data.sidebar?.order ?? 99;
+					return o >= from && o <= to;
+				})
+				.sort((a, b) => (a.data.sidebar?.order ?? 99) - (b.data.sidebar?.order ?? 99));
+			return list.map((d) => `- [${d.data.title}](${SITE}/${d.id}.md): ${d.data.description ?? ''}`).join('\n');
+		}
+		case 'Review': {
+			const slug = prop(tag, 'slug');
+			const r = slug ? REVIEWS.find((x) => x.slug === slug) : undefined;
+			return r ? reviewText(r) : undefined;
+		}
+		case 'TapChecklist': {
+			const items = [...tag.matchAll(/text:\s*'((?:[^'\\]|\\.)*)'(?:,\s*detail:\s*'((?:[^'\\]|\\.)*)')?/g)];
+			if (!items.length) return undefined;
+			const verdicts = [...tag.matchAll(/\[(\d+),\s*'((?:[^'\\]|\\.)*)'\]/g)].filter((v) => v[1] !== '0');
+			return (
+				`**${prop(tag, 'title') ?? 'Checklist'}**\n\n` +
+				items.map((i) => `- [ ] ${i[1]}${i[2] ? `. ${i[2]}` : ''}`).join('\n') +
+				(verdicts.length ? '\n\nHow many are true?\n\n' + verdicts.map((v) => `- ${v[1]} or more: ${v[2]}`).join('\n') : '')
+			);
+		}
+		case 'ReviewList':
+			return REVIEWS.filter((r) => r.slug !== prop(tag, 'only')).map((r) => `- **${r.name}**: ${r.verdict}`).join('\n');
+	}
+	return undefined;
+}
+
+function reviewText(r: ReturnType<typeof reviewBySlug>): string {
+	const money = (n: number | null) => (n === null ? 'price not published' : n === 0 ? 'free' : `$${n}/mo`);
+	const fee = (p: (typeof r.plans)[number]) => (Number.isNaN(p.feePct) ? 'fee not published' : `${Math.round(p.feePct * 100)}% of each sale${p.feeFixed ? ` + $${p.feeFixed.toFixed(2)}` : ''}`);
+	return [
+		`### ${r.name}: the verdict`,
+		r.verdict,
+		r.what,
+		'**Plans** (checked ' + r.checked + '):',
+		r.plans.map((p) => `- ${p.name}: ${money(p.monthly)}, ${fee(p)}${p.note ? ` (${p.note})` : ''}`).join('\n'),
+		`Card processing: ${r.processing.text}`,
+		'**Good:**\n' + r.good.map((g) => `- ${g}`).join('\n'),
+		'**Watch out:**\n' + r.watch.map((w) => `- ${w}`).join('\n'),
+		'**Sources:**\n' + r.sources.map((s) => `- [${s.title}](${s.url}), ${s.publisher}${s.date ? `, ${s.date}` : ''}`).join('\n'),
+	].join('\n\n');
+}
 
 /** Pull the visible strings out of a guide-format component's props. */
 function guideText(name: string, props: string): string {

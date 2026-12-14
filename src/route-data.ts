@@ -15,7 +15,7 @@ import { toolBySlug } from './lib/free-tools';
 import { getCollection } from 'astro:content';
 import { splitId, localize, sectionLabel, HTML_LANG, OG_LOCALE, LOCALES, type Locale } from './i18n';
 import { freshness } from './lib/freshness';
-import { isPublic } from './lib/markdown';
+import { isPublic, pageSources } from './lib/markdown';
 
 // Ids with a Markdown copy at /<id>.md (src/pages/[...slug].md.ts).
 let mdIds: Promise<Set<string>> | undefined;
@@ -106,6 +106,9 @@ export const onRequest = defineRouteMiddleware(async (context) => {
 	if (titleTag?.content && titleTag.content.length > 65 && titleTag.content.endsWith(` | ${SITE_NAME}`)) {
 		titleTag.content = titleTag.content.slice(0, -` | ${SITE_NAME}`.length);
 	}
+	if (locale === 'en' && titleTag?.content && titleTag.content.length > 65) {
+		console.warn(`[seo] ${id}: search title is ${titleTag.content.length} characters; add a title under 60 to src/data/seo.ts`);
+	}
 	if (seo?.title) set((h) => h.attrs?.property === 'og:title', seo.title);
 	if (seo?.description) {
 		set((h) => h.attrs?.name === 'description', seo.description);
@@ -178,9 +181,13 @@ export const onRequest = defineRouteMiddleware(async (context) => {
 				]
 			: [];
 
+	// The sources a guide cites, so search engines and AI tools can see what backs it.
+	const citations = pageSources(entry as Parameters<typeof pageSources>[0]);
+	// Creator profiles publish their own ProfilePage + Person + breadcrumbs (src/pages/creators/[slug].astro).
+	const isProfile = base.startsWith('creators/');
 	const graph: Record<string, unknown>[] = [
 		...glossaryNodes,
-		{
+		...(isProfile ? [] : [{
 			'@type': term ? 'WebPage' : news ? 'NewsArticle' : isCollection ? 'CollectionPage' : 'Article',
 			...(term ? { about: { '@id': `${url}#term` }, mainEntity: { '@id': `${url}#term` } } : {}),
 			...(news ? { datePublished: news.published.toISOString(), articleSection: NEWS_PLATFORM_INFO[news.platform]?.name, about: { '@type': 'Organization', name: NEWS_PLATFORM_INFO[news.platform]?.name } } : {}),
@@ -196,12 +203,14 @@ export const onRequest = defineRouteMiddleware(async (context) => {
 				? data.authors.map((a) => ({ '@type': 'Person', name: personName(a), url: `${SITE_ORIGIN}${CONTRIBUTORS_PATH}#${a}` }))
 				: { '@type': 'Organization', name: SITE_NAME, url: `${SITE_ORIGIN}/` },
 			publisher: { '@id': `${SITE_ORIGIN}/#org` },
+			isPartOf: { '@type': 'WebSite', '@id': `${SITE_ORIGIN}/#site`, name: SITE_NAME, url: `${SITE_ORIGIN}/` },
 			isAccessibleForFree: true,
-		},
-		{
+			...(citations.length ? { citation: citations.map((c) => ({ '@type': 'CreativeWork', name: c.name, url: c.url, publisher: { '@type': 'Organization', name: c.publisher } })) } : {}),
+		}]),
+		...(isProfile ? [] : [{
 			'@type': 'BreadcrumbList',
 			itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: c.url })),
-		},
+		}]),
 		{
 			'@type': 'Organization',
 			'@id': `${SITE_ORIGIN}/#org`,
