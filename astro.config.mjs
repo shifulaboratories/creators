@@ -42,8 +42,6 @@ for (const f of walk('src/data/news').filter((f) => f.endsWith('.md'))) {
 	const d = fmDate(fm, 'updated') ?? fmDate(fm, 'published');
 	if (platform && d) lastmod.set(`/news/${platform}/${relative('src/data/news', f).replace(/\.md$/, '')}/`, d);
 }
-// Rate Check stays unlisted until it has enough rates to show (see worker/index.ts).
-noindex.add('/rate-check/');
 // Agency reviews stay out of search until enough reviews are published (docs/community.md); /moderate/ is team-only.
 noindex.add('/agency-reviews/');
 noindex.add('/moderate/');

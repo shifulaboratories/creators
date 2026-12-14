@@ -170,7 +170,7 @@ const popular = ['cpm', 'rpm', 'usage-rights', 'exclusivity', 'whitelisting', 'e
 	// /glossary/#cpm (and old /glossary/cpm/ links, redirected here) open that term.
 	const openHash = () => {
 		const id = decodeURIComponent(location.hash.slice(1));
-		const li = id && document.getElementById(id);
+		const li = id ? document.getElementById(id) : null;
 		const d = li?.querySelector('details');
 		if (d) {
 			d.open = true;
