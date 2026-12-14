@@ -1,100 +1,137 @@
-# Lawyer review checklist: Underground section and launch policies
+# Lawyer review packet: Select Creators before launch
 
-Prepared 2026-11-26 for a media/internet lawyer reviewing Select Creators (creators.select) before launch. This file is not published on the site.
+Updated 2026-12-14 for a media/internet lawyer reviewing Select Creators (creators.select) before public launch. First written 2026-11-26 for the Underground section alone; it now covers everything on the site that carries legal risk. This file is not published on the site.
 
-**Context for the reviewer.** Select Creators is a free, open-source handbook for creators. The Underground section covers gray-market practices (paid verification, ban and unban services, username trading, fake engagement) as journalism so creators can protect themselves. House rules: every claim about a person or company cites published reporting or a court record, no links or handles that help anyone reach a seller, no step-by-step instructions, no affiliate links, ads or sponsors. The team behind the site is building a talent agency, which is disclosed on the site.
+## Start here (for the reviewer)
 
-Pages to review (all of this text is on the main branch and live on creators.select):
+**What the site is.** A free, open-source handbook for social media creators: how platforms work, how to price and negotiate brand deals, money basics, account safety, and who represents whom. Written in plain English, with every factual claim linked to a source. Everything is live at https://creators.select and the source is public at https://github.com/shifulaboratories/creators.
 
-| Page | Path | Status |
-| --- | --- | --- |
-| Underground overview | `src/content/docs/underground/index.md` | Draft |
-| Paid verification and badge fraud | `src/content/docs/underground/paid-verification.md` | Draft, sourced to ProPublica (2022) |
-| Username trading and account swapping | `src/content/docs/underground/username-trading.md` | Draft, sourced to Motherboard/VICE, Krebs on Security, The Daily Beast |
-| Fake engagement | `src/content/docs/underground/fake-engagement.md` | Draft, sourced to Virus Bulletin paper, Meta newsroom, The Register, FTC |
-| Ban and unban services | `src/content/docs/underground/ban-and-unban-services.md` | Outline only, hidden from search engines. Needs its own review once written |
-| Policies | `src/content/docs/about/*.md` | Draft. Privacy page updated 2026-11-27 for Rate Check, saved guides, free tools and app icons |
+**Who runs it.** William Lee, who is also building a talent agency for creators. The site says so on the [About page](https://creators.select/about/). William advises Fanfix (disclosed on the Fanfix guide) and a few talent and creator agencies. No legal entity is named as publisher yet (see Part C).
 
-## Status on 2026-11-27 (launch prep)
+**What the site does not do, as of 2026-12-14.** These cut a lot of the risk the first version of this checklist worried about:
 
-Nothing on this list has been signed off by a lawyer yet. Tracked as [issue #55](https://github.com/shifulaboratories/creators/issues/55) on the public board, marked "Waiting".
+- No accounts, sign-ups, forms, comments or email collection. The anonymous Rate Check submissions, agency reviews, "who's paying" reports, office hours booking and weekly email were all switched off on 2026-12-06 and their addresses now redirect elsewhere. Nothing a visitor types is sent to us.
+- The two tools that take text (the [offer check](https://creators.select/rate-check/) and the [contract checker](https://creators.select/contract-check/)) run entirely in the visitor's browser.
+- No analytics, ads or tracking cookies of our own. No affiliate links anywhere yet.
+- No AI chat or AI-generated answers on the site.
 
-What changed on our side since this checklist was written:
+**How to use this packet.** Part A is the short list of decisions we need from you. Part B lists every page in scope with a live link. Part C has the detailed questions, grouped by risk. Tick the boxes or mark up a copy, whichever is easier. If you only have an hour, do Part A and the "Must review before launch" rows of Part B.
 
-- **Done without a lawyer:** the Underground draft text and the policy pages are merged and live. The privacy page now covers everything the site actually does (see section 6). App icons no longer load from a third-party icon service in visitors' browsers, which the privacy page used to contradict. The Fanfix guide discloses that William Lee advises Fanfix, and pages that mention the agency say so.
-- **Still open, no change:** no legal entity is named as publisher, there is no Terms of Use page, no DMCA designated agent is registered, the content license is still undecided (README says all rights reserved for written content until then), and there is no postal address for notices.
-- **Still the founders' call:** whether Underground launches with 1.0, launches with changes, or waits. Its pages are drafts today and visible on the site; "Ban and unban services" is an unwritten outline and hidden from search engines.
+## Part A: decisions we need from you
 
-## 1. Defamation and false light
+1. **Publisher of record.** Publish through an LLC (to be formed) or as William personally? Does the site need Terms of Use before launch? (No Terms page exists today.)
+2. **Underground section.** Launch it with the rest of the site, launch it with changes, or hold it until after launch? The rest of the site doesn't depend on it.
+3. **Sample contracts.** Three made-up sample contracts are marked up clause by clause (brand deal, UGC agreement, management agreement). Each page says it is waiting for an attorney's review. Can they go live with your review, with changes, or should they come down?
+4. **Contract and negotiation guides.** Do they read as education rather than legal advice? Is suggesting replacement contract language a problem anywhere (unauthorized practice of law)?
+5. **Naming people and companies.** Pages that name agencies, creators and brands (rosters, agency directory, Underground, chatting agencies, teardowns). Is our "linked, dated, published reporting" rule enough, and what takedown and right-of-reply process should we commit to?
+6. **DMCA agent.** Should we register a designated agent with the US Copyright Office now, given we accept contributions on GitHub?
+7. **Content license.** CC BY 4.0, CC BY-NC-SA 4.0, or keep all rights reserved for the written content? (Code is MIT.)
+8. **Insurance.** Is media liability / errors-and-omissions cover warranted before launch?
+
+## Part B: what's in scope
+
+Live links. Source files are under `src/content/docs/` in the repository unless noted. "Must review" means we'd like your sign-off before launch; "Spot check" means a quick read is enough.
+
+| Area | Live page(s) | Why it's here | Priority |
+| --- | --- | --- | --- |
+| Underground: overview | https://creators.select/underground/ | Journalism on gray-market practices | Must review |
+| Paid verification and badge fraud | https://creators.select/underground/paid-verification/ | Names people and companies from ProPublica (2022) | Must review |
+| Username trading and account swapping | https://creators.select/underground/username-trading/ | Names a marketplace and a victim from Motherboard/VICE, Krebs, Daily Beast | Must review |
+| Fake engagement | https://creators.select/underground/fake-engagement/ | Prices, court records, FTC rule summary | Must review |
+| Ban and unban services | https://creators.select/underground/ban-and-unban-services/ | Written 2026-11-30 (was an outline). Sourced to VICE, ProPublica (2023), Malwarebytes, Bitdefender | Must review |
+| Sample brand deal, marked up | https://creators.select/deals/sample-brand-deal/ | Clause-by-clause advice on a sample contract | Must review |
+| Sample UGC agreement, marked up | https://creators.select/deals/sample-ugc-agreement/ | Same | Must review |
+| Sample management agreement, marked up | https://creators.select/team/sample-management-agreement/ | Same, and we're building an agency | Must review |
+| Clause library, redlining, exclusivity, usage rights | https://creators.select/deals/clause-library/ · https://creators.select/deals/redline-a-contract/ · https://creators.select/deals/exclusivity/ · https://creators.select/deals/usage-and-whitelisting/ | Suggests contract language | Must review |
+| Contract red-flag checker | https://creators.select/contract-check/ (`src/pages/contract-check.astro`, `src/lib/contract-check.ts`) | Flags clauses and suggests alternatives, in the browser | Must review |
+| Who reps who, agency directory | https://creators.select/team/rosters/ · https://creators.select/team/agency-directory/ | Names creators, agencies and managers; we're a future competitor | Must review |
+| Chatting agencies, agency red flags | https://creators.select/paywall/chatting-agencies/ · https://creators.select/paywall/agency-red-flags/ | Journalism on an industry with documented abuse | Must review |
+| Policy pages | https://creators.select/about/disclaimers/ · https://creators.select/about/privacy/ · https://creators.select/about/corrections/ · https://creators.select/about/how-we-make-money/ · https://creators.select/about/editorial-standards/ | Our promises to readers | Must review |
+| Paywall platform guides | https://creators.select/paywall/ (Fanfix, OnlyFans, Fanvue, Patreon) | Adult platforms; Fanfix advisor disclosure | Spot check |
+| Vetting a manager, manager vs agent vs lawyer | https://creators.select/team/vetting-a-manager/ · https://creators.select/team/manager-vs-agent-vs-lawyer/ | Advice about our future competitors | Spot check |
+| Insider teardowns | https://creators.select/insider/ (Kylie Cosmetics, rhode, Stanley) | Company numbers from filings and press | Spot check |
+| Offer check | https://creators.select/rate-check/ (`src/pages/rate-check.astro`, `src/lib/offer-check.ts`) | Compares a pasted offer with published rate studies, in the browser | Spot check |
+| Creator directory | https://creators.select/creators/ (`src/pages/creators/`) | Named creators' gear and advice, from their own posts; no photos hosted | Spot check |
+| Tool directory | https://creators.select/stack/directory/ | Named companies, prices from their pricing pages | Spot check |
+| Platform news, case studies, Shortlist | https://creators.select/news/ · https://creators.select/case-studies/ | Quotes from press and platforms; MrBeast handbook summary | Spot check |
+| Jobs, work with us | https://creators.select/jobs/ · https://creators.select/about/work-with-us/ | Shouldn't read as a job offer or client solicitation | Spot check |
+
+Money and tax guides (`money/`) are going to a CPA separately and are out of scope here.
+
+## Part C: detailed questions
+
+### 1. Defamation and false light
 
 - [ ] Read each named person or company against its cited source. Confirm every statement is no stronger than the source supports.
 - [ ] Confirm unproven conduct is written as alleged or reported ("according to ProPublica", "Meta said"), not as fact.
 - [ ] Confirm that summarizing and linking published reporting is adequate. Republishing someone else's defamatory statement isn't automatically protected in the US. Advise whether any statement needs independent verification or should be cut.
 - [ ] Court-record claims: confirm whether fair report privilege applies to how we describe Meta's lawsuits and the November 2022 default judgment (fake-engagement page), and whether a default judgment should be described differently from a contested one.
 - [ ] Named private or semi-public individuals. Currently: Paul Rosenzweig, a victim named in Krebs on Security (username-trading page). Confirm naming a victim from published reporting is acceptable, or advise removing the name.
-- [ ] Named marketplace: OGUsers (username-trading page), named because Motherboard named it and linked to the reporting only. Confirm this is acceptable.
-- [ ] Brands named in negative context: T-Mobile (employee SIM swap, per Krebs), Spotify and Apple Music (removed fake artists, per ProPublica). Confirm wording.
-- [ ] Advise on a pre-publication rule for new allegations: when do we need to contact the subject for comment, and how long to wait.
+- [ ] Named marketplace: OGUsers (username-trading page), named because Motherboard named it, linked to the reporting only. Confirm.
+- [ ] Ban and unban services: cites a 2023 ProPublica investigation into an unnamed suspect. Confirm we describe it without identifying or implying anyone ProPublica didn't name.
+- [ ] Brands named in a negative context: T-Mobile (employee SIM swap, per Krebs), Spotify and Apple Music (removed fake artists, per ProPublica). Confirm wording.
+- [ ] Who reps who and the agency directory: which creators were reported signing with which agencies and management firms, each linked to dated reporting. Same accuracy questions, plus how to handle a takedown request from an agency or creator. The site is run by people building a talent agency, which is disclosed; confirm whether listing competitors needs more than that.
+- [ ] Chatting agencies: confirm the treatment of named companies, if any, and that patterns are described as reported, not as fact about any one firm.
+- [ ] Advise on a pre-publication rule for new allegations: when we need to contact the subject for comment, and how long to wait.
 
-## 2. Facilitation and instructional content
+### 2. Facilitation and instructional content
 
-- [ ] Confirm the level of mechanical detail is news-story level and doesn't read as instructions. Specific items to check:
-  - Paid verification: describes the fake-musician pipeline in four steps, including "about $1,500" cost per submission and "$25,000" typical client price.
+- [ ] Confirm the level of mechanical detail is news-story level and doesn't read as instructions. Specific items:
+  - Paid verification: describes the fake-musician pipeline in four steps, including "about $1,500" per submission and "$25,000" typical client price.
   - Username trading: describes SIM swapping, phishing, escrow middlemen and a "5% cut".
-  - Fake engagement: describes the storefront to reseller panel to botnet chain, with a median price of about $1 per 1,000 followers at reseller panels and an estimated $13 at storefronts.
-- [ ] House rule says no prices that would help someone reach a seller. Confirm the prices above (historical, from published research) are acceptable or should be removed.
+  - Fake engagement: describes the storefront to reseller panel to botnet chain, with a median of about $1 per 1,000 followers at reseller panels and about $13 at storefronts.
+  - Ban and unban services: describes fake impersonation reports, false copyright complaints and mass reporting as the methods used.
+- [ ] House rule: no prices, names or handles that would help someone reach a seller. Confirm the historical prices above (from published research) are acceptable or should be removed.
 - [ ] Confirm the "If this happened to you" guidance (report to FTC, IC3, police, platform recovery pages) is accurate and doesn't over-promise.
 
-## 3. Regulatory statements
+### 3. Contract guides and tools (legal-advice line)
 
-- [ ] Fake engagement page states the FTC's 2024 rule (16 CFR Part 465, Trade Regulation Rule on the Use of Consumer Reviews and Testimonials) bans buying or selling fake indicators of social media influence for commercial purposes. Confirm the summary is accurate, including the knowledge requirement and the commercial-purpose limit.
+- [ ] Sample contracts (brand deal, UGC, management): each clause is labeled *fair as written*, *normal to negotiate* or *don't sign as written*, with what to ask for instead. Confirm the labels and suggested language, and whether the "waiting for an attorney's review" note at the top should stay, change or come off once you've reviewed.
+- [ ] Clause library, redline walkthrough, exclusivity, usage rights, negotiation: confirm these read as education, not legal advice, and that the disclaimers on those pages are enough.
+- [ ] Brand deals guide cites New York's Freelance Isn't Free Act (written contract for $800+ work, pay within 30 days if no date is named). Confirm the summary.
+- [ ] Contract red-flag checker: pattern matching in the browser that flags clauses and suggests alternatives. Confirm the "not legal advice" wording on the page and whether suggesting replacement language is unauthorized practice of law anywhere relevant.
+- [ ] Offer check: compares a pasted fee against published rate studies and flags terms to push back on. Confirm the framing.
+
+### 4. Regulatory statements
+
+- [ ] Fake engagement page states the FTC's 2024 rule (16 CFR Part 465, Trade Regulation Rule on the Use of Consumer Reviews and Testimonials) bans buying or selling fake indicators of social media influence for commercial purposes. Confirm the summary, including the knowledge requirement and the commercial-purpose limit.
 - [ ] Paid verification page quotes Meta's position that paying for verification violates its terms, and points readers to Meta Verified as the legitimate paid route. Confirm wording.
+- [ ] Disclosure guide (https://creators.select/deals/disclosure/): summarizes FTC endorsement rules for creators. Confirm.
 
-## 4. Copyright and trademarks
+### 5. Copyright and trademarks
 
 - [ ] Quotes from ProPublica, Krebs, Motherboard, The Register and others: confirm length and use are fair use.
-- [ ] Platform names (YouTube, TikTok, Instagram, Meta, X, Spotify): nominative use only, no logos. Confirm the non-affiliation statement in `about/disclaimers.md` is adequate.
-- [ ] Adjacent risk outside Underground: the Shortlist section (formerly called Goldmines) summarizes the leaked MrBeast production handbook from published coverage and doesn't host or link the leaked PDF. Confirm that's acceptable.
-- [ ] DMCA: the corrections page invites copyright complaints but the site hasn't registered a DMCA designated agent with the US Copyright Office. Advise whether to register (needed for safe harbor on user-contributed content) and what the notice process should say.
+- [ ] Platform names and logos: platform names are used nominatively. Some guide cards show small platform logos (from the open-source Simple Icons set). Confirm this is fine with the non-affiliation statement in `about/disclaimers.md`, or whether logos should come off.
+- [ ] Shortlist / case studies: summarize the leaked MrBeast production handbook from published coverage and don't host or link the leaked PDF. Confirm.
+- [ ] Creator directory: named creators' gear, software and advice, sourced to their own videos and posts; YouTube thumbnails load from YouTube. Confirm this use of names is fine without permission.
+- [ ] Tool directory: named companies with prices from their own pricing pages. Confirm comparisons are safe from trade libel or false advertising claims.
+- [ ] DMCA: the corrections page invites copyright complaints, but no designated agent is registered with the US Copyright Office. Advise whether to register and what the notice process should say.
 
-## 5. User contributions
+### 6. Contributions and licensing
 
-- [ ] Contributors submit pull requests that editors review and merge. Advise whether Section 230 protects anything here, given editors review and edit before publishing.
+- [ ] Contributors submit pull requests on GitHub that editors review and merge. Advise whether Section 230 protects anything here, given editors review and edit before publishing.
 - [ ] Contributor sign-off (DCO-style "Signed-off-by") and the statement in `CONTRIBUTING.md`: confirm adequate, or whether a CLA is needed.
-- [ ] Content license is undecided (CC BY 4.0 vs CC BY-NC-SA 4.0; all rights reserved until then). Advise, especially on how a license interacts with contributors' rights.
+- [ ] Content license (see Part A, item 7), including how it interacts with contributors' rights.
 
-## 6. Policy pages
+### 7. Policy pages
 
 - [ ] `about/disclaimers.md`: not legal, tax or financial advice; no client relationship; no guaranteed results; non-affiliation with platforms; Underground is journalism. Confirm adequate for a site run by people building a talent agency.
-- [ ] `about/privacy.md`: states no analytics, no ads, no cookies set by us; Cloudflare hosting (request logs, possible bot-protection cookie); YouTube thumbnails from i.ytimg.com and click-to-play from youtube-nocookie.com; Ask AI buttons open third-party sites (Claude, ChatGPT, Perplexity); saved guides and tool drafts stay in the browser's localStorage; app icons are fetched by our server, not the visitor's browser; Rate Check stores anonymous rates in Cloudflare D1 behind Cloudflare Turnstile (see section 9). Confirm whether GDPR, UK GDPR or CCPA/CPRA notices need anything more (controller identity, legal basis, contact address), and whether YouTube thumbnails need consent in the EU.
-- [ ] `about/how-we-make-money.md`: affiliate and sponsorship rules. Confirm they meet the FTC Endorsement Guides (16 CFR Part 255, revised 2023) and say whether disclosures need any change.
+- [ ] `about/privacy.md`: no analytics, no ads, no cookies set by us; Cloudflare hosting (request logs, possible bot-protection cookie); YouTube thumbnails from i.ytimg.com and click-to-play from youtube-nocookie.com; saved guides and tool settings stay in the browser's localStorage; app icons are fetched by our server, not the visitor's browser; email to support@creators.select. Confirm whether GDPR, UK GDPR or CCPA/CPRA notices need anything more (controller identity, legal basis, postal address), and whether YouTube thumbnails need consent in the EU.
+- [ ] `about/how-we-make-money.md`: affiliate and sponsorship rules (none in use yet). Confirm they meet the FTC Endorsement Guides (16 CFR Part 255, revised 2023).
 - [ ] `about/corrections.md`: promises a reply within five business days and removal of private details first. Confirm we can stand behind those commitments, and advise on a takedown policy for people named.
 - [ ] `about/editorial-standards.md`: discloses AI-assisted research and drafting. Confirm the wording.
 
-## 7. Business setup
+### 8. Business setup
 
-- [ ] Who is the publisher of record? Currently no legal entity is named on the site. Advise whether to publish through an LLC, and whether the site needs Terms of Use (no Terms page exists yet).
-- [ ] Media liability or errors-and-omissions insurance: advise whether it's warranted before launching the Underground section.
+- [ ] Publisher of record and Terms of Use (Part A, item 1).
+- [ ] Media liability / errors-and-omissions insurance (Part A, item 8).
 - [ ] Anti-SLAPP coverage: advise based on where the publisher is based.
-- [ ] Contact: the site offers support@creators.select, Instagram DMs and GitHub for contact. Advise whether a postal address is also required for privacy, DMCA or legal notices.
+- [ ] Contact: the site offers support@creators.select, Instagram DMs and GitHub. Advise whether a postal address is required for privacy, DMCA or legal notices.
 
-## 8. Decision for launch
+## Status log
 
-- [ ] Launch the Underground section as-is, launch with changes, or hold it back until after launch. The rest of the site doesn't depend on it.
-
-## 9. Added since the first checklist
-
-These sections went live after the checklist was written. Each names real people or companies, or handles data visitors submit, so they belong in the same review.
-
-- [ ] **Rate Check** (`src/pages/rate-check.astro`, `worker/index.ts`, `about/privacy.md`): visitors submit what a brand paid them, anonymously. Stored: platform, format, follower count, rate, usage rights, optional niche and region, and the month. Not stored: name, handle, email, brand or IP. Shown only as rounded quartiles once a group has 5 or more rates. Confirm the privacy wording, whether this is "personal data" under GDPR/CCPA given no identifiers are kept, and whether publishing pay ranges raises any antitrust or confidentiality concern (for example, creators sharing rates a contract says are confidential). Currently hidden from search engines until it has enough data.
-- [ ] **Paywall section** (`src/content/docs/paywall/`): guides to Fanfix, OnlyFans, Fanvue, Patreon and Ko-fi, plus "Chatting agencies, explained" and "Agency red flags", written as journalism from published reporting. Confirm the treatment of adult platforms, the chatting-agency reporting (named companies, if any), and that the Fanfix advisor disclosure is adequate.
-- [ ] **Brand deal contract guides** (`src/content/docs/deals/clause-library.mdx`, `redline-a-contract.mdx`, `negotiation.mdx`, `agencies-and-commissions.mdx`): explain common clauses and suggest redlines. Confirm these read as education, not legal advice, and that the disclaimers on those pages are enough.
-- [ ] **Who reps who and the agency directory** (`src/content/docs/team/rosters.mdx`, `agency-directory.mdx`): which creators were reported signing with which agencies and management firms, each linked to dated reporting. Same defamation and accuracy questions as section 1, plus how to handle a takedown request from an agency or creator. The site is run by people building a talent agency, which is disclosed; confirm whether listing competitors needs more than that.
-- [ ] **Creator directory** (`src/pages/creators/`): named creators' gear, software and advice, sourced to their own videos and posts. Confirm this use of names and likeness (no photos are hosted) is fine without permission.
-- [ ] **Tool reviews** (`src/content/docs/reviews/`): neutral reviews and head-to-head comparisons of named companies (Stan, Beacons, Linktree, Gumroad, Passionfroot, Collabstr) with their fees. Confirm the comparisons are safe from trade libel or false advertising claims, given the reviews state facts from each company's own pricing pages.
-- [ ] **News** (`src/content/docs/news/`): dated platform updates sourced to platform announcements and press. Low risk; confirm quoting practice matches section 4.
-- [ ] **Jobs page and work-with-us page** (`src/content/docs/jobs/`, `about/work-with-us.md`): confirm nothing there reads as a job offer or as soliciting clients in a way that needs extra disclosure.
-- [ ] **Agency and manager reviews** (`src/pages/agency-reviews.astro`, `docs/community.md`): anonymous, creator-written reviews of named agencies and management companies, read by a person before publishing, shown only once a company has 3. This is the highest-risk new feature: confirm Section 230 position for user content we moderate and lightly edit, the moderation rules (no staff names, no crime/fraud stated as fact), the takedown and right-of-reply process, and the conflict of interest given the site's owners are building a talent agency. Currently hidden from search engines.
-- [ ] **Who's paying creators right now** (`src/pages/brands-paying.astro`, `src/data/brand-programs.ts`): anonymous reports that a named brand paid a creator in the last 90 days, plus official brand programs linked to the companies' own pages. Confirm brand names can be listed this way and the disclaimer is enough.
-- [ ] **Contract red-flag checker and offer check** (`src/pages/contract-check.astro`, `src/lib/contract-check.ts`, `src/lib/offer-check.ts`): pattern matching in the browser that flags clauses and suggests alternatives. Confirm the "not legal advice" wording and whether suggesting replacement language is unauthorized practice of law anywhere relevant.
-- [ ] **Office hours and the weekly email** (`src/pages/office-hours.astro`, `src/pages/weekly.astro`, `about/privacy.md`): first collection of emails and names. Confirm privacy wording, the confirm-before-first-send plan (CAN-SPAM, GDPR consent) and the 90-day deletion.
+- **2026-11-26:** checklist written for Underground and policy pages.
+- **2026-11-27:** privacy page updated; Fanfix advisor disclosure added; app icons moved behind our server. Tracked as [issue #55](https://github.com/shifulaboratories/creators/issues/55).
+- **2026-11-30:** "Ban and unban services" written; sample contracts and Insider teardowns added.
+- **2026-12-06:** all features that collected visitor input (Rate Check submissions, agency reviews, brand reports, office hours, weekly email) switched off. Offer check and contract checker rebuilt to run only in the browser.
+- **2026-12-14:** packet rewritten for launch: decisions up front, every page in scope with live links, retired features removed. **Nothing has been signed off by a lawyer yet.** William is arranging the lawyer.

@@ -25,8 +25,6 @@ const noindex = new Set(
 		.filter((p) => p !== '/guides/'),
 );
 noindex.add('/404/');
-// Rate Check stays unlisted until it has enough rates to show (see worker/index.ts).
-noindex.add('/rate-check/');
 // Agency reviews stay out of search until enough reviews are published (docs/community.md); /moderate/ is team-only.
 noindex.add('/agency-reviews/');
 noindex.add('/moderate/');
