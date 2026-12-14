@@ -3,6 +3,7 @@ import { SECTION_LABELS, accentFor } from './share';
 import { terms, seoTitle } from './glossary';
 import { splitId, sectionLabel } from '../i18n';
 import { getNews, newsId, NEWS_PLATFORM_INFO } from './news';
+import { STAGES } from './start-path';
 
 // Every page that gets a preview image (and animated preview): guides, news, glossary, homes, gallery.
 export async function ogPages() {
@@ -24,6 +25,14 @@ export async function ogPages() {
 			params: { slug: 'glossary' },
 			props: { title: 'The creator glossary', description: 'CPM, RPM, usage rights, exclusivity and more, in plain English with real numbers.', kicker: 'Glossary', accent: accentFor('glossary') },
 		},
+		{
+			params: { slug: 'start' },
+			props: { title: 'Start here: what to read first at your size', description: 'Pick your follower count. One short path of guides, in order, and what to skip for now.', kicker: 'Start here', accent: '#ddd0ff' },
+		},
+		...STAGES.map((s) => ({
+			params: { slug: `start/${s.id}` },
+			props: { title: `${s.short}: ${s.title}`, description: s.focus, kicker: 'Start here', accent: '#ddd0ff' },
+		})),
 		...terms.map((t) => ({
 			params: { slug: `glossary/${t.slug}` },
 			props: { title: seoTitle(t).includes('?') ? seoTitle(t).split('?')[0] + '?' : t.term, description: t.short, kicker: 'Glossary', accent: accentFor('glossary') },
