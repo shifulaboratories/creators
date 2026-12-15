@@ -155,6 +155,11 @@ h1#_top {
 .starlight-aside__title {
 	color: var(--sl-color-white);
 }
+/* Aside text sits a step quieter than body copy, not louder. */
+.starlight-aside__content {
+	font-size: 0.94em;
+	color: var(--sc-platinum, #e4e4e3);
+}
 
 /* Tables: hairlines, mono headers. */
 .sl-markdown-content table th {

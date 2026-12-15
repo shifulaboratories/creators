@@ -51,15 +51,20 @@ const { choices, cols = 4, label } = Astro.props;
 			const pid = `cg-${c.id}`;
 			const Tag = c.href ? 'a' : 'div';
 			return (
-				<li class:list={['cg-card', { soon: c.soon }]} style={`--tint:${c.tint};--accent:${c.tint}`} data-cg-card>
-					<Tag class="cg-main" href={c.href} aria-describedby={pid} data-cg-main>
+				<li class:list={['cg-card', { soon: c.soon }]} style={`--tint:${c.tint};--accent:${c.tint};--i:${i}`} data-cg-card>
+					<Tag class="cg-main sc-press" href={c.href} aria-describedby={pid} data-cg-main>
 						{c.icon ? <Icon3D name={c.icon} size={4.5} lift /> : c.glyph && <Glyph3D glyph={c.glyph} size="md" delay={i * 0.7} />}
 						<span class="cg-copy">
 							{c.soon && <span class="cg-soon">Coming soon</span>}
 							<span class="cg-title">{c.title}</span>
 							<span class="cg-text">{c.text}</span>
 						</span>
-						{c.count && <span class="cg-count">{c.count}</span>}
+						<span class="cg-foot">
+							{c.count && <span class="cg-count">{c.count}</span>}
+							<span class="cg-go" aria-hidden="true">
+								<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+							</span>
+						</span>
 						<span class="cg-hint" aria-hidden="true">
 							<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" /></svg>
 						</span>
@@ -180,10 +185,9 @@ const { choices, cols = 4, label } = Astro.props;
 		border: 1px solid var(--sc-card-border);
 		overflow: hidden;
 		isolation: isolate;
-		transition:
-			border-color 0.25s,
-			transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
-			box-shadow 0.25s;
+		transition: border-color var(--sc-dur-quick) var(--sc-ease-press);
+		animation: sc-rise var(--sc-dur-slow) var(--sc-ease-settle) both;
+		animation-delay: calc(var(--i, 0) * 40ms);
 	}
 	.cg-card.soon {
 		border-style: dashed;
@@ -233,10 +237,35 @@ const { choices, cols = 4, label } = Astro.props;
 		line-height: 1.4;
 		color: var(--sc-silver, #bdbdbc);
 	}
-	.cg-count {
+	.cg-text {
+		display: -webkit-box;
+		-webkit-line-clamp: 3;
+		-webkit-box-orient: vertical;
+		overflow: hidden;
+	}
+	.cg-foot {
 		margin-top: auto;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.5rem;
+	}
+	.cg-count {
 		font-size: 0.75rem;
+		font-weight: 500;
 		color: color-mix(in srgb, var(--tint) 65%, white);
+	}
+	.cg-go {
+		display: none;
+	}
+	.cg-go svg {
+		width: 0.95rem;
+		height: 0.95rem;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 2;
+		stroke-linecap: round;
+		stroke-linejoin: round;
 	}
 	.cg-hint {
 		position: absolute;
@@ -353,8 +382,23 @@ const { choices, cols = 4, label } = Astro.props;
 	/* Laptops: the peek slides up over the card on hover or keyboard focus. */
 	@media (hover: hover) and (pointer: fine) {
 		.cg-main {
-			min-height: 17.5rem;
-			padding: 1.25rem;
+			min-height: 15.5rem;
+			padding: 1.25rem 1.25rem 1.1rem;
+		}
+		.cg-title {
+			font-size: 1.25rem;
+		}
+		.cg-text {
+			font-size: 0.88rem;
+		}
+		.cg-go {
+			display: grid;
+			place-items: center;
+			width: 2rem;
+			height: 2rem;
+			border-radius: 50%;
+			border: 1px solid var(--sc-line);
+			color: var(--sc-silver, #bdbdbc);
 		}
 		.cg-hint {
 			display: none;
@@ -420,6 +464,20 @@ const { choices, cols = 4, label } = Astro.props;
 			opacity: 1;
 			visibility: visible;
 			transform: none;
+		}
+	}
+	/* Phones: a smaller icon so two-up tiles stay compact. */
+	@media (hover: none), (pointer: coarse) {
+		.cg-main :global(.i3d) {
+			--s: 3.25rem !important;
+		}
+		.cg-main {
+			gap: 0.55rem;
+			min-height: 0;
+		}
+		.cg-title {
+			font-size: 1.02rem;
+			line-height: 1.2;
 		}
 	}
 	@media (prefers-reduced-motion: reduce) {
