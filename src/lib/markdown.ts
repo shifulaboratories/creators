@@ -3,6 +3,7 @@
  * MDX components are replaced with a short note; raw HTML diagrams become text.
  */
 import { reachText } from './reach-data';
+import { matrixMarkdown } from './platform-compare';
 import type { CollectionEntry } from 'astro:content';
 import { sets, myths, rows, platforms } from './widget-data';
 import { emotions } from './viral-data';
@@ -105,6 +106,7 @@ const widgetText: Record<string, string> = {
 		sets['2023'].map(([a, w]) => `| ${a} | ${w} |`).join('\n') +
 		'\n\nSources: xai-org/x-algorithm home-mixer/params/param.rs (2026); twitter/the-algorithm-ml projects/home/recap/README.md (April 5, 2023).',
 	MythBuster: myths.map((m) => `- **${m.claim}** Verdict: ${m.verdict}. ${m.truth} Source: [${m.src}](${m.href})`).join('\n'),
+	PlatformMatrix: matrixMarkdown(),
 	PlatformCompare:
 		'| | ' + platforms.map((p) => p.name).join(' | ') + ' |\n|' + ' --- |'.repeat(platforms.length + 1) + '\n' +
 		rows.map((r) => `| ${r.label} | ` + platforms.map((p) => `${p.rows[r.key].t} [${p.rows[r.key].s}]`).join(' | ') + ' |').join('\n'),

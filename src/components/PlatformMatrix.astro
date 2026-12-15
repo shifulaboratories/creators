@@ -1,0 +1,211 @@
+---
+/**
+ * The six focus platforms side by side, one topic at a time.
+ * Phones: swipe across six cards. Laptops: a 3 x 2 grid.
+ * Every topic is in the HTML (search engines, no-JS readers); the chips only show and hide.
+ * Data and sources: src/lib/platform-compare.ts.
+ */
+import { TOPICS, PLATFORMS, TAG_TEXT, CHECKED } from '../lib/platform-compare';
+const first = TOPICS[0].key;
+const pct = (big: string) => {
+	const m = big.match(/^(\d+)%$/);
+	return m ? Number(m[1]) : null;
+};
+---
+
+<div class="sc-widget pm not-content" data-pm>
+	<div class="sc-widget__head">
+		<div>
+			<div class="sc-widget__kicker">Six platforms · Side by side</div>
+			<p class="sc-widget__title" data-pm-q>{TOPICS[0].question}</p>
+		</div>
+	</div>
+
+	<div class="sc-chip-row pm-topics" role="group" aria-label="What to compare">
+		{
+			TOPICS.map((t) => (
+				<button type="button" class="sc-chip" data-topic={t.key} data-q={t.question} aria-pressed={t.key === first ? 'true' : 'false'}>
+					{t.label}
+				</button>
+			))
+		}
+	</div>
+
+	<ul class="pm-rail" aria-live="polite">
+		{
+			PLATFORMS.map((p) => (
+				<li class="pm-card" data-section={p.tint}>
+					<a class="pm-name" href={p.href}>
+						{p.name}
+						<span aria-hidden="true">→</span>
+					</a>
+					{TOPICS.map((t) => {
+						const c = p.cells[t.key];
+						const n = pct(c.big);
+						return (
+							<div class="pm-cell" data-cell={t.key} hidden={t.key !== first}>
+								<p class="pm-big">{c.big}</p>
+								{n !== null && t.key === 'audience' && (
+									<div class="pm-meter" aria-hidden="true">
+										<span style={`--v:${n}`} />
+									</div>
+								)}
+								<p class="pm-text">{c.text}</p>
+								<p class="pm-foot">
+									<span class={`sc-tag is-${c.s}`}>{TAG_TEXT[c.s]}</span>
+									<a href={c.src.url} rel="noopener" target="_blank" title={c.src.label}>
+										Source
+									</a>
+								</p>
+							</div>
+						);
+					})}
+				</li>
+			))
+		}
+	</ul>
+	<p class="sc-widget__note pm-note">
+		<span class="pm-swipe">Swipe for all six. </span>Checked {CHECKED}. Programs and bars change often: each card links to its source, and each platform name opens its full guide.
+	</p>
+</div>
+
+<script>
+	document.querySelectorAll<HTMLElement>('[data-pm]').forEach((root) => {
+		const q = root.querySelector<HTMLElement>('[data-pm-q]')!;
+		const rail = root.querySelector<HTMLElement>('.pm-rail')!;
+		root.querySelector('.pm-topics')!.addEventListener('click', (e) => {
+			const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-topic]');
+			if (!btn) return;
+			const key = btn.dataset.topic!;
+			root.querySelectorAll<HTMLButtonElement>('[data-topic]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+			root.querySelectorAll<HTMLElement>('[data-cell]').forEach((c) => (c.hidden = c.dataset.cell !== key));
+			q.textContent = btn.dataset.q!;
+			rail.scrollTo({ left: 0, behavior: 'smooth' });
+		});
+	});
+</script>
+
+<style>
+	.pm-topics {
+		flex-wrap: nowrap;
+		overflow-x: auto;
+		scrollbar-width: none;
+		margin-bottom: 1rem;
+	}
+	.pm-topics::-webkit-scrollbar {
+		display: none;
+	}
+	.pm-topics > * {
+		flex: none;
+	}
+	.pm-rail {
+		list-style: none;
+		margin: 0 -1rem;
+		padding: 0 1rem 0.25rem;
+		display: grid;
+		grid-auto-flow: column;
+		grid-auto-columns: 78%;
+		gap: 0.75rem;
+		overflow-x: auto;
+		scroll-snap-type: x mandatory;
+		scroll-padding: 0 1rem;
+		scrollbar-width: none;
+	}
+	.pm-rail::-webkit-scrollbar {
+		display: none;
+	}
+	.pm-card {
+		scroll-snap-align: start;
+		margin: 0;
+		padding: 1rem;
+		border: 1px solid var(--sc-card-border);
+		border-radius: 14px;
+		border-top: 3px solid var(--accent);
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+		min-height: 14rem;
+	}
+	.pm-name {
+		font-size: 0.78rem;
+		font-weight: 600;
+		color: var(--accent);
+		text-decoration: none;
+		display: inline-flex;
+		gap: 0.3rem;
+	}
+	.pm-name:hover span {
+		transform: translateX(2px);
+	}
+	.pm-name span {
+		transition: transform 0.15s ease;
+	}
+	.pm-cell {
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+		flex: 1;
+	}
+	.pm-cell[hidden] {
+		display: none;
+	}
+	.pm-big {
+		margin: 0;
+		font-weight: 600;
+		font-family: var(--sc-font-display);
+		font-size: 1.3rem;
+		line-height: 1.1;
+		color: var(--sc-ivory);
+	}
+	.pm-meter {
+		height: 6px;
+		border-radius: 99px;
+		background: var(--sc-line);
+		overflow: hidden;
+	}
+	.pm-meter span {
+		display: block;
+		height: 100%;
+		width: calc(var(--v) * 1%);
+		background: var(--accent);
+		border-radius: inherit;
+	}
+	.pm-text {
+		margin: 0;
+		font-size: 0.86rem;
+		line-height: 1.5;
+		color: var(--sc-ivory);
+		flex: 1;
+	}
+	.pm-foot {
+		margin: 0;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.5rem;
+		font-size: 0.72rem;
+	}
+	.pm-foot a {
+		color: var(--sc-silver);
+	}
+	.pm-note {
+		margin-top: 0.9rem;
+	}
+	@media (min-width: 48rem) {
+		.pm-rail {
+			margin: 0;
+			padding: 0;
+			grid-auto-flow: row;
+			grid-template-columns: repeat(3, 1fr);
+			overflow: visible;
+		}
+		.pm-swipe {
+			display: none;
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.pm-name span {
+			transition: none;
+		}
+	}
+</style>
