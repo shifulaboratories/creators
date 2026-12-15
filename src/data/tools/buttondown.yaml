@@ -1,0 +1,15 @@
+# Directory entry. Price checked 2026-12-15 on the page in pricingUrl.
+name: "Buttondown"
+url: https://buttondown.com/
+slot: email
+what: "A small, simple newsletter tool that writes in Markdown and supports paid subscriptions."
+who: "Writers who want a plain, fast newsletter without the extras."
+pricing:
+  free: true
+  fromUsdPerMonth: 9
+  note: "Free for your first 100 subscribers; paid features from $9/mo"
+pricingUrl: https://buttondown.com/pricing
+lastVerified: 2026-12-15
+bestFor: "A minimal newsletter you fully own"
+alternative: "Substack (free, 10% of paid subs)"
+affiliate: false

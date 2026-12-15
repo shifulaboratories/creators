@@ -1,0 +1,14 @@
+# Directory entry. Price checked 2026-12-15 on the page in pricingUrl.
+name: "Contra"
+url: https://contra.com/
+slot: hiring
+what: "A freelance marketplace where freelancers keep 100% of what they're paid; clients pay a flat contract fee."
+who: "Creators hiring designers, editors and developers."
+pricing:
+  free: true
+  note: "Free to browse and post; clients pay a $19 contract fee per project or per month"
+pricingUrl: https://contra.com/commission-free
+lastVerified: 2026-12-15
+bestFor: "Hiring freelancers without a big percentage fee"
+alternative: "Upwork"
+affiliate: false

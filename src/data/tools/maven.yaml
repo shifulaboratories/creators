@@ -1,0 +1,15 @@
+# Directory entry. Price checked 2026-12-15 on the page in pricingUrl.
+name: "Maven"
+url: https://maven.com/
+slot: courses
+what: "A marketplace for live, cohort-based courses taught by experts, with its own student audience."
+who: "Creators with professional expertise who teach live."
+pricing:
+  free: true
+  feePct: 0.10
+  note: "No monthly fee; Maven keeps 10% of each sale after Stripe fees"
+pricingUrl: https://help.maven.com/en/articles/12240853-maven-expert-policy-guidebook
+lastVerified: 2026-12-15
+bestFor: "Live cohort courses"
+alternative: "Teachable (free plan)"
+affiliate: false

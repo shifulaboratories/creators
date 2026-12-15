@@ -1,0 +1,15 @@
+# Directory entry. Price checked 2026-12-15 on the page in pricingUrl.
+name: "YouTube BrandConnect"
+url: https://support.google.com/youtube/answer/9385307
+slot: brand-deals
+what: "YouTube's own program where brands find and book YouTube Partner Program creators from inside YouTube."
+who: "Adults in the YouTube Partner Program in supported countries, including the US and UK."
+platforms: [youtube]
+pricing:
+  free: true
+  note: "No fee to creators; brands pay you under the deal you agree"
+pricingUrl: https://support.google.com/youtube/answer/9385307
+lastVerified: 2026-12-15
+bestFor: "Brand deals that come through YouTube itself"
+alternative: "Passionfroot (0% on your own deals)"
+affiliate: false

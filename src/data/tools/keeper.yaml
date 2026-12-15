@@ -1,0 +1,16 @@
+# Directory entry. Price checked 2026-12-15 on the page in pricingUrl.
+name: "Keeper"
+url: https://www.keepertax.com/
+slot: banking
+what: "Finds write-offs in your bank transactions, estimates what to set aside, and has a tax pro file your return."
+who: "Self-employed creators who file their own taxes and miss deductions."
+pricing:
+  free: false
+  fromUsdPerMonth: 16.58
+  note: "$199/yr with federal + 2 state returns; bookkeeping only $20/mo; 14-day free trial"
+pricingUrl: https://www.keepertax.com/
+lastVerified: 2026-12-15
+bestFor: "Tracking write-offs and filing as a freelancer"
+alternative: "A spreadsheet plus our set-aside calculator"
+guide: /money/
+affiliate: false

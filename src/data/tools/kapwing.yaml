@@ -1,0 +1,16 @@
+# Directory entry. Price checked 2026-12-15 on the page in pricingUrl.
+name: "Kapwing"
+url: https://www.kapwing.com/
+slot: editing
+what: "A browser video editor with auto-subtitles, resizing for every platform and team sharing."
+who: "Creators and small teams who edit in the browser on any computer."
+platforms: [tiktok, instagram, youtube]
+pricing:
+  free: true
+  fromUsdPerMonth: 16
+  note: "Free plan has a watermark, 720p and 4-minute videos; Pro $16/mo"
+pricingUrl: https://www.kapwing.com/pricing
+lastVerified: 2026-12-15
+bestFor: "Quick edits and captions without installing anything"
+alternative: "CapCut (free plan)"
+affiliate: false

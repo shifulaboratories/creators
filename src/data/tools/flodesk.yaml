@@ -1,0 +1,15 @@
+# Directory entry. Price checked 2026-12-15 on the page in pricingUrl.
+name: "Flodesk"
+url: https://flodesk.com/
+slot: email
+what: "Design-first email with templates, forms and link-in-bio pages, at a flat price whatever your list size."
+who: "Lifestyle and beauty creators who care how their emails look."
+pricing:
+  free: true
+  fromUsdPerMonth: 38
+  note: "Free plan for forms and pages; Email plan $38/mo yearly or $46 month to month, any list size"
+pricingUrl: https://flodesk.com/pricing
+lastVerified: 2026-12-15
+bestFor: "Pretty emails at one flat price"
+alternative: "MailerLite (free up to 250)"
+affiliate: false

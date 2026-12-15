@@ -1,0 +1,15 @@
+# Directory entry. Price checked 2026-12-15 on the page in pricingUrl.
+name: "Novo"
+url: https://www.novo.co/
+slot: banking
+what: "Free online business checking with invoicing and reserve accounts for setting money aside."
+who: "Freelance creators who want a no-fee business account."
+pricing:
+  free: true
+  note: "No monthly fee and no minimum balance; some wires and Express ACH cost extra"
+pricingUrl: https://www.novo.co/business-checking/no-fee-checking
+lastVerified: 2026-12-15
+bestFor: "A no-fee business account"
+alternative: "Mercury (free plan)"
+guide: /money/
+affiliate: false

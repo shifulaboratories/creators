@@ -1,0 +1,14 @@
+# Directory entry. Price checked 2026-12-15 on the page in pricingUrl.
+name: "Amazon Influencer Program"
+url: https://affiliate-program.amazon.com/influencers
+slot: storefront
+what: "Your own Amazon storefront and links, earning commission on what followers buy, plus brand deals through Creator Connections."
+who: "Creators with a YouTube, Instagram, TikTok, Pinterest or Facebook account who recommend products."
+pricing:
+  free: true
+  note: "Apply with a social account; commission rates vary by product category"
+pricingUrl: https://www.aboutamazon.com/news/retail/how-amazon-influencer-program-works
+lastVerified: 2026-12-15
+bestFor: "Earning on products people already buy on Amazon"
+alternative: "ShopMy (free)"
+affiliate: false

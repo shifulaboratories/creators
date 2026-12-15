@@ -1,0 +1,15 @@
+# Directory entry. Price checked 2026-12-15 on the page in pricingUrl.
+name: "Spotify for Creators"
+url: https://creators.spotify.com/
+slot: podcast
+what: "Spotify's free podcast hosting for audio and video, sent to every podcast app, with Spotify's Partner Program."
+who: "New podcasters, and video podcasters who want to be paid on Spotify."
+platforms: [podcast, spotify]
+pricing:
+  free: true
+  note: "Free hosting and distribution"
+pricingUrl: https://creators.spotify.com/features/podcast
+lastVerified: 2026-12-15
+bestFor: "Free hosting, especially for video podcasts"
+alternative: "Buzzsprout (paid, simple)"
+affiliate: false

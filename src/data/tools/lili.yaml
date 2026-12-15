@@ -1,0 +1,15 @@
+# Directory entry. Price checked 2026-12-15 on the page in pricingUrl.
+name: "Lili"
+url: https://lili.co/
+slot: banking
+what: "Business checking for freelancers, with paid tiers that add tax set-asides and bookkeeping."
+who: "Solo creators who want banking and tax savings in one app."
+pricing:
+  free: true
+  fromUsdPerMonth: 15
+  note: "Core account $0/mo; Pro $15/mo adds tax set-asides; Smart $35/mo adds bookkeeping"
+pricingUrl: https://lili.co/plans
+lastVerified: 2026-12-15
+bestFor: "Free business checking with optional tax tools"
+alternative: "Found (free plan)"
+affiliate: false
