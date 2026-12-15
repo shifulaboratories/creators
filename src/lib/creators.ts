@@ -92,3 +92,21 @@ export async function loadDirectory() {
 }
 
 export type DirectoryEntry = Awaited<ReturnType<typeof loadDirectory>>[number];
+
+/** Niches to lead previews with: the creators most readers look like first. */
+const SHOWCASE_ORDER = ['lifestyle', 'beauty', 'short-form', 'business', 'entertainment', 'education'];
+
+/**
+ * A short, varied preview of the directory: the best-documented creator from
+ * each niche in turn, lifestyle and beauty first, so previews don't show five
+ * business podcasters in a row.
+ */
+export function showcase<T extends { niche?: string }>(creators: T[], n = 5): T[] {
+	const out: T[] = [];
+	for (const niche of SHOWCASE_ORDER) {
+		const c = creators.find((x) => x.niche === niche);
+		if (c && out.length < n) out.push(c);
+	}
+	for (const c of creators) if (out.length < n && !out.includes(c)) out.push(c);
+	return out;
+}

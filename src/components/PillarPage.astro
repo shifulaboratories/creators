@@ -44,7 +44,8 @@ const cards: Choice[] = choices.map((c) => {
 		open: c.total > MAX ? `See all ${c.total}` : `Open ${c.title}`,
 	};
 });
-const grid = [...cards, ...extra];
+// Start here leads: it's the one card built for someone who's new.
+const grid = [...extra.filter((c) => c.id === 'start'), ...cards, ...extra.filter((c) => c.id !== 'start')];
 const other = pillar === 'learn' ? PILLARS.paid : PILLARS.learn;
 ---
 

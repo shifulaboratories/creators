@@ -5,7 +5,7 @@
 import { getCollection } from 'astro:content';
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import ChoiceGrid, { type Choice } from '../components/ChoiceGrid.astro';
-import { loadDirectory, creatorPath } from '../lib/creators';
+import { loadDirectory, creatorPath, showcase } from '../lib/creators';
 import { CATEGORIES, DIRECTORY_PATH, directoryTools } from '../lib/tool-directory';
 import { agencies } from '../data/rosters';
 import { SITE_NAME } from '../site.mjs';
@@ -25,7 +25,7 @@ const choices: Choice[] = [
 		tint: 'var(--sc-champagne)',
 		icon: 'glowing-star',
 		count: `${creators.length} creators`,
-		peek: creators.slice(0, 5).map((c) => ({ label: c.name, meta: `${c.advice.length + c.tools.length} picks`, href: creatorPath(c.id) })),
+		peek: showcase(creators).map((c) => ({ label: c.name, meta: `${c.advice.length + c.tools.length} picks`, href: creatorPath(c.id) })),
 		open: `See all ${creators.length} creators`,
 	},
 	{

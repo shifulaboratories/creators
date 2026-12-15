@@ -62,12 +62,29 @@ import '../components/community/community.css';
 		const o = parseOffer(oText.value);
 		const followers = num(oFollowers.value);
 		const fee = num(oFee.value) || o.fee;
+		// Gifted, no fee, nothing specific to price: the most common first offer.
+		if (o.product && !fee && !o.deliverables.length) {
+			oOut.innerHTML = `
+				<div class="tw-result">
+					<span class="tw-label">Offer</span>
+					<span class="tw-big">Free product</span>
+					<p class="tw-sub"><span class="cm-pill is-warn">Gifted</span> No fee. That’s fine only if you’d buy the product anyway and the brand fits your feed.</p>
+				</div>
+				<div class="cm-section"><h2>Before you say yes</h2><div class="cm-list">
+					<article class="cm-card"><h3>Ask what they expect</h3><p>Is a post required, or is it a no-strings send? Get it in writing. If they want a post, ask: “What’s your budget for paid partnerships?” Many brands that open with gifting have one.</p></article>
+					<article class="cm-card"><h3>It still counts as income</h3><p>In the US, product you get in exchange for a post is taxed like income at its retail value. <a href="/money/taxes-101/#count-gifted-products">How gifted products are taxed</a>.</p></article>
+					<article class="cm-card"><h3>You still have to disclose</h3><p>Free product counts. Say “gifted” or “thanks to [Brand] for the free product” where people will see it. <a href="/deals/disclosure/">How to disclose</a>.</p></article>
+				</div></div>
+				<p class="cm-fine">Want to see what the post would cost if they paid? Add the platform and format, like “1 Reel” or “a TikTok”, plus your follower count, and check again.</p>`;
+			return;
+		}
 		const problems: string[] = [];
-		if (!o.deliverables.length) problems.push('We couldn’t find the deliverables. Mention them like “1 Reel and 2 Stories” or “a TikTok”.');
+		if (!o.deliverables.length) problems.push(o.vague ? 'Which platform and format? Write it like “1 Instagram Reel”, “2 TikToks” or “a YouTube integration”.' : 'We couldn’t find the deliverables. Mention them like “1 Reel and 2 Stories” or “a TikTok”.');
 		if (!(followers >= 1000)) problems.push('Add your follower count (1,000 or more).');
 		if (!fee && !o.product) problems.push('We couldn’t find a fee. Type it in the fee box.');
 		if (problems.length) {
 			oOut.innerHTML = `<div class="cm-empty" style="margin-top:1rem">${problems.map(escH).join('<br>')}</div>`;
+			if (!(followers >= 1000)) oFollowers.focus({ preventScroll: true });
 			return;
 		}
 		let lo = 0;
@@ -87,23 +104,29 @@ import '../components/community/community.css';
 		const fairHi = Math.round(hi * (1 + ADD_ON_RANGE.hi * extra));
 		let verdict = '';
 		let tone = '';
+		let label = 'Unpaid';
 		if (!fee) {
-			verdict = 'Product only. Published rates for this work are below; product is a fine trade only if you’d have bought it anyway.';
+			label = 'Product only';
+			verdict = 'No fee. Published rates for this work are below; product is a fine trade only if you’d have bought it anyway.';
 			tone = 'is-warn';
 		} else {
 			const mid = Math.round((fairLo + fairHi) / 2 / 50) * 50;
 			if (fee < fairLo * 0.9) {
-				verdict = `Low. The published range for this package is ${usd(fairLo)}–${usd(fairHi)}. Counter near ${usd(mid)}, or cut deliverables to fit their budget.`;
+				verdict = `The published range for this package is ${usd(fairLo)}–${usd(fairHi)}. Counter near ${usd(mid)}, or cut deliverables to fit their budget.`;
 				tone = 'is-high';
+				label = 'Low';
 			} else if (fee < mid * 0.8) {
-				verdict = `At the low end of the published range (${usd(fairLo)}–${usd(fairHi)}). There’s usually room to counter toward ${usd(mid)}, especially for the usage and ad rights.`;
+				verdict = `The published range is ${usd(fairLo)}–${usd(fairHi)}. There’s usually room to counter toward ${usd(mid)}, especially for the usage and ad rights.`;
 				tone = 'is-warn';
+				label = 'Low end';
 			} else if (fee > fairHi * 1.15) {
-				verdict = `Above the published range (${usd(fairLo)}–${usd(fairHi)}). A good offer; check the terms below before you say yes.`;
+				verdict = `Above the published range of ${usd(fairLo)}–${usd(fairHi)}. A good offer; check the terms below before you say yes.`;
 				tone = 'is-ok';
+				label = 'Strong';
 			} else {
-				verdict = `Fair. The published range for this package is ${usd(fairLo)}–${usd(fairHi)}.`;
+				verdict = `The published range for this package is ${usd(fairLo)}–${usd(fairHi)}.`;
 				tone = 'is-ok';
+				label = 'Fair';
 			}
 		}
 		const terms = o.terms
@@ -112,11 +135,12 @@ import '../components/community/community.css';
 		oOut.innerHTML = `
 			<div class="tw-result">
 				<span class="tw-label">Offer</span>
-				<span class="tw-big">${fee ? usd(fee) : 'Product'}</span>
-				<p class="tw-sub"><span class="cm-pill ${tone}">${tone === 'is-high' ? 'Low' : tone === 'is-ok' ? 'Fair or better' : fee ? 'Low end' : 'Unpaid'}</span> ${escH(verdict)}</p>
+				<span class="tw-big">${fee ? (o.currency === 'USD' ? usd(fee) : `${fee.toLocaleString('en-US')} ${o.currency}`) : 'Product'}</span>
+				<p class="tw-sub"><span class="cm-pill ${tone}">${label}</span> ${escH(verdict)}</p>
 				<div class="tw-split">${rows.join('')}</div>
 			</div>
 			${extra ? `<p class="cm-fine">The range adds ${Math.round(ADD_ON_RANGE.lo * 100)}–${Math.round(ADD_ON_RANGE.hi * 100)}% for each of usage rights and paid ads, the add-on Later published for 2026.</p>` : ''}
+			${o.currency !== 'USD' && fee ? `<p class="cm-fine">The offer is in ${o.currency}. The published rate studies are in US dollars, so we compared the number as if it were dollars. Convert it first for a closer read.</p>` : ''}
 			${estimate ? '<p class="cm-fine">Stories at this size have no published band, so they’re estimated at 30–50% of a feed post.</p>' : ''}
 			${terms ? `<div class="cm-section"><h2>Terms in the offer</h2><div class="cm-list">${terms}</div></div>` : ''}
 			<p class="cm-fine">Ranges are the middle of the published rate studies on <a href="/deals/pricing/">our rates page</a> for your follower count, per deliverable. They’re a starting point: niche, audience location and engagement move real prices a lot. Before you sign, run the contract through the <a href="/contract-check/">red-flag checker</a>.</p>`;

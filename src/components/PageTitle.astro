@@ -11,6 +11,7 @@ import { tldrFor } from '../data/tldr';
 import { NEWS_PLATFORM_INFO, getNews, newsPath, fmtDate, isoDate } from '../lib/news';
 import { splitId, t, localize, currentLocale } from '../i18n';
 import { freshness } from '../lib/freshness';
+import { readMinutes } from '../lib/read-time';
 const PAGE_TITLE_ID = '_top'; // Starlight's page title anchor
 
 const { entry } = Astro.locals.starlightRoute;
@@ -70,15 +71,8 @@ const tldr = (() => {
 	const t = tldrFor(entry.id, data.tldr);
 	return t.length ? t : fromBody();
 })();
-// Read time covers the main read only: imports, tags and the folded-away
-// details (<DeepDive>) don't count. 220 words a minute.
-const mainText = (entry.body ?? '')
-	.split(/<DeepDive[\s>]/)[0]
-	.replace(/^import .*$/gm, '')
-	.replace(/<[^>]+>/g, ' ')
-	.replace(/[#*_`|>\-]+/g, ' ');
-const words = mainText.split(/\s+/).filter(Boolean).length;
-const minutes = Math.max(1, Math.round(words / 220));
+// Measured from the built page; folded-away detail doesn't count (src/lib/read-time.ts).
+const minutes = readMinutes(entry.id, entry.body);
 const showTime = data.status !== 'outline' && !['guides', '404'].includes(base) && minutes >= 2;
 const statusText = L.page.status;
 // Pages built in src/pages/ with their own header content: no chips, Ask AI or Share.

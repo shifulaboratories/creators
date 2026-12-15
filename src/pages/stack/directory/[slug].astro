@@ -111,7 +111,7 @@ const description = tool ? tool.what : `${cat!.intro} ${inCat.length} tools, wit
 				)}
 
 				<p class="dp-src">
-					Price checked {date(tool.lastVerified)} on <a href={tool.pricingUrl} rel="noopener nofollow" target="_blank">{host(tool.pricingUrl!)}</a>. Prices change: check the live page before you buy. No affiliate link, and nobody paid to be listed. Spot a change? <a href="https://github.com/shifulaboratories/creators/issues">Tell us on GitHub</a>.
+					Price checked {date(tool.lastVerified)} on <a href={tool.pricingUrl} rel="noopener nofollow" target="_blank">{host(tool.pricingUrl!)}</a>. Prices change: check the live page before you buy. No affiliate link, and nobody paid to be listed. Spot a change? <a href={`mailto:support@creators.select?subject=${encodeURIComponent(`Price change: ${tool.name}`)}`}>Email us</a>.
 				</p>
 
 				{usedBy.length > 0 && (

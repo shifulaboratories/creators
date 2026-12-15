@@ -9,7 +9,7 @@ import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import CreatorCard from '../../components/CreatorCard.astro';
 import FeedDeck from '../../components/feed/FeedDeck.astro';
 import { loadDirectory, NICHES, NICHE_TINT, initials, creatorPath } from '../../lib/creators';
-import { SITE_NAME, REPO_URL } from '../../site.mjs';
+import { SITE_NAME } from '../../site.mjs';
 
 const all = await loadDirectory();
 const niches = Object.keys(NICHES)
@@ -84,11 +84,11 @@ const picks = all
 		<div class="cd-grid" data-grid>
 			{all.map((c) => <CreatorCard c={c} />)}
 		</div>
-		<p class="cd-empty" hidden data-empty>No creator matches that yet. <a href={REPO_URL}>Suggest one on GitHub</a>.</p>
+		<p class="cd-empty" hidden data-empty>No creator matches that yet. <a href="mailto:support@creators.select?subject=Creator%20suggestion">Suggest one</a>.</p>
 
 		<aside class="cd-foot">
 			<h2>How we pick what goes here</h2>
-			<p>Only things a creator published or said on the record: their own gear page, a setup video, their website, or an interview with a named outlet. Lists of "what X uses" written by other sites don't count, because most are guesses. Exact quotes are marked as quotes; everything else is our summary, with the link. To add a creator, add a file to <code>src/data/creators/</code> on <a href={REPO_URL}>GitHub</a>.</p>
+			<p>Only things a creator published or said on the record: their own gear page, a setup video, their website, or an interview with a named outlet. Lists of "what X uses" written by other sites don't count, because most are guesses. Exact quotes are marked as quotes; everything else is our summary, with the link. To suggest a creator, <a href="mailto:support@creators.select?subject=Creator%20suggestion">email us</a> with a link to where they said it.</p>
 		</aside>
 	</div>
 </StarlightPage>

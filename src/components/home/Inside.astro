@@ -9,14 +9,14 @@
 import Icon3D from '../Icon3D.astro';
 import { NAV } from '../../data/nav';
 import { getNews, newsPath } from '../../lib/news';
-import { loadDirectory, initials } from '../../lib/creators';
+import { loadDirectory, initials, showcase } from '../../lib/creators';
 import { getCollection } from 'astro:content';
 import { agencies } from '../../data/rosters';
 
 const news = (await getNews()).slice(0, 2);
 const creators = await loadDirectory();
 const tools = await getCollection('tools');
-const faces = creators.slice(0, 5).map((c) => initials(c.name));
+const faces = showcase(creators).map((c) => initials(c.name));
 const agencyNames = Object.values(agencies).map((a) => a.name.replace(/ \/.*/, ''));
 
 const byHref = (href: string) => NAV.flatMap((g) => g.links ?? []).find((l) => l.href === href)!;
