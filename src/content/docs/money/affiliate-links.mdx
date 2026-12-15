@@ -3,18 +3,18 @@ title: "Affiliate links"
 description: "How affiliate income works, where it pays off, how to disclose it, and how to tell a good program from a bad one."
 payoff: "Start earning from things you already recommend, today, with no minimum audience."
 moves:
-  - do: "List five things you already use and recommend, and check if each has an affiliate program."
-    why: "Only link what you'd recommend anyway."
-    source: "Creator-tested"
-  - do: "Add those links to your most-searched content: reviews, tutorials, “what I use.”"
-    why: "Affiliate income compounds on content people find through search."
-    source: "Creator-tested"
+  - do: "List five things you already use, and look up each one's commission on the program's own rate page."
+    why: "Rates vary tenfold by category: Amazon pays 10% on luxury beauty and 1% on grocery."
+    source: "Amazon Associates"
+  - do: "Ask software you use whether it has a recurring affiliate program."
+    why: "Ali Abdaal made about $236K from non-Amazon affiliates in 2022, versus $44K from Amazon."
+    source: "Ali Abdaal, YouTube, 2023"
   - do: "Put a clear disclosure next to every affiliate link."
     why: "The FTC requires it every time."
     source: "FTC"
 status: draft
-confidence: practitioner-view
-lastReviewed: 2026-11-26
+confidence: verified
+lastReviewed: 2026-12-15
 cover:
   label: Links
 sidebar:
@@ -42,12 +42,27 @@ import DeepDive from '../../../components/guide/DeepDive.astro';
 
 ## Put links where they keep earning
 
-
-
 - **Search content beats feed content.** A “best camera for beginners” video earns for years. A trending Reel earns for days.
 - **Things people were going to buy anyway.** Gear, software, beauty, books, kitchen, travel.
 - **Recurring products.** Software and subscriptions that pay a commission every month the customer stays are worth far more than one-off sales.
 - **Your own storefront.** A single link page with everything you use keeps links findable after the video.
+
+## Real numbers
+
+<figure class="sc-figure">
+<p class="sc-figure__eyebrow">Amazon Associates, US standard rates</p>
+<p class="sc-figure__title">The same $100 of sales pays $1 to $10, depending on what it is</p>
+<ul class="sc-bars">
+<li class="sc-bar is-ion" style="--v:100"><div class="sc-bar__head"><span>Luxury Beauty</span><b>$10.00</b></div><div class="sc-bar__track"><div class="sc-bar__fill"></div></div></li>
+<li class="sc-bar is-rose" style="--v:45;--i:1"><div class="sc-bar__head"><span>Physical books</span><b>$4.50</b></div><div class="sc-bar__track"><div class="sc-bar__fill"></div></div></li>
+<li class="sc-bar is-rose" style="--v:40;--i:2"><div class="sc-bar__head"><span>Apparel</span><b>$4.00</b></div><div class="sc-bar__track"><div class="sc-bar__fill"></div></div></li>
+<li class="sc-bar is-rose" style="--v:30;--i:3"><div class="sc-bar__head"><span>Home, beauty, toys</span><b>$3.00</b></div><div class="sc-bar__track"><div class="sc-bar__fill"></div></div></li>
+<li class="sc-bar is-quiet" style="--v:10;--i:4"><div class="sc-bar__head"><span>Grocery, physical video games</span><b>$1.00</b></div><div class="sc-bar__track"><div class="sc-bar__fill"></div></div></li>
+</ul>
+<figcaption>Amazon’s published fixed rates by category, checked Dec 15, 2026. Gift cards pay 0%. Rates change, so check the live page before you build content around one.</figcaption>
+</figure>
+
+**What it adds up to for one creator.** Ali Abdaal, who makes productivity videos, published his 2022 income line by line. Affiliate links outside Amazon (mostly software and tools he uses) brought in about $236,000; Amazon Associates brought in $44,000. Same audience, same recommendations: the difference was what the programs paid. See his [case study](/case-studies/ali-abdaal/).
 
 ## Check the program first
 
@@ -61,11 +76,13 @@ Read the terms before you build content around a program.
 | **Rules** | Clear on where you can post links | Bans on links in email or ads you didn’t read about |
 | **Changes** | Notice before rate cuts | Rates cut overnight on content you already made |
 
-Commission rates change often, so we don’t list them here. Check each program’s own rate page, not a blog post that copied it a year ago.
+Commission rates change often. Check each program’s own rate page, not a blog post that copied it a year ago.
+
+**Taxes.** Affiliate income is self-employment income. Payment platforms only send a 1099-K above $20,000 and 200 payments a year, but every dollar counts as income either way. See [Set aside for taxes](/money/set-aside/).
 
 ## Disclose it, every time
 
-The FTC is explicit: a commission is a financial relationship you have to disclose, even if you'd recommend the product anyway.
+The FTC is explicit: a commission is a financial relationship you have to disclose, even if you'd recommend the product anyway. Its 2023 update to the Endorsement Guides says a disclosure has to be clear and conspicuous wherever the endorsement appears, which on a video means in the video, not only in the description.
 
 <BeforeAfter
   before={{ title: "Link at the bottom of the description, “#sp” in the hashtags", note: "Easy to miss, and “sp” is an abbreviation the FTC says not to use." }}
@@ -79,6 +96,9 @@ More in [Disclosing sponsored posts](/deals/disclosure/).
 
 This site follows the same rules it teaches: every affiliate link is labeled where it appears, every recommendation names a free or non-affiliate alternative, and rankings don’t depend on commissions. See [How we make money](/about/how-we-make-money/).
 
-<DeepDive title="Sources" hint="1 source">
-<Sources bare ids={['ftc']} />
+<DeepDive title="Sources" hint="5 sources">
+<Sources bare ids={['amazonRates', 'ftc', 'ftcGuides', 'irs1099k']} />
+
+- Ali Abdaal, [How Much Money I Made as a YouTuber & Entrepreneur (2022)](https://www.youtube.com/watch?v=KvDHMeJJ_cY), YouTube, Jan 5, 2023.
+
 </DeepDive>

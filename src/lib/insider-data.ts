@@ -120,6 +120,30 @@ export const sources: Record<string, Source> = {
 		url: 'https://www.salon.com/2024/01/11/how-the-ex-marketing-whiz-behind-crocs-helped-turn-stanley-into-the-it-cup/',
 		method: 'Reporting with quotes from Stanley’s president.',
 	},
+	stanleyReilly: {
+		id: 'stanleyReilly',
+		name: 'Stanley president Terence Reilly’s reply to the car-fire video',
+		publisher: 'Stanley (@stanleybrand) on TikTok',
+		date: 'Nov 2023',
+		url: 'https://www.tiktok.com/@stanleybrand/video/7302186682831392043',
+		method: 'The brand’s own video: Reilly offers to replace the creator’s car.',
+	},
+	fastCoStanley: {
+		id: 'fastCoStanley',
+		name: 'What’s next for Stanley after the Quencher craze',
+		publisher: 'Fast Company (Grace Snelling)',
+		date: 'Mar 23, 2026',
+		url: 'https://www.fastcompany.com/91503591/whats-next-for-stanley-after-quencher-craze',
+		method: 'Reporting with Stanley’s leadership: new markets, a more gender-diverse customer base, products beyond the Quencher. Stanley is private and didn’t share recent revenue.',
+	},
+	retailDiveStanley: {
+		id: 'retailDiveStanley',
+		name: 'What’s next for the Stanley water bottle craze',
+		publisher: 'Retail Dive (Cara Salpini)',
+		date: 'Apr 29, 2025',
+		url: 'https://www.retaildive.com/news/whats-next-stanley-water-bottle-craze/746312',
+		method: 'Reporting with Circana data: portable drinkware grew 15% in 2024 to $3.1B; the Quencher was still Stanley’s best seller.',
+	},
 	// Teardown: rhode
 	elfRhode: {
 		id: 'elfRhode',
@@ -136,6 +160,22 @@ export const sources: Record<string, Source> = {
 		date: 'May 29, 2025',
 		url: 'https://www.retaildive.com/news/elf-beauty-acquires-hailey-bieber-rhode-beauty-brand/749266/',
 		method: 'Reporting, including the CEO’s remarks on the earnings call.',
+	},
+	elfQ4fy26: {
+		id: 'elfQ4fy26',
+		name: 'e.l.f. Beauty announces fourth quarter fiscal 2026 results (Form 8-K, Exhibit 99.1)',
+		publisher: 'e.l.f. Beauty, filed with the SEC',
+		date: 'May 20, 2026',
+		url: 'https://www.sec.gov/Archives/edgar/data/0001600033/000160003326000018/q42026er-991.htm',
+		method: 'The buyer’s results filed with regulators: $581.7M paid for rhode net of cash acquired, and a $57.6M rise in the earnout’s fair value “driven by the outperformance of rhode’s revenue results.”',
+	},
+	dc360Rhode: {
+		id: 'dc360Rhode',
+		name: 'e.l.f. Beauty sales rise in Q4 FY26 as Rhode drives growth',
+		publisher: 'Digital Commerce 360 (Beth Duckett)',
+		date: 'May 22, 2026',
+		url: 'https://www.digitalcommerce360.com/2026/05/22/e-l-f-beauty-sales-q4-fy26/',
+		method: 'Reporting on the earnings call: rhode net sales $390M in fiscal 2026 (up 80%), No. 1 beauty brand at Sephora North America, 74% of its social followers outside the US.',
 	},
 	// Teardown: Kylie Cosmetics and Coty
 	cotyRelease: {

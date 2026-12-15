@@ -2,9 +2,19 @@
 title: "Gumroad review: fees, Discover and when it gets expensive"
 description: "An independent Gumroad review: no monthly fee, but 10% + $0.50 per sale plus processing, and 30% on Discover sales. What it costs at real sales."
 payoff: "See what Gumroad really takes from each sale, and when to move."
+moves:
+  - do: "Price products at $10 or more where you can."
+    why: "On a $5 product, Gumroad's $0.50 and card fees take about $1.45, nearly 30% of the price."
+    source: "Gumroad Help Center (our math)"
+  - do: "Send buyers your own Gumroad link rather than relying on Discover."
+    why: "Discover sales cost a flat 30%. Direct sales cost 10% + $0.50, plus card processing."
+    source: "Gumroad Help Center"
+  - do: "If you pass $20,000 in sales in a month, check the 5% rate kicked in."
+    why: "Direct sales after that point drop to 5% + $0.50 until the month resets on the 1st."
+    source: "Gumroad Help Center"
 status: draft
 confidence: verified
-lastReviewed: 2026-11-27
+lastReviewed: 2026-12-15
 noAffiliates: true
 cover:
   label: "Gumroad"
@@ -26,10 +36,21 @@ import Review from '../../../components/tools/Review.astro';
 import CostCompare from '../../../components/tools/CostCompare.astro';
 import ReviewList from '../../../components/tools/ReviewList.astro';
 import Faq from '../../../components/tools/Faq.astro';
+import DeepDive from '../../../components/guide/DeepDive.astro';
 
-A checkout and storefront for digital products, with no monthly fee and a marketplace (Discover) where buyers can find you.
+**The short version:** Gumroad has no monthly fee, so it’s a fine place to sell your first product. It gets expensive fast: 10% + $0.50 a sale plus card fees on direct sales, and a flat 30% on anything sold through its Discover marketplace.
 
 <Review slug="gumroad" />
+
+<figure class="sc-figure">
+<p class="sc-figure__eyebrow">One $50 sale on Gumroad, from your own link</p>
+<p class="sc-figure__title">Gumroad and card processing take $7.25</p>
+<div class="sc-split">
+<div class="sc-split__bar"><i style="--v:85.5"></i><i style="--v:11"></i><i style="--v:3.5"></i></div>
+<ul class="sc-split__key"><li><b>$42.75</b>You</li><li><b>$5.50</b>Gumroad (10% + $0.50)</li><li><b>$1.75</b>Card processing (2.9% + $0.30)</li></ul>
+</div>
+<figcaption>The same sale through Discover leaves you $35, because Discover’s 30% includes processing. Gumroad Help Center, checked Dec 15, 2026.</figcaption>
+</figure>
 
 ## What it costs at real sales
 
@@ -58,8 +79,21 @@ Type your monthly sales and orders. Every tool is priced the same way, so you ca
 - You sell more than about $250 a month: a $29 or $30 flat plan elsewhere costs less.
 - You sell cheap products: on a $10 sale, Gumroad and processing take about $2.09.
 
+## Real numbers
+
+Gumroad’s founder, Sahil Lavingia, published the platform’s code on GitHub in 2025 under a license that lets small companies (under $1 million in revenue) run it themselves, per Tedium. For sellers that changes little; for the curious, it means you can read exactly how Gumroad’s fees are calculated. The break-even with a flat-fee store: at a $20 average price, Gumroad’s cut passes Stan’s $29 plan at about $230 in monthly sales, so a steady seller usually pays less elsewhere.
+
 <ReviewList only="gumroad" />
 
-**How we review:** every price and fee here comes from the tool’s own pricing page or help center, linked at the bottom of each card, and was checked on Nov 27, 2026. There are no affiliate links on this page and nobody paid to be included or ranked. If a price has changed, [email us](mailto:support@creators.select) and we’ll fix it.
+**How we review:** every price and fee here comes from the tool’s own pricing page or help center, linked at the bottom of each card, and was checked on Dec 15, 2026. There are no affiliate links on this page and nobody paid to be included or ranked. If a price has changed, [email us](mailto:support@creators.select) and we’ll fix it.
 
 <Faq />
+
+<DeepDive title="Independent sources" hint="4 sources">
+
+- Gumroad, [source code on GitHub](https://github.com/antiwork/gumroad), with its license.
+- [Gumroad’s open-source move](https://tedium.co/2025/04/06/gumroad-open-source-doge-drama), Tedium, Apr 6, 2025.
+- Stripe, [Pricing](https://stripe.com/pricing): 2.9% + $0.30 per successful US card charge. Checked Dec 15, 2026.
+- IRS, [Form 1099-K threshold reverts to $20,000](https://www.irs.gov/newsroom/irs-issues-faqs-on-form-1099-k-threshold-under-the-one-big-beautiful-bill-dollar-limit-reverts-to-20000), IR-2025-107, Oct 23, 2025. Payment processors send a 1099-K only above $20,000 and 200 sales a year, but every sale is still income.
+
+</DeepDive>
