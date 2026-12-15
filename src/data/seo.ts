@@ -77,6 +77,7 @@ export const SEO: Record<string, { title?: string; description?: string }> = {
 	'news/facebook/creator-dashboard-web': { title: 'Facebook Creator Dashboard comes to the web' },
 	'news/facebook/facebook-ai-labels': { title: 'Facebook stops recommending unlabeled realistic AI' },
 	'news/linkedin/ai-slop-button': { title: 'LinkedIn adds a "seems like AI slop" button' },
+	'news/linkedin/linkedin-in-stream-ads-advice-sessions': { title: 'LinkedIn tests In-Stream Ads pay and paid Advice Sessions' },
 	'news/youtube/youtube-ai-music-payouts': { title: 'YouTube stops paying fully AI songs from subscriptions' },
 	'news/youtube/youtube-dynamic-thumbnails': { title: 'YouTube lets you test up to three thumbnails per video' },
 	'news/youtube/youtube-partner-program-2027': { title: 'YouTube Partner Program requirements change Feb 1, 2027' },
