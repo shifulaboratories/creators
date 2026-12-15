@@ -1,0 +1,131 @@
+---
+/** Penalty-safe quarterly payment from the IRS safe harbor rule. Math in src/lib/tax-data.ts. */
+import { CHECKED } from '../../lib/tax-data';
+---
+
+<div class="sc-widget sh not-content" data-section="money" data-sh>
+	<div class="sc-widget__head">
+		<div>
+			<div class="sc-widget__kicker">Interactive · Safe harbor</div>
+			<p class="sc-widget__title">The quarterly payment that keeps you penalty-free</p>
+		</div>
+	</div>
+
+	<div class="sh-inputs">
+		<label>
+			<span>Last year's total tax</span>
+			<input type="number" inputmode="numeric" min="0" step="100" value="12000" data-in="last" />
+			<small>Your last return, the "total tax" line (Form 1040, line 24)</small>
+		</label>
+		<label>
+			<span>This year's tax, best guess</span>
+			<input type="number" inputmode="numeric" min="0" step="100" value="20000" data-in="this" />
+			<small>The <a href="#find-your-percentage">set-aside calculator</a> gives a rough number</small>
+		</label>
+	</div>
+	<label class="sh-check">
+		<input type="checkbox" data-in="high" />
+		<span>Last year's adjusted gross income was over $150,000 ($75,000 if married filing separately)</span>
+	</label>
+
+	<div class="sh-result" aria-live="polite">
+		<div><span>Pay each quarter</span><b data-out="quarter"></b></div>
+		<p data-out="why"></p>
+	</div>
+
+	<p class="sc-widget__note">
+		Covers federal tax only, from the rule on IRS Form 1040-ES and the IRS estimated taxes page, checked {CHECKED}. Subtract any tax withheld from a day job. Safe harbor stops the penalty; it doesn't lower the bill, so keep saving your full percentage. Not tax advice.
+	</p>
+</div>
+
+<script>
+	import { safeHarbor, fmtUsd } from '../../lib/tax-data';
+	document.querySelectorAll<HTMLElement>('[data-sh]').forEach((root) => {
+		const $ = <T extends Element = HTMLElement>(s: string) => root.querySelector<T>(s)!;
+		const last = $<HTMLInputElement>('[data-in="last"]');
+		const now = $<HTMLInputElement>('[data-in="this"]');
+		const high = $<HTMLInputElement>('[data-in="high"]');
+		const render = () => {
+			const r = safeHarbor(Math.max(0, +last.value || 0), high.checked, Math.max(0, +now.value || 0));
+			$('[data-out="quarter"]').textContent = fmtUsd(r.quarter);
+			$('[data-out="why"]').textContent =
+				r.basis === 'prior'
+					? `That's ${high.checked ? '110%' : '100%'} of last year's tax (${fmtUsd(r.prior)}) in four parts. It's the smaller target, so it's the one to hit. Pay the rest of this year's bill by the April filing deadline.`
+					: `That's 90% of this year's expected tax (${fmtUsd(r.current)}) in four parts, which is smaller than paying off last year's tax. If this year turns out bigger than you guessed, the 90% target moves with it.`;
+		};
+		[last, now, high].forEach((el) => el.addEventListener('input', render));
+		render();
+	});
+</script>
+
+<style>
+	.sh-inputs {
+		display: grid;
+		gap: 0.9rem;
+		margin-bottom: 0.8rem;
+	}
+	@media (min-width: 48rem) {
+		.sh-inputs {
+			grid-template-columns: repeat(2, 1fr);
+			gap: 1.25rem;
+		}
+	}
+	.sh-inputs label {
+		display: grid;
+		gap: 0.3rem;
+		font-size: 0.85rem;
+		color: var(--sc-silver);
+	}
+	.sh-inputs input {
+		font: 600 1.05rem var(--sc-font-display);
+		color: var(--sc-ivory);
+		background: var(--sc-fill-subtle);
+		border: 1px solid var(--sc-line-strong);
+		border-radius: 10px;
+		padding: 0.55rem 0.7rem;
+		min-height: 44px;
+		font-variant-numeric: tabular-nums;
+	}
+	.sh-inputs small {
+		font-size: 0.72rem;
+		color: var(--sc-steel);
+	}
+	.sh-check {
+		display: flex;
+		gap: 0.6rem;
+		align-items: flex-start;
+		font-size: 0.85rem;
+		color: var(--sc-silver);
+		margin-bottom: 1.1rem;
+	}
+	.sh-check input {
+		margin-top: 0.2rem;
+		accent-color: var(--accent);
+		width: 1.1rem;
+		height: 1.1rem;
+	}
+	.sh-result {
+		padding-top: 1rem;
+		border-top: 1px solid var(--sc-line);
+	}
+	.sh-result div {
+		display: flex;
+		align-items: baseline;
+		gap: 0.75rem;
+		flex-wrap: wrap;
+	}
+	.sh-result span {
+		font-size: 0.95rem;
+		color: var(--sc-silver);
+	}
+	.sh-result b {
+		font: 700 clamp(2.2rem, 10vw, 3.2rem) / 1 var(--sc-font-display);
+		color: var(--accent);
+		font-variant-numeric: tabular-nums;
+	}
+	.sh-result p {
+		margin: 0.6rem 0 0;
+		font-size: 0.88rem;
+		color: var(--sc-silver);
+	}
+</style>

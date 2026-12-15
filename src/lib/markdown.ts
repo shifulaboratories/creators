@@ -13,7 +13,7 @@ import { strategyWidgetText } from './strategy-data';
 import { insiderWidgetText } from './insider-data';
 import { growWidgetText } from './grow-data';
 import { sources as moneySources } from './money-data';
-import { sources as taxSources } from './tax-data';
+import { sources as taxSources, estimates, retirement, retirementRoom, fmtUsd, TAX_YEAR } from './tax-data';
 import { sources as paywallSources } from './paywall-data';
 import { sources as insiderSources } from './insider-data';
 import { sources as strategySources } from './strategy-data';
@@ -95,6 +95,21 @@ const widgetText: Record<string, string> = {
 	SignalBoard:
 		'| Signal | Instagram | TikTok | YouTube | Facebook | X | LinkedIn |\n| --- | --- | --- | --- | --- | --- | --- |\n| Watching it through | Top | Top | Top | Counts | Counts | Top |\n| Sending or sharing | Top | Counts | Counts | Counts | Top | Counts |\n| Talking (comments, replies) | Counts | Counts | Not stated | Counts | Top | Counts |\n| Following after | Not stated | Counts | Not stated | Not stated | Counts | Not stated |\n| Liking | Top | Counts | Counts | Counts | Counts (0.708) | Counts |\n| Saying no (not interested, report) | Not stated | Not stated | Penalty | Penalty | Penalty | Not stated |\n\nInstagram: Mosseri, Jan 2025, "The top three signals that matter most for ranking are watch time, likes and sends." TikTok: finishing a longer video is a strong signal (Newsroom, 2020). YouTube: clicks, watch time, surveys, shares, likes, dislikes. Facebook: predicted likes, comments, shares and watching, weighted by what people say in surveys is worth their time (Engineering at Meta, 2021). X: copy-link share 20, reply/quote/DM share 5, follow 4, like 0.708, report -234 (2026 code). LinkedIn: time spent plus likes, comments and reshares; posts predicted to be skipped are scored down (LinkedIn Engineering 2020, CIKM 2026).',
 	ReachSources: reachText,
+	Deadlines:
+		'Federal estimated tax due dates:\n\n' +
+		estimates.due.map((d, i) => `- ${TAX_YEAR + Math.floor(i / 4)} Q${(i % 4) + 1}: **${d.label}** (income from ${d.covers})`).join('\n') +
+		`\n\n${TAX_YEAR} dates from IRS Form 1040-ES (${TAX_YEAR}); ${TAX_YEAR + 1} dates follow the same schedule until that year's form is out. A date on a weekend or holiday moves to the next business day.`,
+	SetAside:
+		`Interactive calculator on the web page: enter creator profit, any W-2 pay and a state rate to get the share of every payment to set aside for federal income tax, self-employment tax and state tax (tax year ${TAX_YEAR}, skips the QBI deduction so it leans high). Not tax advice.`,
+	SafeHarbor:
+		'Safe harbor (IRS Form 1040-ES): no underpayment penalty if payments plus withholding reach the smaller of 90% of this year\'s tax or 100% of last year\'s total tax (110% if last year\'s AGI was over $150,000, or $75,000 married filing separately), paid in four equal parts. Example: last year\'s tax $12,000, this year\'s expected $20,000, AGI under $150,000 -> pay $3,000 a quarter (100% of last year), then the rest by the April filing deadline.',
+	RetirementRoom:
+		'Most a sole proprietor with no employees (under 50, no 401(k) at a job) can put in, from IRS limits and the 20% self-employed rate in Publication 560:\n\n| Profit | Year | Solo 401(k) | SEP IRA | IRA |\n| --- | --- | --- | --- | --- |\n' +
+		([50000, 100000, 200000, 400000] as const)
+			.flatMap((p) => ([2026, 2027] as const).map((y) => [p, y, retirementRoom(p, y, 'under50')] as const))
+			.map(([p, y, r]) => `| ${fmtUsd(p)} | ${y} | ${fmtUsd(r.solo)} | ${fmtUsd(r.sep)} | ${fmtUsd(r.ira)} |`)
+			.join('\n') +
+		`\n\nLimits: 401(k) employee ${fmtUsd(retirement[2026].deferral)} (2026) / ${fmtUsd(retirement[2027].deferral)} (2027); total per plan ${fmtUsd(retirement[2026].dcLimit)} / ${fmtUsd(retirement[2027].dcLimit)}; IRA ${fmtUsd(retirement[2027].ira)}. Catch-up from 50 is extra. Not tax or investment advice.`,
 	...moneyWidgetText,
 	...growWidgetText,
 	...strategyWidgetText,

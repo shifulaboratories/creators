@@ -1,0 +1,162 @@
+---
+/** How much a solo creator can put into a SEP IRA, a solo 401(k) or an IRA for a year's profit. Math in src/lib/tax-data.ts. */
+import { CHECKED } from '../../lib/tax-data';
+---
+
+<div class="sc-widget rr not-content" data-section="money" data-rr>
+	<div class="sc-widget__head">
+		<div>
+			<div class="sc-widget__kicker">Interactive · Retirement room</div>
+			<p class="sc-widget__title">How much you could put away this year</p>
+		</div>
+	</div>
+
+	<div class="rr-row">
+		<div class="sc-chip-row" role="radiogroup" aria-label="Tax year">
+			<button type="button" class="sc-chip is-on" role="radio" aria-checked="true" data-year="2026">2026</button>
+			<button type="button" class="sc-chip" role="radio" aria-checked="false" data-year="2027">2027</button>
+		</div>
+		<div class="sc-chip-row" role="radiogroup" aria-label="Your age at the end of the year">
+			<button type="button" class="sc-chip is-on" role="radio" aria-checked="true" data-age="under50">Under 50</button>
+			<button type="button" class="sc-chip" role="radio" aria-checked="false" data-age="50to59">50 to 59</button>
+			<button type="button" class="sc-chip" role="radio" aria-checked="false" data-age="60to63">60 to 63</button>
+			<button type="button" class="sc-chip" role="radio" aria-checked="false" data-age="64plus">64+</button>
+		</div>
+	</div>
+
+	<label class="rr-input">
+		<span>Creator profit for the year <b data-out="profit"></b></span>
+		<input class="sc-range" type="range" min="0" max="1000" value="560" data-in="profit" aria-label="Creator profit for the year, after expenses" />
+		<small>Schedule C profit, after business expenses</small>
+	</label>
+
+	<div class="rr-cards" aria-live="polite">
+		<div class="rr-card">
+			<span class="rr-card__name">Solo 401(k)</span>
+			<span class="rr-card__value" data-out="solo"></span>
+			<span class="rr-card__note"><span data-out="soloEmployee"></span> as the employee + <span data-out="soloEmployer"></span> as the employer</span>
+		</div>
+		<div class="rr-card">
+			<span class="rr-card__name">SEP IRA</span>
+			<span class="rr-card__value" data-out="sep"></span>
+			<span class="rr-card__note">Employer part only: about 20% of profit after half your SE tax</span>
+		</div>
+		<div class="rr-card">
+			<span class="rr-card__name">IRA or Roth IRA</span>
+			<span class="rr-card__value" data-out="ira"></span>
+			<span class="rr-card__note">On top of either plan above. Roth has income limits</span>
+		</div>
+	</div>
+
+	<p class="sc-widget__note">
+		Sole proprietor or single-member LLC with no employees and no 401(k) at a day job. Uses IRS limits for the year you pick (Notice 2025-67, Notice 2026-66) and the self-employed 20% rate from Publication 560, checked {CHECKED}. A 401(k) at a job shares the same employee limit. Not tax or investment advice; your plan provider runs the exact numbers.
+	</p>
+</div>
+
+<script>
+	import { retirementRoom, fmtUsd, type AgeBand, type PlanYear } from '../../lib/tax-data';
+	const toProfit = (x: number) => (x <= 0 ? 0 : Math.round(Math.pow(10, 3 + (x / 1000) * 3) / 500) * 500);
+	document.querySelectorAll<HTMLElement>('[data-rr]').forEach((root) => {
+		const $ = <T extends Element = HTMLElement>(s: string) => root.querySelector<T>(s)!;
+		const out = (k: string, v: string) => root.querySelectorAll(`[data-out="${k}"]`).forEach((el) => (el.textContent = v));
+		const profitIn = $<HTMLInputElement>('[data-in="profit"]');
+		let year: PlanYear = 2026;
+		let age: AgeBand = 'under50';
+		const render = () => {
+			const profit = toProfit(+profitIn.value);
+			profitIn.style.setProperty('--fill', (+profitIn.value / 1000) * 100 + '%');
+			const r = retirementRoom(profit, year, age);
+			out('profit', fmtUsd(profit));
+			out('solo', fmtUsd(r.solo));
+			out('soloEmployee', fmtUsd(r.soloEmployee));
+			out('soloEmployer', fmtUsd(r.soloEmployer));
+			out('sep', fmtUsd(r.sep));
+			out('ira', fmtUsd(r.ira));
+		};
+		const group = (attr: string, set: (v: string) => void) =>
+			root.querySelectorAll<HTMLButtonElement>(`[${attr}]`).forEach((b) =>
+				b.addEventListener('click', () => {
+					set(b.getAttribute(attr)!);
+					root.querySelectorAll(`[${attr}]`).forEach((x) => {
+						x.setAttribute('aria-checked', String(x === b));
+						x.classList.toggle('is-on', x === b);
+					});
+					render();
+				}),
+			);
+		group('data-year', (v) => (year = +v as PlanYear));
+		group('data-age', (v) => (age = v as AgeBand));
+		profitIn.addEventListener('input', render);
+		render();
+	});
+</script>
+
+<style>
+	.rr-row {
+		display: grid;
+		gap: 0.6rem;
+		margin-bottom: 1rem;
+	}
+	:global(.rr .sc-chip.is-on) {
+		color: #0a0a0a;
+		background: var(--accent);
+		border-color: var(--accent);
+	}
+	.rr-input {
+		display: grid;
+		font-size: 0.85rem;
+		color: var(--sc-silver);
+		margin-bottom: 1.1rem;
+	}
+	.rr-input span {
+		display: flex;
+		justify-content: space-between;
+		gap: 0.5rem;
+	}
+	.rr-input b {
+		color: var(--sc-ivory);
+		font-variant-numeric: tabular-nums;
+	}
+	.rr-input small {
+		font-size: 0.72rem;
+		color: var(--sc-steel);
+	}
+	.rr-cards {
+		display: grid;
+		gap: 0.6rem;
+		padding-top: 1rem;
+		border-top: 1px solid var(--sc-line);
+	}
+	@media (min-width: 48rem) {
+		.rr-cards {
+			grid-template-columns: repeat(3, 1fr);
+		}
+	}
+	.rr-card {
+		display: grid;
+		gap: 0.2rem;
+		align-content: start;
+		padding: 0.85rem 0.95rem;
+		border-radius: 14px;
+		border: 1px solid var(--sc-line);
+		background: var(--sc-fill-subtle);
+	}
+	.rr-card:first-child {
+		border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+	}
+	.rr-card__name {
+		font-size: 0.75rem;
+		font-weight: 600;
+		color: var(--accent);
+	}
+	.rr-card__value {
+		font: 700 1.7rem / 1.1 var(--sc-font-display);
+		color: var(--sc-ivory);
+		font-variant-numeric: tabular-nums;
+	}
+	.rr-card__note {
+		font-size: 0.75rem;
+		color: var(--sc-steel);
+		line-height: 1.4;
+	}
+</style>
