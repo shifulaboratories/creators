@@ -9,6 +9,7 @@
 import { getCollection } from 'astro:content';
 import { siFacebook, siInstagram, siTiktok, siX, siYoutube } from 'simple-icons';
 import { SECTION_LABELS } from '../lib/share';
+import { readMinutes } from '../lib/read-time';
 import { currentLocale, t, withFallback, localize, sectionLabel } from '../i18n';
 import { sortedTerms, termPath } from '../lib/glossary';
 import { topicIcons } from '../data/topic-icons';
@@ -70,7 +71,6 @@ const rows = guides
 		const id = idOf(e);
 		const translated = info.get(e)!.translated;
 		const section = id.split('/')[0];
-		const words = (e.body ?? '').replace(/<[^>]+>|import .*|[#*_`>|-]/g, ' ').split(/\s+/).filter(Boolean).length;
 		return {
 			id,
 			href: localize(locale, `/${id}/`),
@@ -79,7 +79,7 @@ const rows = guides
 			label: sectionLabel(section, locale)!,
 			title: e.data.title,
 			description: e.data.description ?? '',
-			minutes: Math.max(1, Math.round(words / 220)),
+			minutes: readMinutes(id, e.body),
 			rank: (order.indexOf(section) + 1 || 99) * 100 + (e.data.sidebar?.order ?? 50),
 		};
 	})

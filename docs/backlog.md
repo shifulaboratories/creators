@@ -10,6 +10,23 @@ The standing audit of creators.select. Each round re-checks `main` plus open PRs
 
 ---
 
+## Round 3: a new creator on a phone (2026-12-15)
+
+Walked live creators.select as a first-time creator at 375 px wide (home, Learn, Get Paid, Directory, a guide, the offer and contract checkers, search), then crawled all 346 sitemap pages. Every page returns 200 with one h1, and no internal link is broken. Small fixes shipped in the same PR as this section: the offer check now catches "use it in our ads", gifted offers, EUR/GBP/CAD/AUD fees and "IG posts"; read times are measured from the built page (`npm run read-times`); creator, tool and review pages say "email us" instead of "edit this YAML file on GitHub"; Start here leads Learn; Directory previews mix niches.
+
+Ranked, biggest first:
+
+1. **P0. Analytics script contradicts the privacy page.** Every page loads Cloudflare Web Analytics (`static.cloudflareinsights.com/beacon.min.js`, posting to `/cdn-cgi/rum`). It isn't in the repo, so it's switched on in the Cloudflare dashboard. /about/privacy/ promises "no analytics scripts". William's call: turn it off (Cloudflare dashboard, Web Analytics, the creators.select site, disable automatic setup), or keep it and update about/privacy.md first (it's cookieless, but the page must say so). S/S.
+2. **P1. No answer for gifted offers.** "Gifted" and "free product" searches land on the tax page. A free-product DM is the first "deal" most 0 to 10K creators get. Write one guide (say yes or no, ask for budget, disclose, it's taxable) and put it on the 0 to 10K path. The offer check now explains gifted offers and links tax and disclosure. M/S.
+3. **P1. The creator directory skews business and tech.** 27 of 96 creators are "business", 4 "tech", 5 "beauty", 9 "lifestyle", and there's no fitness, fashion, food or parenting niche, while the audience is mostly lifestyle, beauty, fashion and fitness creators (see audience-tone notes). Add 20 or so sourced creators in those niches. M/M.
+4. **P1. UGC and Shorts are missing from the offer check.** No band for YouTube Shorts, and UGC (content the brand posts, not you) is priced like a post. Both are common first paid deals. Add bands from published sources or say "no published range" plainly. M/M.
+5. **P2. GitHub language still shows to creators.** Every guide has an "Edit page" link to GitHub and the home footer says "Contribute on GitHub". Creators don't use GitHub. Rename to "Suggest a fix" (mailto) on guides and keep GitHub on /about/contribute/. S/S. Needs William's OK since open source is part of the pitch.
+6. **P2. The five-minute rule checks the wrong text.** `npm run guides:length` counts markdown only; measured read times show redline-a-contract at 9 min, agencies-and-commissions at 7 and the-research at 6. Point guide-length.mjs at src/data/read-minutes.json and trim or fold those three. S/S.
+7. **P2. Search misses plain questions.** "monetize tiktok" put a Facebook news item first and "youtube monetization requirements" found nothing useful, though /platforms/compare/ and /money/monetization-paths/ answer it (descriptions now name "monetization requirements"). Add a short synonyms pass (pagefind meta or body wording) for the 20 questions in this round's log. S/M.
+8. **P3. Home offer box.** If followers is blank the hand-off lands on Rate Check with an error; the field is now focused, but making followers required on the home form would stop it earlier. S/S.
+
+---
+
 ## Round 2 snapshot (2026-11-28)
 
 Audited `main` (03f29b3): 446 English pages plus /es/ and /pt-br/, build ~3 min cold. Fixes shipped in PR #112.
@@ -130,3 +147,4 @@ Fixed in this round's PR: SwipeDeck slide labels hid the card text from screen r
 | --- | --- | --- |
 | 2026-11-26 | 1 | First audit. Backlog created. Fixed SwipeDeck accessible names, gallery heading order and chip contrast. |
 | 2026-11-28 | 2 | Polish pass (PR #112): hid draft "In progress" chips, read time from 2 min, redirected three Stack outlines, Protect no longer links to the Underground stub, meta descriptions trimmed to 160, heading/table/link-name accessibility fixes. P0-1 confirmed resolved. |
+| 2026-12-15 | 3 | New creator on a phone. Offer check fixes, measured read times, email instead of GitHub on directory pages, Start here first on Learn, varied Directory previews. Search probes used: gifted, free product, media kit, ugc, how much should i charge, shadowban, monetize tiktok, creator fund, manager, taxes, pitch email, link in bio, engagement rate, hacked instagram, onlyfans, rate card, contract, brand deal email, views not followers, youtube monetization requirements. |

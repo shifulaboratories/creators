@@ -13,6 +13,7 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 import { siYoutube } from 'simple-icons';
 import { lineIcons, type Glyph } from './glyphs';
 import { SECTION_LABELS } from './share';
+import { readMinutes } from './read-time';
 
 type Doc = CollectionEntry<'docs'>;
 export type HubGroup = { id: string; title: string; text?: string; href?: string; icon?: string; match: (id: string) => boolean };
@@ -140,7 +141,6 @@ const ELSEWHERE = new Set(['about', 'news', 'jobs', 'guides', 'glossary', 'revie
 
 export type HubGuide = { id: string; href: string; title: string; description: string; minutes: number; order: number };
 
-const words = (e: Doc) => (e.body ?? '').replace(/<[^>]+>|import .*|[#*_`>|-]/g, ' ').split(/\s+/).filter(Boolean).length;
 
 /** English guides (not section index pages), with reading time. */
 export async function loadGuides(): Promise<HubGuide[]> {
@@ -152,7 +152,7 @@ export async function loadGuides(): Promise<HubGuide[]> {
 			href: `/${d.id}/`,
 			title: d.data.title,
 			description: d.data.description ?? '',
-			minutes: Math.max(1, Math.round(words(d) / 220)),
+			minutes: readMinutes(d.id, d.body),
 			order: d.data.sidebar?.order ?? 99,
 		}))
 		.sort((a, b) => a.order - b.order || a.title.localeCompare(b.title));
