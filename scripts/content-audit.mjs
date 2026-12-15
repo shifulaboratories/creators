@@ -46,7 +46,7 @@ const PRIMARY = [
 	/^arxiv\.org$/, /(^|\.)acm\.org$/, /^doi\.org$/, /(^|\.)ieee\.org$/, /(^|\.)nber\.org$/, /(^|\.)ssrn\.com$/, /(^|\.)jstor\.org$/,
 	/(^|\.)pewresearch\.org$/, /(^|\.)\.edu$/, /\.edu$/, /\.gov$/, /\.gov\.[a-z]{2}$/, /\.gc\.ca$/, /(^|\.)europa\.eu$/, /(^|\.)legislation\.gov\.uk$/, /^gov\.uk$/,
 	/(^|\.)nysenate\.gov$/, /(^|\.)sagaftra\.org$/, /(^|\.)sec\.gov$/, /(^|\.)q4cdn\.com$/, /^investor\./, /^ir\./, /^investors\./,
-	/(^|\.)asa\.org\.uk$/, /(^|\.)cap\.org\.uk$/, /(^|\.)adstandards\.ca$/, /(^|\.)copyright\.gov$/, /(^|\.)uspto\.gov$/,
+	/(^|\.)asa\.org\.uk$/, /(^|\.)courtlistener\.com$/, /(^|\.)parliament\.uk$/, /(^|\.)companieshouse\.gov\.uk$/, /(^|\.)cap\.org\.uk$/, /(^|\.)adstandards\.ca$/, /(^|\.)copyright\.gov$/, /(^|\.)uspto\.gov$/,
 ];
 const VENDOR = [
 	/later\.com$/, /hootsuite\.com$/, /sproutsocial\.com$/, /buffer\.com$/, /influencermarketinghub\.com$/, /collabstr\.com$/,

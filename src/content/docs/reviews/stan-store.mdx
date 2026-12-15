@@ -2,9 +2,19 @@
 title: "Stan Store review: pricing, fees and who it’s for"
 description: "An independent Stan Store review: $29 or $99 a month, 0% Stan fee, Stripe processing on top. What it costs at real sales, and who should pick something else."
 payoff: "Know exactly what Stan costs at your sales before the trial ends."
+moves:
+  - do: "Use the 14-day trial to launch one product and see if it sells before the first $29."
+    why: "Stan has no free plan. After the trial you pay every month whether you sell or not."
+    source: "Stan"
+  - do: "Price with Stripe's cut in mind: about $1.75 on a $50 sale, more for buyers abroad."
+    why: "Stan takes 0%, but Stripe charges 2.9% + $0.30 and adds 1.5% when the buyer is in another country."
+    source: "Stan Help Center"
+  - do: "Put a clear refund policy on every product page."
+    why: "A refund sends the buyer the full price, but Stripe keeps its fee, so each refund costs you."
+    source: "Stan Help Center"
 status: draft
 confidence: verified
-lastReviewed: 2026-11-27
+lastReviewed: 2026-12-15
 noAffiliates: true
 cover:
   label: "Stan"
@@ -26,10 +36,21 @@ import Review from '../../../components/tools/Review.astro';
 import CostCompare from '../../../components/tools/CostCompare.astro';
 import ReviewList from '../../../components/tools/ReviewList.astro';
 import Faq from '../../../components/tools/Faq.astro';
+import DeepDive from '../../../components/guide/DeepDive.astro';
 
-A link-in-bio storefront for selling digital products, courses, coaching calls and memberships from one page.
+**The short version:** Stan charges a flat monthly price ($29 or $99) and takes 0% of your sales, so it gets cheaper the more you sell. It’s the wrong pick for testing an idea, because there’s no free plan, only a 14-day trial.
 
 <Review slug="stan-store" />
+
+<figure class="sc-figure">
+<p class="sc-figure__eyebrow">One $50 sale on Stan</p>
+<p class="sc-figure__title">Stan takes nothing; Stripe takes $1.75</p>
+<div class="sc-split">
+<div class="sc-split__bar"><i style="--v:96.5"></i><i style="--v:3.5"></i></div>
+<ul class="sc-split__key"><li><b>$48.25</b>You</li><li><b>$1.75</b>Stripe (2.9% + $0.30)</li></ul>
+</div>
+<figcaption>Before the $29 monthly plan. Add 1.5% if the buyer is in another country, and Stripe’s payout fee (0.25% + $0.25, minimum $1) per payout. Stan Help Center, updated Sep 23, 2026.</figcaption>
+</figure>
 
 ## What it costs at real sales
 
@@ -58,8 +79,20 @@ Type your monthly sales and orders. Every tool is priced the same way, so you ca
 - You’re testing an idea and don’t want a bill before your first sale: Beacons Free or Gumroad cost $0 a month.
 - You want buyers to find you inside a marketplace: Stan doesn’t advertise one.
 
+## Real numbers
+
+Stan’s founder, John Hu, built it to sell his own offers. By September 2025 creators had earned nearly $400 million on Stan, per Entrepreneur. That’s a total across every creator, not a typical result: on a flat-fee tool, what matters is whether **your** monthly sales clear $29 comfortably. At $300 a month in sales (15 orders), Stan costs you about $42 all in; at $5,000 (150 orders) it’s about $219, or 4.4%.
+
 <ReviewList only="stan-store" />
 
-**How we review:** every price and fee here comes from the tool’s own pricing page or help center, linked at the bottom of each card, and was checked on Nov 27, 2026. There are no affiliate links on this page and nobody paid to be included or ranked. If a price has changed, [email us](mailto:support@creators.select) and we’ll fix it.
+**How we review:** every price and fee here comes from the tool’s own pricing page or help center, linked at the bottom of each card, and was checked on Dec 15, 2026. There are no affiliate links on this page and nobody paid to be included or ranked. If a price has changed, [email us](mailto:support@creators.select) and we’ll fix it.
 
 <Faq />
+
+<DeepDive title="Independent sources" hint="3 sources">
+
+- [Creators have already made $400 million on this platform](https://www.entrepreneur.com/starting-a-business/why-this-garyvees-challenge-could-be-the-fastest-way-for/497373), Entrepreneur, Sep 25, 2025.
+- Stripe, [Pricing](https://stripe.com/pricing): 2.9% + $0.30 per successful US card charge. Checked Dec 15, 2026.
+- IRS, [Form 1099-K threshold reverts to $20,000](https://www.irs.gov/newsroom/irs-issues-faqs-on-form-1099-k-threshold-under-the-one-big-beautiful-bill-dollar-limit-reverts-to-20000), IR-2025-107, Oct 23, 2025. Payment processors send a 1099-K only above $20,000 and 200 sales a year, but every sale is still income.
+
+</DeepDive>
