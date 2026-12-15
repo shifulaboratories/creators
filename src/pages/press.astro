@@ -1,0 +1,122 @@
+---
+/**
+ * Press kit: the facts, founder bio, logos, screenshots and a one-page PDF for
+ * anyone writing about Select Creators. Files live in public/press/. The PDF
+ * and social card are made from the launch templates (project files launch/source/).
+ */
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+
+const facts: [string, string][] = [
+	['Website', 'creators.select'],
+	['Price', 'Free. No sign-up, no paywall.'],
+	['Coverage', '100+ guides across 12 platforms, including Instagram, TikTok, YouTube, LinkedIn and X'],
+	['Founder', 'William Lee'],
+	['Source code', 'Open on GitHub under the MIT license'],
+	['How it earns', 'Nothing yet. Any future affiliate link is labeled where it appears, with a free alternative.'],
+	['Instagram', '@selectcreators'],
+	['Press contact', 'support@creators.select'],
+];
+
+const logos = [
+	{ file: 'select-creators-logo-on-dark.svg', label: 'Logo, for dark backgrounds', kind: 'SVG', dark: true },
+	{ file: 'select-creators-logo-on-light.svg', label: 'Logo, for light backgrounds', kind: 'SVG', dark: false },
+	{ file: 'select-creators-seal.svg', label: 'Seal', kind: 'SVG', dark: true },
+	{ file: 'select-creators-seal-white.svg', label: 'Seal, white', kind: 'SVG', dark: true },
+	{ file: 'select-creators-seal-512.png', label: 'Seal, 512px', kind: 'PNG', dark: true },
+];
+
+const shots = [
+	{ file: 'screenshot-home.jpg', label: 'Home' },
+	{ file: 'screenshot-rate.jpg', label: 'Offer check' },
+	{ file: 'screenshot-contract.jpg', label: 'Contract red-flag checker' },
+	{ file: 'screenshot-start.jpg', label: 'Start here paths' },
+];
+---
+
+<StarlightPage
+	frontmatter={{
+		title: 'Press kit',
+		description: 'Facts, founder bio, logos and screenshots for writing about Select Creators, the free creator playbook at creators.select.',
+		tableOfContents: false,
+		prev: false,
+		next: false,
+		editUrl: false,
+	}}
+>
+	<div class="pk not-content">
+		<p class="pk-lede">Select Creators is a free, open-source handbook for working creators: how platform feeds decide what gets seen, what a brand deal should pay, which contract clauses to push back on, and the money side. Every claim links to its source.</p>
+
+		<div class="pk-actions">
+			<a class="pk-btn is-primary" href="/press/select-creators-press-kit.pdf" download>Download the one-pager (PDF)</a>
+			<a class="pk-btn" href="mailto:support@creators.select?subject=Press">Email us</a>
+		</div>
+
+		<h2>Quick facts</h2>
+		<dl class="pk-facts sc-card">
+			{facts.map(([k, v]) => (
+				<div><dt>{k}</dt><dd>{v}</dd></div>
+			))}
+		</dl>
+
+		<h2>About the founder</h2>
+		<p>William Lee is Head of Operations at Producer Labs, a music marketing agency that runs influencer campaigns with all the major labels. He advises Fanfix and several talent agencies that represent top creators. Before that, he was VP of Operations at a talent agency managing 30+ creators with a combined 300M+ followers, closing deals with Fortune 500 brands. The team behind Select Creators is building a talent agency, and the site <a href="/about/how-we-make-money/">says so up front</a>.</p>
+
+		<h2>Boilerplate</h2>
+		<blockquote class="pk-quote">Select Creators (creators.select) is a free, sourced handbook for the creator economy. It covers algorithms, growth, brand deals, contracts, money and account safety across 12 platforms, with free browser-only tools to check a brand offer and flag risky contract clauses. Its code is open source on GitHub.</blockquote>
+
+		<h2>Logos</h2>
+		<p class="pk-note">Use the seal and wordmark as they are: black or white, no recoloring, no outlines, no added effects. Keep clear space around the seal at least half its width.</p>
+		<ul class="pk-grid">
+			{logos.map((l) => (
+				<li class="sc-card">
+					<a href={`/press/${l.file}`} download>
+						<span class={l.dark ? 'pk-swatch is-dark' : 'pk-swatch is-light'}><img src={`/press/${l.file}`} alt="" loading="lazy" /></span>
+						<span class="pk-label">{l.label}<small>{l.kind}</small></span>
+					</a>
+				</li>
+			))}
+		</ul>
+
+		<h2>Screenshots</h2>
+		<ul class="pk-grid pk-shots">
+			{shots.map((s) => (
+				<li class="sc-card">
+					<a href={`/press/${s.file}`} download>
+						<img src={`/press/${s.file}`} alt={`Select Creators on a phone: ${s.label}`} loading="lazy" width="393" height="852" />
+						<span class="pk-label">{s.label}<small>JPG, phone</small></span>
+					</a>
+				</li>
+			))}
+		</ul>
+
+		<p class="pk-note">Need something else, like a quote, data from a guide or a correction? Email <a href="mailto:support@creators.select">support@creators.select</a>.</p>
+	</div>
+</StarlightPage>
+
+<style>
+	.pk { max-width: 46rem; }
+	.pk h2 { margin-top: 3.5rem; margin-bottom: 1rem; }
+	.pk p { color: var(--sl-color-gray-2); }
+	.pk-lede { font-size: 1.2rem; line-height: 1.6; }
+	.pk-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+	.pk-btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 1.25rem; border-radius: 999px; border: 1px solid var(--sc-card-border, rgba(255, 255, 255, 0.12)); color: var(--sl-color-white); text-decoration: none; font-weight: 500; }
+	.pk-btn:hover { border-color: var(--sc-accent); }
+	.pk-btn.is-primary { background: var(--sc-accent); border-color: var(--sc-accent); color: #120c1c; }
+	.pk-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1.25rem 2rem; margin: 0; }
+	.pk-facts dt { font-size: 0.85rem; color: var(--sc-accent); }
+	.pk-facts dd { margin: 0.2rem 0 0; color: var(--sl-color-white); }
+	.pk-quote { margin: 0; padding: 0.25rem 0 0.25rem 1.25rem; border-left: 3px solid var(--sc-accent); color: var(--sl-color-gray-2); font-size: 1.05rem; line-height: 1.65; }
+	.pk-note { font-size: 0.95rem; }
+	.pk-grid { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: 1rem; }
+	.pk-grid li { padding: 0; overflow: hidden; margin: 0; }
+	.pk-grid a { display: flex; flex-direction: column; height: 100%; text-decoration: none; color: var(--sl-color-white); }
+	.pk-swatch { display: grid; place-items: center; height: 8rem; padding: 1.25rem; }
+	.pk-swatch.is-dark { background: #08070a; }
+	.pk-swatch.is-light { background: #f6f4f8; }
+	.pk-swatch { overflow: hidden; }
+	.pk-swatch img { display: block; width: 100%; height: 5.5rem; object-fit: contain; }
+	.pk-shots { grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); }
+	.pk-shots img { display: block; width: 100%; height: 20rem; object-fit: cover; object-position: top; }
+	.pk-label { display: flex; justify-content: space-between; gap: 0.5rem; padding: 0.85rem 1rem; font-weight: 500; font-size: 0.95rem; }
+	.pk-label small { color: var(--sl-color-gray-3); font-weight: 400; }
+</style>
