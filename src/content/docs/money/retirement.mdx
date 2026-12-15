@@ -1,0 +1,105 @@
+---
+title: "Retirement accounts for creators"
+expertReview: tax
+description: "Solo 401(k), SEP IRA or a plain IRA: how much a self-employed creator can save in 2026 and 2027, the deadlines, and which one fits, sourced to the IRS."
+payoff: "Which retirement account fits a creator's income, how much you can put in for 2026 and 2027, and the deadline for each."
+moves:
+  - do: "Put your profit into the calculator below and see your room in each plan."
+    why: "Every dollar you put in a traditional plan comes off this year's taxable income."
+    source: "IRS"
+  - do: "Open a solo 401(k) before Dec 31 if you want the employee part this year."
+    why: "The employee deferral has to be elected by the end of the tax year."
+    source: "IRS Publication 560"
+  - do: "Missed the year-end? A SEP IRA can still be opened until you file."
+    why: "A SEP can be set up and funded as late as your return's due date, extensions included."
+    source: "IRS"
+status: draft
+confidence: verified
+lastReviewed: 2026-12-15
+cover:
+  label: Retirement
+sidebar:
+  order: 5
+---
+
+import RetirementRoom from '../../../components/basics/RetirementRoom.astro';
+import TaxSources from '../../../components/basics/TaxSources.astro';
+import QuickCheck from '../../../components/guide/QuickCheck.astro';
+import DeepDive from '../../../components/guide/DeepDive.astro';
+
+**The short version:** nobody runs a 401(k) for you, so you open your own. A **solo 401(k)** usually lets you save the most, a **SEP IRA** is the simplest and can be opened after the year ends, and an **IRA** works on top of either. Money in a traditional account comes off this year's taxable income; a Roth version is taxed now and grows tax-free.
+
+:::caution[Not tax or investment advice]
+These are general US federal rules for tax years 2026 and 2027. The right plan depends on your income, whether you have employees, whether you also have a 401(k) at a job, and your state. Check with a CPA or enrolled agent before you open one.
+:::
+
+## See your room
+
+<RetirementRoom />
+
+At $100,000 of creator profit in 2026, the calculator gives about **$18,600** for a SEP IRA and about **$43,100** for a solo 401(k). The solo 401(k) wins because of the employee part: up to $24,500 on top of the 20% "employer" slice. At very high profits the two meet at the same cap.
+
+## Know the limits
+
+<figure class="sc-figure">
+<div class="sc-stats">
+<div class="sc-stat is-jade"><span class="sc-stat__value">$24,500 → $25,500</span><span class="sc-stat__label">Employee limit for a 401(k), solo included: 2026, then 2027</span></div>
+<div class="sc-stat is-champagne"><span class="sc-stat__value">$72,000 → $75,000</span><span class="sc-stat__label">Cap on everything going into one plan for you, before catch-up: 2026, then 2027</span></div>
+<div class="sc-stat is-rose"><span class="sc-stat__value">$7,500</span><span class="sc-stat__label">IRA limit in both 2026 and 2027, plus $1,100 more from age 50</span></div>
+<div class="sc-stat is-amethyst"><span class="sc-stat__value">$8,500</span><span class="sc-stat__label">2027 401(k) catch-up from age 50 ($8,000 in 2026). Ages 60 to 63 get $11,750 ($11,250 in 2026)</span></div>
+</div>
+<figcaption>IRS IR-2025-111 and Notice 2025-67 (2026); IRS IR-2026-136 and Notice 2026-66 (2027)</figcaption>
+</figure>
+
+## Pick the plan that fits
+
+<figure class="sc-figure">
+<div class="sc-compare">
+<div class="sc-compare__side is-jade"><h3>Solo 401(k)</h3><ul><li>Most room at low and middle profits, thanks to the employee part</li><li>Only you (and a spouse) can be in it. Hire an employee and the rules change</li><li>Roth option for the employee part at most providers</li><li>Once it holds $250,000 or more, file Form 5500-EZ every year</li></ul></div>
+<div class="sc-compare__side is-champagne"><h3>SEP IRA</h3><ul><li>Easiest to open and run. No yearly IRS filing for you</li><li>Only the "employer" part: about 20% of profit after half your self-employment tax</li><li>Can be opened and funded up to your filing deadline, extensions included</li><li>If you hire, you have to contribute the same percentage for eligible employees</li></ul></div>
+</div>
+<figcaption>IRS one-participant 401(k) page, SEP FAQs and Publication 560</figcaption>
+</figure>
+
+**Why 20% and not 25%:** the plan rules say 25% of compensation, but for a self-employed person "compensation" is profit after half your self-employment tax *and after the contribution itself*. That works out to 20% of profit after half the SE tax. Publication 560 has the worksheet.
+
+**Have a day job with a 401(k)?** The $24,500 (2026) employee limit is per person, not per plan. Whatever you defer at work comes out of the employee room in your solo 401(k). The employer part of the solo plan is separate.
+
+## Mind the deadlines
+
+<figure class="sc-figure">
+<ol class="sc-steps">
+<li class="is-active"><strong>Dec 31</strong><span>Solo 401(k): elect your employee deferral by the end of the tax year. Open the plan before then to keep it simple. Publication 560 lets a sole proprietor with no employees adopt one after year-end, by the filing deadline without extensions, so ask your provider what they allow for a first year.</span></li>
+<li><strong>Filing deadline</strong><span>Solo 401(k) contributions can be paid in by your return's due date, extensions included. SEP IRA: open and fund by the same date.</span></li>
+<li><strong>April 15</strong><span>IRA and Roth IRA contributions for the prior year, no extensions.</span></li>
+</ol>
+<figcaption>IRS Publication 560, SEP FAQs and Retirement plans for self-employed people</figcaption>
+</figure>
+
+## Roth or traditional
+
+- **Traditional** lowers your tax now and you pay tax when you take it out in retirement. It tends to make sense in a big year.
+- **Roth** gives no break now, but the growth comes out tax-free later. It tends to make sense in a lean year, when your tax rate is low.
+- A **Roth IRA** has income limits. For 2027 the amount you can put in phases out between $158,000 and $173,000 of modified AGI if you're single, and $250,000 to $260,000 if married filing jointly ($153,000 to $168,000 and $242,000 to $252,000 for 2026).
+
+Creator income swings, so it's normal to pick differently each year.
+
+## Set it up
+
+<QuickCheck
+  title="Retirement setup"
+  id="money-retirement"
+  items={[
+    { text: "Run the calculator with this year's profit so far" },
+    { text: "Pick a plan with your CPA before Dec 31", hint: "Solo 401(k) for the most room, SEP if you want simple or you're past year-end." },
+    { text: "Open it at a low-cost brokerage", hint: "Use your EIN if you have one. Compare fees, not perks." },
+    { text: "Add your contribution to the tax account routine", hint: "Pay it in by the deadline, then tell whoever does your return." },
+  ]}
+  done="Plan picked."
+/>
+
+Contributions you make for yourself as a sole proprietor go on Schedule 1 of your Form 1040, not on Schedule C. They lower income tax, not self-employment tax. Running payroll through an S corp changes the math: see [LLC or S corp?](/money/llc-vs-s-corp/).
+
+<DeepDive title="Sources" hint="8 sources">
+<TaxSources bare ids={['retire', 'n2567', 'retire2027', 'n2666', 'solo401k', 'sepFaq', 'selfEmployedPlans', 'p560']} />
+</DeepDive>

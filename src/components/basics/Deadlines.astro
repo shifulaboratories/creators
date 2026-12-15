@@ -8,7 +8,7 @@ import { estimates, TAX_YEAR } from '../../lib/tax-data';
 		{
 			estimates.due.map((d, i) => (
 				<li data-date={d.date}>
-					<span class="dl-q">Q{i + 1}</span>
+					<span class="dl-q">{TAX_YEAR + Math.floor(i / 4)} · Q{(i % 4) + 1}</span>
 					<span class="dl-date">{d.label}</span>
 					<span class="dl-covers">Income from {d.covers}</span>
 					<span class="dl-badge" data-badge />
@@ -18,7 +18,7 @@ import { estimates, TAX_YEAR } from '../../lib/tax-data';
 	</ol>
 	<p class="dl-next" data-next aria-live="polite"></p>
 	<figcaption>
-		Estimated tax due dates for tax year {TAX_YEAR}, from IRS Form 1040-ES. A due date on a weekend or holiday moves to the next business day. You can skip the January payment if you file your return by Feb 1, 2027 and pay everything you owe with it.
+		Estimated tax due dates for tax years {TAX_YEAR} and {TAX_YEAR + 1}, the next four shown. The {TAX_YEAR} dates are from IRS Form 1040-ES ({TAX_YEAR}); the {TAX_YEAR + 1} dates follow the same schedule until that year's form is out. A due date on a weekend or holiday moves to the next business day. You can skip a January payment if you file your return by Jan 31 (Feb 1, 2027 this time) and pay everything you owe with it.
 	</figcaption>
 </figure>
 
@@ -27,6 +27,7 @@ import { estimates, TAX_YEAR } from '../../lib/tax-data';
 		const now = new Date();
 		const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
 		let next: HTMLElement | null = null;
+		let shown = 0;
 		root.querySelectorAll<HTMLElement>('li[data-date]').forEach((li) => {
 			const [y, m, d] = li.dataset.date!.split('-').map(Number);
 			const due = Date.UTC(y, m - 1, d);
@@ -34,7 +35,10 @@ import { estimates, TAX_YEAR } from '../../lib/tax-data';
 			if (due < today) {
 				li.classList.add('is-past');
 				badge.textContent = 'Passed';
-			} else if (!next) {
+				return;
+			}
+			if (++shown > 4) li.classList.add('is-later');
+			if (!next) {
 				next = li;
 				li.classList.add('is-next');
 				const days = Math.round((due - today) / 864e5);
@@ -44,7 +48,9 @@ import { estimates, TAX_YEAR } from '../../lib/tax-data';
 		const p = root.querySelector('[data-next]')!;
 		p.textContent = next
 			? ''
-			: 'All of this year’s dates have passed. The next year’s dates come out with the new Form 1040-ES; the first payment is normally due in mid-April.';
+			: 'All of these dates have passed. The next year’s dates come out with the new Form 1040-ES; the first payment is normally due in mid-April.';
+		// Without JavaScript every row shows; with it, past dates drop off and the next four stay.
+		root.classList.add('is-live');
 	});
 </script>
 
@@ -73,6 +79,10 @@ import { estimates, TAX_YEAR } from '../../lib/tax-data';
 	}
 	.dl-list li.is-past {
 		opacity: 0.5;
+	}
+	.is-live .dl-list li.is-past,
+	.is-live .dl-list li.is-later {
+		display: none;
 	}
 	.dl-list li.is-next {
 		border-color: color-mix(in srgb, var(--accent) 60%, transparent);
