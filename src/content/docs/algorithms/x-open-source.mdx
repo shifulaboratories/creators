@@ -14,7 +14,7 @@ moves:
     source: "X code"
 status: draft
 confidence: verified
-lastReviewed: 2026-11-26
+lastReviewed: 2026-12-15
 cover:
   label: X, open source
   tint: x
@@ -66,7 +66,7 @@ These are the numbers the ranker multiplies each predicted action by. Toggle bet
 <figure class="sc-figure">
 <div class="sc-compare">
 <div class="sc-compare__side is-cyan"><h3>2023: twitter/the-algorithm</h3><ul><li>About 1,500 candidates per request, roughly half from accounts you follow</li><li>A neural network of about 48M parameters predicts 10 kinds of engagement</li><li>Weights published as of April 5, 2023</li></ul></div>
-<div class="sc-compare__side is-ion"><h3>2026: xai-org/x-algorithm</h3><ul><li>A Grok-based transformer called Phoenix ranks posts from the viewer's recent engagement history</li><li>Predicts many more actions, including dwell time, shares by DM and copy link, and follows</li><li>Filtering and visibility code published, with dated updates</li></ul></div>
+<div class="sc-compare__side is-ion"><h3>2026: xai-org/x-algorithm</h3><ul><li>A transformer called Phoenix ranks posts from the viewer's recent engagement history. The first release shipped a sample ported from Grok-1; the production code is now published</li><li>Predicts many more actions, including dwell time, shares by DM and copy link, and follows</li><li>Filtering and visibility code published, with dated updates</li></ul></div>
 </div>
 <figcaption>What each public release covers</figcaption>
 </figure>
@@ -74,6 +74,10 @@ These are the numbers the ranker multiplies each predicted action by. Toggle bet
 ### What the 2026 code shows
 
 **Where posts come from.** Posts from accounts you follow come from a service called Thunder. Posts from accounts you don't follow come from Phoenix retrieval and SimClusters, plus a shared list of popular recent posts. Both kinds are ranked by the same model. <span class="sc-tag is-code">From the code</span>
+
+**Recent changes.** X logs dated updates in the README. On Oct 8, 2026 it said the ranking model now estimates how long you'll spend on each post much better. On Oct 13, 2026 it said retrieval is also trained to find posts people read all the way through. Both push toward posts people actually read, not just tap. <span class="sc-tag is-code">From the code</span>
+
+**Scores don't depend on the neighbors.** During ranking, each post is scored only against the viewer's history, never against the other posts in the batch, so a post's score is the same whatever it's shown next to. <span class="sc-tag is-code">From the code</span>
 
 **Three adjustments after scoring:**
 
@@ -102,7 +106,7 @@ Skip summaries that claim there are "no hand-engineered features." The published
 
 <DeepDive title="Sources" hint="4 sources">
 
-- xAI, [xai-org/x-algorithm](https://github.com/xai-org/x-algorithm), README and [`home-mixer/params/param.rs`](https://github.com/xai-org/x-algorithm/blob/main/home-mixer/params/param.rs), checked Nov 26, 2026.
+- xAI, [xai-org/x-algorithm](https://github.com/xai-org/x-algorithm), README and [`home-mixer/params/param.rs`](https://github.com/xai-org/x-algorithm/blob/main/home-mixer/params/param.rs), checked Dec 15, 2026 (Notable updates through Oct 26, 2026).
 - Twitter, [twitter/the-algorithm-ml, Heavy Ranker README](https://github.com/twitter/the-algorithm-ml/blob/main/projects/home/recap/README.md), weights dated April 5, 2023.
 - X Engineering, [Twitter's Recommendation Algorithm](https://blog.x.com/engineering/en_us/topics/open-source/2023/twitter-recommendation-algorithm), 2023.
 - TechCrunch, [X open sources its algorithm while facing a transparency fine and Grok controversies](https://techcrunch.com/2026/01/20/x-open-sources-its-algorithm-while-facing-a-transparency-fine-and-grok-controversies/), Jan 20, 2026.

@@ -1,0 +1,110 @@
+---
+title: "The new feeds: models that read your posts"
+description: "Since 2024, YouTube, Meta, LinkedIn and X have rebuilt their feeds around large models that read what a post is about and each viewer's full history. What changed, and what it means for you."
+payoff: "What the 2024 to 2026 rebuilds at YouTube, Meta, LinkedIn and X changed, from their own papers, and the four things it means for your posts."
+moves:
+  - do: "Make the topic obvious in the words, the visuals and the first seconds, and keep them saying the same thing."
+    why: "YouTube and LinkedIn now represent each post by what it's about, read from its content, before anyone reacts to it."
+    source: "YouTube PLUM, LinkedIn papers"
+  - do: "Judge a post by whether the right people were glad they saw it, not by spikes."
+    why: "Facebook Reels now asks viewers if a video matched their interests and feeds that into ranking. X retrains on read-through."
+    source: "Engineering at Meta, X code"
+  - do: "Drop pods, comment bait and automation tools."
+    why: "LinkedIn says it's working to make engagement pods ineffective and is cutting 'comment to agree' posts."
+    source: "LinkedIn, Mar 2026"
+status: draft
+confidence: verified
+lastReviewed: 2026-12-15
+cover:
+  label: The new feeds
+sidebar:
+  order: 13
+tldr:
+  - "YouTube, Meta, LinkedIn and X have moved to large models that read each viewer's history as a sequence and read what a post is about."
+  - "Facebook Reels now asks viewers whether a video matched their interests, and ranks on the answer."
+  - "Clear topics, satisfied viewers and real engagement matter more. Tricks that fake signals matter less."
+---
+
+import DeepDive from '../../../components/guide/DeepDive.astro';
+
+**The short version:** for a decade, feeds worked like a scorecard. Hundreds of hand-built features went into separate models, and engineers tuned the weights. Since 2024, YouTube, Meta, LinkedIn and X have published rebuilds around one idea borrowed from language models: read each viewer's history as a sequence, read the post itself, and predict what this person does next. The basic shape is the same: shortlist, score, clean up. What's new is that the models understand what your post is about and whether people were glad they saw it.
+
+## See what changed
+
+<figure class="sc-figure">
+<p class="sc-figure__eyebrow">Feeds before and after the rebuild</p>
+<p class="sc-figure__title">From counting signals to reading content and history</p>
+<div class="sc-compare">
+<div class="sc-compare__side is-quiet"><h3>The scorecard feed</h3><ul><li>Hundreds of hand-built features</li><li>A separate model for each task</li><li>A new post is a blank ID until people react</li><li>Mostly learns from clicks, likes and watch time</li></ul></div>
+<div class="sc-compare__side is-ion"><h3>The reading feed</h3><ul><li>Reads each viewer's actions in order, like a sentence</li><li>One large model handles many tasks</li><li>Reads the post's text and video, so it knows the topic on day one</li><li>Also learns from asking people if it matched their interests</li></ul></div>
+</div>
+<figcaption>Our summary of Meta (ICML 2024), YouTube (Oct 2025), LinkedIn (Jan and Oct 2025, Mar 2026) and X (2026). Sources below.</figcaption>
+</figure>
+
+Meta's 2024 paper named the approach "generative recommenders": instead of hand-built features, a model reads a person's sequence of actions and predicts the next one, trained on "tens of billions of user actions" a day. <span class="sc-tag is-research">From the research</span>
+
+## Know who has shipped it
+
+<figure class="sc-figure">
+<ol class="sc-steps">
+<li><strong>YouTube, Oct 2025</strong><span>PLUM gives every video a "semantic ID" built from its content, then a language-model-style model writes out the IDs of videos you're likely to watch next. It's in production for long-form and Shorts.</span></li>
+<li><strong>LinkedIn, 2025 to 2026</strong><span>One fine-tuned LLaMA 3 model replaced several separate retrieval systems. Ranking now uses "Generative Recommenders" that read your interactions over time.</span></li>
+<li><strong>Instagram, 2025</strong><span>Each surface runs a funnel of retrieval, early ranking and late ranking, now more than 1,000 models, each predicting actions like a like, comment or follow.</span></li>
+<li><strong>X, 2026</strong><span>A transformer scores each post against your recent history. In October 2026 X retrained retrieval to find posts people read all the way through.</span></li>
+<li class="is-active"><strong>Facebook Reels, Jan 2026</strong><span>A model trained on in-feed surveys ("How well does this video match your interests?") now feeds both shortlisting and final ranking.</span></li>
+</ol>
+<figcaption>Every line is sourced in Sources at the end of this guide</figcaption>
+</figure>
+
+## Make the topic obvious
+
+The reading feeds understand a post before anyone reacts to it. YouTube's PLUM turns each video's content into a code that groups it with similar videos. LinkedIn's retrieval model reads the post's text. <span class="sc-tag is-research">From the research</span>
+
+So a post that is unclear about what it is, or whose caption says one thing while the video does another, starts in the wrong neighborhood. LinkedIn says it's reducing "videos that don't match the text." <span class="sc-tag is-platform">From the platform</span>
+
+**Do this:** say the topic in the first line, the first seconds and the cover, in the words your audience would use.
+
+## Earn "glad I saw it," not just a tap
+
+The platforms are now measuring satisfaction directly, then training on it.
+
+<figure class="sc-figure">
+<div class="sc-stats">
+<div class="sc-stat"><span class="sc-stat__value">71.5%</span><span class="sc-stat__label">Facebook's accuracy at spotting what people truly want, up from 59.5% before the survey model</span></div>
+<div class="sc-stat is-ion"><span class="sc-stat__value">+5.4%</span><span class="sc-stat__label">High survey ratings in a test with over 10 million people</span></div>
+<div class="sc-stat"><span class="sc-stat__value">−6.84%</span><span class="sc-stat__label">Low survey ratings in the same test</span></div>
+</div>
+<figcaption>Engineering at Meta, Jan 14, 2026. Meta says engagement signals alone "may not fully capture" what people care about.</figcaption>
+</figure>
+
+This is the same direction YouTube took when it started counting only "valued watchtime" from videos people rate 4 or 5 stars, and X took when it trained retrieval on posts people finish. <span class="sc-tag is-platform">From the platform</span> A hook that wins the tap but leaves people feeling tricked now costs you twice: in watch time and in the survey model.
+
+## Expect a fairer shot for new posts
+
+Older systems knew almost nothing about a brand-new post or a brand-new viewer. The reading feeds do better at both, because they can lean on what the post is about instead of a reaction history.
+
+- **LinkedIn's 360Brew** paper found its advantage over the old models was largest for members with few past interactions. <span class="sc-tag is-research">From the research</span>
+- **YouTube's PLUM** spread recommendations across far more videos: in offline tests, covering 95% of Shorts impressions took about 13 times as many distinct videos. <span class="sc-tag is-research">From the research</span>
+- **X's code** lifts posts from authors with few impressions toward a target position. <span class="sc-tag is-code">From the code</span>
+
+Small accounts with a clear topic are better placed than they were a few years ago, and big accounts can coast less on follower count. <span class="sc-tag is-practitioner">Our read</span>
+
+## Stop faking signals
+
+Pods, auto-comments and "comment YES" prompts inflate counts without making anyone glad they saw the post, which is exactly what the survey and read-through signals above are built to catch. LinkedIn said in March 2026 it is working to make engagement pods ineffective, curb comment automation and cut engagement bait. <span class="sc-tag is-platform">From the platform</span>
+
+**What hasn't changed:** every feed still shortlists, predicts actions and combines them with weights the platform chooses. X still publishes that formula. See [how the algorithm picks what people see](/algorithms/how-recommenders-work/) and [inside X's open-source algorithm](/algorithms/x-open-source/).
+
+<DeepDive title="Sources" hint="9 sources">
+
+- Jiaqi Zhai et al., [Actions Speak Louder than Words: Trillion-Parameter Sequential Transducers for Generative Recommendations](https://arxiv.org/abs/2402.17152), Meta, ICML 2024.
+- Ruining He et al., [PLUM: Adapting Pre-trained Language Models for Industrial-scale Generative Recommendations](https://arxiv.org/abs/2510.07784), Google DeepMind and YouTube, Oct 9, 2025. Live test vs production: Shorts panel click-through +4.96%; 13.24x effective vocabulary for Shorts (offline).
+- LinkedIn, [Large Scale Retrieval for the LinkedIn Feed using Causal Language Models](https://arxiv.org/abs/2510.14223), Oct 16, 2025. One LLaMA 3 (3B) dual encoder replaced the multi-source retrieval stack.
+- LinkedIn FAIT, [360Brew: A Decoder-only Foundation Model for Personalized Ranking and Recommendation](https://arxiv.org/abs/2501.16450), Jan 2025. 150B parameters, over 30 tasks; biggest gains for cold-start members.
+- LinkedIn Pressroom, [How LinkedIn is improving the Feed](https://news.linkedin.com/2026/ImprovingTheFeed), Mar 12, 2026.
+- Engineering at Meta, [Journey to 1000 models: scaling Instagram's recommendation system](https://engineering.fb.com/2025/05/21/production-engineering/journey-to-1000-models-scaling-instagrams-recommendation-system/), May 21, 2025.
+- Senthil Rajagopalan et al., [Adapting the Facebook Reels RecSys AI model based on user feedback](https://engineering.fb.com/2026/01/14/ml-applications/adapting-the-facebook-reels-recsys-ai-model-based-on-user-feedback/), Engineering at Meta, Jan 14, 2026.
+- X (xAI), [x-algorithm README](https://github.com/xai-org/x-algorithm), Notable updates Oct 8 and Oct 13, 2026, and "Key Design Decisions," checked Dec 15, 2026.
+- Cristos Goodrow, [On YouTube's recommendation system](https://blog.youtube/inside-youtube/on-youtubes-recommendation-system/), Sept 15, 2021.
+
+</DeepDive>
