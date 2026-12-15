@@ -1,0 +1,16 @@
+# Directory entry. Price checked 2026-12-15 on the page in pricingUrl.
+name: "Mercury"
+url: https://mercury.com/
+slot: banking
+what: "Online business banking with cards, invoicing and bill pay, built for companies (LLCs and corporations)."
+who: "Creators who have set up a company and want a free business bank."
+pricing:
+  free: true
+  fromUsdPerMonth: 29.90
+  note: "Mercury plan $0/mo; Plus $29.90/mo adds invoicing extras"
+pricingUrl: https://mercury.com/pricing
+lastVerified: 2026-12-15
+bestFor: "Free banking once you've formed an LLC or corp"
+alternative: "Novo (free business checking)"
+guide: /money/
+affiliate: false

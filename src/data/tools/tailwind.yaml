@@ -1,0 +1,16 @@
+# Directory entry. Price checked 2026-12-15 on the page in pricingUrl.
+name: "Tailwind"
+url: https://www.tailwindapp.com/
+slot: scheduling
+what: "Pinterest scheduling, pin design and keyword tools in one app."
+who: "Creators who get traffic from Pinterest."
+platforms: [pinterest]
+pricing:
+  free: false
+  fromUsdPerMonth: 17.99
+  note: "Pin scheduling $17.99/mo yearly or $29.99 month to month; you can start free"
+pricingUrl: https://www.tailwindapp.com/pricing
+lastVerified: 2026-12-15
+bestFor: "Scheduling Pinterest pins"
+alternative: "Pinterest's own free scheduler"
+affiliate: false

@@ -1,0 +1,15 @@
+# Directory entry. Price checked 2026-12-15 on the page in pricingUrl.
+name: "Adobe Express"
+url: https://www.adobe.com/express/
+slot: design
+what: "Templates for posts, thumbnails and short videos, with Adobe Stock and AI image tools."
+who: "Creators who want Canva-style templates with Adobe fonts and stock."
+pricing:
+  free: true
+  fromUsdPerMonth: 9.99
+  note: "Free plan; Premium $9.99/mo"
+pricingUrl: https://www.adobe.com/express/pricing
+lastVerified: 2026-12-15
+bestFor: "Quick templated graphics with Adobe assets"
+alternative: "Canva (free plan)"
+affiliate: false

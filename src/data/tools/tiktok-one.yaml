@@ -1,0 +1,15 @@
+# Directory entry. Price checked 2026-12-15 on the page in pricingUrl.
+name: "TikTok One"
+url: https://ads.tiktok.com/help/article/about-tiktok-one-for-creators
+slot: brand-deals
+what: "TikTok's official place for brands to find creators, list your rates and join paid brand projects."
+who: "Creators 18+ with at least 1,000 followers for most projects."
+platforms: [tiktok]
+pricing:
+  free: true
+  note: "Free to sign up; project requirements vary"
+pricingUrl: https://ads.tiktok.com/resources/help/article/how-creators-can-sign-up-for-tiktok-one
+lastVerified: 2026-12-15
+bestFor: "Brand deals that come through TikTok itself"
+alternative: "Collabstr (15% marketplace)"
+affiliate: false

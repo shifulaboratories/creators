@@ -1,0 +1,16 @@
+# Directory entry. Price checked 2026-12-15 on the page in pricingUrl.
+name: "Publer"
+url: https://publer.com/
+slot: scheduling
+what: "A low-cost scheduler for Instagram, TikTok, YouTube, LinkedIn and more, priced per account."
+who: "Solo creators posting to a few accounts."
+platforms: [instagram, tiktok, youtube, linkedin, facebook, x]
+pricing:
+  free: true
+  fromUsdPerMonth: 5
+  note: "Free for 3 accounts (10 scheduled posts each); Professional from $5/mo per account"
+pricingUrl: https://publer.com/help/en/article/what-are-publers-plans-and-pricing-15h4yqh
+lastVerified: 2026-12-15
+bestFor: "Cheap scheduling for a handful of accounts"
+alternative: "Buffer (free plan)"
+affiliate: false

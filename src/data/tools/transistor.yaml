@@ -1,0 +1,16 @@
+# Directory entry. Price checked 2026-12-15 on the page in pricingUrl.
+name: "Transistor"
+url: https://transistor.fm/
+slot: podcast
+what: "Podcast hosting with unlimited shows on one plan, private podcasts and listener stats."
+who: "Podcasters running more than one show, or a members-only feed."
+platforms: [podcast]
+pricing:
+  free: false
+  fromUsdPerMonth: 19
+  note: "Starter $19/mo (40,000 downloads a month); 14-day free trial"
+pricingUrl: https://transistor.fm/pricing/
+lastVerified: 2026-12-15
+bestFor: "Several shows on one hosting bill"
+alternative: "Spotify for Creators (free hosting)"
+affiliate: false

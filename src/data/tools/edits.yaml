@@ -1,0 +1,15 @@
+# Directory entry. Price checked 2026-12-15 on the page in pricingUrl.
+name: "Edits"
+url: https://apps.apple.com/us/app/id6738967378
+slot: editing
+what: "Instagram's own free phone video editor for Reels, with captions, effects and a timeline."
+who: "Instagram creators who edit on their phone."
+platforms: [instagram]
+pricing:
+  free: true
+  note: "Free from Instagram; the App Store lists optional in-app purchases"
+pricingUrl: https://apps.apple.com/us/app/id6738967378
+lastVerified: 2026-12-15
+bestFor: "Editing Reels on your phone for free"
+alternative: "CapCut (free plan)"
+affiliate: false

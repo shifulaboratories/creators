@@ -1,0 +1,15 @@
+# Directory entry. Price checked 2026-12-15 on the page in pricingUrl.
+name: "Buy Me a Coffee"
+url: https://buymeacoffee.com/
+slot: community
+what: "A tip jar, memberships and a small shop on one page, with no monthly fee."
+who: "Creators who want fans to support them with one tap."
+pricing:
+  free: true
+  feePct: 0.05
+  note: "No monthly fee; 5% of each payment plus Stripe processing"
+pricingUrl: https://help.buymeacoffee.com/en/articles/8105744-how-to-calculate-charges-on-your-payment
+lastVerified: 2026-12-15
+bestFor: "Tips and simple memberships"
+alternative: "Ko-fi (0% on tips)"
+affiliate: false

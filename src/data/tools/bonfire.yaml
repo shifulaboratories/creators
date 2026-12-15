@@ -1,0 +1,14 @@
+# Directory entry. Price checked 2026-12-15 on the page in pricingUrl.
+name: "Bonfire"
+url: https://www.bonfire.com/
+slot: merch
+what: "Print-on-demand shirts and merch campaigns: you set the price and keep the difference over the base cost."
+who: "Creators testing a first merch drop."
+pricing:
+  free: true
+  note: "Free to sell; your profit is your price minus the product's base cost"
+pricingUrl: https://help.bonfire.com/en/articles/1614156-pricing-fees
+lastVerified: 2026-12-15
+bestFor: "A no-risk first merch drop"
+alternative: "Fourthwall (free plan)"
+affiliate: false

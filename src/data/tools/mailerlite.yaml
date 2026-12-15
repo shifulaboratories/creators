@@ -1,0 +1,15 @@
+# Directory entry. Price checked 2026-12-15 on the page in pricingUrl.
+name: "MailerLite"
+url: https://www.mailerlite.com/
+slot: email
+what: "Email newsletters, signup forms, landing pages and automations with a free plan."
+who: "Creators starting an email list on a small budget."
+pricing:
+  free: true
+  fromUsdPerMonth: 10.80
+  note: "Free up to 250 subscribers; Comfort $12/mo for 500 ($10.80 billed yearly)"
+pricingUrl: https://www.mailerlite.com/pricing
+lastVerified: 2026-12-15
+bestFor: "A cheap, simple first email list"
+alternative: "Kit (free plan)"
+affiliate: false

@@ -1,0 +1,16 @@
+# Directory entry. Price checked 2026-12-15 on the page in pricingUrl.
+name: "Memberful"
+url: https://memberful.com/
+slot: community
+what: "Paid memberships that plug into your own website, newsletter or podcast, owned by Patreon."
+who: "Creators with their own site who want members on their own brand."
+pricing:
+  free: false
+  fromUsdPerMonth: 49
+  feePct: 0.049
+  note: "$49/mo plus 4.9% of sales and Stripe fees"
+pricingUrl: https://memberful.com/pricing
+lastVerified: 2026-12-15
+bestFor: "Memberships on your own website"
+alternative: "Ghost (memberships built in, 0% fee)"
+affiliate: false

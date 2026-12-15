@@ -1,0 +1,15 @@
+# Directory entry. Price checked 2026-12-15 on the page in pricingUrl.
+name: "Figma"
+url: https://www.figma.com/
+slot: design
+what: "Pro design software in the browser, used for thumbnails, carousels, decks and brand kits."
+who: "Creators and designers who want precise layouts and shared files."
+pricing:
+  free: true
+  fromUsdPerMonth: 12
+  note: "Free for 3 projects; Professional $12/mo per editor yearly ($15 monthly)"
+pricingUrl: https://www.figma.com/pricing/
+lastVerified: 2026-12-15
+bestFor: "Precise design work you share with an editor or designer"
+alternative: "Canva (free plan)"
+affiliate: false

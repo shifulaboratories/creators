@@ -1,0 +1,15 @@
+# Directory entry. Price checked 2026-12-15 on the page in pricingUrl.
+name: "HeyGen"
+url: https://www.heygen.com/
+slot: ai
+what: "Makes talking-head videos from a script with an AI avatar of you, and translates videos with your cloned voice."
+who: "Educators and business creators who want to translate or scale talking-head videos."
+pricing:
+  free: true
+  fromUsdPerMonth: 24
+  note: "Free: 3 watermarked 1-min videos a month; Creator $29/mo ($24 billed yearly)"
+pricingUrl: https://www.heygen.com/pricing
+lastVerified: 2026-12-15
+bestFor: "Translating your videos into other languages"
+alternative: "ElevenLabs (voice only, free plan)"
+affiliate: false

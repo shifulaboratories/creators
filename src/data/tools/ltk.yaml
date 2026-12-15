@@ -1,0 +1,14 @@
+# Directory entry. Price checked 2026-12-15 on the page in pricingUrl.
+name: "LTK"
+url: https://company.shopltk.com/en/creator
+slot: storefront
+what: "A shopping app and creator storefront linking to 7,000+ retailers, where you earn commission on sales."
+who: "Fashion, home and beauty creators with engaged followers; you apply to join."
+pricing:
+  free: true
+  note: "By application; commission rates are set by each retailer"
+pricingUrl: https://company.shopltk.com/en/creator
+lastVerified: 2026-12-15
+bestFor: "Shoppable posts in fashion and home"
+alternative: "ShopMy (free)"
+affiliate: false
