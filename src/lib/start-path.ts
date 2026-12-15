@@ -41,6 +41,7 @@ const STAGE_LIST: Omit<Stage, 'guides'>[] = [
 			{ title: 'Pick your lane', guides: ['grow/niche', 'algorithms/how-recommenders-work', 'protect/account-security'] },
 			{ title: 'Make posts that travel', guides: ['grow/hooks', 'grow/formats', 'algorithms/keep-them-watching'] },
 			{ title: 'Build the habit', guides: ['grow/cadence', 'grow/analytics'] },
+			{ title: 'Your first brand offers', guides: ['deals/gifted-offers', 'deals/disclosure', 'protect/scams'] },
 		],
 		skip: [
 			{ what: 'A manager', why: 'Managers earn a cut of deals. With few deals coming in, a good one has little reason to take you on.', href: '/team/when-to-get-a-manager/' },
