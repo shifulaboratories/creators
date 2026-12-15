@@ -14,7 +14,7 @@ const icon = iconFor(slug);
 
 <span class={`tl tl--${size}`} aria-hidden="true" data-morph={morph === 'card' ? '' : undefined} data-morph-target={morph === 'page' ? '' : undefined}>
 	{icon ? (
-		<svg viewBox="0 0 24 24" role="img"><path d={icon.path} /></svg>
+		<svg viewBox="0 0 24 24"><path d={icon.path} /></svg>
 	) : (
 		<b>{name.replace(/^[^A-Za-z0-9]+/, '').charAt(0).toUpperCase()}</b>
 	)}

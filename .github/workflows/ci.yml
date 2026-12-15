@@ -19,3 +19,5 @@ jobs:
       - run: npm run build
       # Every link to a page, section or file on this site must exist (old addresses are in astro.config.mjs).
       - run: node scripts/check-links.mjs
+      # Structured data parses, every image has alt text, every page has a title (docs/seo.md).
+      - run: node scripts/seo-audit.mjs

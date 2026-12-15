@@ -12,6 +12,7 @@ import { getTerm, sortedTerms, termPath } from './lib/glossary';
 import { SEO } from './data/seo';
 import { NEWS_PLATFORM_INFO } from './lib/news';
 import { toolBySlug } from './lib/free-tools';
+import { categoryOf, directoryTools, type Tool } from './lib/tool-directory';
 import { getCollection } from 'astro:content';
 import { splitId, localize, sectionLabel, HTML_LANG, OG_LOCALE, LOCALES, type Locale } from './i18n';
 import { freshness } from './lib/freshness';
@@ -28,6 +29,21 @@ const loadMdIds = () =>
 				...r.map((e) => `news/${e.id.split('/').pop()!.replace(/\.md$/, '')}`),
 			]),
 	));
+
+// Page titles by docs id, for breadcrumbs.
+let docTitles: Promise<Map<string, string>> | undefined;
+const loadDocTitles = () => (docTitles ??= getCollection('docs').then((d) => new Map(d.map((e) => [e.id, e.data.title]))));
+let tools: Promise<Tool[]> | undefined;
+const loadTools = () => (tools ??= getCollection('tools').then(directoryTools));
+// Parent pages built in src/pages/ (not docs), named as their own headings name them.
+const CRUMB_NAMES: Record<string, string> = {
+	learn: 'Learn',
+	'get-paid': 'Get Paid',
+	directory: 'Directory',
+	start: 'Start here',
+	creators: 'Creators',
+	'stack/directory': 'Tool directory',
+};
 
 // Which base ids have a real translation, per locale (for hreflang).
 let translations: Promise<Map<string, Set<Locale>>> | undefined;
@@ -143,8 +159,26 @@ export const onRequest = defineRouteMiddleware(async (context) => {
 	};
 	const news = data.news;
 	const roundup = data.roundup;
-	if (base.includes('/') && SECTION_LABELS[section]) crumbs.push({ name: sectionLabel(section, locale)!, url: `${SITE_ORIGIN}${localize(locale, `/${section}/`)}` });
+	// Breadcrumbs follow the address: every parent page that exists, by its own title
+	// (/stack/directory/canva/ → Stack › Tool directory › Design › Canva).
+	const segs = base.split('/');
+	const docTitles = await loadDocTitles();
+	const toolsList = segs[0] === 'stack' && segs[1] === 'directory' ? await loadTools() : [];
+	for (let i = 1; i < segs.length; i++) {
+		const prefix = segs.slice(0, i).join('/');
+		// Per-platform news pages redirect to /news/.
+		if (section === 'news' && i > 1) continue;
+		const name =
+			(locale === 'en' ? undefined : docTitles.get(`${locale}/${prefix}`)) ??
+			CRUMB_NAMES[prefix] ??
+			(i === 1 && SECTION_LABELS[prefix] ? sectionLabel(prefix, locale) : undefined) ??
+			(prefix.startsWith('stack/directory/') ? categoryOf(segs[2])?.label : undefined) ??
+			docTitles.get(prefix);
+		if (name) crumbs.push({ name, url: `${SITE_ORIGIN}${localize(locale, `/${prefix}/`)}` });
+	}
 	if (news) crumbs.push({ name: NEWS_PLATFORM_INFO[news.platform]?.name ?? news.platform, url: `${SITE_ORIGIN}/news/` });
+	const toolCat = segs.length === 3 && toolsList.find((t) => t.slug === segs[2]);
+	if (toolCat) crumbs.push({ name: categoryOf(toolCat.slot)!.label, url: `${SITE_ORIGIN}/stack/directory/${toolCat.slot}/` });
 	crumbs.push({ name: title, url });
 
 	// News pages offer the RSS feed to readers and feed readers.
@@ -163,8 +197,15 @@ export const onRequest = defineRouteMiddleware(async (context) => {
 
 	// Section front pages and the Guides index are collections, not articles.
 	// Per-platform news pages (news/instagram) are collections too.
-	const isCollection = base === 'guides' || (!base.includes('/') && base !== 'index') || (section === 'news' && base.split('/').length === 2 && !news && !roundup);
-	const modified = news ? (news.updated ?? news.published) : roundup ? (roundup.updated ?? roundup.published) : (route.lastUpdated ?? data.lastReviewed);
+	// So are the Learn / Get Paid hubs, Start here paths and directory category pages.
+	const dirTool = section === 'stack' && segs[1] === 'directory' && segs.length === 3 ? toolsList.find((t) => t.slug === segs[2]) : undefined;
+	const isCollection =
+		base === 'guides' ||
+		(!base.includes('/') && base !== 'index') ||
+		(section === 'news' && segs.length === 2 && !news && !roundup) ||
+		['learn', 'get-paid', 'start'].includes(section) ||
+		(base.startsWith('stack/directory') && !dirTool);
+	const modified = news ? (news.updated ?? news.published) : roundup ? (roundup.updated ?? roundup.published) : (route.lastUpdated ?? data.lastReviewed ?? dirTool?.lastVerified);
 	// Glossary: each term page is about one DefinedTerm in the site's DefinedTermSet.
 	const termSet = { '@type': 'DefinedTermSet', '@id': `${SITE_ORIGIN}/glossary/#set`, name: `${SITE_NAME} creator glossary`, url: `${SITE_ORIGIN}/glossary/` };
 	const term = id.startsWith('glossary/') ? getTerm(id.slice(9)) : undefined;
@@ -198,8 +239,9 @@ export const onRequest = defineRouteMiddleware(async (context) => {
 	const graph: Record<string, unknown>[] = [
 		...glossaryNodes,
 		...(isProfile ? [] : [{
-			'@type': term ? 'WebPage' : news || roundup ? 'NewsArticle' : isCollection ? 'CollectionPage' : 'Article',
+			'@type': term || dirTool ? 'WebPage' : news || roundup ? 'NewsArticle' : isCollection ? 'CollectionPage' : 'Article',
 			...(term ? { about: { '@id': `${url}#term` }, mainEntity: { '@id': `${url}#term` } } : {}),
+			...(dirTool ? { about: { '@id': `${url}#tool` }, mainEntity: { '@id': `${url}#tool` } } : {}),
 			...(news ? { datePublished: news.published.toISOString(), articleSection: NEWS_PLATFORM_INFO[news.platform]?.name, about: { '@type': 'Organization', name: NEWS_PLATFORM_INFO[news.platform]?.name } } : {}),
 			...(roundup ? { datePublished: roundup.published.toISOString(), articleSection: 'Monthly roundup' } : {}),
 			headline: title,
@@ -247,6 +289,21 @@ export const onRequest = defineRouteMiddleware(async (context) => {
 			isAccessibleForFree: true,
 			offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
 			publisher: { '@id': `${SITE_ORIGIN}/#org` },
+		});
+	}
+	// Tool directory pages are about one product: name, maker's site, category and price.
+	if (dirTool) {
+		const p = dirTool.pricing as { free?: boolean; fromUsdPerMonth?: number };
+		graph.push({
+			'@type': 'SoftwareApplication',
+			'@id': `${url}#tool`,
+			name: dirTool.name,
+			description: dirTool.what,
+			url: dirTool.url,
+			applicationCategory: categoryOf(dirTool.slot)?.label ?? 'BusinessApplication',
+			...(p.free || p.fromUsdPerMonth !== undefined
+				? { offers: { '@type': 'Offer', price: String(p.free ? 0 : p.fromUsdPerMonth), priceCurrency: 'USD', ...(dirTool.pricingUrl ? { url: dirTool.pricingUrl } : {}) } }
+				: {}),
 		});
 	}
 	if (data.faq?.length) {
