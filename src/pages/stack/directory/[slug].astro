@@ -122,7 +122,7 @@ const description = tool ? tool.what : `${cat!.intro} ${inCat.length} tools, wit
 								<li>
 									<a href={creatorPath(u.id)}><b>{u.name}</b></a>
 									<span>{u.use}</span>
-									<a class="dp-usedby-src" href={u.source} target="_blank" rel="noopener" aria-label={`Source: ${u.sourceTitle}`}>{u.date} ↗</a>
+									<a class="dp-usedby-src" href={u.source} target="_blank" rel="noopener">{u.date} ↗<span class="sr-only"> (source: {u.sourceTitle})</span></a>
 								</li>
 							))}
 						</ul>

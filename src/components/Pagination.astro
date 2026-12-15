@@ -11,6 +11,7 @@ import DoThis from './guide/DoThis.astro';
 import { isGuideId } from '../lib/library';
 import { currentLocale, t, basePath, sectionLabel, splitId } from '../i18n';
 import { stagesFor, stagePath } from '../lib/start-path';
+import { relatedFor } from '../lib/related';
 
 const { pagination, entry } = Astro.locals.starlightRoute;
 // Progress is keyed by the English id, so it carries across languages.
@@ -46,6 +47,10 @@ const onPaths = locale === 'en' && isGuide
 	: [];
 const p = describe(prev);
 const n = describe(next);
+// Three other guides most tied to this one (src/lib/related.ts), minus the ones
+// the pager and Start here card already offer.
+const skip = [n, p].filter(Boolean).map((x) => basePath(new URL(x!.href, 'https://x.test').pathname).replace(/^\/|\/$/g, ''));
+const related = locale === 'en' && isGuide ? await relatedFor(baseId, [...skip, ...onPaths.map((x) => x.next ?? '')]) : [];
 ---
 
 {
@@ -78,6 +83,24 @@ const n = describe(next);
 				<li>
 					<a class="all" href="/glossary/" hreflang={locale === 'en' ? undefined : 'en'}>{L.glossary}</a>
 				</li>
+			</ul>
+		</aside>
+	)
+}
+
+{
+	related.length > 0 && (
+		<aside class="related print:hidden" aria-labelledby="related-h">
+			<h2 id="related-h">Related guides</h2>
+			<ul>
+				{related.map((r) => (
+					<li>
+						<a href={`/${r.id}/`} data-section={r.section}>
+							<span class="r-k">{sectionLabel(r.section, locale)}</span>
+							<span class="r-t">{r.title}</span>
+						</a>
+					</li>
+				))}
 			</ul>
 		</aside>
 	)
@@ -312,6 +335,45 @@ const n = describe(next);
 	.path-next:hover strong {
 		text-decoration: underline;
 		text-underline-offset: 4px;
+	}
+	.related {
+		margin: 2.5rem 0 1rem;
+	}
+	.related h2 {
+		font-size: var(--sc-text-sm);
+		font-weight: 600;
+		color: var(--sc-steel);
+		margin: 0 0 0.6rem;
+	}
+	.related ul {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		gap: 0.45rem;
+	}
+	.related li {
+		margin: 0;
+	}
+	.related a {
+		display: grid;
+		gap: 0.15rem;
+		padding: 0.75rem 1rem;
+		border-radius: 14px;
+		border: 1px solid var(--sc-line-strong);
+		color: var(--sc-platinum);
+	}
+	.related a:hover {
+		border-color: var(--accent, var(--sc-ion));
+		color: var(--sc-ivory);
+	}
+	.related .r-k {
+		font-size: var(--sc-text-xs, 0.75rem);
+		color: var(--sc-silver);
+	}
+	.related .r-t {
+		font-weight: 600;
+		line-height: 1.3;
 	}
 	.words {
 		margin: 2.5rem 0 1rem;

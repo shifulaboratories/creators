@@ -34,10 +34,14 @@ const dirTools = directoryTools(await getCollection('tools'));
 const tools = c.tools.map((t) => ({ ...t, dir: findDirectoryTool(t.name, dirTools) }));
 
 const host = (u: string) => new URL(u).hostname.replace(/^www\./, '');
+// Small stable string hash (FNV-1a).
+const mix = (s: string) => [...s].reduce((h, ch) => Math.imul(h ^ ch.charCodeAt(0), 16777619) >>> 0, 2166136261);
 const similar = all
 	.filter((o) => o.id !== c.id)
-	.map((o) => ({ o, score: (o.niche === c.niche ? 3 : 0) + o.platforms.filter((p) => c.platforms.includes(p)).length }))
-	.sort((a, b) => b.score - a.score)
+	.map((o) => ({ o, score: (o.niche === c.niche ? 3 : 0) + o.platforms.filter((p) => c.platforms.includes(p)).length, mix: mix(c.id + o.id) }))
+	// Ties are broken by a fixed shuffle per page, not A to Z, so every profile
+	// gets picked somewhere (search engines find pages through these links).
+	.sort((a, b) => b.score - a.score || a.mix - b.mix)
 	.slice(0, 4)
 	.map((x) => x.o);
 
@@ -177,8 +181,8 @@ const ld = {
 									<strong>{t.dir ? <a class="cp-tool-dir" href={toolPath(t.dir.slug)}>{t.name}</a> : t.name}</strong>
 									<span>{t.use}</span>
 								</span>
-								<a href={t.source} target="_blank" rel="noopener" aria-label={`Source: ${t.sourceTitle}`}>
-									{t.date} ↗
+								<a href={t.source} target="_blank" rel="noopener">
+									{t.date} ↗<span class="sr-only"> (source: {t.sourceTitle})</span>
 								</a>
 							</li>
 						))}

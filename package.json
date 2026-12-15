@@ -14,7 +14,8 @@
     "release": "node scripts/release.mjs",
     "audit": "node scripts/content-audit.mjs",
     "guides:length": "node scripts/guide-length.mjs",
-    "read-times": "node scripts/read-times.mjs"
+    "read-times": "node scripts/read-times.mjs",
+    "seo": "node scripts/seo-audit.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",
