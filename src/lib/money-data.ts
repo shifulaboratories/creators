@@ -7,6 +7,38 @@
 export type Source = { id: string; name: string; publisher: string; date: string; url: string; method: string };
 
 export const sources: Record<string, Source> = {
+	amazonRates: {
+		id: 'amazonRates',
+		name: 'Associates Program Standard Commission Income Statement',
+		publisher: 'Amazon Associates (US)',
+		date: 'Checked Dec 15, 2026',
+		url: 'https://affiliate-program.amazon.com/help/node/topic/GRXPHT8U84RAYDXZ',
+		method: 'Official fixed rates by category, e.g. Luxury Beauty 10%, physical books 4.5%, apparel 4%, home, beauty and toys 3%, grocery 1%, gift cards 0%.',
+	},
+	ytShare: {
+		id: 'ytShare',
+		name: 'YouTube Partner Program overview and eligibility',
+		publisher: 'YouTube Help',
+		date: 'Checked Dec 15, 2026',
+		url: 'https://support.google.com/youtube/answer/72902',
+		method: 'Official: creators get 55% of net ad revenue on long-form Watch Page videos and 45% of their allocated Shorts pool revenue.',
+	},
+	irs1099k: {
+		id: 'irs1099k',
+		name: 'IRS issues FAQs on Form 1099-K threshold under the One, Big, Beautiful Bill; dollar limit reverts to $20,000',
+		publisher: 'Internal Revenue Service (IR-2025-107)',
+		date: 'Oct 23, 2025',
+		url: 'https://www.irs.gov/newsroom/irs-issues-faqs-on-form-1099-k-threshold-under-the-one-big-beautiful-bill-dollar-limit-reverts-to-20000',
+		method: 'Official: payment platforms report only above $20,000 and 200 transactions a year. Income is taxable either way.',
+	},
+	irs2000: {
+		id: 'irs2000',
+		name: 'Increase in threshold for requiring information reporting with respect to certain payees (proposed regulations)',
+		publisher: 'IRS, Federal Register 91 FR 20599',
+		date: 'Apr 17, 2026',
+		url: 'https://www.federalregister.gov/documents/2026/04/17/2026-07519/increase-in-threshold-for-requiring-information-reporting-with-respect-to-certain-payees-extension',
+		method: 'Official: the 1099-NEC/1099-MISC threshold rises from $600 to $2,000 for payments made after Dec 31, 2025, indexed to inflation after 2026.',
+	},
 	imh: {
 		id: 'imh',
 		name: 'Influencer Rates: How Much Do Influencers Really Cost in 2026?',
@@ -222,6 +254,30 @@ export const sources: Record<string, Source> = {
 		date: 'Checked Nov 27, 2026',
 		url: 'https://dir.ca.gov/dlse/Talent%20Agency_License_and_Fee-Related_Talent_Services.htm',
 		method: 'Official guidance on who needs a talent agency license.',
+	},
+	irsBarter: {
+		id: 'irsBarter',
+		name: 'Topic no. 420, Bartering income',
+		publisher: 'IRS',
+		date: 'Updated Oct 8, 2026',
+		url: 'https://www.irs.gov/taxtopics/tc420',
+		method: 'Official guidance: goods or services received in exchange count as income at fair market value.',
+	},
+	nyFwa: {
+		id: 'nyFwa',
+		name: 'The Duties of Model Management Companies (Fashion Workers Act)',
+		publisher: 'New York State Department of Labor',
+		date: 'Checked Dec 15, 2026',
+		url: 'https://dol.ny.gov/responsibilities-fashion-management-and-clients',
+		method: 'Official guidance on the law in force since June 19, 2025.',
+	},
+	nyFwaLittler: {
+		id: 'nyFwaLittler',
+		name: 'How Does the New York State Fashion Workers Act Affect Industry Employers and Models?',
+		publisher: 'Littler Mendelson',
+		date: '2025',
+		url: 'https://www.littler.com/news-analysis/asap/how-does-new-york-state-fashion-workers-act-affect-industry-employers-and-models',
+		method: 'Law firm summary of the statute, including its definition of modeling services.',
 	},
 	metaPerm: {
 		id: 'metaPerm',

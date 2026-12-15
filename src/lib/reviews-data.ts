@@ -65,7 +65,7 @@ export const REVIEWS: Review[] = [
 			{ title: 'Stan, Stripe, and PayPal transaction fees', publisher: 'Stan Help Center', url: 'https://help.stan.store/article/83-stan-stripes-transaction-fees', date: 'Updated Sep 23, 2026' },
 			{ title: 'Stan Store pricing', publisher: 'Stan', url: 'https://stan.store/blog/stan-store-pricing/', date: 'Updated Jul 22, 2026' },
 		],
-		checked: '2026-11-27',
+		checked: '2026-12-15',
 	},
 	{
 		slug: 'beacons',
@@ -96,7 +96,7 @@ export const REVIEWS: Review[] = [
 			{ title: 'Beacons pricing plans', publisher: 'Beacons Help Center', url: 'https://help.beacons.ai/en/articles/4695681', date: 'Edited Nov 17, 2026' },
 			{ title: 'Beacons products transaction fees', publisher: 'Beacons Help Center', url: 'https://help.beacons.ai/en/articles/4700289', date: 'Edited Oct 22, 2026' },
 		],
-		checked: '2026-11-27',
+		checked: '2026-12-15',
 	},
 	{
 		slug: 'gumroad',
@@ -119,7 +119,7 @@ export const REVIEWS: Review[] = [
 		processing: { ...STRIPE, text: 'Card processing 2.9% + $0.30 per sale, on top of Gumroad’s fee' },
 		trial: 'No monthly fee',
 		sources: [{ title: 'Gumroad’s fees', publisher: 'Gumroad Help Center', url: 'https://gumroad.com/help/article/66-gumroads-fees.html' }],
-		checked: '2026-11-27',
+		checked: '2026-12-15',
 	},
 	{
 		slug: 'linktree',
@@ -134,7 +134,7 @@ export const REVIEWS: Review[] = [
 			'7-day free trial on Pro and Premium.',
 		],
 		watch: [
-			'On other plans, Linktree takes a percentage of each sale that “depends on your plan”, and its help center doesn’t say how much.',
+			'0% applies to Pro and Premium customers who joined from October 2026. Earlier customers keep their old fees, and on other plans the cut “depends on your plan” without a published rate.',
 			'Stripe 2.9% + $0.30 per purchase on every plan, plus $0.25 per payout on partner earnings.',
 			'Selling tools are lighter than store-first apps like Stan or Beacons.',
 		],
@@ -148,9 +148,9 @@ export const REVIEWS: Review[] = [
 		trial: '7-day trial on Pro and Premium',
 		sources: [
 			{ title: 'Linktree plans and pricing', publisher: 'Linktree', url: 'https://linktr.ee/s/pricing' },
-			{ title: 'About transaction and processing fees', publisher: 'Linktree Help Center', url: 'https://linktr.ee/help/articles/11410206-about-transaction-processing-fees', date: 'Updated Oct 12, 2026' },
+			{ title: 'About transaction and processing fees', publisher: 'Linktree Help Center', url: 'https://linktr.ee/help/articles/11410206-about-transaction-processing-fees', date: 'Updated Dec 4, 2026' },
 		],
-		checked: '2026-11-27',
+		checked: '2026-12-15',
 	},
 	{
 		slug: 'passionfroot',
@@ -180,7 +180,7 @@ export const REVIEWS: Review[] = [
 			{ title: 'Fees and deductions', publisher: 'Passionfroot Help Center', url: 'https://help.passionfroot.me/en/articles/15970415-fees-deductions-internal', date: 'Reviewed Jul 17, 2026' },
 			{ title: 'Creator pricing', publisher: 'Passionfroot', url: 'https://passionfroot.me/creator-pricing' },
 		],
-		checked: '2026-11-27',
+		checked: '2026-12-15',
 	},
 	{
 		slug: 'collabstr',
@@ -195,7 +195,7 @@ export const REVIEWS: Review[] = [
 			'Payouts to PayPal, Cash App, Venmo and more.',
 		],
 		watch: [
-			'15% of every sale goes to Collabstr.',
+			'15% of every sale goes to Collabstr, and brands pay 10% on top (5% on its Premium plan).',
 			'Most deals are small: Collabstr’s own data shows nearly 80% of 2025 deals were under $300.',
 			'You have 72 hours to accept an order before it expires, and brands get 72 hours to request revisions.',
 		],
@@ -207,7 +207,7 @@ export const REVIEWS: Review[] = [
 			{ title: 'Pricing', publisher: 'Collabstr', url: 'https://collabstr.com/pricing' },
 			{ title: 'What influencers cost', publisher: 'Collabstr', url: 'https://collabstr.com/blog/influencer-costs-2025' },
 		],
-		checked: '2026-11-27',
+		checked: '2026-12-15',
 	},
 ];
 
