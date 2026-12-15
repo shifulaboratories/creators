@@ -314,3 +314,7 @@ dialog.sc-sheet::backdrop {
 		flex: 0 0 auto;
 	}
 }
+/* On its own (hub and section pages) Share stays a small pill, not a full-width bar. */
+.ga-btn:only-of-type {
+	flex: 0 0 auto;
+}
