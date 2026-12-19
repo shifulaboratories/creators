@@ -587,4 +587,17 @@ export const TIMELINE: TimelineEntry[] = [
 		],
 		guide: '/platforms/x/',
 	},
+	{
+		id: 'x-money-creator-payouts',
+		date: '2026-09-02',
+		platform: 'x',
+		kind: 'monetization',
+		title: 'US creator payouts move from Stripe to X Money',
+		what: 'US payouts for Original Content Rewards and Subscriptions now go only to an X Money account; creators outside the US still use Stripe.',
+		sources: [
+			{ publisher: 'X Help Center', url: 'https://help.x.com/en/using-x/original-content-rewards', official: true },
+			{ publisher: 'TechCrunch', url: 'https://techcrunch.com/2026/09/02/x-shifts-us-creator-payouts-from-stripe-to-x-money/' },
+		],
+		guide: '/platforms/x/',
+	},
 ];
