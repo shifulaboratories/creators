@@ -13,13 +13,13 @@ tools:
     date: "2026"
   - name: Final Cut Pro
     use: Video editing
-    source: https://aliabdaal.com/my-gear/
-    sourceTitle: "YouTube Studio Gear (2021)"
+    source: https://web.archive.org/web/2024/https://aliabdaal.com/my-gear/
+    sourceTitle: "YouTube Studio Gear (2021), archived copy"
     date: "2021"
   - name: PluralEyes
     use: Syncing audio from the mic with the camera footage
-    source: https://aliabdaal.com/my-gear/
-    sourceTitle: "YouTube Studio Gear (2021)"
+    source: https://web.archive.org/web/2024/https://aliabdaal.com/my-gear/
+    sourceTitle: "YouTube Studio Gear (2021), archived copy"
     date: "2021"
   - name: Audible
     use: Audiobooks, his one must-keep subscription

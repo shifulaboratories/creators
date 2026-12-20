@@ -26,14 +26,6 @@ export const sources: Record<string, Source> = {
 		url: 'https://techcrunch.com/2023/04/03/thousands-of-gen-z-creators-are-using-fanfix-to-monetize-content-and-interact-with-fans',
 		method: 'Reporting with company-supplied figures (no nudity, human moderation, 10K-follower bar, $5–$50 price range).',
 	},
-	fanfixWiki: {
-		id: 'fanfixWiki',
-		name: 'Fanfix',
-		publisher: 'Wikipedia',
-		date: 'Checked Nov 27, 2026',
-		url: 'https://en.wikipedia.org/wiki/Fanfix',
-		method: 'Summary with citations: SuperOrdinary acquisition (2022), Sunroom acquisition (Aug 2025), 63M+ users (Jun 2026), $300M+ paid out (Jun 2026).',
-	},
 	ofFenix25: {
 		id: 'ofFenix25',
 		name: 'Fenix International Limited: annual report and consolidated financial statements, year ended 30 November 2025',
@@ -164,11 +156,11 @@ export const sources: Record<string, Source> = {
 	},
 	fanvueAi: {
 		id: 'fanvueAi',
-		name: 'AI Generated Content',
+		name: 'AI content on Fanvue: what’s allowed',
 		publisher: 'Fanvue Help Centre',
-		date: 'Checked Dec 15, 2026',
-		url: 'https://help.fanvue.com/en/articles/8442803-ai-generated-content',
-		method: 'Official policy: AI media can’t depict a real person other than the account owner; nothing resembling anyone under 18; reviewed by 3+ moderators.',
+		date: 'Checked Dec 20, 2026',
+		url: 'https://help.fanvue.com/en/articles/9538738-is-ai-content-allowed-on-fanvue',
+		method: 'Official policy: AI media can’t show a real person other than the account owner unless that person verifies and signs consent; must look clearly adult; must be labelled AI; moderators remove anything that fails a “reasonable person” test.',
 	},
 	fanvueSeriesA: {
 		id: 'fanvueSeriesA',
@@ -278,7 +270,7 @@ export const platforms: Platform[] = [
 		bestFor: 'Lifestyle, beauty, fitness and Gen Z creators who want a paid fan club without adult content',
 		watch: 'Its terms ban using your Fanfix account to promote competing platforms',
 		href: '/paywall/fanfix/',
-		src: ['fanfixTerms', 'fanfixTc', 'fanfixWiki'],
+		src: ['fanfixTerms', 'fanfixTc', 'fanfix300'],
 		disclosure: 'Our founder advises Fanfix',
 	},
 	{
