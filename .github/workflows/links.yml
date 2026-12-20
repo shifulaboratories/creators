@@ -28,15 +28,13 @@ jobs:
       - name: Check links to other sites
         uses: lycheeverse/lychee-action@v2
         with:
-          # Only links to other sites (--scheme). A browser user agent, because
-          # some sites answer lychee's default one with 404s for pages that work.
+          # Only links to other sites (--scheme).
           # The last excludes are sites that refuse CI runners but load fine in
           # a browser (re-checked 2026-12-20, issue #187): Business Wire and
           # Sophos fail on HTTP/2, Business Insider India drops the connection,
           # LexisNexis answers 503. Re-check those by hand when a guide cites them.
           args: >-
             --root-dir ${{ github.workspace }}/dist-links --scheme https --scheme http --no-progress --max-concurrency 8 --timeout 20 --max-retries 2
-            --user-agent 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
             --accept '200..=299,401,403,429,999'
             --exclude '^https://creators\.select' --exclude '^https?://localhost'
             --exclude '^https://(claude\.ai|chatgpt\.com|www\.perplexity\.ai)/'
