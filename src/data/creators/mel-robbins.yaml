@@ -4,6 +4,7 @@ niche: podcast
 platforms: [podcast, youtube, instagram, newsletter]
 site: https://www.melrobbins.com/
 about: Mel Robbins is an author and host of The Mel Robbins Podcast, one of the most listened-to self-improvement shows. She runs her media company independently and funds it with advertising.
+caseStudy: case-studies/mel-robbins
 advice:
   - text: The only thing you actually own is your newsletter list.
     source: https://digiday.com/marketing/brands-recognize-the-cultural-dominance-of-podcasts-global-podcaster-mel-robbins-talks-ai-ad-budgets-and-audience-ownership/
@@ -23,3 +24,16 @@ advice:
     source: https://digiday.com/marketing/brands-recognize-the-cultural-dominance-of-podcasts-global-podcaster-mel-robbins-talks-ai-ad-budgets-and-audience-ownership/
     sourceTitle: "Global podcaster Mel Robbins talks AI, ad budgets and audience ownership (Digiday)"
     date: "Jul 2026"
+videos:
+  - platform: youtube
+    id: "Lp7E973zozc"
+    title: "How to stop screwing yourself over | Mel Robbins | TEDxSF"
+    channel: "TEDx Talks"
+    date: Jun 2011
+    why: "The 2011 talk that went viral and became The 5 Second Rule."
+  - platform: youtube
+    id: "d4z5C8G32AY"
+    title: "The ONE Trick You Need to Master to Live a Peaceful and Fulfilled Life | The Let Them Theory"
+    channel: "Mel Robbins"
+    date: May 2023
+    why: "The podcast episode that became The Let Them Theory, a book that sold 10 million copies in its first year."

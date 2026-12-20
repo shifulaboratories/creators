@@ -212,7 +212,7 @@ const creators = defineCollection({
 	schema: z.object({
 		name: z.string(),
 		known: z.string().max(90),
-		niche: z.enum(['education', 'lifestyle', 'beauty', 'business', 'film', 'music', 'podcast', 'tech', 'gaming', 'short-form', 'entertainment', 'strategy']),
+		niche: z.enum(['education', 'lifestyle', 'beauty', 'fashion', 'fitness', 'food', 'business', 'film', 'music', 'podcast', 'tech', 'gaming', 'short-form', 'entertainment', 'strategy']),
 		platforms: z.array(z.enum(['youtube', 'tiktok', 'instagram', 'podcast', 'newsletter', 'twitch', 'x', 'linkedin'])).min(1),
 		site: z.url().optional(),
 		about: z.string().min(40),

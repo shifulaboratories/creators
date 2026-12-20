@@ -1,0 +1,28 @@
+name: Meredith Hayden
+known: Wishbone Kitchen, cooking and hosting videos, cookbook and video podcast
+niche: food
+platforms: [tiktok, instagram, youtube, podcast, newsletter]
+about: A former private chef in the Hamptons who grew Wishbone Kitchen on TikTok with day-in-the-life videos from her job. She now runs it as a self-funded media company with a best-selling cookbook, a YouTube series and a video podcast.
+caseStudy: case-studies/meredith-hayden
+advice:
+  - text: Her recipe-only posts with no face got little traction. A personal vlog of her workday is what took off, so she leaned into personality.
+    quote: false
+    source: https://alinacho.substack.com/p/this-private-chef-gained-1m-followers-22-11-09
+    sourceTitle: "This private chef gained 1M followers (interview newsletter)"
+    date: "Nov 2022"
+  - text: "My goal is not to flex on people."
+    source: https://family.style/food/meredith-hayden-wishbone-kitchen-tiktok-cookbook-interview
+    sourceTitle: "Meredith Hayden interview (Family Style)"
+    date: "2024"
+  - text: She re-tested every recipe in her cookbook draft, because a mistake could cost readers time or money.
+    quote: false
+    source: https://family.style/food/meredith-hayden-wishbone-kitchen-tiktok-cookbook-interview
+    sourceTitle: "Meredith Hayden interview (Family Style)"
+    date: "2024"
+videos:
+  - platform: tiktok
+    id: "7470273502365437230"
+    handle: wishbonekitchen
+    title: "On Bon Appétit and Dinner With Friends"
+    date: Feb 2025
+    why: "Her reply when Bon Appétit launched a series that looked like her YouTube show. Spoon University reported almost 900,000 views."

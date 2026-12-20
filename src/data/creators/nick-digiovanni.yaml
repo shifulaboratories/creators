@@ -1,8 +1,9 @@
 name: Nick DiGiovanni
 known: Cooking and food challenge videos on YouTube
-niche: entertainment
+niche: food
 platforms: [youtube, tiktok, instagram]
 about: Nick DiGiovanni is a former MasterChef finalist who makes recipe and food challenge videos. He leads the most followed food and cooking channel on YouTube.
+caseStudy: case-studies/nick-digiovanni
 advice:
   - text: "I'd rather really excel at one platform than try to do them all almost as good."
     source: https://www.thewrap.com/media-platforms/tv/creator-close-up-nick-digiovanni-interview/
@@ -17,3 +18,16 @@ advice:
     source: https://www.thewrap.com/media-platforms/tv/creator-close-up-nick-digiovanni-interview/
     sourceTitle: "Creator Close-Up: Nick DiGiovanni (TheWrap)"
     date: "Apr 2026"
+videos:
+  - platform: youtube
+    id: "BUMWrN2xpJg"
+    title: "World Record With Gordon Ramsay!"
+    channel: "Nick DiGiovanni"
+    date: Jun 2023
+    why: "A recipe turned into an event: a Guinness record attempt with his former MasterChef judge."
+  - platform: youtube
+    id: "lIoY8lmJ9iA"
+    title: "I Made The World's Largest Sushi!"
+    channel: "Nick DiGiovanni"
+    date: Oct 2022
+    why: "Another record attempt. A goal, stakes and a finish line make a cooking video something you watch to the end."

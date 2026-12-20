@@ -1,8 +1,9 @@
 name: Pamela Reif
 known: Home workout videos on YouTube, founder of Naturally Pam
-niche: lifestyle
+niche: fitness
 platforms: [youtube, instagram]
 about: Pamela Reif is a German fitness creator known for follow-along home workouts on YouTube. She also founded the food brand Naturally Pam and runs a workout and recipe app.
+caseStudy: case-studies/pamela-reif
 advice:
   - text: She keeps a fixed publishing rhythm, with a new workout video every week, three new recipes in her app each week and new workout plans every other Sunday.
     quote: false
@@ -19,3 +20,10 @@ advice:
     source: https://omr.com/de/daily/pamela-reif-omr-podcast/
     sourceTitle: "Pamela Reif on the OMR Podcast (OMR, in German)"
     date: "Jun 2022"
+videos:
+  - platform: youtube
+    id: "AnYl6Nk9GOA"
+    title: "10 MIN AB WORKOUT // No Equipment | Pamela Reif"
+    channel: "Pamela Reif"
+    date: Oct 2019
+    why: "Her template: ten minutes, no equipment, music on, no talking. A new one goes up every week."
