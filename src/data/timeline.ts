@@ -292,6 +292,18 @@ export const TIMELINE: TimelineEntry[] = [
 			{ publisher: 'The Next Web', url: 'https://thenextweb.com/news/instagram-your-algorithm-central-experience-mosseri' },
 		],
 	},
+	{
+		id: 'instagram-features-long-video-test',
+		date: '2026-10-26',
+		platform: 'instagram',
+		kind: 'tools',
+		title: 'Instagram tests "Features", videos up to 90 minutes',
+		what: 'A test in Brazil, with a small US test to follow, lets creators upload videos up to 90 minutes and turn them into Reels that link to the full video. Meta says it is "too early to share a long-term monetization model" for them.',
+		sources: [
+			{ publisher: 'TechCrunch', url: 'https://techcrunch.com/2026/10/26/watch-out-youtube-instagram-goes-from-short-form-to-90-minute-videos/' },
+		],
+		guide: '/platforms/instagram/',
+	},
 
 	// ── TikTok ───────────────────────────────────────────────
 	{
