@@ -1,8 +1,9 @@
 name: Chloe Ting
 known: Free home workout programs and challenges on YouTube
-niche: lifestyle
+niche: fitness
 platforms: [youtube, instagram, twitch]
 about: Chloe Ting is an Australian fitness creator whose free multi-week workout challenges took off on YouTube in 2020. She also live-streams and runs other projects with her team.
+caseStudy: case-studies/chloe-ting
 advice:
   - text: "I create free workout programs on my channel that take weeks of planning, training, filming and editing."
     source: https://www.herworld.com/wellness/fitness-youtuber-chloe-ting-detractors
@@ -18,3 +19,10 @@ advice:
     source: https://www.herworld.com/wellness/fitness-youtuber-chloe-ting-detractors
     sourceTitle: "Chloe Ting on staying motivated and dealing with detractors (Her World)"
     date: "Dec 2020"
+videos:
+  - platform: youtube
+    id: "2pLT-olgUJs"
+    title: "Get Abs in 2 WEEKS | Abs Workout Challenge"
+    channel: "Chloe Ting"
+    date: Aug 2019
+    why: "The ten-minute routine that pulled people into her free multi-week programs. It had 612 million views by Oct 2026."

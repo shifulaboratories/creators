@@ -3,6 +3,7 @@ known: Optimistic deep-dive explainers on new technology (Huge If True)
 niche: education
 platforms: [youtube]
 about: Cleo Abram is a video journalist and former Vox producer who makes the YouTube series Huge If True, which explains emerging technologies. She runs the channel as an independent business.
+caseStudy: case-studies/cleo-abram
 advice:
   - text: "if it's not inherently visual to make something be a good video, we won't do it."
     source: https://blog.youtube/creator-and-artist-stories/5-huge-if-true-moments-for-cleo-abram/
@@ -18,3 +19,22 @@ advice:
     source: https://blog.youtube/creator-and-artist-stories/5-huge-if-true-moments-for-cleo-abram/
     sourceTitle: "5 Huge If True moments for Cleo Abram (YouTube Official Blog)"
     date: "Mar 2025"
+videos:
+  - platform: youtube
+    id: "Q089i8RQPB0"
+    title: "Why Elon Musk is Really Building Starlink"
+    channel: "Cleo Abram"
+    date: Mar 2022
+    why: "One of her first videos after leaving Vox to start Huge If True."
+  - platform: youtube
+    id: "FerFv7BZAwo"
+    title: "I Tested NASA's New Space Suit (Ft. Axiom Space)"
+    channel: "Cleo Abram"
+    date: May 2024
+    why: "The format at scale: she tests the technology herself, on camera."
+  - platform: youtube
+    id: "a9sdUTsnFnE"
+    title: "How Cleo Abram Dominated YouTube in Under 1 Year"
+    channel: "Colin and Samir"
+    date: Sep 2024
+    why: "Her own account of going independent, from goals to sponsors."

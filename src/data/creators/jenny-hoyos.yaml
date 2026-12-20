@@ -1,8 +1,9 @@
 name: Jenny Hoyos
 known: Budget cooking and challenge videos on YouTube Shorts
-niche: short-form
+niche: food
 platforms: [youtube, tiktok, instagram]
 about: Jenny Hoyos makes short, tightly scripted videos and is known for studying what makes Shorts work. She has spoken with YouTube's Shorts team about hooks and pacing.
+caseStudy: case-studies/jenny-hoyos
 advice:
   - text: "I really do think you have one second to hook someone, especially on Shorts."
     source: https://blog.youtube/creator-and-artist-stories/youtube-shorts-deep-dive/
@@ -23,3 +24,10 @@ advice:
     source: https://blog.youtube/creator-and-artist-stories/youtube-shorts-deep-dive/
     sourceTitle: "YouTube Shorts deep dive with Todd Sherman and Jenny Hoyos (YouTube Official Blog)"
     date: "Jan 2025"
+videos:
+  - platform: youtube
+    id: "_tWy-_otnUc"
+    title: "A deep conversation about Shorts with Jenny Hoyos and Todd Sherman"
+    channel: "Creator Insider"
+    date: Dec 2024
+    why: "YouTube's official creator channel asks her, alongside its Shorts product lead, how she hooks viewers in the first second."

@@ -13,7 +13,10 @@ export const NICHES: Record<string, string> = {
 	business: 'Business',
 	education: 'Education',
 	entertainment: 'Entertainment',
+	fashion: 'Fashion',
 	film: 'Film and photo',
+	fitness: 'Fitness',
+	food: 'Food',
 	gaming: 'Gaming',
 	lifestyle: 'Lifestyle',
 	music: 'Music',
@@ -40,7 +43,10 @@ export const NICHE_TINT: Record<string, string> = {
 	business: 'earn',
 	education: 'grow',
 	entertainment: 'youtube',
+	fashion: 'instagram',
 	film: 'case-studies',
+	fitness: 'grow',
+	food: 'paywall',
 	gaming: 'x',
 	lifestyle: 'stack',
 	music: 'tiktok',
@@ -94,7 +100,7 @@ export async function loadDirectory() {
 export type DirectoryEntry = Awaited<ReturnType<typeof loadDirectory>>[number];
 
 /** Niches to lead previews with: the creators most readers look like first. */
-const SHOWCASE_ORDER = ['lifestyle', 'beauty', 'short-form', 'business', 'entertainment', 'education'];
+const SHOWCASE_ORDER = ['lifestyle', 'beauty', 'food', 'fitness', 'fashion', 'short-form', 'business', 'entertainment', 'education'];
 
 /**
  * A short, varied preview of the directory: the best-documented creator from
