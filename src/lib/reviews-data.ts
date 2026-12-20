@@ -177,7 +177,6 @@ export const REVIEWS: Review[] = [
 		trial: 'Free for creators',
 		sources: [
 			{ title: 'Pricing', publisher: 'Passionfroot Help Center', url: 'https://help.passionfroot.me/en/articles/11552638-pricing', date: 'Jul 17, 2026' },
-			{ title: 'Fees and deductions', publisher: 'Passionfroot Help Center', url: 'https://help.passionfroot.me/en/articles/15970415-fees-deductions-internal', date: 'Reviewed Jul 17, 2026' },
 			{ title: 'Creator pricing', publisher: 'Passionfroot', url: 'https://passionfroot.me/creator-pricing' },
 		],
 		checked: '2026-12-15',

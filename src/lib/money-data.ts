@@ -372,7 +372,7 @@ export const sources: Record<string, Source> = {
 		name: 'First offers as anchors: the role of perspective-taking and negotiator focus',
 		publisher: 'Galinsky & Mussweiler, Journal of Personality and Social Psychology',
 		date: '2001',
-		url: 'https://www.kellogg.northwestern.edu/faculty/research/detail/2001/first-offers-as-anchors-the-role-of-perspective-taking',
+		url: 'https://www.london.edu/faculty-and-research/academic-research/f/first-offers-as-anchors-the-role-of-perspective-taking-and-negotiator-focus',
 		method: 'Lab negotiation experiments: whoever made the first offer got the better final price.',
 	},
 	pon: {

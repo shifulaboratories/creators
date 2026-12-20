@@ -222,18 +222,6 @@ export const toolSightings: ToolSighting[] = [
 		],
 	},
 	{
-		agency: 'dba',
-		posting: 'Talent Coordinator (Influencer Management), NYC',
-		url: 'https://www.netinfluencer.com/jobs/talent-coordinator-influencer-management-at-digital-brand-architects-new-york-city-2/',
-		seen: '2026-11-27',
-		tools: [
-			{ name: 'Asana', how: 'Project management' },
-			{ name: 'Trello', how: 'Project management' },
-			{ name: 'Airtable', how: 'Project management' },
-			{ name: 'Canva', how: 'Working knowledge' },
-		],
-	},
-	{
 		agency: 'whalar',
 		posting: 'Client Business Lead, London',
 		url: 'https://job-boards.greenhouse.io/whalarinc/jobs/6110533004',
