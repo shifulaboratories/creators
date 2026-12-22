@@ -132,7 +132,7 @@ These clear the automatic bar (500+ words and 3+ sources, or 150+ words for over
 | Beacons review: free plan, 9% fee and when to upgrade | `reviews/beacons` | draft | 261 words, 1 sources |
 | Collabstr review: the 15% fee, deal sizes and escrow | `reviews/collabstr` | draft | 195 words, 1 sources |
 | Gumroad review: fees, Discover and when it gets expensive | `reviews/gumroad` | draft | 264 words, 1 sources |
-| Linktree review: plans, selling fees and what isn’t published | `reviews/linktree` | draft | 265 words, 1 sources |
+| Linktree review: pricing, selling fees and who it’s for | `reviews/linktree` | draft | 265 words, 1 sources |
 | Passionfroot review: fees for creators and brands | `reviews/passionfroot` | draft | 238 words, 1 sources |
 | Stan Store review: pricing, fees and who it’s for | `reviews/stan-store` | draft | 263 words, 1 sources |
 | Creator tool directory | `stack/directory` | draft | 78 words, 2 sources |

@@ -35,7 +35,7 @@ const list = REVIEWS.filter((r) => r.kind === 'storefront' && (!slugs || slugs.i
 </div>
 
 <script>
-	type P = { name: string; monthly: number; feePct: number; feeFixed?: number };
+	type P = { name: string; monthly: number; feePct: number; feeFixed?: number; condition?: string };
 	type T = { slug: string; name: string; processing: { pct: number; fixed: number }; plans: P[]; unpriced: boolean };
 	const num = (s: string) => Math.max(0, Number(String(s).replace(/[^0-9.]/g, '')) || 0);
 	const usd = (n: number) => '$' + Math.round(n).toLocaleString('en-US');
@@ -59,7 +59,7 @@ const list = REVIEWS.filter((r) => r.kind === 'storefront' && (!slugs || slugs.i
 			root.querySelector('[data-rows]')!.innerHTML = rows
 				.map(
 					({ t, best }, i) => `<li${i === 0 ? ' class="is-best"' : ''}>
-						<div class="cmp-row"><span class="cmp-name">${t.name}<small>${best.p.name}${t.unpriced ? ' · paid plan prices: see site' : ''}</small></span><span class="cmp-cost"><b>${usd(best.cost)}</b><small>you keep ${usd(Math.max(0, sales - best.cost))}</small></span></div>
+						<div class="cmp-row"><span class="cmp-name">${t.name}<small>${best.p.name}${best.p.condition ? ` · ${best.p.condition}` : ''}${t.unpriced ? ' · paid plan prices: see site' : ''}</small></span><span class="cmp-cost"><b>${usd(best.cost)}</b><small>you keep ${usd(Math.max(0, sales - best.cost))}</small></span></div>
 						<div class="tw-meter"><i style="width:${(best.cost / max) * 100}%"></i></div>
 					</li>`,
 				)

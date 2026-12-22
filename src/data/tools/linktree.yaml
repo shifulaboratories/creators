@@ -1,14 +1,14 @@
-# Directory entry. Price checked 2026-11-27 on the page in pricingUrl.
+# Directory entry. Price checked 2026-12-22 on the page in pricingUrl.
 name: "Linktree"
 url: https://linktr.ee/
 slot: storefront
-what: "The original link-in-bio page, with paid plans that add selling, design and analytics."
-who: "Creators who mainly share links."
+what: "The original link-in-bio page, with free products on any plan and paid sales on Pro and Premium."
+who: "Creators who mainly share links, or want a low flat price to sell."
 pricing:
   free: true
-  note: "Pro sells with 0% Linktree fees; plan prices not in its help center"
-pricingUrl: https://linktr.ee/help/articles/11410206-about-transaction-processing-fees
-lastVerified: 2026-11-27
+  note: "Pro $17/mo to sell, 0% Linktree fee if you joined from Oct 2026"
+pricingUrl: https://linktr.ee/pricing
+lastVerified: 2026-12-22
 bestFor: "A simple link page"
 alternative: "Beacons (free plan)"
 review: linktree

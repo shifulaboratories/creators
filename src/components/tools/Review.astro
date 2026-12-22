@@ -10,7 +10,7 @@ const { slug, compact = false } = Astro.props;
 const r = reviewBySlug(slug);
 const money = (n: number) => (n === 0 ? 'Free' : `$${n.toLocaleString('en-US')}/mo`);
 const fee = (p: (typeof r.plans)[number]) =>
-	Number.isNaN(p.feePct) ? 'Not published' : p.feePct === 0 && !p.feeFixed ? '0%' : `${Math.round(p.feePct * 100)}%${p.feeFixed ? ` + $${p.feeFixed.toFixed(2)}` : ''}`;
+	p.freeProductsOnly ? 'Free products only' : Number.isNaN(p.feePct) ? 'Not published' : p.feePct === 0 && !p.feeFixed ? '0%' : `${Math.round(p.feePct * 100)}%${p.feeFixed ? ` + $${p.feeFixed.toFixed(2)}` : ''}`;
 const checked = new Date(r.checked + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 const proc = r.processing.text.charAt(0).toLowerCase() + r.processing.text.slice(1);
 ---
