@@ -16,7 +16,7 @@ forYou:
   - "It's on unless you turn it off. The setting covers your whole channel, with no way announced to hide just one collab."
 doThis:
   - "Look back at the collabs you've accepted. If any don't fit your channel now, decide before January."
-  - "To opt out, open YouTube Studio on a computer, go to Customization, then Profile, find Collaborations and turn off the toggle for showing them in your Videos, Shorts and Live tabs. You keep the credit."
+  - "To opt out, open YouTube Studio on a computer. Under Customization, then Profile, find Collaborations and turn off the channel tabs toggle. You keep the credit."
   - "Did a joint video with someone? Ask the uploader to add you as a collaborator. A video can have up to 10."
 sources:
   - title: "Manage Collaborations"
