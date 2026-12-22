@@ -15,6 +15,10 @@ export type Plan = {
 	/** Fixed fee per sale the tool charges, USD (Gumroad's $0.50). */
 	feeFixed?: number;
 	note?: string;
+	/** Plan can't take paid sales, so it shows as such and is left out of the cost calculator. */
+	freeProductsOnly?: boolean;
+	/** Short condition shown next to the plan in the cost calculator. */
+	condition?: string;
 };
 export type Source = { title: string; publisher: string; url: string; date?: string };
 export type Review = {
@@ -126,31 +130,33 @@ export const REVIEWS: Review[] = [
 		name: 'Linktree',
 		kind: 'storefront',
 		url: 'https://linktr.ee/',
-		verdict: 'Still the default link page, and Pro sells with 0% Linktree fees. Check the live price before you compare: Linktree doesn’t list plan prices in its help center.',
-		what: 'The original link-in-bio page, with paid plans that add selling, design and analytics.',
+		verdict: 'Still the default link page, and one of the cheaper flat-price ways to sell if you’re new: Pro is $17 a month with 0% Linktree fees. You can’t sell anything on Free or Starter.',
+		what: 'The original link-in-bio page. You can give away guides, courses and calls on any plan, and sell them on Pro and Premium.',
 		good: [
-			'A free plan with unlimited basic links.',
-			'Pro advertises “Sell and earn with 0% fees” and removes Linktree branding.',
+			'A free plan with unlimited basic links, plus free digital products, courses and bookings.',
+			'0% Linktree fee on Pro and Premium for customers who joined from October 2026.',
 			'7-day free trial on Pro and Premium.',
 		],
 		watch: [
-			'0% applies to Pro and Premium customers who joined from October 2026. Earlier customers keep their old fees, and on other plans the cut “depends on your plan” without a published rate.',
-			'Stripe 2.9% + $0.30 per purchase on every plan, plus $0.25 per payout on partner earnings.',
-			'Selling tools are lighter than store-first apps like Stan or Beacons.',
+			'Joined before October 2026? You keep your old Linktree fee, and its help center doesn’t say what that rate is.',
+			'Free and Starter can’t take paid sales. You need Pro or Premium.',
+			'Selling your own products only works in supported countries, and Shop commissions are US only. Partner earnings also cost $0.25 per payout.',
 		],
 		plans: [
-			{ name: 'Free', monthly: 0, feePct: NaN, note: 'Fee not published' },
-			{ name: 'Starter', monthly: null, feePct: NaN, note: 'Fee not published' },
-			{ name: 'Pro', monthly: null, feePct: 0 },
-			{ name: 'Premium', monthly: null, feePct: 0, note: 'Includes everything in Pro' },
+			{ name: 'Free', monthly: 0, feePct: NaN, freeProductsOnly: true },
+			{ name: 'Starter', monthly: 9, annual: 84, feePct: NaN, freeProductsOnly: true },
+			{ name: 'Pro', monthly: 17, annual: 168, feePct: 0, note: '0% if you joined from Oct 2026', condition: 'new customers since Oct 2026' },
+			{ name: 'Premium', monthly: 35, annual: 360, feePct: 0, note: '0% if you joined from Oct 2026', condition: 'new customers since Oct 2026' },
 		],
-		processing: { ...STRIPE, text: 'Stripe 2.9% + $0.30 per purchase on every plan' },
+		processing: { ...STRIPE, text: 'Stripe 2.9% + $0.30 per purchase (extra fees can apply by payment type)' },
 		trial: '7-day trial on Pro and Premium',
 		sources: [
-			{ title: 'Linktree plans and pricing', publisher: 'Linktree', url: 'https://linktr.ee/s/pricing' },
-			{ title: 'About transaction and processing fees', publisher: 'Linktree Help Center', url: 'https://linktr.ee/help/articles/11410206-about-transaction-processing-fees', date: 'Updated Dec 4, 2026' },
+			{ title: 'Linktree plans and pricing', publisher: 'Linktree', url: 'https://linktr.ee/pricing' },
+			{ title: 'Understanding transaction and processing fees', publisher: 'Linktree Help Center', url: 'https://linktr.ee/help/articles/11410206-understanding-transaction-and-processing-fees-on-linktree', date: 'Updated Dec 4, 2026' },
+			{ title: 'Earn feature requirements and limits', publisher: 'Linktree Help Center, countries', url: 'https://linktr.ee/help/articles/11126119-earn-feature-requirements-limits', date: 'Updated Oct 14, 2026' },
+			{ title: 'Ways to earn', publisher: 'Linktree, earning options', url: 'https://linktr.ee/solutions/earn' },
 		],
-		checked: '2026-12-15',
+		checked: '2026-12-22',
 	},
 	{
 		slug: 'passionfroot',

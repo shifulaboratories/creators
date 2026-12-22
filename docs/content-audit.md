@@ -172,7 +172,7 @@ Verdicts: **cut** is under 150 words with nothing to use. **rewrite** fails a qu
 | [Beacons review: free plan, 9% fee and when to upgrade](/reviews/beacons/) | ok | 416 | 2/1/0 | 2026-12-15 (fresh) | — |
 | [Collabstr review: the 15% fee, deal sizes and escrow](/reviews/collabstr/) | ok | 361 | 2/0/1 | 2026-12-15 (fresh) | — |
 | [Gumroad review: fees, Discover and when it gets expensive](/reviews/gumroad/) | ok | 420 | 3/1/0 | 2026-12-15 (fresh) | — |
-| [Linktree review: plans, selling fees and what isn’t published](/reviews/linktree/) | ok | 425 | 2/1/0 | 2026-12-15 (fresh) | — |
+| [Linktree review: pricing, selling fees and who it’s for](/reviews/linktree/) | ok | 425 | 2/1/0 | 2026-12-15 (fresh) | — |
 | [Passionfroot review: fees for creators and brands](/reviews/passionfroot/) | ok | 365 | 3/1/0 | 2026-12-15 (fresh) | — |
 | [Stan Store review: pricing, fees and who it’s for](/reviews/stan-store/) | ok | 421 | 2/1/0 | 2026-12-15 (fresh) | — |
 
