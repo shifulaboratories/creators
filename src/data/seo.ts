@@ -75,6 +75,7 @@ export const SEO: Record<string, { title?: string; description?: string }> = {
 	'news/facebook/your-algorithm-controls': { title: 'Facebook lets people describe what they want in the feed' },
 	'news/facebook/fast-track-college': { title: 'Facebook Creator Fast Track opens to college creators' },
 	'news/facebook/creator-dashboard-web': { title: 'Facebook Creator Dashboard comes to the web' },
+	'news/facebook/facebook-mass-produced-content': { title: 'Facebook can cut pay for mass-produced posts' },
 	'news/facebook/facebook-ai-labels': { title: 'Facebook stops recommending unlabeled realistic AI' },
 	'news/linkedin/ai-slop-button': { title: 'LinkedIn adds a "seems like AI slop" button' },
 	'news/linkedin/linkedin-in-stream-ads-advice-sessions': { title: 'LinkedIn tests In-Stream Ads pay and paid Advice Sessions' },
