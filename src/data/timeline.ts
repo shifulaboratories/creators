@@ -612,4 +612,18 @@ export const TIMELINE: TimelineEntry[] = [
 		],
 		guide: '/platforms/x/',
 	},
+	{
+		id: 'x-live-1000-followers',
+		date: '2026-12-07',
+		platform: 'x',
+		kind: 'tools',
+		title: 'Free X accounts with 1,000 followers can go live',
+		what: "Going live on X used to need a paid subscription. X's streaming partners now say either a paid plan or at least 1,000 followers is enough. X named seven official partners the same day, including Streamlabs, Restream and Riverside.",
+		sources: [
+			{ publisher: 'Streamlabs', url: 'https://streamlabs.com/platforms/x' },
+			{ publisher: 'Restream Help Center', url: 'https://support.restream.io/en/articles/5594822-stream-to-x' },
+			{ publisher: 'KAI-YOU (in Japanese)', url: 'https://kai-you.net/article/97366' },
+		],
+		guide: '/platforms/x/',
+	},
 ];
