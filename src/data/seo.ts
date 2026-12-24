@@ -71,6 +71,8 @@ export const SEO: Record<string, { title?: string; description?: string }> = {
 	'insider/kylie-cosmetics': { title: 'Kylie Cosmetics teardown: the $600M sale, by the numbers' },
 	'insider/rhode': { title: 'rhode teardown: from 10 products to a $1 billion sale' },
 	'news/tiktok/us-joint-venture': { title: 'TikTok US joint venture: the algorithm gets retrained' },
+	'news/x/x-engagement-asks': { title: 'X ranking: posts that fish for replies lose the credit' },
+	'news/tiktok/tiktok-shop-links-under-1000': { title: 'TikTok Shop links open to US creators under 1K' },
 	'news/x/x-video-kickstart-bonus': { title: 'X Video Kickstart Bonus and new vertical video editor' },
 	'news/facebook/your-algorithm-controls': { title: 'Facebook lets people describe what they want in the feed' },
 	'news/facebook/fast-track-college': { title: 'Facebook Creator Fast Track opens to college creators' },
