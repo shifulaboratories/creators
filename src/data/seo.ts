@@ -73,6 +73,7 @@ export const SEO: Record<string, { title?: string; description?: string }> = {
 	'news/tiktok/us-joint-venture': { title: 'TikTok US joint venture: the algorithm gets retrained' },
 	'news/x/x-engagement-asks': { title: 'X ranking: posts that fish for replies lose the credit' },
 	'news/tiktok/tiktok-shop-links-under-1000': { title: 'TikTok Shop links open to US creators under 1K' },
+	'news/x/x-explicit-content-consent': { title: 'X terms 2027: consent and age rule for explicit posts' },
 	'news/x/x-video-kickstart-bonus': { title: 'X Video Kickstart Bonus and new vertical video editor' },
 	'news/facebook/your-algorithm-controls': { title: 'Facebook lets people describe what they want in the feed' },
 	'news/facebook/fast-track-college': { title: 'Facebook Creator Fast Track opens to college creators' },
