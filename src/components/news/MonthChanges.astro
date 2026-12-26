@@ -25,7 +25,8 @@ const [lead, ...pastRoundups] = roundups;
 const roundupFor = (m: string) => roundups.find((r) => r.month === m);
 ---
 
-<div class="mc not-content">
+<div class="mc not-content" data-mc>
+	<p class="mc-since" data-mc-since role="status" hidden></p>
 	{
 		lead && (
 			<a class="mc-lead" href={lead.path}>
@@ -51,8 +52,9 @@ const roundupFor = (m: string) => roundups.find((r) => r.month === m);
 		<ul class="mc-list">
 			{
 				items(latest).map((i) => (
-					<li data-platform={i.platform}>
+					<li data-platform={i.platform} data-new-id={i.id}>
 						<p class="mc-meta">
+							<span class="mc-new">New</span>
 							<span class="mc-who">{name(i)}</span>
 							<span>{KIND_LABEL[i.kind] ?? i.kind}</span>
 							<span>{i.label}</span>
@@ -73,9 +75,18 @@ const roundupFor = (m: string) => roundups.find((r) => r.month === m);
 				</h2>
 				<ul class="mc-short">
 					{items(m).map((i) => (
-						<li>
-							<span class="mc-who">{name(i)}</span>
-							{href(i) ? <a href={href(i)}>{i.title}</a> : i.title}
+						<li data-new-id={i.id}>
+							{href(i) ? (
+								<a href={href(i)}>
+									<span class="mc-who">{name(i)}</span>
+									<span><span class="mc-new">New</span> {i.title}</span>
+								</a>
+							) : (
+								<span class="mc-row">
+									<span class="mc-who">{name(i)}</span>
+									<span><span class="mc-new">New</span> {i.title}</span>
+								</span>
+							)}
 						</li>
 					))}
 				</ul>
@@ -89,6 +100,27 @@ const roundupFor = (m: string) => roundups.find((r) => r.month === m);
 </div>
 
 <script>
+	// Mark what was added since this reader's last visit. The list of what they've seen
+	// stays in this browser (about/privacy.md). A first visit marks nothing.
+	const SEEN = 'sc-news-seen';
+	const rows = [...document.querySelectorAll<HTMLElement>('[data-new-id]')];
+	try {
+		const ids = rows.map((r) => r.dataset.newId!);
+		// The same visit keeps its marks when you open a story and come back.
+		const before = sessionStorage.getItem(SEEN) ?? localStorage.getItem(SEEN);
+		if (before) {
+			sessionStorage.setItem(SEEN, before);
+			const { ids: old, at } = JSON.parse(before) as { ids: string[]; at: number };
+			const fresh = rows.filter((r) => !old.includes(r.dataset.newId!));
+			fresh.forEach((r) => r.classList.add('is-new'));
+			const note = document.querySelector<HTMLElement>('[data-mc-since]')!;
+			const day = new Date(at).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+			note.hidden = false;
+			note.textContent = fresh.length ? `${fresh.length} new since you were here on ${day}` : `Nothing new since ${day}. You’re caught up.`;
+		} else sessionStorage.setItem(SEEN, JSON.stringify({ ids, at: Date.now() }));
+		localStorage.setItem(SEEN, JSON.stringify({ ids, at: Date.now() }));
+	} catch {}
+
 	// Old timeline links (/news/#id, ?platform=) open the folded full record.
 	const all = document.querySelector<HTMLDetailsElement>('.mc-all');
 	const id = decodeURIComponent(location.hash.slice(1));
@@ -105,7 +137,7 @@ const roundupFor = (m: string) => roundups.find((r) => r.month === m);
 		border: 0;
 		padding: 0;
 		font-family: var(--sc-font-display);
-		font-size: 1.35rem;
+		font-size: var(--sc-text-lg);
 	}
 	.mc ul {
 		list-style: none;
@@ -117,9 +149,43 @@ const roundupFor = (m: string) => roundups.find((r) => r.month === m);
 	.mc li {
 		margin: 0;
 	}
+	.mc-since {
+		margin: 0 0 -0.75rem;
+		font-size: var(--sc-text-sm);
+		font-weight: 600;
+		color: var(--sc-accent);
+	}
+	.mc-new {
+		display: none;
+		padding: 0.05rem 0.5rem;
+		border-radius: var(--sc-radius-pill);
+		background: var(--sc-accent);
+		color: var(--sc-obsidian);
+		font-size: var(--sc-text-2xs);
+		font-weight: 600;
+	}
+	.is-new .mc-new {
+		display: inline-block;
+	}
+	.mc-list .is-new {
+		border-color: var(--sc-accent-line);
+	}
+	/* The whole card opens the story. */
+	.mc-list li {
+		position: relative;
+	}
+	.mc-list h3 a::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		border-radius: inherit;
+	}
+	.mc-list li:has(h3 a:hover) {
+		border-color: var(--sc-line-bright);
+	}
 	.mc-list li {
 		padding: 1rem 1.1rem;
-		border-radius: var(--sc-radius-md, 14px);
+		border-radius: var(--sc-radius-sm);
 		border: 1px solid var(--sc-line);
 	}
 	.mc-meta {
@@ -127,7 +193,7 @@ const roundupFor = (m: string) => roundups.find((r) => r.month === m);
 		flex-wrap: wrap;
 		gap: 0.3rem 0.75rem;
 		margin: 0;
-		font-size: 0.78rem;
+		font-size: var(--sc-text-2xs);
 		color: var(--sc-steel, #8a8a89);
 	}
 	.mc-who {
@@ -139,7 +205,7 @@ const roundupFor = (m: string) => roundups.find((r) => r.month === m);
 	}
 	.mc h3 {
 		margin: 0.35rem 0 0.25rem;
-		font-size: 1.05rem;
+		font-size: var(--sc-text-base);
 		line-height: 1.35;
 	}
 	.mc h3 a {
@@ -151,52 +217,62 @@ const roundupFor = (m: string) => roundups.find((r) => r.month === m);
 	}
 	.mc-what {
 		margin: 0;
-		font-size: 0.92rem;
+		font-size: var(--sc-text-sm);
 		line-height: 1.5;
 		color: var(--sc-silver, #bdbdbc);
 	}
-	.mc-short {
-		gap: 0.45rem;
+	.mc .mc-short {
+		gap: 0;
 	}
-	.mc-short li {
+	.mc-short li + li {
+		border-top: 1px solid var(--sc-line);
+	}
+	.mc-short :is(a, .mc-row) {
 		display: flex;
 		gap: 0.6rem;
-		font-size: 0.95rem;
+		align-items: baseline;
+		padding: 0.75rem 0;
+		font-size: var(--sc-text-sm);
+		line-height: 1.4;
+		color: var(--sc-ivory);
+		text-decoration: none;
+	}
+	.mc-short a:hover > :last-child {
+		text-decoration: underline;
+		text-underline-offset: 3px;
 	}
 	.mc-short .mc-who {
 		flex: none;
 		min-width: 5.5rem;
-		font-size: 0.85rem;
+		font-size: var(--sc-text-xs);
 	}
 	.mc-lead {
 		display: grid;
 		gap: 0.45rem;
 		padding: 1.35rem 1.4rem 1.25rem;
-		border-radius: var(--sc-radius-lg, 20px);
+		border-radius: var(--sc-radius-lg);
 		border: 1px solid var(--sc-accent-line);
 		background: linear-gradient(160deg, var(--sc-accent-tint), transparent 70%), var(--sc-fill-subtle);
 		text-decoration: none;
-		transition: border-color 0.2s ease, transform 0.2s ease;
+		transition: border-color var(--sc-dur-quick) var(--sc-ease-press), transform var(--sc-dur-quick) var(--sc-ease-press);
 	}
 	.mc-lead:hover {
 		border-color: var(--sc-accent);
 		transform: translateY(-1px);
 	}
 	.mc-lead__kicker {
-		font-size: 0.78rem;
-		letter-spacing: 0.04em;
-		text-transform: uppercase;
+		font-size: var(--sc-text-2xs);
 		color: var(--sc-accent-soft);
 	}
 	.mc-lead__title {
 		font-family: var(--sc-font-display);
-		font-size: clamp(1.25rem, 3.5vw, 1.6rem);
+		font-size: var(--sc-text-xl);
 		font-weight: 700;
 		line-height: 1.2;
 		color: var(--sc-ivory);
 	}
 	.mc-lead__meta {
-		font-size: 0.9rem;
+		font-size: var(--sc-text-sm);
 		color: var(--sc-silver);
 	}
 	.mc-lead__go {
@@ -210,12 +286,15 @@ const roundupFor = (m: string) => roundups.find((r) => r.month === m);
 		align-items: center;
 		gap: 0.4rem 0.6rem;
 		margin-top: -1rem;
-		font-size: 0.85rem;
+		font-size: var(--sc-text-xs);
 		color: var(--sc-steel);
 	}
 	.mc-past a {
-		padding: 0.25rem 0.65rem;
-		border-radius: 999px;
+		display: inline-flex;
+		align-items: center;
+		min-height: 2.5rem;
+		padding: 0 1rem;
+		border-radius: var(--sc-radius-pill);
 		border: 1px solid var(--sc-line-strong);
 		color: var(--sc-platinum);
 		text-decoration: none;
@@ -238,7 +317,7 @@ const roundupFor = (m: string) => roundups.find((r) => r.month === m);
 	.mc-all summary {
 		cursor: pointer;
 		padding: 0.8rem 1rem;
-		border-radius: var(--sc-radius-md, 14px);
+		border-radius: var(--sc-radius-sm);
 		border: 1px solid var(--sc-line-strong);
 		font-weight: 600;
 		color: var(--sc-ivory, #f5f5f4);

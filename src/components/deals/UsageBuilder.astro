@@ -80,7 +80,7 @@ const later = sources.later26;
 		align-items: center;
 		justify-content: space-between;
 		gap: 0.5rem;
-		font-size: 0.9rem;
+		font-size: var(--sc-text-sm);
 		color: var(--sc-silver);
 	}
 	.ub-money {
@@ -88,7 +88,7 @@ const later = sources.later26;
 		align-items: center;
 		gap: 0.25rem;
 		padding: 0.35rem 0.7rem;
-		border-radius: 12px;
+		border-radius: var(--sc-radius-sm);
 		border: 1px solid var(--sc-line-strong);
 		background: var(--sc-fill-subtle);
 	}
@@ -102,7 +102,7 @@ const later = sources.later26;
 		background: none;
 		color: var(--sc-ivory);
 		font: inherit;
-		font-size: 1.1rem;
+		font-size: var(--sc-text-base);
 		font-weight: 650;
 		font-variant-numeric: tabular-nums;
 	}
@@ -116,7 +116,7 @@ const later = sources.later26;
 	}
 	legend {
 		margin-bottom: 0.5rem;
-		font-size: 0.8rem;
+		font-size: var(--sc-text-xs);
 		font-weight: 650;
 		color: var(--sc-platinum);
 	}
@@ -134,10 +134,10 @@ const later = sources.later26;
 		gap: 0.6rem;
 		align-items: flex-start;
 		padding: 0.6rem 0.75rem;
-		border-radius: 12px;
+		border-radius: var(--sc-radius-sm);
 		border: 1px solid var(--sc-line);
 		cursor: pointer;
-		transition: border-color 0.2s, background 0.2s;
+		transition: border-color var(--sc-dur-quick), background var(--sc-dur-quick);
 	}
 	.ub-ch:has(input:checked) {
 		border-color: color-mix(in srgb, var(--accent) 60%, transparent);
@@ -149,18 +149,18 @@ const later = sources.later26;
 	}
 	.ub-ch b {
 		display: block;
-		font-size: 0.88rem;
+		font-size: var(--sc-text-sm);
 		color: var(--sc-ivory);
 	}
 	.ub-ch small {
-		font-size: 0.76rem;
+		font-size: var(--sc-text-2xs);
 		color: var(--sc-steel);
 		line-height: 1.35;
 	}
 	.ub-quote {
 		margin-top: 1.1rem;
 		padding: 0.8rem 0.9rem;
-		border-radius: 14px;
+		border-radius: var(--sc-radius-sm);
 		background: var(--sc-fill-muted);
 	}
 	.ub-quote ul {
@@ -175,7 +175,7 @@ const later = sources.later26;
 		justify-content: space-between;
 		gap: 1rem;
 		margin: 0;
-		font-size: 0.86rem;
+		font-size: var(--sc-text-xs);
 		color: var(--sc-silver);
 		font-variant-numeric: tabular-nums;
 	}
@@ -193,25 +193,25 @@ const later = sources.later26;
 		border-top: 1px solid var(--sc-line-strong);
 	}
 	.ub-total span {
-		font-size: 0.8rem;
+		font-size: var(--sc-text-xs);
 		color: var(--sc-steel);
 	}
 	.ub-total b {
 		font-family: var(--sc-font-display);
-		font-size: 1.35rem;
+		font-size: var(--sc-text-lg);
 		color: var(--sc-jade);
 		font-variant-numeric: tabular-nums;
 	}
 	.ub-flag {
 		margin: 0.55rem 0 0;
-		font-size: 0.82rem;
+		font-size: var(--sc-text-xs);
 		line-height: 1.45;
 		color: var(--sc-champagne);
 	}
 	.ub-clause {
 		margin-top: 0.9rem;
 		padding: 0.85rem 0.95rem;
-		border-radius: 12px;
+		border-radius: var(--sc-radius-sm);
 		background: #f6f1ea;
 		color: #2a2622;
 	}
@@ -220,25 +220,25 @@ const later = sources.later26;
 		justify-content: space-between;
 		align-items: center;
 		margin-bottom: 0.35rem;
-		font-size: 0.72rem;
+		font-size: var(--sc-text-2xs);
 		font-weight: 650;
 		color: #7a6f64;
 	}
 	.ub-copy {
 		appearance: none;
 		border: 0;
-		border-radius: 999px;
+		border-radius: var(--sc-radius-pill);
 		padding: 0.3rem 0.8rem;
 		background: #2a2622;
 		color: #f6f1ea;
 		font: inherit;
-		font-size: 0.75rem;
+		font-size: var(--sc-text-2xs);
 		cursor: pointer;
 	}
 	.ub-clause p {
 		margin: 0;
 		font-family: Georgia, 'Times New Roman', serif;
-		font-size: 0.92rem;
+		font-size: var(--sc-text-sm);
 		line-height: 1.55;
 	}
 </style>

@@ -59,7 +59,7 @@ const isExternal = (h: string) => /^https?:/.test(h);
 		display: grid;
 		gap: 0.45rem;
 		padding: 0.9rem 1rem;
-		border-radius: var(--sc-radius-md);
+		border-radius: var(--sc-radius-sm);
 		background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 16%, transparent), transparent 80%);
 		border: 1px solid var(--sc-card-border);
 		color: var(--sc-ivory);
@@ -68,7 +68,7 @@ const isExternal = (h: string) => /^https?:/.test(h);
 	}
 	.pp-sticker {
 		justify-self: start;
-		font-size: 0.68rem;
+		font-size: var(--sc-text-2xs);
 		font-weight: 700;
 		padding: 0.15rem 0.55rem;
 		border-radius: var(--sc-radius-pill);
@@ -89,7 +89,7 @@ const isExternal = (h: string) => /^https?:/.test(h);
 		display: grid;
 		gap: 0.6rem;
 		padding: 0.85rem 0.9rem 0.85rem 3.1rem;
-		border-radius: var(--sc-radius-md);
+		border-radius: var(--sc-radius-sm);
 		border: 1px solid var(--sc-line);
 		background: var(--sc-fill-subtle);
 		margin: 0 !important;
@@ -106,7 +106,7 @@ const isExternal = (h: string) => /^https?:/.test(h);
 		clip-path: var(--sc-seal-clip);
 		background: var(--sc-graphite);
 		color: var(--sc-platinum);
-		font-size: 0.8rem;
+		font-size: var(--sc-text-xs);
 		font-weight: 700;
 	}
 	.pp-step:first-child::before {
@@ -119,11 +119,11 @@ const isExternal = (h: string) => /^https?:/.test(h);
 	}
 	.pp-step strong {
 		color: var(--sc-ivory);
-		font-size: 0.98rem;
+		font-size: var(--sc-text-sm);
 	}
 	.pp-step span {
 		color: var(--sc-silver);
-		font-size: 0.9rem;
+		font-size: var(--sc-text-sm);
 		line-height: 1.5;
 	}
 	.pp-cta {
@@ -137,7 +137,7 @@ const isExternal = (h: string) => /^https?:/.test(h);
 		border: 1px solid var(--sc-card-border);
 		color: var(--sc-ivory) !important;
 		text-decoration: none !important;
-		font-size: 0.82rem;
+		font-size: var(--sc-text-xs);
 		font-weight: 600;
 		transition: background var(--sc-dur-quick);
 	}
@@ -147,22 +147,22 @@ const isExternal = (h: string) => /^https?:/.test(h);
 	.pp-watch {
 		margin: 0;
 		padding: 0.75rem 0.9rem;
-		border-radius: var(--sc-radius-md);
+		border-radius: var(--sc-radius-sm);
 		background: rgb(208 112 95 / 0.1);
 		border: 1px solid rgb(208 112 95 / 0.3);
 		color: var(--sc-platinum);
-		font-size: 0.88rem;
+		font-size: var(--sc-text-sm);
 		line-height: 1.5;
 	}
 	.pp-src summary {
 		cursor: pointer;
-		font-size: 0.8rem;
+		font-size: var(--sc-text-xs);
 		color: var(--sc-steel);
 	}
 	.pp-src ul {
 		margin: 0.5rem 0 0;
 		padding-left: 1.1rem;
-		font-size: 0.8rem;
+		font-size: var(--sc-text-xs);
 	}
 	.pp-src a {
 		color: var(--sc-silver);

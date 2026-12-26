@@ -17,6 +17,8 @@ export function closeSheet(d: HTMLDialogElement): Promise<void> {
 		const finish = () => {
 			d.classList.remove('is-closing');
 			d.style.removeProperty('--drag');
+			d.style.removeProperty('--out');
+			d.style.removeProperty('--out-ease');
 			d.close();
 			done();
 		};
@@ -33,7 +35,8 @@ export function openSheet(d: HTMLDialogElement) {
 
 function wireDrag(d: HTMLDialogElement) {
 	let startY = 0;
-	let startT = 0;
+	let last = { y: 0, t: 0 };
+	let v = 0; // px per ms, over the last few moves
 	let dy = 0;
 	let dragging = false;
 	d.addEventListener(
@@ -44,7 +47,8 @@ function wireDrag(d: HTMLDialogElement) {
 			if (t.closest('a, button, input') && !t.closest('[data-sheet-grab]')) return;
 			if (d.scrollTop > 0) return;
 			startY = e.touches[0].clientY;
-			startT = performance.now();
+			last = { y: startY, t: performance.now() };
+			v = 0;
 			dy = 0;
 			dragging = true;
 			d.classList.add('is-dragging');
@@ -55,7 +59,11 @@ function wireDrag(d: HTMLDialogElement) {
 		'touchmove',
 		(e) => {
 			if (!dragging) return;
-			dy = Math.max(0, e.touches[0].clientY - startY);
+			const y = e.touches[0].clientY;
+			const now = performance.now();
+			if (now > last.t) v = v * 0.4 + ((y - last.y) / (now - last.t)) * 0.6;
+			last = { y, t: now };
+			dy = Math.max(0, y - startY);
 			d.style.setProperty('--drag', `${dy}px`);
 		},
 		{ passive: true },
@@ -64,9 +72,16 @@ function wireDrag(d: HTMLDialogElement) {
 		if (!dragging) return;
 		dragging = false;
 		d.classList.remove('is-dragging');
-		const v = dy / Math.max(1, performance.now() - startT);
-		if (dy > 90 || (dy > 24 && v > 0.5)) closeSheet(d);
-		else d.style.removeProperty('--drag');
+		// Held still before letting go: no speed left.
+		if (performance.now() - last.t > 80) v = 0;
+		// A flick down closes, a flick back up keeps it, whatever the distance.
+		if ((dy > 90 && v > -0.2) || (dy > 16 && v > 0.45)) {
+			// Leave at the speed it was moving, within reason.
+			const left = d.offsetHeight - dy;
+			d.style.setProperty('--out', `${Math.round(Math.max(110, Math.min(260, left / Math.max(v, 1.2))))}ms`);
+			d.style.setProperty('--out-ease', 'linear');
+			closeSheet(d);
+		} else d.style.removeProperty('--drag');
 	};
 	d.addEventListener('touchend', end);
 	d.addEventListener('touchcancel', end);

@@ -113,7 +113,7 @@ const cards: Card[] = [
 	}
 	.pp-count {
 		margin: 0.75rem 0 0.5rem;
-		font-size: 0.8rem;
+		font-size: var(--sc-text-xs);
 		color: var(--sc-silver);
 	}
 	.pp-grid {
@@ -138,14 +138,14 @@ const cards: Card[] = [
 		padding: 1rem;
 		border: 1px solid var(--sc-line);
 		border-top: 3px solid var(--accent);
-		border-radius: var(--sc-radius-md);
+		border-radius: var(--sc-radius-sm);
 		background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 9%, transparent), rgb(255 255 255 / 0.01));
 		text-decoration: none;
 		color: var(--sc-ivory);
 		transition:
-			opacity 0.25s ease,
-			transform 0.25s ease,
-			border-color 0.25s ease;
+			opacity var(--sc-dur-base) var(--sc-ease-press),
+			transform var(--sc-dur-base) var(--sc-ease-press),
+			border-color var(--sc-dur-base) var(--sc-ease-press);
 	}
 	.pp-card:hover {
 		border-color: var(--accent);
@@ -154,7 +154,7 @@ const cards: Card[] = [
 		opacity: 0.32;
 	}
 	.pp-name {
-		font: 600 1.25rem / 1.1 var(--sc-font-display, inherit);
+		font: 600 var(--sc-text-lg) / 1.1 var(--sc-font-display, inherit);
 		color: var(--accent);
 	}
 	.pp-card dl {
@@ -163,19 +163,19 @@ const cards: Card[] = [
 		gap: 0.15rem;
 	}
 	.pp-card dt {
-		font-size: 0.7rem;
+		font-size: var(--sc-text-2xs);
 		color: var(--sc-silver);
 		margin-top: 0.35rem;
 	}
 	.pp-card dd {
 		margin: 0;
-		font-size: 0.88rem;
+		font-size: var(--sc-text-sm);
 		line-height: 1.4;
 		color: var(--sc-platinum);
 	}
 	.pp-go {
 		margin-top: auto;
-		font-size: 0.8rem;
+		font-size: var(--sc-text-xs);
 		font-weight: 600;
 		color: var(--accent);
 	}

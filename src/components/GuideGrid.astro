@@ -44,7 +44,7 @@ const statusText = L.status;
 				<a class="guide-card" href={localize(locale, `/${baseOf.get(e)!.base}/`)} data-section={m.tint} lang={baseOf.get(e)!.translated ? undefined : 'en'}>
 					<Cover title={e.data.title} section={m.tint} label={m.label} kicker={kicker} />
 					<div class="body">
-						<H class="gc-title">{e.data.title}</H>
+						<H class="gc-title" data-morph="title">{e.data.title}</H>
 						{e.data.description && <p>{e.data.description}</p>}
 						{status && status !== "draft" && <span class={`status s-${status}`}>{statusText[status]}</span>}
 						{!baseOf.get(e)!.translated && <span class="status s-en" lang={locale}>{L.english}</span>}
@@ -97,7 +97,7 @@ const statusText = L.status;
 	}
 	p {
 		margin: 0.35rem 0 0;
-		font-size: 0.92rem;
+		font-size: var(--sc-text-sm);
 		line-height: 1.5;
 		color: var(--sc-silver);
 	}

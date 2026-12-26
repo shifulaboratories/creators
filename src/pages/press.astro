@@ -97,16 +97,16 @@ const shots = [
 	.pk { max-width: 46rem; }
 	.pk h2 { margin-top: 3.5rem; margin-bottom: 1rem; }
 	.pk p { color: var(--sl-color-gray-2); }
-	.pk-lede { font-size: 1.2rem; line-height: 1.6; }
+	.pk-lede { font-size: var(--sc-text-lg); line-height: 1.6; }
 	.pk-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
-	.pk-btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 1.25rem; border-radius: 999px; border: 1px solid var(--sc-card-border, rgba(255, 255, 255, 0.12)); color: var(--sl-color-white); text-decoration: none; font-weight: 500; }
+	.pk-btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 1.25rem; border-radius: var(--sc-radius-pill); border: 1px solid var(--sc-card-border, rgba(255, 255, 255, 0.12)); color: var(--sl-color-white); text-decoration: none; font-weight: 500; }
 	.pk-btn:hover { border-color: var(--sc-accent); }
 	.pk-btn.is-primary { background: var(--sc-accent); border-color: var(--sc-accent); color: #120c1c; }
 	.pk-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1.25rem 2rem; margin: 0; }
-	.pk-facts dt { font-size: 0.85rem; color: var(--sc-accent); }
+	.pk-facts dt { font-size: var(--sc-text-xs); color: var(--sc-accent); }
 	.pk-facts dd { margin: 0.2rem 0 0; color: var(--sl-color-white); }
-	.pk-quote { margin: 0; padding: 0.25rem 0 0.25rem 1.25rem; border-left: 3px solid var(--sc-accent); color: var(--sl-color-gray-2); font-size: 1.05rem; line-height: 1.65; }
-	.pk-note { font-size: 0.95rem; }
+	.pk-quote { margin: 0; padding: 0.25rem 0 0.25rem 1.25rem; border-left: 3px solid var(--sc-accent); color: var(--sl-color-gray-2); font-size: var(--sc-text-base); line-height: 1.65; }
+	.pk-note { font-size: var(--sc-text-sm); }
 	.pk-grid { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: 1rem; }
 	.pk-grid li { padding: 0; overflow: hidden; margin: 0; }
 	.pk-grid a { display: flex; flex-direction: column; height: 100%; text-decoration: none; color: var(--sl-color-white); }
@@ -117,6 +117,6 @@ const shots = [
 	.pk-swatch img { display: block; width: 100%; height: 5.5rem; object-fit: contain; }
 	.pk-shots { grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); }
 	.pk-shots img { display: block; width: 100%; height: 20rem; object-fit: cover; object-position: top; }
-	.pk-label { display: flex; justify-content: space-between; gap: 0.5rem; padding: 0.85rem 1rem; font-weight: 500; font-size: 0.95rem; }
+	.pk-label { display: flex; justify-content: space-between; gap: 0.5rem; padding: 0.85rem 1rem; font-weight: 500; font-size: var(--sc-text-sm); }
 	.pk-label small { color: var(--sl-color-gray-3); font-weight: 400; }
 </style>

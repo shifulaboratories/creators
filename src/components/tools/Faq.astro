@@ -23,7 +23,7 @@ const faq = (Astro.locals.starlightRoute.entry.data as { faq?: { q: string; a: s
 		margin-top: 2.5rem;
 	}
 	.fq h2 {
-		font-size: 1.35rem;
+		font-size: var(--sc-text-lg);
 		margin: 0 0 0.6rem;
 	}
 	.fq details {
@@ -45,7 +45,7 @@ const faq = (Astro.locals.starlightRoute.entry.data as { faq?: { q: string; a: s
 		position: absolute;
 		right: 0.2rem;
 		top: 0.8rem;
-		font-size: 1.2rem;
+		font-size: var(--sc-text-lg);
 		color: var(--sc-steel);
 	}
 	.fq details[open] summary::after {

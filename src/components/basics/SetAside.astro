@@ -151,7 +151,7 @@ import { CHECKED, TAX_YEAR } from '../../lib/tax-data';
 	}
 	.sa-inputs label {
 		display: grid;
-		font-size: 0.85rem;
+		font-size: var(--sc-text-xs);
 		color: var(--sc-silver);
 	}
 	.sa-inputs span {
@@ -164,7 +164,7 @@ import { CHECKED, TAX_YEAR } from '../../lib/tax-data';
 		font-variant-numeric: tabular-nums;
 	}
 	.sa-inputs small {
-		font-size: 0.72rem;
+		font-size: var(--sc-text-2xs);
 		color: var(--sc-steel);
 	}
 	.sa-result {
@@ -186,13 +186,13 @@ import { CHECKED, TAX_YEAR } from '../../lib/tax-data';
 		font-variant-numeric: tabular-nums;
 	}
 	.sa-big__label {
-		font-size: 0.95rem;
+		font-size: var(--sc-text-sm);
 		color: var(--sc-silver);
 	}
 	.sa-bar {
 		display: flex;
 		height: 18px;
-		border-radius: 999px;
+		border-radius: var(--sc-radius-pill);
 		overflow: hidden;
 		background: rgb(255 255 255 / 0.05);
 		gap: 2px;
@@ -201,7 +201,7 @@ import { CHECKED, TAX_YEAR } from '../../lib/tax-data';
 		flex: 0 0 0;
 		flex-basis: 0;
 		min-width: 0;
-		transition: flex-grow 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+		transition: flex-grow var(--sc-dur-slow) var(--sc-ease-press);
 	}
 	.is-fed {
 		--c: var(--sc-champagne);
@@ -228,7 +228,7 @@ import { CHECKED, TAX_YEAR } from '../../lib/tax-data';
 		display: grid;
 		grid-template-columns: 1fr 1fr;
 		gap: 0.5rem 1rem;
-		font-size: 0.8rem;
+		font-size: var(--sc-text-xs);
 		color: var(--sc-silver);
 	}
 	.sa-legend li {
@@ -249,7 +249,7 @@ import { CHECKED, TAX_YEAR } from '../../lib/tax-data';
 	.sa-legend b {
 		grid-column: 2;
 		color: var(--sc-ivory);
-		font-size: 0.95rem;
+		font-size: var(--sc-text-sm);
 		font-variant-numeric: tabular-nums;
 	}
 	.sa-quarter {
@@ -262,23 +262,23 @@ import { CHECKED, TAX_YEAR } from '../../lib/tax-data';
 		gap: 0.15rem;
 		padding: 0.75rem 0.9rem;
 		border: 1px solid var(--sc-line);
-		border-radius: 12px;
+		border-radius: var(--sc-radius-sm);
 		background: var(--sc-fill-subtle);
 	}
 	.sa-quarter span {
-		font-size: 0.75rem;
+		font-size: var(--sc-text-2xs);
 		color: var(--sc-steel);
 	}
 	.sa-quarter b {
-		font: 600 1.25rem / 1.1 var(--sc-font-display);
+		font: 600 var(--sc-text-lg) / 1.1 var(--sc-font-display);
 		color: var(--sc-ivory);
 		font-variant-numeric: tabular-nums;
 	}
 	.sa-copy {
 		justify-self: start;
-		font: 600 0.85rem / 1 var(--sc-font-sans);
+		font: 600 var(--sc-text-xs) / 1 var(--sc-font-sans);
 		padding: 0.65rem 1rem;
-		border-radius: 999px;
+		border-radius: var(--sc-radius-pill);
 		border: 1px solid var(--accent);
 		background: transparent;
 		color: var(--sc-ivory);

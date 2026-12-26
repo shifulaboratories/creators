@@ -130,7 +130,7 @@ const lvlText: Record<Lvl, string> = { top: 'Top signal', yes: 'Counts', pen: 'P
 		table-layout: fixed;
 		border-collapse: separate;
 		border-spacing: 0 4px;
-		font-size: 0.82rem;
+		font-size: var(--sc-text-xs);
 	}
 	.sg-table th,
 	.sg-table td {
@@ -153,13 +153,13 @@ const lvlText: Record<Lvl, string> = { top: 'Top signal', yes: 'Counts', pen: 'P
 	}
 	.sg-table tbody th small {
 		color: var(--sc-steel);
-		font-size: 0.72rem;
+		font-size: var(--sc-text-2xs);
 	}
 	.sg-table thead button {
 		all: unset;
 		cursor: pointer;
 		padding: 0.3rem 0.65rem;
-		border-radius: 999px;
+		border-radius: var(--sc-radius-pill);
 		font-weight: 600;
 		color: var(--sc-silver);
 		border: 1px solid var(--sc-line-strong);
@@ -173,8 +173,8 @@ const lvlText: Record<Lvl, string> = { top: 'Top signal', yes: 'Counts', pen: 'P
 		outline: 2px solid var(--accent);
 	}
 	.sg-table td {
-		border-radius: 10px;
-		transition: background 0.3s;
+		border-radius: var(--sc-radius-sm);
+		transition: background var(--sc-dur-slow);
 	}
 	.sg-table td.is-on {
 		background: color-mix(in srgb, var(--accent) 10%, transparent);
@@ -188,14 +188,14 @@ const lvlText: Record<Lvl, string> = { top: 'Top signal', yes: 'Counts', pen: 'P
 			display: none;
 		}
 		.sg-table {
-			font-size: 0.78rem;
+			font-size: var(--sc-text-2xs);
 		}
 		.sg-table thead button {
 			display: inline-block;
 			max-width: 100%;
 			box-sizing: border-box;
 			padding: 0.3rem 0.35rem;
-			font-size: 0.62rem;
+			font-size: var(--sc-text-2xs);
 		}
 		.sg-full {
 			display: none;
@@ -239,7 +239,7 @@ const lvlText: Record<Lvl, string> = { top: 'Top signal', yes: 'Counts', pen: 'P
 	.sg-l {
 		display: block;
 		margin-top: 0.15rem;
-		font-size: 0.66rem;
+		font-size: var(--sc-text-2xs);
 		color: var(--sc-steel);
 	}
 	.sr {
@@ -257,7 +257,7 @@ const lvlText: Record<Lvl, string> = { top: 'Top signal', yes: 'Counts', pen: 'P
 	.sg-proof {
 		margin-top: 0.9rem;
 		padding: 0.85rem 1rem;
-		border-radius: 14px;
+		border-radius: var(--sc-radius-sm);
 		background: color-mix(in srgb, var(--accent) 7%, transparent);
 		border: 1px solid var(--sc-card-border);
 	}
@@ -271,7 +271,7 @@ const lvlText: Record<Lvl, string> = { top: 'Top signal', yes: 'Counts', pen: 'P
 	.sg-proof ul {
 		margin: 0.5rem 0 0;
 		padding-left: 1.1rem;
-		font-size: 0.86rem;
+		font-size: var(--sc-text-xs);
 		line-height: 1.5;
 	}
 </style>

@@ -232,7 +232,7 @@ const suggestions = L.suggestions;
 					rows.map((r) => (
 						<li>
 							<a href={r.href} data-section={r.section}>
-								<strong>{r.title}<span class="lib-tick" role="img" aria-label="done" /></strong>
+								<strong data-morph="title">{r.title}<span class="lib-tick" role="img" aria-label="done" /></strong>
 								<span class="meta">
 									<span class="dot" aria-hidden="true" />
 									{r.label} · {r.minutes} {L.min}{!r.translated && <> · <abbr title={t(locale).grid.english}>{L.english}</abbr></>}
@@ -259,7 +259,7 @@ const suggestions = L.suggestions;
 						hidden
 					>
 						<a href={r.href} data-section={r.section}>
-							<strong>{r.title}<span class="lib-tick" role="img" aria-label="done" /></strong>
+							<strong data-morph="title">{r.title}<span class="lib-tick" role="img" aria-label="done" /></strong>
 							<span class="desc">{r.description}</span>
 							<span class="hit" data-hit hidden />
 							<span class="meta">
@@ -425,6 +425,7 @@ const suggestions = L.suggestions;
 <script>
 	// "My guides": saved guides, done count and where you left off (this device only).
 	import { read, toggle, clear, onChange, markLinks } from '../scripts/library';
+	import { keepSavedOffline } from '../scripts/offline';
 
 	const mine = document.querySelector<HTMLElement>('[data-mine]');
 	if (mine) {
@@ -497,6 +498,7 @@ const suggestions = L.suggestions;
 				b.textContent = gi.clearLabel ?? 'Clear my guides';
 			}, 4000);
 		});
+		keepSavedOffline();
 		onChange(render);
 		render();
 		if (location.hash === '#mine') mine.scrollIntoView();
@@ -523,8 +525,8 @@ const suggestions = L.suggestions;
 		border: 1px solid var(--sc-line-strong);
 		background: rgb(255 255 255 / 0.04);
 		transition:
-			border-color 0.15s,
-			box-shadow 0.15s;
+			border-color var(--sc-dur-instant),
+			box-shadow var(--sc-dur-instant);
 	}
 	.gi-search:focus-within {
 		border-color: var(--sc-ion);
@@ -548,7 +550,7 @@ const suggestions = L.suggestions;
 		background: transparent;
 		color: var(--sc-ivory);
 		font: inherit;
-		font-size: 1.08rem;
+		font-size: var(--sc-text-base);
 	}
 	.gi-search input::placeholder {
 		color: #85848a;
@@ -562,7 +564,7 @@ const suggestions = L.suggestions;
 		border-radius: 6px;
 		border: 1px solid var(--sc-line-strong);
 		font: inherit;
-		font-size: 0.75rem;
+		font-size: var(--sc-text-2xs);
 		color: var(--sc-silver);
 	}
 	@media (hover: none), (max-width: 40rem) {
@@ -576,17 +578,17 @@ const suggestions = L.suggestions;
 		align-items: center;
 		gap: 0.4rem;
 		margin: 0.8rem 0 0;
-		font-size: 0.85rem;
+		font-size: var(--sc-text-xs);
 		color: var(--sc-silver);
 	}
 	.gi-try button {
 		padding: 0.25rem 0.7rem;
-		border-radius: 999px;
+		border-radius: var(--sc-radius-pill);
 		border: 1px solid var(--sc-line);
 		background: transparent;
 		color: var(--sc-ivory);
 		font: inherit;
-		font-size: 0.82rem;
+		font-size: var(--sc-text-xs);
 		cursor: pointer;
 	}
 	.gi-try button:hover {
@@ -618,7 +620,7 @@ const suggestions = L.suggestions;
 		padding: 0;
 		border: 0;
 		font-family: var(--sc-font-display);
-		font-size: 1.2rem;
+		font-size: var(--sc-text-lg);
 		font-weight: 700;
 		letter-spacing: -0.01em;
 		color: var(--sc-ivory);
@@ -652,12 +654,12 @@ const suggestions = L.suggestions;
 		margin: 0;
 	}
 	.gi-local {
-		font-size: 0.75rem;
+		font-size: var(--sc-text-2xs);
 		color: var(--sc-silver);
 	}
 	.gi-progress p {
 		margin: 0 0 0.45rem;
-		font-size: 0.88rem;
+		font-size: var(--sc-text-sm);
 		color: var(--sc-silver);
 	}
 	.gi-progress strong {
@@ -666,7 +668,7 @@ const suggestions = L.suggestions;
 	.gi-progress .bar {
 		display: block;
 		height: 6px;
-		border-radius: 999px;
+		border-radius: var(--sc-radius-pill);
 		background: rgb(255 255 255 / 0.07);
 		overflow: hidden;
 	}
@@ -676,7 +678,7 @@ const suggestions = L.suggestions;
 		width: 0;
 		border-radius: inherit;
 		background: var(--sc-jade);
-		transition: width 0.4s ease-out;
+		transition: width var(--sc-dur-slow) var(--sc-ease-press);
 	}
 	.gi-resume {
 		position: relative;
@@ -684,14 +686,14 @@ const suggestions = L.suggestions;
 		gap: 0.2rem;
 		margin-top: 1rem;
 		padding: 0.85rem 3rem 0.85rem 1rem;
-		border-radius: 14px;
+		border-radius: var(--sc-radius-sm);
 		border: 1px solid var(--sc-card-border);
 		background: color-mix(in srgb, var(--accent, var(--sc-ion)) 8%, transparent);
 		color: var(--sc-ivory);
 		text-decoration: none;
 	}
 	.gi-resume .eyebrow {
-		font-size: 0.75rem;
+		font-size: var(--sc-text-2xs);
 		font-weight: 600;
 		color: var(--accent, var(--sc-ion));
 	}
@@ -710,7 +712,7 @@ const suggestions = L.suggestions;
 	}
 	.gi h3.gi-sub {
 		margin: 1.1rem 0 0.2rem;
-		font-size: 0.8rem;
+		font-size: var(--sc-text-xs);
 		font-weight: 600;
 		letter-spacing: 0.04em;
 		text-transform: uppercase;
@@ -733,7 +735,7 @@ const suggestions = L.suggestions;
 		border-bottom: 0;
 	}
 	.gi-saved :global(strong) {
-		font-size: 0.98rem;
+		font-size: var(--sc-text-sm);
 		color: var(--sc-ivory);
 	}
 	.gi-saved :global(a:hover strong) {
@@ -741,7 +743,7 @@ const suggestions = L.suggestions;
 	}
 	.gi-saved :global(.meta) {
 		grid-column: 2;
-		font-size: 0.75rem;
+		font-size: var(--sc-text-2xs);
 		color: var(--sc-silver);
 	}
 	.gi-saved :global(.rm) {
@@ -755,7 +757,7 @@ const suggestions = L.suggestions;
 		border-radius: 50%;
 		background: transparent;
 		color: var(--sc-silver);
-		font-size: 1.3rem;
+		font-size: var(--sc-text-lg);
 		line-height: 1;
 		cursor: pointer;
 	}
@@ -765,7 +767,7 @@ const suggestions = L.suggestions;
 	}
 	.gi-hint {
 		margin: 0.9rem 0 0;
-		font-size: 0.88rem;
+		font-size: var(--sc-text-sm);
 		color: var(--sc-silver);
 	}
 	.gi-clear {
@@ -775,7 +777,7 @@ const suggestions = L.suggestions;
 		background: none;
 		color: var(--sc-silver);
 		font: inherit;
-		font-size: 0.78rem;
+		font-size: var(--sc-text-2xs);
 		text-decoration: underline;
 		text-underline-offset: 3px;
 		cursor: pointer;
@@ -810,12 +812,12 @@ const suggestions = L.suggestions;
 		border: 1px solid var(--sc-line);
 		background: rgb(255 255 255 / 0.02);
 		color: var(--sc-ivory);
-		font-size: 0.88rem;
+		font-size: var(--sc-text-sm);
 		font-weight: 600;
 		text-decoration: none;
 		transition:
-			border-color 0.15s,
-			background-color 0.15s;
+			border-color var(--sc-dur-instant),
+			background-color var(--sc-dur-instant);
 	}
 	.gi-plats a:hover {
 		border-color: color-mix(in srgb, var(--accent) 55%, transparent);
@@ -826,7 +828,7 @@ const suggestions = L.suggestions;
 		place-items: center;
 		width: 2.5rem;
 		height: 2.5rem;
-		border-radius: 12px;
+		border-radius: var(--sc-radius-sm);
 		background: color-mix(in srgb, var(--accent) 16%, transparent);
 	}
 	.ic svg {
@@ -836,13 +838,13 @@ const suggestions = L.suggestions;
 	}
 	.ic b {
 		font-family: var(--sc-font-display);
-		font-size: 0.95rem;
+		font-size: var(--sc-text-sm);
 		color: var(--accent);
 	}
 	.gi-more {
 		display: inline-block;
 		margin-top: 0.8rem;
-		font-size: 0.85rem;
+		font-size: var(--sc-text-xs);
 		color: var(--sc-silver);
 	}
 	.gi-more:hover {
@@ -867,8 +869,8 @@ const suggestions = L.suggestions;
 		color: inherit;
 		text-decoration: none;
 		transition:
-			border-color 0.15s,
-			background-color 0.15s;
+			border-color var(--sc-dur-instant),
+			background-color var(--sc-dur-instant);
 	}
 	.gi-topics a:hover {
 		border-color: color-mix(in srgb, var(--accent) 55%, transparent);
@@ -880,7 +882,7 @@ const suggestions = L.suggestions;
 		place-items: center;
 		width: 2.5rem;
 		height: 2.5rem;
-		border-radius: 12px;
+		border-radius: var(--sc-radius-sm);
 		color: var(--accent);
 		background: linear-gradient(150deg, color-mix(in srgb, var(--accent) 24%, transparent), color-mix(in srgb, var(--accent) 8%, transparent));
 		box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 22%, transparent);
@@ -908,11 +910,11 @@ const suggestions = L.suggestions;
 		min-width: 0;
 	}
 	.txt strong {
-		font-size: 0.98rem;
+		font-size: var(--sc-text-sm);
 		color: var(--sc-ivory);
 	}
 	.txt span {
-		font-size: 0.82rem;
+		font-size: var(--sc-text-xs);
 		line-height: 1.4;
 		color: var(--sc-silver);
 	}
@@ -920,9 +922,9 @@ const suggestions = L.suggestions;
 		flex: none;
 		min-width: 1.6rem;
 		padding: 0.1rem 0.45rem;
-		border-radius: 999px;
+		border-radius: var(--sc-radius-pill);
 		text-align: center;
-		font-size: 0.75rem;
+		font-size: var(--sc-text-2xs);
 		font-weight: 600;
 		color: var(--sc-silver);
 		background: rgb(255 255 255 / 0.05);
@@ -963,12 +965,12 @@ const suggestions = L.suggestions;
 		color: var(--accent);
 	}
 	.gi-list strong {
-		font-size: 1rem;
+		font-size: var(--sc-text-base);
 		color: var(--sc-ivory);
-		transition: color 0.15s;
+		transition: color var(--sc-dur-instant);
 	}
 	.gi-list .desc {
-		font-size: 0.88rem;
+		font-size: var(--sc-text-sm);
 		line-height: 1.45;
 		color: var(--sc-silver);
 		display: -webkit-box;
@@ -980,7 +982,7 @@ const suggestions = L.suggestions;
 		display: flex;
 		align-items: center;
 		gap: 0.45rem;
-		font-size: 0.75rem;
+		font-size: var(--sc-text-2xs);
 		color: var(--sc-silver);
 	}
 	.gi-list .dot {
@@ -988,7 +990,7 @@ const suggestions = L.suggestions;
 		height: 0.45rem;
 	}
 	.gi-list .hit {
-		font-size: 0.82rem;
+		font-size: var(--sc-text-xs);
 		line-height: 1.45;
 		color: var(--sc-silver);
 	}
@@ -1003,7 +1005,7 @@ const suggestions = L.suggestions;
 	}
 	.gi-count {
 		margin: 0 0 0.25rem;
-		font-size: 0.82rem;
+		font-size: var(--sc-text-xs);
 		color: var(--sc-silver);
 	}
 	.gi-empty {
@@ -1061,7 +1063,7 @@ const suggestions = L.suggestions;
 		}
 		.gi-plats a {
 			padding: 0.8rem 0.25rem 0.7rem;
-			font-size: 0.78rem;
+			font-size: var(--sc-text-2xs);
 		}
 		/* Phones: two-up tiles you can thumb through, like an app's explore grid. */
 		.gi-topics {
@@ -1074,10 +1076,10 @@ const suggestions = L.suggestions;
 			align-items: flex-start;
 			gap: 0.65rem;
 			padding: 0.9rem 0.85rem 0.85rem;
-			border-radius: 20px;
+			border-radius: var(--sc-radius-lg);
 			background: var(--sc-card-bg);
 			-webkit-tap-highlight-color: transparent;
-			transition: transform 0.18s var(--sc-ease-settle);
+			transition: transform var(--sc-dur-quick) var(--sc-ease-settle);
 		}
 		.gi-topics a:active {
 			transform: scale(0.97);
@@ -1088,11 +1090,11 @@ const suggestions = L.suggestions;
 			right: 0.75rem;
 		}
 		.gi-topics .txt strong {
-			font-size: 0.92rem;
+			font-size: var(--sc-text-sm);
 			line-height: 1.25;
 		}
 		.gi-topics .txt span {
-			font-size: 0.76rem;
+			font-size: var(--sc-text-2xs);
 			line-height: 1.35;
 			display: -webkit-box;
 			-webkit-line-clamp: 2;
@@ -1101,7 +1103,7 @@ const suggestions = L.suggestions;
 		}
 		.gi-plats a {
 			-webkit-tap-highlight-color: transparent;
-			transition: transform 0.18s var(--sc-ease-settle);
+			transition: transform var(--sc-dur-quick) var(--sc-ease-settle);
 		}
 		.gi-plats a:active {
 			transform: scale(0.95);

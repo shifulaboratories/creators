@@ -25,6 +25,7 @@ const noindex = new Set(
 		.filter((p) => p !== '/guides/'),
 );
 noindex.add('/404/');
+noindex.add('/offline/');
 
 // <lastmod> for the sitemap: a guide's lastReviewed date, a news update's updated or
 // published date. Search engines use it to decide what to recrawl first.
@@ -226,6 +227,7 @@ export default defineConfig({
 			routeMiddleware: './src/route-data.ts',
 			head: [
 				{ tag: 'link', attrs: { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' } },
+				{ tag: 'link', attrs: { rel: 'manifest', href: '/manifest.webmanifest' } },
 				{ tag: 'meta', attrs: { name: 'theme-color', content: '#050505' } },
 				{
 					// Page transitions slide in the direction you swiped or tapped (src/styles/docs.css).
@@ -234,9 +236,11 @@ export default defineConfig({
 					// and back again. Names are set only for the one navigation, so a list of 100
 					// cards never captures 100 snapshots.
 					tag: 'script',
-					content: `(function(){var N='sc-morph';function m(p){var l=document.querySelectorAll('a[href] [data-morph]');for(var i=0;i<l.length;i++){var a=l[i].closest('a');if(a&&a.pathname===p)return l[i]}}function n(el,vt){if(!el)return;el.style.viewTransitionName=N;vt.finished.finally(function(){el.style.viewTransitionName=''})}
-addEventListener('pagereveal',function(e){try{var d=sessionStorage.getItem('sc-nav');sessionStorage.removeItem('sc-nav');if(!e.viewTransition)return;if(d)e.viewTransition.types.add(d);var f=navigation.activation&&navigation.activation.from;if(!f)return;n(document.querySelector('[data-morph-target]')||m(new URL(f.url).pathname),e.viewTransition)}catch(_){}});
-addEventListener('pageswap',function(e){try{if(!e.viewTransition||!e.activation||!e.activation.entry)return;var t=new URL(e.activation.entry.url).pathname;n(m(t)||document.querySelector('[data-morph-target]'),e.viewTransition)}catch(_){}})})()`,
+					// A list link can carry [data-morph] on its picture or [data-morph="title"] on its
+					// title; the page it opens has the matching [data-morph-target="icon"|"title"].
+					content: `(function(){var S=sessionStorage,D=document;function m(p){var l=D.querySelectorAll('a[href] [data-morph]');for(var i=0;i<l.length;i++){var a=l[i].closest('a');if(a&&a.pathname===p)return l[i]}}function k(el){return el.dataset.morph||'icon'}function g(x){return D.querySelector('[data-morph-target="'+x+'"]')}function n(el,x,vt){if(!el)return;el.style.viewTransitionName=x==='title'?'sc-title':'sc-morph';vt.finished.finally(function(){el.style.viewTransitionName=''})}
+addEventListener('pagereveal',function(e){try{var d=S.getItem('sc-nav'),x=S.getItem('sc-morph');S.removeItem('sc-nav');S.removeItem('sc-morph');if(!e.viewTransition)return;var ms=S.getItem('sc-nav-ms');S.removeItem('sc-nav-ms');if(d&&ms)document.documentElement.style.setProperty('--sc-nav-ms',ms+'ms');if(d)e.viewTransition.types.add(d);if(x)return n(g(x),x,e.viewTransition);var f=navigation.activation&&navigation.activation.from,el=f&&!d&&m(new URL(f.url).pathname);if(el)n(el,k(el),e.viewTransition)}catch(_){}});
+addEventListener('pageswap',function(e){try{if(!e.viewTransition||!e.activation||!e.activation.entry)return;var el=m(new URL(e.activation.entry.url).pathname);if(el){S.setItem('sc-morph',k(el));n(el,k(el),e.viewTransition)}else if(!S.getItem('sc-nav')){n(g('icon'),'icon',e.viewTransition);n(g('title'),'title',e.viewTransition)}}catch(_){}})})()`,
 				},
 			],
 			components: {

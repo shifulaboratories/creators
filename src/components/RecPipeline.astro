@@ -146,15 +146,15 @@ const srcLabel: Record<string, string> = { code: 'From the code', platform: 'Fro
 		width: 100%;
 		padding: 0.55rem 0.7rem;
 		border: 1px solid var(--sc-line);
-		border-radius: 10px;
+		border-radius: var(--sc-radius-sm);
 		background: transparent;
 		color: var(--sc-silver);
 		cursor: pointer;
 		text-align: left;
 		transition:
-			border-color 0.2s,
-			background 0.2s,
-			color 0.2s;
+			border-color var(--sc-dur-quick),
+			background var(--sc-dur-quick),
+			color var(--sc-dur-quick);
 	}
 	.rp-stage:hover {
 		color: var(--sc-ivory);
@@ -171,11 +171,11 @@ const srcLabel: Record<string, string> = { code: 'From the code', platform: 'Fro
 	}
 	.rp-n {
 		font-family: var(--sc-font-mono);
-		font-size: 0.72rem;
+		font-size: var(--sc-text-2xs);
 		color: var(--accent);
 	}
 	.rp-name {
-		font-size: 0.9rem;
+		font-size: var(--sc-text-sm);
 		font-weight: 600;
 	}
 	.rp-bar {
@@ -187,10 +187,10 @@ const srcLabel: Record<string, string> = { code: 'From the code', platform: 'Fro
 		display: block;
 		height: 100%;
 		width: calc(var(--size) * 1%);
-		border-radius: 999px;
+		border-radius: var(--sc-radius-pill);
 		background: linear-gradient(90deg, transparent, var(--accent), transparent);
 		opacity: 0.35;
-		transition: opacity 0.3s;
+		transition: opacity var(--sc-dur-slow);
 		background-size: 200% 100%;
 	}
 	.rp-stage[aria-selected='true'] .rp-bar span {
@@ -211,7 +211,7 @@ const srcLabel: Record<string, string> = { code: 'From the code', platform: 'Fro
 		}
 	}
 	.rp-panel {
-		animation: rp-in 0.35s ease both;
+		animation: rp-in var(--sc-dur-slow) var(--sc-ease-press) both;
 	}
 	@keyframes rp-in {
 		from {
@@ -221,12 +221,12 @@ const srcLabel: Record<string, string> = { code: 'From the code', platform: 'Fro
 	}
 	.rp-panel p {
 		margin: 0 0 0.75rem;
-		font-size: 0.92rem;
+		font-size: var(--sc-text-sm);
 		line-height: 1.55;
 	}
 	.rp-count {
 		font-family: var(--sc-font-mono);
-		font-size: 0.75rem !important;
+		font-size: var(--sc-text-2xs) !important;
 		letter-spacing: 0;
 		color: var(--accent);
 	}
@@ -242,13 +242,13 @@ const srcLabel: Record<string, string> = { code: 'From the code', platform: 'Fro
 	.rp-card {
 		margin: 0 !important;
 		padding: 0.8rem 0.9rem;
-		border-radius: 12px;
+		border-radius: var(--sc-radius-sm);
 		border: 1px solid var(--sc-line);
 		background: rgb(255 255 255 / 0.02);
 	}
 	.rp-card p {
 		margin: 0.5rem 0 0 !important;
-		font-size: 0.86rem !important;
+		font-size: var(--sc-text-xs) !important;
 	}
 	.rp-card.is-you {
 		border-color: color-mix(in srgb, var(--sc-champagne) 30%, transparent);

@@ -168,7 +168,7 @@ const payload = { ranges, formatOf, adds };
 	}
 	.sp-adds {
 		border: 1px solid var(--sc-line);
-		border-radius: var(--sc-radius-md);
+		border-radius: var(--sc-radius-sm);
 		padding: 0.5rem 0.9rem 0.7rem;
 		margin: 0.9rem 0 0;
 		display: grid;
@@ -176,7 +176,7 @@ const payload = { ranges, formatOf, adds };
 	}
 	.sp-adds legend {
 		padding: 0 0.35rem;
-		font-size: 0.8rem;
+		font-size: var(--sc-text-xs);
 		font-weight: 600;
 		color: var(--sc-platinum);
 	}
@@ -186,7 +186,7 @@ const payload = { ranges, formatOf, adds };
 		align-items: flex-start;
 		padding: 0.5rem 0;
 		cursor: pointer;
-		font-size: 0.9rem;
+		font-size: var(--sc-text-sm);
 		color: var(--sc-ivory);
 	}
 	.sp-add input {
@@ -199,13 +199,13 @@ const payload = { ranges, formatOf, adds };
 	.sp-add em {
 		font-style: normal;
 		color: var(--accent);
-		font-size: 0.8rem;
+		font-size: var(--sc-text-xs);
 		font-variant-numeric: tabular-nums;
 	}
 	.sp-add small {
 		display: block;
 		color: var(--sc-steel);
-		font-size: 0.75rem;
+		font-size: var(--sc-text-2xs);
 	}
 	.sp-compare {
 		margin-top: 1rem;
@@ -213,7 +213,7 @@ const payload = { ranges, formatOf, adds };
 	.sp-track {
 		position: relative;
 		height: 0.7rem;
-		border-radius: 99px;
+		border-radius: var(--sc-radius-pill);
 		background: var(--sc-fill-muted);
 		margin: 0.5rem 0;
 	}
@@ -221,9 +221,9 @@ const payload = { ranges, formatOf, adds };
 		position: absolute;
 		top: 0;
 		bottom: 0;
-		border-radius: 99px;
+		border-radius: var(--sc-radius-pill);
 		background: color-mix(in srgb, var(--accent) 55%, transparent);
-		transition: left 0.25s ease, width 0.25s ease;
+		transition: left var(--sc-dur-base) var(--sc-ease-press), width var(--sc-dur-base) var(--sc-ease-press);
 	}
 	.sp-track b {
 		position: absolute;
@@ -232,6 +232,6 @@ const payload = { ranges, formatOf, adds };
 		width: 3px;
 		border-radius: 2px;
 		background: var(--sc-ivory);
-		transition: left 0.25s ease;
+		transition: left var(--sc-dur-base) var(--sc-ease-press);
 	}
 </style>

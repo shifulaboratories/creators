@@ -37,7 +37,7 @@ const { value, label, source, color } = Astro.props;
 <style>
 	.share-stat {
 		padding: 1rem 1.1rem;
-		border-radius: 18px;
+		border-radius: var(--sc-radius-lg);
 		border: 1px solid var(--sc-line);
 		background: linear-gradient(160deg, color-mix(in srgb, var(--accent, var(--sc-rose)) 10%, transparent), transparent 70%);
 	}

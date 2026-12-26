@@ -70,7 +70,7 @@ const pf = sources.pfeiffer;
 	.ct-in {
 		display: grid;
 		gap: 0.25rem;
-		font-size: 0.72rem;
+		font-size: var(--sc-text-2xs);
 		color: var(--sc-steel);
 	}
 	.ct-money {
@@ -78,7 +78,7 @@ const pf = sources.pfeiffer;
 		align-items: center;
 		gap: 0.2rem;
 		padding: 0.35rem 0.55rem;
-		border-radius: 12px;
+		border-radius: var(--sc-radius-sm);
 		border: 1px solid var(--sc-line-strong);
 	}
 	.ct-money i {
@@ -92,7 +92,7 @@ const pf = sources.pfeiffer;
 		background: none;
 		color: var(--sc-ivory);
 		font: inherit;
-		font-size: 0.98rem;
+		font-size: var(--sc-text-sm);
 		font-weight: 650;
 		font-variant-numeric: tabular-nums;
 	}
@@ -107,7 +107,7 @@ const pf = sources.pfeiffer;
 		display: flex;
 		gap: 0.45rem;
 		align-items: center;
-		font-size: 0.82rem;
+		font-size: var(--sc-text-xs);
 		color: var(--sc-silver);
 	}
 	.ct-check input {
@@ -117,12 +117,12 @@ const pf = sources.pfeiffer;
 		display: flex;
 		height: 14px;
 		margin-top: 1rem;
-		border-radius: 999px;
+		border-radius: var(--sc-radius-pill);
 		overflow: hidden;
 		background: rgb(255 255 255 / 0.06);
 	}
 	.ct-seg {
-		transition: flex-basis 0.3s;
+		transition: flex-basis var(--sc-dur-slow);
 	}
 	.is-cost {
 		background: var(--sc-slate);
@@ -138,7 +138,7 @@ const pf = sources.pfeiffer;
 		flex-wrap: wrap;
 		gap: 0.3rem 1rem;
 		margin-top: 0.5rem;
-		font-size: 0.8rem;
+		font-size: var(--sc-text-xs);
 		color: var(--sc-silver);
 	}
 	.ct-legend i {
@@ -159,7 +159,7 @@ const pf = sources.pfeiffer;
 	}
 	.ct-h {
 		margin: 0 0 0.6rem;
-		font-size: 0.84rem;
+		font-size: var(--sc-text-xs);
 		font-weight: 650;
 		color: var(--sc-platinum);
 	}
@@ -171,7 +171,7 @@ const pf = sources.pfeiffer;
 		margin-bottom: 0.4rem;
 	}
 	.ct-lbl {
-		font-size: 0.76rem;
+		font-size: var(--sc-text-2xs);
 		color: var(--sc-silver);
 	}
 	.ct-months {
@@ -186,7 +186,7 @@ const pf = sources.pfeiffer;
 		border-radius: 6px;
 		background: rgb(255 255 255 / 0.05);
 		font-style: normal;
-		font-size: 0.66rem;
+		font-size: var(--sc-text-2xs);
 		color: var(--sc-steel);
 		font-variant-numeric: tabular-nums;
 	}
@@ -197,7 +197,7 @@ const pf = sources.pfeiffer;
 	}
 	.ct-sum {
 		text-align: right;
-		font-size: 0.86rem;
+		font-size: var(--sc-text-xs);
 		color: var(--sc-ivory);
 		font-variant-numeric: tabular-nums;
 	}
@@ -207,10 +207,10 @@ const pf = sources.pfeiffer;
 			gap: 0.35rem;
 		}
 		.ct-sum {
-			font-size: 0.78rem;
+			font-size: var(--sc-text-2xs);
 		}
 		:global(.ct-months i) {
-			font-size: 0.56rem;
+			font-size: var(--sc-text-2xs);
 			letter-spacing: -0.02em;
 		}
 		.ct-axis {
@@ -223,7 +223,7 @@ const pf = sources.pfeiffer;
 		justify-content: space-around;
 		margin-left: 6.7rem;
 		margin-right: 5.1rem;
-		font-size: 0.64rem;
+		font-size: var(--sc-text-2xs);
 		color: var(--sc-steel);
 	}
 </style>

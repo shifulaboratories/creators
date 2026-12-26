@@ -130,12 +130,12 @@ const colors: Record<string, string> = { agency: 'var(--sc-cyan)', manager: 'var
 <style>
 	.cc-budget {
 		display: grid;
-		font-size: 0.9rem;
+		font-size: var(--sc-text-sm);
 		color: var(--sc-silver);
 	}
 	.cc-budget b {
 		font-family: var(--sc-font-display);
-		font-size: 1.3rem;
+		font-size: var(--sc-text-lg);
 		color: var(--sc-ivory);
 		font-variant-numeric: tabular-nums;
 	}
@@ -143,7 +143,7 @@ const colors: Record<string, string> = { agency: 'var(--sc-cyan)', manager: 'var
 		display: flex;
 		height: 44px;
 		margin: 1rem 0 0.75rem;
-		border-radius: 12px;
+		border-radius: var(--sc-radius-sm);
 		overflow: hidden;
 		gap: 2px;
 	}
@@ -152,7 +152,7 @@ const colors: Record<string, string> = { agency: 'var(--sc-cyan)', manager: 'var
 		min-width: 0;
 		overflow: hidden;
 		background: var(--c);
-		transition: flex 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+		transition: flex var(--sc-dur-slow) var(--sc-ease-press);
 		display: grid;
 		place-items: center;
 	}
@@ -161,7 +161,7 @@ const colors: Record<string, string> = { agency: 'var(--sc-cyan)', manager: 'var
 	}
 	:global(.cc-bar i) {
 		font-style: normal;
-		font-size: 0.68rem;
+		font-size: var(--sc-text-2xs);
 		font-weight: 600;
 		color: #111;
 		white-space: nowrap;
@@ -175,7 +175,7 @@ const colors: Record<string, string> = { agency: 'var(--sc-cyan)', manager: 'var
 		margin-bottom: 1rem;
 	}
 	.cc-keep span {
-		font-size: 0.75rem;
+		font-size: var(--sc-text-2xs);
 		color: var(--sc-silver);
 	}
 	.cc-keep b {
@@ -186,7 +186,7 @@ const colors: Record<string, string> = { agency: 'var(--sc-cyan)', manager: 'var
 		font-variant-numeric: tabular-nums;
 	}
 	.cc-keep small {
-		font-size: 0.8rem;
+		font-size: var(--sc-text-xs);
 		color: var(--sc-silver);
 	}
 	.cc-list {
@@ -198,10 +198,10 @@ const colors: Record<string, string> = { agency: 'var(--sc-cyan)', manager: 'var
 	}
 	.cc-item {
 		padding: 0.75rem 0.85rem;
-		border-radius: 12px;
+		border-radius: var(--sc-radius-sm);
 		border: 1px solid var(--sc-line);
 		background: rgb(255 255 255 / 0.02);
-		transition: opacity 0.2s;
+		transition: opacity var(--sc-dur-quick);
 	}
 	.cc-item.is-off {
 		opacity: 0.6;
@@ -230,14 +230,14 @@ const colors: Record<string, string> = { agency: 'var(--sc-cyan)', manager: 'var
 	}
 	.cc-name b {
 		color: var(--sc-ivory);
-		font-size: 0.9rem;
+		font-size: var(--sc-text-sm);
 	}
 	.cc-name small {
 		color: var(--sc-silver);
-		font-size: 0.74rem;
+		font-size: var(--sc-text-2xs);
 	}
 	.cc-amt {
-		font-size: 0.85rem;
+		font-size: var(--sc-text-xs);
 		color: var(--sc-ivory);
 		font-variant-numeric: tabular-nums;
 	}
@@ -249,14 +249,14 @@ const colors: Record<string, string> = { agency: 'var(--sc-cyan)', manager: 'var
 		--accent: var(--c);
 	}
 	.cc-pct {
-		font-size: 0.8rem;
+		font-size: var(--sc-text-xs);
 		color: var(--sc-ivory);
 		text-align: right;
 		font-variant-numeric: tabular-nums;
 	}
 	.cc-note {
 		margin: 0.2rem 0 0;
-		font-size: 0.74rem;
+		font-size: var(--sc-text-2xs);
 		line-height: 1.45;
 		color: var(--sc-steel);
 	}

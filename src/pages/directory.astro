@@ -26,7 +26,7 @@ const choices: Choice[] = [
 		icon: 'glowing-star',
 		count: `${creators.length} creators`,
 		peek: showcase(creators).map((c) => ({ label: c.name, meta: `${c.advice.length + c.tools.length} picks`, href: creatorPath(c.id) })),
-		open: `See all ${creators.length} creators`,
+		open: `See all creators`,
 	},
 	{
 		id: 'companies',
@@ -88,8 +88,7 @@ const choices: Choice[] = [
 	}}
 >
 	<div class="dr not-content">
-		<p class="dr-lead"><span class="dr-mouse">Hover a card to peek inside.</span><span class="dr-touch">Tap a card to peek inside.</span></p>
-		<ChoiceGrid choices={choices} label="Directory" cols={2} />
+		<ChoiceGrid choices={choices} label="Directory" />
 	</div>
 </StarlightPage>
 
@@ -102,26 +101,5 @@ const choices: Choice[] = [
 		display: grid;
 		gap: 1.1rem;
 		margin-top: 0.25rem;
-	}
-	.dr-lead {
-		margin: 0 0 -0.4rem;
-		color: var(--sc-steel, #8a8a89);
-		font-size: 0.85rem;
-	}
-	.dr-touch {
-		display: none;
-	}
-	@media (hover: none), (pointer: coarse) {
-		.dr-touch {
-			display: inline;
-		}
-		.dr-mouse {
-			display: none;
-		}
-	}
-	@media (max-width: 49.99rem) {
-		.dr :global(.cg) {
-			grid-template-columns: 1fr;
-		}
 	}
 </style>

@@ -104,7 +104,7 @@ import { CHECKED } from '../../lib/tax-data';
 	}
 	.rr-input {
 		display: grid;
-		font-size: 0.85rem;
+		font-size: var(--sc-text-xs);
 		color: var(--sc-silver);
 		margin-bottom: 1.1rem;
 	}
@@ -118,7 +118,7 @@ import { CHECKED } from '../../lib/tax-data';
 		font-variant-numeric: tabular-nums;
 	}
 	.rr-input small {
-		font-size: 0.72rem;
+		font-size: var(--sc-text-2xs);
 		color: var(--sc-steel);
 	}
 	.rr-cards {
@@ -137,7 +137,7 @@ import { CHECKED } from '../../lib/tax-data';
 		gap: 0.2rem;
 		align-content: start;
 		padding: 0.85rem 0.95rem;
-		border-radius: 14px;
+		border-radius: var(--sc-radius-sm);
 		border: 1px solid var(--sc-line);
 		background: var(--sc-fill-subtle);
 	}
@@ -145,17 +145,17 @@ import { CHECKED } from '../../lib/tax-data';
 		border-color: color-mix(in srgb, var(--accent) 55%, transparent);
 	}
 	.rr-card__name {
-		font-size: 0.75rem;
+		font-size: var(--sc-text-2xs);
 		font-weight: 600;
 		color: var(--accent);
 	}
 	.rr-card__value {
-		font: 700 1.7rem / 1.1 var(--sc-font-display);
+		font: 700 var(--sc-text-xl) / 1.1 var(--sc-font-display);
 		color: var(--sc-ivory);
 		font-variant-numeric: tabular-nums;
 	}
 	.rr-card__note {
-		font-size: 0.75rem;
+		font-size: var(--sc-text-2xs);
 		color: var(--sc-steel);
 		line-height: 1.4;
 	}

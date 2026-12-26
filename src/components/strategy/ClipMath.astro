@@ -132,7 +132,7 @@ const presets = clipRates.map((r) => ({ ...r, pub: sources[r.src]?.publisher.spl
 	}
 	.cm-pub {
 		font-family: var(--sc-font-body, inherit);
-		font-size: 0.62rem;
+		font-size: var(--sc-text-2xs);
 		font-weight: 500;
 		opacity: 0.8;
 	}
@@ -144,7 +144,7 @@ const presets = clipRates.map((r) => ({ ...r, pub: sources[r.src]?.publisher.spl
 	}
 	.cm-result > div {
 		padding: 0.8rem;
-		border-radius: var(--sc-radius-md);
+		border-radius: var(--sc-radius-sm);
 		border: 1px solid var(--sc-line);
 		background: rgb(255 255 255 / 0.03);
 		display: grid;
@@ -193,7 +193,7 @@ const presets = clipRates.map((r) => ({ ...r, pub: sources[r.src]?.publisher.spl
 	}
 	.cm-num input {
 		font: inherit;
-		font-size: 16px;
+		font-size: var(--sc-text-base);
 		padding: 0.55rem 0.7rem;
 		border-radius: var(--sc-radius-sm);
 		border: 1px solid var(--sc-line-strong);

@@ -183,3 +183,27 @@
 		scroll-behavior: auto !important;
 	}
 }
+
+/* ---------- Fold-outs: open and close smoothly, everywhere ----------
+   Browsers without interpolate-size just snap open, as before. */
+@supports (interpolate-size: allow-keywords) {
+	@media (prefers-reduced-motion: no-preference) {
+		:root {
+			interpolate-size: allow-keywords;
+		}
+		details::details-content {
+			height: 0;
+			opacity: 0;
+			overflow-y: clip;
+			transition:
+				height var(--sc-dur-base) var(--sc-ease-settle),
+				opacity var(--sc-dur-quick) var(--sc-ease-press),
+				content-visibility var(--sc-dur-base) allow-discrete;
+		}
+		details[open]::details-content {
+			height: auto;
+			opacity: 1;
+			transition-duration: var(--sc-dur-slow);
+		}
+	}
+}

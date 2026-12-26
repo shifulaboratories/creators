@@ -7,16 +7,18 @@
 import { getCollection } from 'astro:content';
 import { termsForGuide, termPath } from '../lib/glossary';
 import LibraryButton from './LibraryButton.astro';
+import OnThisPage from './OnThisPage.astro';
 import DoThis from './guide/DoThis.astro';
-import { isGuideId } from '../lib/library';
+import { isGuideId, isReferenceId } from '../lib/library';
 import { currentLocale, t, basePath, sectionLabel, splitId } from '../i18n';
 import { stagesFor, stagePath } from '../lib/start-path';
 import { relatedFor } from '../lib/related';
 
-const { pagination, entry } = Astro.locals.starlightRoute;
+const { pagination, entry, headings } = Astro.locals.starlightRoute;
 // Progress is keyed by the English id, so it carries across languages.
 const baseId = splitId(entry.id).base;
 const isGuide = isGuideId(baseId);
+const isReference = isReferenceId(baseId);
 // Glossary terms this guide uses, linked both ways for readers (and search engines).
 // The glossary is English only for now.
 const words = termsForGuide(baseId);
@@ -69,7 +71,48 @@ const related = locale === 'en' && isGuide ? await relatedFor(baseId, [...skip, 
 	})();
 </script>
 
-{isGuide && <LibraryButton kind="done" id={baseId} title={entry.data.title} section={baseId.split('/')[0]} />}
+{isGuide && headings.filter((h) => h.depth === 2).length >= 4 && <OnThisPage />}
+{isGuide && !isReference && <LibraryButton kind="done" id={baseId} title={entry.data.title} section={baseId.split('/')[0]} />}
+{
+	onPaths.length > 0 && (
+		<div class="on-path print:hidden" data-on-path>
+			{onPaths.map((x, i) => (
+				<aside class="path-card" data-path={x.stage.id} hidden={i !== 0} aria-label={`Start here path: ${x.stage.short}`} data-lib-mark>
+					<p class="path-k">
+						<a href={x.href}>Start here · {x.stage.short}</a>
+						<span>Step {x.step} of {x.total}</span>
+					</p>
+					<span class="path-dots" aria-hidden="true">
+						{x.stage.guides.map((_, n) => <i class:list={{ on: n < x.step - 1, now: n === x.step - 1 }} />)}
+					</span>
+					{x.next ? (
+						<a class="path-next" href={`/${x.next}/`}>
+							<span>Next on your path</span>
+							<strong>{x.nextTitle}</strong>
+						</a>
+					) : (
+						<a class="path-next" href={x.href}>
+							<span>Last step</span>
+							<strong>See what’s next for you</strong>
+						</a>
+					)}
+				</aside>
+			))}
+		</div>
+	)
+}
+<script is:inline>
+	(() => {
+		const box = document.querySelector('[data-on-path]');
+		let id = null;
+		try {
+			id = localStorage.getItem('sc-stage');
+		} catch {}
+		const mine = box && id && box.querySelector(`[data-path="${id}"]`);
+		if (mine) box.querySelectorAll('[data-path]').forEach((el) => (el.hidden = el !== mine));
+	})();
+</script>
+
 {
 	words.length > 0 && (
 		<aside class="words print:hidden" aria-labelledby="words-h">
@@ -107,48 +150,8 @@ const related = locale === 'en' && isGuide ? await relatedFor(baseId, [...skip, 
 }
 
 {
-	onPaths.length > 0 && (
-		<div class="on-path print:hidden" data-on-path>
-			{onPaths.map((x, i) => (
-				<aside class="path-card" data-path={x.stage.id} hidden={i !== 0} aria-label={`Start here path: ${x.stage.short}`} data-lib-mark>
-					<p class="path-k">
-						<a href={x.href}>Start here · {x.stage.short}</a>
-						<span>Step {x.step} of {x.total}</span>
-					</p>
-					<span class="path-dots" aria-hidden="true">
-						{x.stage.guides.map((_, n) => <i class:list={{ on: n < x.step }} />)}
-					</span>
-					{x.next ? (
-						<a class="path-next" href={`/${x.next}/`}>
-							<span>Next on your path</span>
-							<strong>{x.nextTitle}</strong>
-						</a>
-					) : (
-						<a class="path-next" href={x.href}>
-							<span>Last step</span>
-							<strong>See what’s next for you</strong>
-						</a>
-					)}
-				</aside>
-			))}
-		</div>
-	)
-}
-<script is:inline>
-	(() => {
-		const box = document.querySelector('[data-on-path]');
-		let id = null;
-		try {
-			id = localStorage.getItem('sc-stage');
-		} catch {}
-		const mine = box && id && box.querySelector(`[data-path="${id}"]`);
-		if (mine) box.querySelectorAll('[data-path]').forEach((el) => (el.hidden = el !== mine));
-	})();
-</script>
-
-{
 	(p || n) && (
-		<nav class="pager print:hidden" aria-label={L.more} data-lib-mark data-pager data-prev={p?.href} data-next={n?.href}>
+		<nav class="pager print:hidden" aria-label={L.more} data-lib-mark data-pager data-prev={p?.href} data-next={n?.href} data-no-swipe-nav={isReference || undefined}>
 			{n && (
 				<a class="next" href={n.href} rel="next" data-section={n.section} data-astro-prefetch="viewport">
 					<span class="eyebrow">{L.upNext}{n.kicker && <> · {n.kicker}</>}</span>
@@ -174,6 +177,9 @@ const related = locale === 'en' && isGuide ? await relatedFor(baseId, [...skip, 
 <div class="swipe-pill" data-swipe-pill aria-hidden="true"><span></span></div>
 
 <script>
+	import { playSteps } from '../scripts/steps';
+	playSteps();
+
 	// Sideways swipe to the next or previous guide (touch screens only).
 	const pager = document.querySelector<HTMLElement>('[data-pager]');
 	const pill = document.querySelector<HTMLElement>('[data-swipe-pill]');
@@ -181,7 +187,7 @@ const related = locale === 'en' && isGuide ? await relatedFor(baseId, [...skip, 
 	const prevHref = pager?.dataset.prev;
 	const touch = matchMedia('(pointer: coarse)').matches;
 
-	if (pager && pill && touch && (nextHref || prevHref)) {
+	if (pager && pill && touch && !pager.hasAttribute('data-no-swipe-nav') && (nextHref || prevHref)) {
 		pager.querySelector<HTMLElement>('[data-swipe-hint]')!.hidden = false;
 		const label = pill.querySelector('span')!;
 		const title = (rel: string) => pager.querySelector(`[rel="${rel}"] :is(.title, .ptitle)`)?.textContent ?? '';
@@ -191,12 +197,14 @@ const related = locale === 'en' && isGuide ? await relatedFor(baseId, [...skip, 
 		let y0 = 0;
 		let t0 = 0;
 		let dx = 0;
+		let v = 0; // px per ms over the last few moves, so a flick counts more than a slow drag
+		let last = { x: 0, t: 0 };
 		let state: 'idle' | 'maybe' | 'swipe' | 'scroll' = 'idle';
 
 		// Anything that scrolls sideways or handles its own drags keeps the gesture.
 		const ownsGesture = (el: Element | null) => {
 			for (let n = el; n && n !== document.body; n = n.parentElement) {
-				if (n.matches('input, textarea, select, [contenteditable], dialog, [data-no-swipe], .tabbar, header, nav.sidebar')) return true;
+				if (n.matches('input, textarea, select, [contenteditable], dialog, [data-no-swipe], .tabbar, header.header, nav.sidebar')) return true;
 				if (n.scrollWidth > n.clientWidth + 2) {
 					const o = getComputedStyle(n).overflowX;
 					if (o === 'auto' || o === 'scroll') return true;
@@ -207,8 +215,16 @@ const related = locale === 'en' && isGuide ? await relatedFor(baseId, [...skip, 
 
 		const reset = () => {
 			state = 'idle';
-			pill.classList.remove('on', 'ready', 'left', 'right');
+			pill.classList.remove('on', 'ready', 'left', 'right', 'settle');
 			pill.style.removeProperty('--dx');
+		};
+		// Let go too early: the pill springs back where it came from.
+		const cancel = () => {
+			if (state !== 'swipe') return reset();
+			state = 'idle';
+			pill.classList.add('settle');
+			pill.classList.remove('on', 'ready');
+			pill.style.setProperty('--dx', '0px');
 		};
 
 		addEventListener(
@@ -223,6 +239,8 @@ const related = locale === 'en' && isGuide ? await relatedFor(baseId, [...skip, 
 				y0 = t.clientY;
 				t0 = performance.now();
 				dx = 0;
+				v = 0;
+				last = { x: x0, t: t0 };
 				state = 'maybe';
 			},
 			{ passive: true },
@@ -233,6 +251,9 @@ const related = locale === 'en' && isGuide ? await relatedFor(baseId, [...skip, 
 				if (state === 'idle' || state === 'scroll') return;
 				const t = e.touches[0];
 				dx = t.clientX - x0;
+				const now = performance.now();
+				if (now > last.t) v = v * 0.4 + ((t.clientX - last.x) / (now - last.t)) * 0.6;
+				last = { x: t.clientX, t: now };
 				const dy = t.clientY - y0;
 				if (state === 'maybe') {
 					if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) return void (state = 'scroll');
@@ -241,6 +262,7 @@ const related = locale === 'en' && isGuide ? await relatedFor(baseId, [...skip, 
 					if (!href) return void (state = 'scroll');
 					state = 'swipe';
 					label.textContent = dx < 0 ? `Next: ${title('next')}` : `Back: ${title('prev')}`;
+					pill.classList.remove('left', 'right', 'settle');
 					pill.classList.add('on', dx < 0 ? 'left' : 'right');
 				}
 				pill.style.setProperty('--dx', `${dx}px`);
@@ -250,19 +272,23 @@ const related = locale === 'en' && isGuide ? await relatedFor(baseId, [...skip, 
 		);
 		const end = () => {
 			if (state !== 'swipe') return reset();
-			const fast = Math.abs(dx) > 50 && Math.abs(dx) / (performance.now() - t0) > 0.6;
+			// A flick in the same direction goes; a flick back means they changed their mind.
+			const along = performance.now() - last.t > 80 ? 0 : v * Math.sign(dx);
+			const fast = Math.abs(dx) > 40 && along > 0.5;
 			const href = dx < 0 ? nextHref : prevHref;
-			if (href && (Math.abs(dx) > GO || fast)) {
+			if (href && ((Math.abs(dx) > GO && along > -0.2) || fast)) {
 				try {
 					sessionStorage.setItem('sc-nav', dx < 0 ? 'forward' : 'back');
+					// The next page slides in at the speed of the flick (head script in astro.config.mjs).
+					sessionStorage.setItem('sc-nav-ms', String(Math.round(Math.max(160, Math.min(320, 260 / Math.max(along, 0.8))))));
 				} catch {}
 				pill.classList.add('ready');
 				location.href = href;
 				setTimeout(reset, 600);
-			} else reset();
+			} else cancel();
 		};
 		addEventListener('touchend', end);
-		addEventListener('touchcancel', reset);
+		addEventListener('touchcancel', cancel);
 		addEventListener('pageshow', reset);
 	}
 
@@ -284,7 +310,7 @@ const related = locale === 'en' && isGuide ? await relatedFor(baseId, [...skip, 
 		display: grid;
 		gap: 0.7rem;
 		padding: 1rem 1.1rem;
-		border-radius: var(--sc-card-radius, 20px);
+		border-radius: var(--sc-card-radius);
 		border: 1px solid var(--sc-accent-line, rgb(195 166 255 / 0.32));
 		background: linear-gradient(160deg, rgb(195 166 255 / 0.08), transparent 60%), var(--sc-card-bg, #0f0e11);
 	}
@@ -296,7 +322,7 @@ const related = locale === 'en' && isGuide ? await relatedFor(baseId, [...skip, 
 		justify-content: space-between;
 		gap: 1rem;
 		margin: 0;
-		font-size: 0.82rem;
+		font-size: var(--sc-text-xs);
 		color: var(--sc-steel, #8a8a89);
 	}
 	.path-k a {
@@ -317,6 +343,25 @@ const related = locale === 'en' && isGuide ? await relatedFor(baseId, [...skip, 
 	.path-dots i.on {
 		background: var(--sc-accent, #c3a6ff);
 	}
+	/* This guide's own dot fills when you mark it done. */
+	.path-dots i.now {
+		position: relative;
+		overflow: hidden;
+		background: rgb(195 166 255 / 0.25);
+	}
+	.path-dots i.now::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		border-radius: inherit;
+		background: var(--sc-accent, #c3a6ff);
+		transform: scaleX(0);
+		transform-origin: 0 50%;
+		transition: transform var(--sc-dur-spring) var(--sc-ease-settle) 0.25s;
+	}
+	:global(html[data-guide-done]) .path-dots i.now::after {
+		transform: scaleX(1);
+	}
 	.path-next {
 		display: grid;
 		gap: 0.1rem;
@@ -325,12 +370,12 @@ const related = locale === 'en' && isGuide ? await relatedFor(baseId, [...skip, 
 		text-decoration: none;
 	}
 	.path-next span {
-		font-size: 0.78rem;
+		font-size: var(--sc-text-2xs);
 		color: var(--sc-steel, #8a8a89);
 	}
 	.path-next strong {
 		color: var(--sc-ivory, #f5f5f4);
-		font-size: 1.02rem;
+		font-size: var(--sc-text-base);
 	}
 	.path-next:hover strong {
 		text-decoration: underline;
@@ -359,7 +404,7 @@ const related = locale === 'en' && isGuide ? await relatedFor(baseId, [...skip, 
 		display: grid;
 		gap: 0.15rem;
 		padding: 0.75rem 1rem;
-		border-radius: 14px;
+		border-radius: var(--sc-radius-sm);
 		border: 1px solid var(--sc-line-strong);
 		color: var(--sc-platinum);
 	}
@@ -398,7 +443,7 @@ const related = locale === 'en' && isGuide ? await relatedFor(baseId, [...skip, 
 	.words a {
 		display: inline-block;
 		padding: 0.35rem 0.8rem;
-		border-radius: 999px;
+		border-radius: var(--sc-radius-pill);
 		border: 1px solid var(--sc-line-strong);
 		color: var(--sc-platinum);
 		font-size: var(--sc-text-sm);
@@ -425,13 +470,13 @@ const related = locale === 'en' && isGuide ? await relatedFor(baseId, [...skip, 
 		display: grid;
 		gap: 0.35rem;
 		padding: 1.25rem 4.5rem 1.35rem 1.25rem;
-		border-radius: 24px;
+		border-radius: var(--sc-radius-lg);
 		border: 1px solid var(--sc-card-border);
 		background: var(--sc-card-bg);
 		color: var(--sc-ivory);
 		transition:
-			transform 0.15s,
-			border-color 0.2s;
+			transform var(--sc-dur-instant),
+			border-color var(--sc-dur-quick);
 	}
 	.next:hover {
 		border-color: var(--accent, var(--sc-ion));
@@ -441,12 +486,12 @@ const related = locale === 'en' && isGuide ? await relatedFor(baseId, [...skip, 
 		transform: scale(0.98);
 	}
 	.eyebrow {
-		font-size: 0.78rem;
+		font-size: var(--sc-text-2xs);
 		font-weight: 600;
 		color: var(--accent, var(--sc-ion));
 	}
 	.title {
-		font: 700 clamp(1.35rem, 5vw, 1.75rem) / 1.12 var(--sc-font-display);
+		font: 700 var(--sc-text-xl) / 1.12 var(--sc-font-display);
 		letter-spacing: -0.02em;
 	}
 	.go {
@@ -477,10 +522,10 @@ const related = locale === 'en' && isGuide ? await relatedFor(baseId, [...skip, 
 		align-items: center;
 		gap: 0.75rem;
 		padding: 0.85rem 1.1rem;
-		border-radius: 18px;
+		border-radius: var(--sc-radius-lg);
 		border: 1px solid var(--sc-line);
 		color: var(--sc-silver);
-		transition: transform 0.15s;
+		transition: transform var(--sc-dur-instant);
 	}
 	.prev .eyebrow {
 		display: block;
@@ -493,7 +538,7 @@ const related = locale === 'en' && isGuide ? await relatedFor(baseId, [...skip, 
 	.hint {
 		margin: 0.25rem 0 0;
 		text-align: center;
-		font-size: 0.78rem;
+		font-size: var(--sc-text-2xs);
 		color: var(--sc-steel);
 	}
 
@@ -505,11 +550,11 @@ const related = locale === 'en' && isGuide ? await relatedFor(baseId, [...skip, 
 		top: 50%;
 		max-width: min(70vw, 18rem);
 		padding: 0.6rem 0.95rem;
-		border-radius: 999px;
+		border-radius: var(--sc-radius-pill);
 		background: rgb(20 18 22 / 0.94);
 		border: 1px solid var(--sc-line-strong);
 		color: var(--sc-ivory);
-		font-size: 0.82rem;
+		font-size: var(--sc-text-xs);
 		font-weight: 600;
 		white-space: nowrap;
 		overflow: hidden;
@@ -531,6 +576,11 @@ const related = locale === 'en' && isGuide ? await relatedFor(baseId, [...skip, 
 	.swipe-pill.right {
 		left: 0.75rem;
 		transform: translateX(calc(min(var(--dx) * 0.6, 60px) - 60px));
+	}
+	.swipe-pill.settle {
+		transition:
+			transform var(--sc-dur-spring) var(--sc-spring),
+			opacity var(--sc-dur-slow) var(--sc-ease-settle);
 	}
 	.swipe-pill.on {
 		opacity: 0.75;

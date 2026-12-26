@@ -143,11 +143,11 @@ const steps = [
 		fill: var(--sc-carbon);
 		stroke: rgb(255 255 255 / 0.2);
 		transition:
-			fill 0.4s,
-			stroke 0.4s;
+			fill var(--sc-dur-slow),
+			stroke var(--sc-dur-slow);
 	}
 	.ml-node text {
-		font: 700 11px var(--sc-font-display);
+		font: 700 var(--sc-text-2xs) var(--sc-font-display);
 		fill: var(--sc-silver);
 	}
 	.ml-node.on circle {
@@ -158,11 +158,11 @@ const steps = [
 		fill: var(--sc-obsidian);
 	}
 	.ml-mid {
-		font: 700 15px var(--sc-font-display);
+		font: 700 var(--sc-text-sm) var(--sc-font-display);
 		fill: var(--sc-ivory);
 	}
 	.ml-mid2 {
-		font: 500 11px var(--sc-font-sans);
+		font: 500 var(--sc-text-2xs) var(--sc-font-sans);
 		fill: var(--sc-silver);
 	}
 	.ml-steps {
@@ -180,10 +180,10 @@ const steps = [
 		align-items: center;
 		gap: 0.6rem;
 		padding: 0.5rem 0.7rem;
-		border-radius: 14px;
+		border-radius: var(--sc-radius-sm);
 		cursor: pointer;
 		color: var(--sc-silver);
-		transition: background 0.3s;
+		transition: background var(--sc-dur-slow);
 	}
 	.ml-steps button:focus-visible {
 		outline: 2px solid var(--accent);
@@ -199,7 +199,7 @@ const steps = [
 		height: 1.5rem;
 		border-radius: 50%;
 		background: rgb(255 255 255 / 0.08);
-		font-size: 0.75rem;
+		font-size: var(--sc-text-2xs);
 		font-weight: 700;
 	}
 	button[aria-pressed='true'] .ml-n {
@@ -208,7 +208,7 @@ const steps = [
 	}
 	.ml-detail {
 		padding: 0.2rem 0.7rem 0.4rem 2.8rem;
-		font-size: 0.88rem;
+		font-size: var(--sc-text-sm);
 		line-height: 1.5;
 		color: var(--sc-platinum);
 	}
@@ -217,7 +217,7 @@ const steps = [
 	}
 	.ml-stat {
 		padding: 0.6rem 0.75rem;
-		border-radius: 12px;
+		border-radius: var(--sc-radius-sm);
 		background: color-mix(in srgb, var(--accent) 9%, transparent);
 		color: var(--sc-ivory);
 	}
@@ -225,6 +225,6 @@ const steps = [
 		display: block;
 		margin-top: 0.25rem;
 		color: var(--sc-silver);
-		font-size: 0.74rem;
+		font-size: var(--sc-text-2xs);
 	}
 </style>

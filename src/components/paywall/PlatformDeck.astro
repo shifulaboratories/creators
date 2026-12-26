@@ -96,11 +96,11 @@ const platforms = enPlatforms;
 		border-radius: var(--sc-radius-lg);
 		border: 1px solid var(--sc-line);
 		background: var(--sc-card-bg);
-		animation: pd-in 0.5s var(--sc-ease-settle, ease) both;
+		animation: pd-in 0.5s var(--sc-ease-settle) both;
 		animation-delay: calc(var(--i) * 70ms);
 		transition:
-			transform var(--sc-dur-base, 0.3s) var(--sc-ease-settle, ease),
-			border-color var(--sc-dur-quick, 0.15s);
+			transform var(--sc-dur-base) var(--sc-ease-settle),
+			border-color var(--sc-dur-quick);
 	}
 	.pd-card:hover {
 		border-color: color-mix(in srgb, var(--c) 45%, transparent);
@@ -130,7 +130,7 @@ const platforms = enPlatforms;
 	}
 	.pd-badge,
 	.pd-disc {
-		font-size: 0.7rem;
+		font-size: var(--sc-text-2xs);
 		font-weight: 600;
 		padding: 2px 9px;
 		border-radius: var(--sc-radius-pill);
@@ -151,7 +151,7 @@ const platforms = enPlatforms;
 	h3 {
 		margin: 0.2rem 0 0;
 		font-family: var(--sc-font-display);
-		font-size: 1.6rem;
+		font-size: var(--sc-text-xl);
 		letter-spacing: -0.02em;
 		color: var(--sc-ivory);
 	}
@@ -173,7 +173,7 @@ const platforms = enPlatforms;
 		border-radius: inherit;
 		background: linear-gradient(90deg, color-mix(in srgb, var(--c) 40%, transparent), var(--c));
 		transform-origin: left;
-		animation: sc-grow 1.1s var(--sc-ease-settle, ease) both;
+		animation: sc-grow 1.1s var(--sc-ease-settle) both;
 	}
 	dl {
 		margin: 0.4rem 0 0;
@@ -181,13 +181,13 @@ const platforms = enPlatforms;
 		gap: 0.55rem;
 	}
 	dt {
-		font-size: 0.7rem;
+		font-size: var(--sc-text-2xs);
 		font-weight: 600;
 		color: var(--sc-steel);
 	}
 	dd {
 		margin: 0;
-		font-size: 0.86rem;
+		font-size: var(--sc-text-xs);
 		line-height: 1.45;
 		color: var(--sc-platinum);
 	}
@@ -197,7 +197,7 @@ const platforms = enPlatforms;
 	.pd-link {
 		margin-top: auto;
 		padding-top: 0.6rem;
-		font-size: 0.86rem;
+		font-size: var(--sc-text-xs);
 		font-weight: 600;
 		color: var(--sc-ivory);
 		text-decoration: none;
@@ -207,7 +207,7 @@ const platforms = enPlatforms;
 	}
 	.pd-note {
 		margin: 0.8rem 0 0;
-		font-size: 0.75rem;
+		font-size: var(--sc-text-2xs);
 		color: var(--sc-steel);
 	}
 	@keyframes pd-in {

@@ -14,6 +14,8 @@ interface Props {
 const { category } = Astro.props;
 const tools = directoryTools(await getCollection('tools'));
 const cats = CATEGORIES.filter((c) => (!category || c.key === category) && tools.some((t) => t.slot === c.key));
+// Lowercase mid-sentence, but keep names like AI and YouTube.
+const inSentence = (s: string) => (/^(AI|YouTube)\b/.test(s) ? s : s.charAt(0).toLowerCase() + s.slice(1));
 const searchable = (t: (typeof tools)[number]) => [t.name, t.what, t.bestFor, t.who, t.alternative, ...(t.platforms ?? [])].join(' ').toLowerCase();
 ---
 
@@ -23,8 +25,13 @@ const searchable = (t: (typeof tools)[number]) => [t.name, t.what, t.bestFor, t.
 			<label class="td-search">
 				<span class="sr-only">Search tools</span>
 				<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 4.03 11.6l4.43 4.43 1.06-1.06-4.43-4.43A6.5 6.5 0 0 0 10.5 4Zm0 1.5a5 5 0 1 1 0 10 5 5 0 0 1 0-10Z" /></svg>
-				<input type="search" placeholder={`Search ${tools.length} tools: “editing”, “newsletter”, “Karat”…`} data-td-q autocomplete="off" enterkeyhint="search" />
+				<input type="search" placeholder={`Search ${tools.length} tools`} data-td-q autocomplete="off" enterkeyhint="search" />
 			</label>
+			<button type="button" class="td-open" data-sheet-open="td-filters" aria-haspopup="dialog">
+				<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4" /></svg>
+				Filters<span class="td-n" data-td-n hidden></span>
+			</button>
+			<div class="td-filters" data-td-filters>
 			<div class="td-chips" role="group" aria-label="Category">
 				<button type="button" aria-pressed="true" data-td-cat="">All <span>{tools.length}</span></button>
 				{cats.map((c) => (
@@ -36,11 +43,22 @@ const searchable = (t: (typeof tools)[number]) => [t.name, t.what, t.bestFor, t.
 			<div class="td-chips td-chips--budget" role="group" aria-label="Budget">
 				{BUDGETS.map((b) => <button type="button" aria-pressed="false" data-td-budget={b.key}>{b.label}</button>)}
 			</div>
+			</div>
 			<p class="td-count">
 				<span aria-live="polite" data-td-count>{tools.length} tools</span>
 				<button type="button" class="td-clear" data-td-clear hidden>Clear filters</button>
 			</p>
 		</div>
+	)}
+	{!category && (
+		<dialog id="td-filters" class="sc-sheet td-sheet" aria-labelledby="td-filters-h" data-td-sheet>
+			<button type="button" class="sc-sheet__grab" data-sheet-grab data-sheet-close aria-label="Close" />
+			<div class="sc-sheet__body">
+				<p class="sc-sheet__title" id="td-filters-h">Filter tools</p>
+				<div data-td-slot />
+				<button type="button" class="td-show" data-sheet-close data-td-show>Show {tools.length} tools</button>
+			</div>
+		</dialog>
 	)}
 
 	{cats.map((c) => (
@@ -48,7 +66,7 @@ const searchable = (t: (typeof tools)[number]) => [t.name, t.what, t.bestFor, t.
 			{!category && (
 				<header>
 					<h2 id={c.key}>{c.label}</h2>
-					<a href={`${DIRECTORY_PATH}${c.key}/`}>Compare {c.label.toLowerCase()} →</a>
+					<a href={`${DIRECTORY_PATH}${c.key}/`}>Compare {inSentence(c.label)} →</a>
 				</header>
 			)}
 			<ul class="td-grid">
@@ -58,7 +76,7 @@ const searchable = (t: (typeof tools)[number]) => [t.name, t.what, t.bestFor, t.
 						<li data-td-item data-cat={t.slot} data-budget={budgetOf(t.pricing)} data-text={searchable(t)}>
 							<a href={toolPath(t.slug)} class="sc-press">
 								<span class="td-top">
-									<ToolLogo slug={t.slug} name={t.name} morph="card" />
+									<ToolLogo slug={t.slug} name={t.name} url={t.url} morph="card" />
 									<span>
 										<b>{t.name}</b>
 										<small>{priceText(t.pricing)}</small>
@@ -88,6 +106,18 @@ const searchable = (t: (typeof tools)[number]) => [t.name, t.what, t.bestFor, t.
 		const empty = root.querySelector<HTMLElement>('[data-td-empty]')!;
 		const clear = root.querySelector<HTMLButtonElement>('[data-td-clear]')!;
 		const controls = root.querySelector<HTMLElement>('.td-controls')!;
+		// Phones: the chips live in a sheet behind one Filters button, so the sticky bar
+		// stays one line tall. Laptops: they stay in the page.
+		const filters = root.querySelector<HTMLElement>('[data-td-filters]')!;
+		const slot = root.querySelector<HTMLElement>('[data-td-slot]')!;
+		const show = root.querySelector<HTMLElement>('[data-td-show]')!;
+		const badge = root.querySelector<HTMLElement>('[data-td-n]')!;
+		const home = document.createComment('filters');
+		filters.before(home);
+		const phone = matchMedia('(max-width: 49.99rem)');
+		const place = () => (phone.matches ? slot.append(filters) : home.after(filters));
+		place();
+		phone.addEventListener('change', place);
 		let cat = '';
 		const budgets = new Set<string>();
 		const apply = (fromUser = true) => {
@@ -102,7 +132,13 @@ const searchable = (t: (typeof tools)[number]) => [t.name, t.what, t.bestFor, t.
 			for (const s of secs) s.hidden = !s.querySelector('[data-td-item]:not([hidden])');
 			// On phones, results show as a plain list instead of sideways shelves.
 			root.classList.toggle('td--filtered', filtered);
-			count.textContent = `${n} tool${n === 1 ? '' : 's'}`;
+			const tools = `${n} tool${n === 1 ? '' : 's'}`;
+			const catName = cat && catBtns.find((b) => b.dataset.tdCat === cat)?.firstChild?.textContent?.trim();
+			count.textContent = catName && phone.matches ? `${tools} in ${catName}` : tools;
+			show.textContent = `Show ${tools}`;
+			const on = (cat ? 1 : 0) + budgets.size;
+			badge.hidden = !on;
+			badge.textContent = String(on);
 			empty.hidden = n > 0;
 			clear.hidden = !filtered;
 			// Keep the URL shareable: /stack/directory/?q=edit&cat=email
@@ -161,7 +197,7 @@ const searchable = (t: (typeof tools)[number]) => [t.name, t.what, t.bestFor, t.
 	.td-controls {
 		display: grid;
 		gap: 0.7rem;
-		margin: 1.2rem 0 0.5rem;
+		margin: 0 0 0.5rem;
 	}
 	/* Phones: search and filters stay pinned under the header while you scroll. */
 	@media (max-width: 49.99rem) {
@@ -169,6 +205,7 @@ const searchable = (t: (typeof tools)[number]) => [t.name, t.what, t.bestFor, t.
 			position: sticky;
 			top: var(--sl-nav-height, 3.5rem);
 			z-index: 3;
+			grid-template-columns: minmax(0, 1fr) auto;
 			gap: 0.5rem;
 			margin-inline: calc(-1 * var(--sl-content-pad-x, 1rem));
 			padding: 0.5rem var(--sl-content-pad-x, 1rem) 0.45rem;
@@ -180,6 +217,88 @@ const searchable = (t: (typeof tools)[number]) => [t.name, t.what, t.bestFor, t.
 		.td-search {
 			min-height: 2.75rem;
 		}
+		.td-count {
+			grid-column: 1 / -1;
+		}
+		/* Until the script moves them into the sheet. */
+		.td-controls > .td-filters {
+			grid-column: 1 / -1;
+		}
+		@media (scripting: enabled) {
+			.td-controls > .td-filters {
+				display: none;
+			}
+		}
+	}
+	.td-open {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.45rem;
+		min-height: 2.75rem;
+		padding: 0 1rem;
+		border: 1px solid var(--sc-line-strong);
+		border-radius: var(--sc-radius-pill);
+		background: var(--sc-fill-subtle);
+		color: var(--sc-ivory);
+		font: 600 var(--sc-text-sm) / 1 var(--sc-font-sans);
+		cursor: pointer;
+	}
+	.td-open svg {
+		width: 1.1rem;
+		height: 1.1rem;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 2;
+		stroke-linecap: round;
+	}
+	.td-n {
+		display: grid;
+		place-items: center;
+		min-width: 1.25rem;
+		height: 1.25rem;
+		border-radius: var(--sc-radius-pill);
+		background: var(--sc-accent);
+		color: var(--sc-obsidian);
+		font-size: var(--sc-text-2xs);
+		font-variant-numeric: tabular-nums;
+	}
+	.td-filters {
+		display: grid;
+		gap: 0.7rem;
+	}
+	@media (min-width: 50rem) {
+		.td-open {
+			display: none;
+		}
+	}
+	.td-sheet .td-filters {
+		gap: 1.25rem;
+		margin-top: 1rem;
+	}
+	.td-sheet .td-chips {
+		flex-wrap: wrap;
+		overflow: visible;
+		margin: 0;
+		padding: 0;
+	}
+	.td-sheet .td-chips button {
+		min-height: 2.5rem;
+		font-size: var(--sc-text-sm);
+	}
+	.td-show {
+		position: sticky;
+		bottom: 0.75rem;
+		z-index: 1;
+		box-shadow: 0 0 0 0.75rem var(--sc-onyx);
+		width: 100%;
+		min-height: 3rem;
+		margin-top: 1.5rem;
+		border: 0;
+		border-radius: var(--sc-radius-pill);
+		background: var(--sc-ivory);
+		color: #0a0a0a;
+		font: 600 var(--sc-text-base) / 1 var(--sc-font-sans);
+		cursor: pointer;
 	}
 	.td-search {
 		display: flex;
@@ -187,7 +306,7 @@ const searchable = (t: (typeof tools)[number]) => [t.name, t.what, t.bestFor, t.
 		gap: 0.6rem;
 		padding: 0 1rem;
 		min-height: 3rem;
-		border-radius: 999px;
+		border-radius: var(--sc-radius-pill);
 		border: 1px solid var(--sc-line-strong, var(--sc-line));
 		background: var(--sc-fill-subtle);
 	}
@@ -207,7 +326,7 @@ const searchable = (t: (typeof tools)[number]) => [t.name, t.what, t.bestFor, t.
 		background: none;
 		color: var(--sc-ivory);
 		font: inherit;
-		font-size: 1rem;
+		font-size: var(--sc-text-base);
 		outline: none;
 	}
 	.td-chips {
@@ -233,12 +352,12 @@ const searchable = (t: (typeof tools)[number]) => [t.name, t.what, t.bestFor, t.
 		flex: none;
 		min-height: 2.25rem;
 		padding: 0 0.85rem;
-		border-radius: 999px;
+		border-radius: var(--sc-radius-pill);
 		border: 1px solid var(--sc-line);
 		background: none;
 		color: var(--sc-silver);
 		font: inherit;
-		font-size: 0.82rem;
+		font-size: var(--sc-text-xs);
 		font-weight: 550;
 		cursor: pointer;
 		white-space: nowrap;
@@ -258,7 +377,7 @@ const searchable = (t: (typeof tools)[number]) => [t.name, t.what, t.bestFor, t.
 		align-items: center;
 		gap: 0.75rem;
 		margin: 0;
-		font-size: 0.8rem;
+		font-size: var(--sc-text-xs);
 		color: var(--sc-steel);
 	}
 	.td-clear {
@@ -282,10 +401,10 @@ const searchable = (t: (typeof tools)[number]) => [t.name, t.what, t.bestFor, t.
 	}
 	.td-sec h2 {
 		margin: 0;
-		font-size: 1.15rem;
+		font-size: var(--sc-text-base);
 	}
 	.td-sec header a {
-		font-size: 0.8rem;
+		font-size: var(--sc-text-xs);
 		color: var(--sc-steel);
 		text-decoration: none;
 		white-space: nowrap;
@@ -326,7 +445,7 @@ const searchable = (t: (typeof tools)[number]) => [t.name, t.what, t.bestFor, t.
 		}
 		.td:not(.td--one, .td--filtered) .td-grid a {
 			min-height: 10.5rem;
-			border-radius: 20px;
+			border-radius: var(--sc-radius-lg);
 		}
 		.td:not(.td--one, .td--filtered) .td-grid a:hover {
 			transform: none;
@@ -342,13 +461,13 @@ const searchable = (t: (typeof tools)[number]) => [t.name, t.what, t.bestFor, t.
 		align-content: start;
 		height: 100%;
 		padding: 0.95rem 1rem;
-		border-radius: var(--sc-radius-md, 16px);
+		border-radius: var(--sc-radius-sm);
 		border: 1px solid var(--sc-line);
 		background: var(--sc-fill-subtle);
 		text-decoration: none;
 		transition:
-			border-color 0.2s ease,
-			transform 0.2s ease;
+			border-color var(--sc-dur-quick) var(--sc-ease-press),
+			transform var(--sc-dur-quick) var(--sc-ease-press);
 	}
 	.td-grid a:hover,
 	.td-grid a:focus-visible {
@@ -370,21 +489,21 @@ const searchable = (t: (typeof tools)[number]) => [t.name, t.what, t.bestFor, t.
 	.td-top b {
 		display: block;
 		color: var(--sc-ivory);
-		font-size: 1rem;
+		font-size: var(--sc-text-base);
 	}
 	.td-top small {
 		display: block;
-		font-size: 0.75rem;
+		font-size: var(--sc-text-2xs);
 		color: var(--sc-steel);
 	}
 	.td-what {
-		font-size: 0.86rem;
+		font-size: var(--sc-text-xs);
 		line-height: 1.45;
 		color: var(--sc-silver);
 	}
 	.td-tag {
 		justify-self: start;
-		font-size: 0.7rem;
+		font-size: var(--sc-text-2xs);
 		font-weight: 600;
 		color: var(--accent);
 	}

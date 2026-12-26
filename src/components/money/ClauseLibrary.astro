@@ -139,12 +139,12 @@ const riskText = { high: 'Big deal', medium: 'Worth a push', low: 'Usually fine'
 	.cl-search input {
 		width: 100%;
 		padding: 0.7rem 0.9rem;
-		border-radius: 12px;
+		border-radius: var(--sc-radius-sm);
 		border: 1px solid var(--sc-line-strong);
 		background: var(--sc-carbon);
 		color: var(--sc-ivory);
 		font: inherit;
-		font-size: 0.92rem;
+		font-size: var(--sc-text-sm);
 	}
 	.cl-search input:focus-visible {
 		outline: 2px solid var(--accent);
@@ -160,7 +160,7 @@ const riskText = { high: 'Big deal', medium: 'Worth a push', low: 'Usually fine'
 	.cl-card {
 		--r: var(--sc-champagne);
 		border: 1px solid var(--sc-line);
-		border-radius: 14px;
+		border-radius: var(--sc-radius-sm);
 		background: rgb(255 255 255 / 0.02);
 		scroll-margin-top: 5rem;
 	}
@@ -191,17 +191,17 @@ const riskText = { high: 'Big deal', medium: 'Worth a push', low: 'Usually fine'
 	}
 	.cl-risk {
 		align-self: start;
-		font-size: 0.66rem;
+		font-size: var(--sc-text-2xs);
 		font-weight: 600;
 		padding: 0.12rem 0.5rem;
-		border-radius: 999px;
+		border-radius: var(--sc-radius-pill);
 		color: #111;
 		background: var(--r);
 		white-space: nowrap;
 	}
 	.cl-plain {
 		grid-column: 1 / -1;
-		font-size: 0.83rem;
+		font-size: var(--sc-text-xs);
 		color: var(--sc-silver);
 		line-height: 1.45;
 	}
@@ -221,7 +221,7 @@ const riskText = { high: 'Big deal', medium: 'Worth a push', low: 'Usually fine'
 	}
 	.cl-col {
 		padding: 0.7rem 0.8rem;
-		border-radius: 10px;
+		border-radius: var(--sc-radius-sm);
 		background: var(--t);
 	}
 	.cl-col.is-ok {
@@ -234,22 +234,22 @@ const riskText = { high: 'Big deal', medium: 'Worth a push', low: 'Usually fine'
 	}
 	h6 {
 		margin: 0 0 0.25rem;
-		font-size: 0.7rem;
+		font-size: var(--sc-text-2xs);
 		font-weight: 600;
 		color: var(--c, var(--sc-steel));
 	}
 	.cl-col p {
 		margin: 0;
-		font-size: 0.84rem;
+		font-size: var(--sc-text-xs);
 		line-height: 1.5;
 		color: var(--sc-platinum);
 	}
 	.cl-words blockquote {
 		margin: 0 0 0.7rem;
 		padding: 0.6rem 0.75rem;
-		border-radius: 8px;
+		border-radius: var(--sc-radius-sm);
 		font-family: Georgia, 'Times New Roman', serif;
-		font-size: 0.86rem;
+		font-size: var(--sc-text-xs);
 		line-height: 1.5;
 	}
 	.cl-bad {
@@ -266,10 +266,10 @@ const riskText = { high: 'Big deal', medium: 'Worth a push', low: 'Usually fine'
 	.cl-copy {
 		appearance: none;
 		font: inherit;
-		font-size: 0.78rem;
+		font-size: var(--sc-text-2xs);
 		font-weight: 600;
 		padding: 0.4rem 0.8rem;
-		border-radius: 999px;
+		border-radius: var(--sc-radius-pill);
 		border: 1px solid var(--sc-line-strong);
 		background: transparent;
 		color: var(--sc-ivory);
@@ -277,7 +277,7 @@ const riskText = { high: 'Big deal', medium: 'Worth a push', low: 'Usually fine'
 	}
 	.cl-ask {
 		margin: 0;
-		font-size: 0.85rem;
+		font-size: var(--sc-text-xs);
 		color: var(--sc-platinum);
 	}
 	.cl-ask b {
@@ -285,14 +285,14 @@ const riskText = { high: 'Big deal', medium: 'Worth a push', low: 'Usually fine'
 	}
 	.cl-src {
 		margin: 0;
-		font-size: 0.74rem;
+		font-size: var(--sc-text-2xs);
 		color: var(--sc-steel);
 	}
 	.cl-src a {
 		color: var(--sc-silver);
 	}
 	.cl-empty {
-		font-size: 0.85rem;
+		font-size: var(--sc-text-xs);
 		color: var(--sc-silver);
 	}
 </style>

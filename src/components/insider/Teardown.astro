@@ -116,7 +116,7 @@ const dealTint = ['var(--sc-jade)', 'var(--sc-ion)', 'var(--sc-champagne)'];
 	}
 	.td-v {
 		font-family: var(--sc-font-display);
-		font-size: clamp(1.6rem, 5vw, 2.1rem);
+		font-size: var(--sc-text-2xl);
 		font-weight: 700;
 		color: var(--sc-ivory);
 		line-height: 1;
@@ -164,7 +164,7 @@ const dealTint = ['var(--sc-jade)', 'var(--sc-ion)', 'var(--sc-champagne)'];
 		display: block;
 		height: calc(var(--h) * 0.78);
 		min-height: 4px;
-		border-radius: 8px 8px 2px 2px;
+		border-radius: var(--sc-radius-sm) var(--sc-radius-sm) 2px 2px;
 		background: linear-gradient(180deg, var(--accent, var(--sc-champagne)), color-mix(in srgb, var(--accent, var(--sc-champagne)) 45%, transparent));
 	}
 	.proj .td-b {
@@ -202,7 +202,7 @@ const dealTint = ['var(--sc-jade)', 'var(--sc-ion)', 'var(--sc-champagne)'];
 	}
 	.td-ct {
 		height: 14px;
-		border-radius: 99px;
+		border-radius: var(--sc-radius-pill);
 		background: var(--sc-line);
 		overflow: hidden;
 		align-self: center;
@@ -221,7 +221,7 @@ const dealTint = ['var(--sc-jade)', 'var(--sc-ion)', 'var(--sc-champagne)'];
 	.td-stack {
 		display: flex;
 		height: 36px;
-		border-radius: 10px;
+		border-radius: var(--sc-radius-sm);
 		overflow: hidden;
 		gap: 3px;
 	}

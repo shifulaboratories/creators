@@ -76,7 +76,8 @@
 	--sc-card-radius: 20px;
 	--sc-card-pad: clamp(1.25rem, 3vw, 1.75rem);
 
-	/* ---------- Type ---------- */
+	/* ---------- Type ----------
+	   Eight sizes, nothing under 12px. Pick the nearest one; don't type a rem value. */
 	--sc-font-sans: 'Geist Variable', 'Geist', 'Geist Fallback', ui-sans-serif, system-ui, sans-serif;
 	/* Labels used to be monospace caps, which read as engineer-coded. The "mono" token now
 	   points at the sans so every small label is friendly; real code uses --sc-font-code. */
@@ -90,8 +91,8 @@
 	--sc-text-base: 1.0625rem; /* 17px    body */
 	--sc-text-lg: 1.25rem; /* 20px    lead paragraphs */
 	--sc-text-xl: 1.5rem; /* 24px    h3 */
-	--sc-text-2xl: 2rem; /* 32px    h2 */
-	--sc-text-3xl: clamp(2.375rem, 6vw, 3.25rem); /* 38-52px h1 */
+	--sc-text-2xl: clamp(1.625rem, 1.2rem + 1.6vw, 2.125rem); /* 26-34px h2 */
+	--sc-text-3xl: clamp(2rem, 1.1rem + 4vw, 3.25rem); /* 33-52px h1 */
 	--sc-text-display: clamp(2.75rem, 7vw, 5rem); /* hero */
 
 	--sc-tracking-display: -0.045em;
@@ -116,13 +117,15 @@
 	--sc-space-9: 6rem;
 	--sc-space-10: 8rem;
 
-	/* ---------- Radii ---------- */
-	--sc-radius-xs: 6px; /* tags, kbd */
-	--sc-radius-sm: 10px; /* inputs, icon tiles */
-	--sc-radius-md: 14px; /* asides, small panels */
-	--sc-radius-lg: 20px; /* cards (same as --sc-card-radius) */
-	--sc-radius-card: 20px; /* large feature panels and hero visuals */
+	/* ---------- Radii: three shapes ----------
+	   Small (inputs, rows, tiles inside a card), card, pill. */
+	--sc-radius-sm: 12px;
+	--sc-radius-lg: 20px; /* cards, sheets (same as --sc-card-radius) */
 	--sc-radius-pill: 999px; /* buttons, chips */
+	/* Old names, kept so nothing breaks. */
+	--sc-radius-xs: var(--sc-radius-sm);
+	--sc-radius-md: var(--sc-radius-sm);
+	--sc-radius-card: var(--sc-radius-lg);
 	/* The seal: the mark's 12-scallop rosette as a clip-path, for step markers, swatches, avatars and tiles. */
 	--sc-seal-clip: polygon(50.0% 0.0%, 54.2% 1.7%, 57.9% 5.1%, 61.4% 7.4%, 65.6% 7.2%, 70.5% 6.0%, 75.0% 6.7%, 77.8% 10.2%, 79.3% 15.1%, 81.2% 18.8%, 84.9% 20.7%, 89.8% 22.2%, 93.3% 25.0%, 94.0% 29.5%, 92.8% 34.4%, 92.6% 38.6%, 94.9% 42.1%, 98.3% 45.8%, 100.0% 50.0%, 98.3% 54.2%, 94.9% 57.9%, 92.6% 61.4%, 92.8% 65.6%, 94.0% 70.5%, 93.3% 75.0%, 89.8% 77.8%, 84.9% 79.3%, 81.2% 81.2%, 79.3% 84.9%, 77.8% 89.8%, 75.0% 93.3%, 70.5% 94.0%, 65.6% 92.8%, 61.4% 92.6%, 57.9% 94.9%, 54.2% 98.3%, 50.0% 100.0%, 45.8% 98.3%, 42.1% 94.9%, 38.6% 92.6%, 34.4% 92.8%, 29.5% 94.0%, 25.0% 93.3%, 22.2% 89.8%, 20.7% 84.9%, 18.8% 81.2%, 15.1% 79.3%, 10.2% 77.8%, 6.7% 75.0%, 6.0% 70.5%, 7.2% 65.6%, 7.4% 61.4%, 5.1% 57.9%, 1.7% 54.2%, 0.0% 50.0%, 1.7% 45.8%, 5.1% 42.1%, 7.4% 38.6%, 7.2% 34.4%, 6.0% 29.5%, 6.7% 25.0%, 10.2% 22.2%, 15.1% 20.7%, 18.8% 18.8%, 20.7% 15.1%, 22.2% 10.2%, 25.0% 6.7%, 29.5% 6.0%, 34.4% 7.2%, 38.6% 7.4%, 42.1% 5.1%, 45.8% 1.7%);
 	--sc-plate-clip: var(--sc-seal-clip); /* legacy alias */
@@ -136,10 +139,14 @@
 	--sc-glow: none;
 	--sc-blur: blur(14px) saturate(140%);
 
-	/* ---------- Motion ---------- */
+	/* ---------- Motion ----------
+	   Four speeds, two curves, one spring. Nothing else. */
 	--sc-ease-settle: cubic-bezier(0.16, 1, 0.3, 1); /* default: fast out, long quiet landing */
 	--sc-ease-press: cubic-bezier(0.2, 0.8, 0.2, 1);
 	--sc-ease-linear: linear;
+	/* The one spring: something the reader finished or landed (done seal, offer dot, sheets). */
+	--sc-spring: linear(0, 0.079, 0.259, 0.472, 0.672, 0.836, 0.955, 1.031, 1.071, 1.083, 1.079, 1.064, 1.047, 1.03, 1.016, 1.005, 0.998, 0.994, 0.993, 0.993, 0.994, 0.996, 0.997, 0.999, 1);
+	--sc-dur-spring: 520ms;
 	--sc-dur-instant: 120ms; /* hovers, color */
 	--sc-dur-quick: 200ms; /* borders, lifts */
 	--sc-dur-base: 260ms; /* panels */
@@ -152,5 +159,17 @@
 		--sc-dur-quick: 0ms;
 		--sc-dur-base: 0ms;
 		--sc-dur-slow: 0ms;
+		--sc-dur-spring: 0ms;
 	}
+}
+
+/*
+ * Lining figures everywhere. Syne's default numerals are old-style, so prices and
+ * counts dipped below the line. !important because every `font:` shorthand resets
+ * this property; tabular-nums still works, since it uses font-variant-numeric.
+ */
+*,
+*::before,
+*::after {
+	font-feature-settings: var(--sc-font-features, 'lnum') !important;
 }

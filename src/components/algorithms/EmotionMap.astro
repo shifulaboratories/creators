@@ -68,22 +68,22 @@ const first = emotions[0];
 	.em-body { display: grid; gap: 1rem; }
 	@media (min-width: 46rem) { .em-body { grid-template-columns: 1.1fr 1fr; align-items: start; } }
 	.em-map {
-		position: relative; aspect-ratio: 1 / 0.9; border-radius: 16px; border: 1px solid var(--sc-line);
+		position: relative; aspect-ratio: 1 / 0.9; border-radius: var(--sc-radius-lg); border: 1px solid var(--sc-line);
 		background:
 			linear-gradient(to bottom, color-mix(in srgb, var(--sc-jade) 14%, transparent), transparent 55%),
 			linear-gradient(rgb(255 255 255 / 0.06), rgb(255 255 255 / 0.06)) 50% 0 / 1px 100% no-repeat,
 			linear-gradient(rgb(255 255 255 / 0.06), rgb(255 255 255 / 0.06)) 0 50% / 100% 1px no-repeat,
 			rgb(255 255 255 / 0.015);
 	}
-	.em-zone { position: absolute; top: 0.6rem; left: 50%; transform: translateX(-50%); font-size: 0.7rem; font-weight: 700; color: var(--sc-jade); }
-	.em-key { margin: -0.5rem 0 0; font-size: 0.72rem; color: var(--sc-steel); text-align: center; }
+	.em-zone { position: absolute; top: 0.6rem; left: 50%; transform: translateX(-50%); font-size: var(--sc-text-2xs); font-weight: 700; color: var(--sc-jade); }
+	.em-key { margin: -0.5rem 0 0; font-size: var(--sc-text-2xs); color: var(--sc-steel); text-align: center; }
 	@media (min-width: 46rem) { .em-key { grid-column: 1; grid-row: 2; margin: 0; } .em-read { grid-column: 2; grid-row: 1 / span 2; } }
 	.em-dot {
 		position: absolute; left: var(--x); top: var(--y); transform: translate(-50%, -50%);
-		appearance: none; font: inherit; font-size: 0.8rem; font-weight: 700; white-space: nowrap; cursor: pointer;
-		padding: 0.4rem 0.7rem; min-height: 2.2rem; border-radius: 999px; border: 1px solid var(--c);
+		appearance: none; font: inherit; font-size: var(--sc-text-xs); font-weight: 700; white-space: nowrap; cursor: pointer;
+		padding: 0.4rem 0.7rem; min-height: 2.2rem; border-radius: var(--sc-radius-pill); border: 1px solid var(--c);
 		color: var(--sc-ivory); background: color-mix(in srgb, var(--c) 18%, var(--sc-bg, #0a0a0a));
-		transition: transform 0.2s, background 0.2s;
+		transition: transform var(--sc-dur-quick), background var(--sc-dur-quick);
 	}
 	.em-dot.is-up { --c: var(--sc-jade); }
 	.em-dot.is-down { --c: var(--sc-ember, #d0705f); }
@@ -94,11 +94,11 @@ const first = emotions[0];
 	.em-arrow { margin-right: 0.25rem; }
 	.em-read { display: grid; gap: 0.5rem; }
 	.em-read p { margin: 0; line-height: 1.5; }
-	.em-h { font-family: var(--sc-font-display); font-weight: 700; font-size: 1.2rem; color: var(--sc-ivory); }
-	.em-find { color: var(--sc-ivory); font-size: 0.95rem; border-left: 2px solid var(--sc-jade); padding-left: 0.7rem; }
-	.em-make, .em-watch { font-size: 0.88rem; color: var(--sc-platinum); }
+	.em-h { font-family: var(--sc-font-display); font-weight: 700; font-size: var(--sc-text-lg); color: var(--sc-ivory); }
+	.em-find { color: var(--sc-ivory); font-size: var(--sc-text-sm); border-left: 2px solid var(--sc-jade); padding-left: 0.7rem; }
+	.em-make, .em-watch { font-size: var(--sc-text-sm); color: var(--sc-platinum); }
 	.em-make b { color: var(--sc-jade); }
 	.em-watch b { color: var(--sc-champagne); }
-	.em-src { margin: 1rem 0 0; font-size: 0.72rem; line-height: 1.5; color: var(--sc-steel); }
+	.em-src { margin: 1rem 0 0; font-size: var(--sc-text-2xs); line-height: 1.5; color: var(--sc-steel); }
 	.em-src a { color: var(--sc-silver); }
 </style>

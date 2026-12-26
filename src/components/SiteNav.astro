@@ -333,17 +333,17 @@ const linkIcon = (href: string) => {
 		height: 2.25rem;
 		padding: 0 0.8rem;
 		border: 0;
-		border-radius: 999px;
+		border-radius: var(--sc-radius-pill);
 		background: transparent;
 		color: var(--sc-silver);
 		font: inherit;
-		font-size: 0.92rem;
+		font-size: var(--sc-text-sm);
 		font-weight: 500;
 		text-decoration: none;
 		cursor: pointer;
 		transition:
-			color 0.15s,
-			background-color 0.15s;
+			color var(--sc-dur-instant),
+			background-color var(--sc-dur-instant);
 	}
 	.sn-top:hover,
 	.sn-item.open .sn-top,
@@ -362,7 +362,7 @@ const linkIcon = (href: string) => {
 		stroke-width: 1.6;
 		stroke-linecap: round;
 		stroke-linejoin: round;
-		transition: transform 0.15s;
+		transition: transform var(--sc-dur-instant);
 	}
 	.sn-item.open .sn-top svg {
 		transform: rotate(180deg);
@@ -371,8 +371,8 @@ const linkIcon = (href: string) => {
 	.sn-split {
 		display: inline-flex;
 		align-items: center;
-		border-radius: 999px;
-		transition: background-color 0.15s;
+		border-radius: var(--sc-radius-pill);
+		transition: background-color var(--sc-dur-instant);
 	}
 	.sn-split:hover,
 	.sn-item.open .sn-split {
@@ -404,7 +404,7 @@ const linkIcon = (href: string) => {
 		display: none;
 		min-width: 19rem;
 		padding: 0.5rem;
-		border-radius: 16px;
+		border-radius: var(--sc-radius-lg);
 		border: 1px solid var(--sc-line-strong);
 		background: #111014;
 		box-shadow: 0 24px 60px -20px rgb(0 0 0 / 0.8);
@@ -425,7 +425,7 @@ const linkIcon = (href: string) => {
 		flex-direction: column;
 		gap: 0.35rem;
 		padding: 0.6rem 0.25rem;
-		font-size: 0.78rem;
+		font-size: var(--sc-text-2xs);
 		font-weight: 500;
 		color: var(--sc-silver);
 		text-align: center;
@@ -449,7 +449,7 @@ const linkIcon = (href: string) => {
 	.sn-lang .sn-top {
 		height: 2.25rem;
 		padding: 0 0.7rem;
-		font-size: 0.8rem;
+		font-size: var(--sc-text-xs);
 	}
 	.sn-panel.lang a[aria-current] strong {
 		color: var(--sc-ion);
@@ -484,7 +484,7 @@ const linkIcon = (href: string) => {
 		align-items: center;
 		gap: 0.7rem;
 		padding: 0.55rem 0.65rem;
-		border-radius: 10px;
+		border-radius: var(--sc-radius-sm);
 		color: inherit;
 		text-decoration: none;
 	}
@@ -497,12 +497,12 @@ const linkIcon = (href: string) => {
 		gap: 0.05rem;
 	}
 	.sn-panel strong {
-		font-size: 0.9rem;
+		font-size: var(--sc-text-sm);
 		font-weight: 600;
 		color: var(--sc-ivory);
 	}
 	.sn-panel .t span {
-		font-size: 0.78rem;
+		font-size: var(--sc-text-2xs);
 		color: var(--sc-silver);
 	}
 	.li {
@@ -511,7 +511,7 @@ const linkIcon = (href: string) => {
 		flex: none;
 		width: 2.1rem;
 		height: 2.1rem;
-		border-radius: 10px;
+		border-radius: var(--sc-radius-sm);
 		color: var(--accent, var(--sc-ivory));
 		background: linear-gradient(150deg, color-mix(in srgb, var(--accent, #fff) 22%, transparent), color-mix(in srgb, var(--accent, #fff) 7%, transparent));
 		box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent, #fff) 22%, transparent);
@@ -531,7 +531,7 @@ const linkIcon = (href: string) => {
 		flex: none;
 		width: 2rem;
 		height: 2rem;
-		border-radius: 9px;
+		border-radius: var(--sc-radius-sm);
 		background: color-mix(in srgb, var(--accent, #fff) 16%, transparent);
 	}
 	.ic svg {
@@ -541,7 +541,7 @@ const linkIcon = (href: string) => {
 	}
 	.ic b {
 		font-family: var(--sc-font-display);
-		font-size: 0.8rem;
+		font-size: var(--sc-text-xs);
 		color: var(--accent);
 	}
 
@@ -558,7 +558,7 @@ const linkIcon = (href: string) => {
 		width: 2.5rem;
 		height: 2.5rem;
 		border: 0;
-		border-radius: 999px;
+		border-radius: var(--sc-radius-pill);
 		background: transparent;
 		color: var(--sc-ivory);
 		cursor: pointer;
@@ -618,7 +618,7 @@ const linkIcon = (href: string) => {
 		width: 2.5rem;
 		height: 2.5rem;
 		border: 0;
-		border-radius: 999px;
+		border-radius: var(--sc-radius-pill);
 		background: rgb(255 255 255 / 0.06);
 		color: var(--sc-ivory);
 		cursor: pointer;
@@ -634,7 +634,7 @@ const linkIcon = (href: string) => {
 		gap: 0.65rem;
 		height: 3rem;
 		padding: 0 1rem;
-		border-radius: 14px;
+		border-radius: var(--sc-radius-sm);
 		border: 1px solid var(--sc-line-strong);
 		background: rgb(255 255 255 / 0.04);
 		color: var(--sc-silver);
@@ -648,7 +648,7 @@ const linkIcon = (href: string) => {
 		padding: 0;
 		border: 0;
 		font-family: inherit;
-		font-size: 1.15rem;
+		font-size: var(--sc-text-base);
 		font-weight: 600;
 		letter-spacing: 0;
 		color: var(--sc-ivory);
@@ -656,7 +656,7 @@ const linkIcon = (href: string) => {
 	.sm-section summary {
 		cursor: pointer;
 		margin: 0 0 0.5rem;
-		font-size: 0.78rem;
+		font-size: var(--sc-text-2xs);
 		font-weight: 600;
 		color: var(--sc-silver);
 	}
@@ -674,7 +674,7 @@ const linkIcon = (href: string) => {
 	.sm-list a {
 		display: block;
 		padding: 0.6rem 0;
-		font-size: 1.05rem;
+		font-size: var(--sc-text-base);
 		font-weight: 500;
 		color: var(--sc-ivory);
 		text-decoration: none;
@@ -696,8 +696,8 @@ const linkIcon = (href: string) => {
 	.sm-list.chips a {
 		padding: 0.45rem 0.85rem;
 		border: 1px solid color-mix(in srgb, var(--accent, #fff) 30%, var(--sc-line));
-		border-radius: 999px;
-		font-size: 0.92rem;
+		border-radius: var(--sc-radius-pill);
+		font-size: var(--sc-text-sm);
 	}
 	/* The five top items as big rows: Resources and Directories open in place. */
 	.sm-acc summary {
@@ -705,7 +705,7 @@ const linkIcon = (href: string) => {
 		align-items: center;
 		gap: 0.75rem;
 		padding: 0.7rem 0;
-		font-size: 1.15rem;
+		font-size: var(--sc-text-base);
 		font-weight: 600;
 		color: var(--sc-ivory);
 		border-bottom: 1px solid var(--sc-line);
@@ -739,7 +739,7 @@ const linkIcon = (href: string) => {
 		stroke-width: 1.6;
 		stroke-linecap: round;
 		stroke-linejoin: round;
-		transition: transform 0.15s;
+		transition: transform var(--sc-dur-instant);
 	}
 	.sm-acc[open] .chev {
 		transform: rotate(180deg);
@@ -759,7 +759,7 @@ const linkIcon = (href: string) => {
 		gap: 0.75rem;
 		margin-top: 1.1rem;
 		padding: 0.7rem 0;
-		font-size: 1.15rem;
+		font-size: var(--sc-text-base);
 		font-weight: 600;
 		color: var(--sc-ivory);
 		text-decoration: none;
@@ -776,7 +776,7 @@ const linkIcon = (href: string) => {
 		flex-wrap: wrap;
 		gap: 1rem;
 		margin: 2rem 0 0;
-		font-size: 0.85rem;
+		font-size: var(--sc-text-xs);
 	}
 	.sm-foot a {
 		color: var(--sc-silver);
@@ -785,7 +785,7 @@ const linkIcon = (href: string) => {
 	/* Language names in the phone menu. */
 	.sm-lang a {
 		padding: 0.25rem 0.5rem;
-		border-radius: 999px;
+		border-radius: var(--sc-radius-pill);
 		color: var(--sc-steel);
 		text-decoration: none;
 	}
@@ -797,7 +797,7 @@ const linkIcon = (href: string) => {
 		display: flex;
 		gap: 0.4rem;
 		margin: 1.25rem 0 0;
-		font-size: 0.9rem;
+		font-size: var(--sc-text-sm);
 	}
 	.sm-lang a {
 		padding: 0.4rem 0.8rem;

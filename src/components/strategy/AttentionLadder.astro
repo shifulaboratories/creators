@@ -155,16 +155,16 @@ const steps = [
 		align-items: flex-start;
 		gap: 0.15rem;
 		padding: 0.55rem 0.5rem;
-		border-radius: var(--sc-radius-md);
+		border-radius: var(--sc-radius-sm);
 		border: 1px solid var(--sc-line-strong);
 		background: color-mix(in srgb, var(--sc-strategy) calc(6% + var(--i) * 5%), transparent);
 		color: var(--sc-silver);
 		cursor: pointer;
 		text-align: left;
 		transition:
-			background 0.2s,
-			border-color 0.2s,
-			color 0.2s;
+			background var(--sc-dur-quick),
+			border-color var(--sc-dur-quick),
+			color var(--sc-dur-quick);
 	}
 	.al-steps button:hover {
 		border-color: var(--sc-line-bright);

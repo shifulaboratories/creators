@@ -60,7 +60,7 @@ const proc = r.processing.text.charAt(0).toLowerCase() + r.processing.text.slice
 	.rv {
 		margin: 1.25rem 0;
 		padding: clamp(1rem, 3vw, 1.4rem);
-		border-radius: var(--sc-radius-lg, 24px);
+		border-radius: var(--sc-radius-lg);
 		border: 1px solid var(--sc-line);
 		background: var(--sc-card-bg);
 	}
@@ -73,24 +73,24 @@ const proc = r.processing.text.charAt(0).toLowerCase() + r.processing.text.slice
 	.rv-head h3 {
 		margin: 0;
 		font-family: var(--sc-font-display);
-		font-size: 1.6rem;
+		font-size: var(--sc-text-xl);
 		letter-spacing: -0.03em;
 		color: var(--sc-ivory);
 	}
 	.rv-what {
 		margin: 0.3rem 0 0;
 		color: var(--sc-silver);
-		font-size: 0.9rem;
+		font-size: var(--sc-text-sm);
 	}
 	.rv-head .tw-btn {
 		flex: none;
 		min-height: 2.4rem;
-		font-size: 0.82rem;
+		font-size: var(--sc-text-xs);
 	}
 	.rv-verdict {
 		margin: 1rem 0;
 		padding: 0.85rem 1rem;
-		border-radius: var(--sc-radius-md);
+		border-radius: var(--sc-radius-sm);
 		background: color-mix(in srgb, var(--accent) 12%, transparent);
 		border: 1px solid var(--sc-card-border);
 		color: var(--sc-ivory);
@@ -99,12 +99,12 @@ const proc = r.processing.text.charAt(0).toLowerCase() + r.processing.text.slice
 	.rv-scroll {
 		overflow-x: auto;
 		border: 1px solid var(--sc-line);
-		border-radius: var(--sc-radius-md);
+		border-radius: var(--sc-radius-sm);
 	}
 	table {
 		width: 100%;
 		border-collapse: collapse;
-		font-size: 0.88rem;
+		font-size: var(--sc-text-sm);
 	}
 	th,
 	td {
@@ -115,7 +115,7 @@ const proc = r.processing.text.charAt(0).toLowerCase() + r.processing.text.slice
 		color: var(--sc-platinum);
 	}
 	th {
-		font-size: 0.72rem;
+		font-size: var(--sc-text-2xs);
 		color: var(--sc-steel);
 		font-weight: 600;
 	}
@@ -124,7 +124,7 @@ const proc = r.processing.text.charAt(0).toLowerCase() + r.processing.text.slice
 	}
 	td small {
 		display: block;
-		font-size: 0.72rem;
+		font-size: var(--sc-text-2xs);
 		color: var(--sc-steel);
 	}
 	.rv-na {
@@ -132,7 +132,7 @@ const proc = r.processing.text.charAt(0).toLowerCase() + r.processing.text.slice
 	}
 	.rv-proc,
 	.rv-src {
-		font-size: 0.8rem;
+		font-size: var(--sc-text-xs);
 		color: var(--sc-steel);
 		margin: 0.6rem 0 0;
 	}
@@ -144,7 +144,7 @@ const proc = r.processing.text.charAt(0).toLowerCase() + r.processing.text.slice
 	}
 	.rv-cols h4 {
 		margin: 0 0 0.4rem;
-		font-size: 0.85rem;
+		font-size: var(--sc-text-xs);
 	}
 	.rv-good h4 {
 		color: var(--sc-jade);
@@ -157,7 +157,7 @@ const proc = r.processing.text.charAt(0).toLowerCase() + r.processing.text.slice
 		padding-left: 1.1rem;
 		display: grid;
 		gap: 0.4rem;
-		font-size: 0.88rem;
+		font-size: var(--sc-text-sm);
 		color: var(--sc-platinum);
 	}
 	.rv-cols li {

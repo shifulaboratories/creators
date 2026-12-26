@@ -88,18 +88,18 @@ import { cadenceFormats } from '../../lib/grow-data';
 
 <style>
 	.cp-field { display: grid; gap: 0.4rem; margin: 0.6rem 0 1rem; }
-	.cp-top { display: flex; justify-content: space-between; gap: 1rem; font-size: 0.9rem; color: var(--sc-platinum); }
+	.cp-top { display: flex; justify-content: space-between; gap: 1rem; font-size: var(--sc-text-sm); color: var(--sc-platinum); }
 	.cp-top output { font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
-	.cp-hint { font-size: 0.75rem; color: var(--sc-steel); }
-	.cp-label { margin: 0 0 0.5rem; font-size: 0.9rem; color: var(--sc-platinum); }
-	.cp-switch { display: flex; gap: 0.6rem; align-items: center; font-size: 0.85rem; color: var(--sc-silver); margin-bottom: 1rem; }
+	.cp-hint { font-size: var(--sc-text-2xs); color: var(--sc-steel); }
+	.cp-label { margin: 0 0 0.5rem; font-size: var(--sc-text-sm); color: var(--sc-platinum); }
+	.cp-switch { display: flex; gap: 0.6rem; align-items: center; font-size: var(--sc-text-xs); color: var(--sc-silver); margin-bottom: 1rem; }
 	.cp-switch input { width: 1.1rem; height: 1.1rem; accent-color: var(--accent); }
-	.cp-out { display: grid; gap: 0.8rem; padding: 1.1rem; border-radius: 20px; background: var(--sc-card-bg); border: 1px solid var(--sc-card-border); }
+	.cp-out { display: grid; gap: 0.8rem; padding: 1.1rem; border-radius: var(--sc-radius-lg); background: var(--sc-card-bg); border: 1px solid var(--sc-card-border); }
 	.cp-big { display: flex; align-items: baseline; gap: 0.6rem; flex-wrap: wrap; }
 	.cp-big span { font-family: var(--sc-font-display); font-weight: 800; font-size: clamp(2.2rem, 9vw, 3rem); line-height: 1; letter-spacing: -0.04em; color: var(--accent); }
-	.cp-big small { color: var(--sc-silver); font-size: 0.9rem; }
+	.cp-big small { color: var(--sc-silver); font-size: var(--sc-text-sm); }
 	.cp-week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
-	.cp-week :global(span) { display: grid; place-items: center; aspect-ratio: 1; max-height: 2.6rem; border-radius: 12px; font-size: 0.75rem; font-weight: 600; color: var(--sc-slate); border: 1px solid var(--sc-line); }
+	.cp-week :global(span) { display: grid; place-items: center; aspect-ratio: 1; max-height: 2.6rem; border-radius: var(--sc-radius-sm); font-size: var(--sc-text-2xs); font-weight: 600; color: var(--sc-slate); border: 1px solid var(--sc-line); }
 	.cp-week :global(span.on) { color: #0a0a0a; background: var(--accent); border-color: var(--accent); }
-	.cp-msg { margin: 0; color: var(--sc-platinum); font-size: 0.9rem; line-height: 1.5; }
+	.cp-msg { margin: 0; color: var(--sc-platinum); font-size: var(--sc-text-sm); line-height: 1.5; }
 </style>

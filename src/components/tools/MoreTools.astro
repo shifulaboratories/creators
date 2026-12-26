@@ -41,18 +41,18 @@ const others = FREE_TOOLS.filter((t) => t.slug !== slug)
 	}
 	.mt h2 {
 		margin: 0.6rem 0 0;
-		font-size: 1.2rem;
+		font-size: var(--sc-text-lg);
 	}
 	.mt-guide {
 		display: grid;
 		gap: 0.15rem;
 		padding: 1rem 1.1rem;
-		border-radius: var(--sc-radius-md);
+		border-radius: var(--sc-radius-sm);
 		border: 1px solid var(--sc-line-strong);
 		text-decoration: none;
 	}
 	.mt-guide span {
-		font-size: 0.75rem;
+		font-size: var(--sc-text-2xs);
 		color: var(--sc-steel);
 	}
 	.mt-guide b {
@@ -78,7 +78,7 @@ const others = FREE_TOOLS.filter((t) => t.slug !== slug)
 		border: 1px solid var(--sc-line);
 		text-decoration: none;
 		color: var(--sc-platinum);
-		font-size: 0.88rem;
+		font-size: var(--sc-text-sm);
 	}
 	.mt li a:hover {
 		border-color: color-mix(in srgb, var(--accent) 50%, transparent);
@@ -89,13 +89,13 @@ const others = FREE_TOOLS.filter((t) => t.slug !== slug)
 		flex: none;
 		width: 2rem;
 		height: 2rem;
-		border-radius: 10px;
+		border-radius: var(--sc-radius-sm);
 		font-style: normal;
 		font-weight: 700;
 		color: var(--accent);
 		background: color-mix(in srgb, var(--accent) 16%, transparent);
 	}
 	.mt-all {
-		font-size: 0.88rem;
+		font-size: var(--sc-text-sm);
 	}
 </style>

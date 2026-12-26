@@ -60,7 +60,7 @@ const checked = new Date(CHECKED).toLocaleDateString('en-US', { month: 'short', 
 	}
 	.pb-tab {
 		flex: 1 0 auto;
-		font-size: 0.82rem !important;
+		font-size: var(--sc-text-xs) !important;
 		padding: 0.5rem 0.8rem !important;
 		min-height: 2.5rem;
 	}
@@ -70,7 +70,7 @@ const checked = new Date(CHECKED).toLocaleDateString('en-US', { month: 'short', 
 	.pb-name {
 		margin: 0 0 0.75rem;
 		font-family: var(--sc-font-display);
-		font-size: 1.15rem;
+		font-size: var(--sc-text-base);
 		color: var(--sc-ivory);
 	}
 	:global(.pb.is-js) .pb-panel:not(.is-on) {

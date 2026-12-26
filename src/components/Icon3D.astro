@@ -15,8 +15,10 @@ interface Props {
 	size?: number;
 	/** Bob gently when its card is hovered. */
 	lift?: boolean;
+	/** On screen when the page opens: don't wait for layout to fetch it. */
+	eager?: boolean;
 }
-const { name, size = 2.5, lift = false } = Astro.props;
+const { name, size = 2.5, lift = false, eager = false } = Astro.props;
 const brands: Record<string, { d?: string; text?: string; bg: string }> = {
 	instagram: { d: siInstagram.path, bg: 'radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%)' },
 	tiktok: { d: siTiktok.path, bg: 'linear-gradient(145deg, #25f4ee -20%, #111 38%, #111 62%, #fe2c55 125%)' },
@@ -41,7 +43,7 @@ const brand = brands[name];
 				)}
 			</span>
 		) : (
-			<img src={`/emoji/${name}.webp`} alt="" width="160" height="160" loading="lazy" decoding="async" />
+			<img src={`/emoji/${name}.webp`} alt="" width="160" height="160" loading={eager ? 'eager' : 'lazy'} decoding="async" />
 		)
 	}
 </span>
@@ -55,7 +57,7 @@ const brand = brands[name];
 		width: var(--s);
 		height: var(--s);
 		filter: drop-shadow(0 calc(var(--s) * 0.12) calc(var(--s) * 0.14) rgb(0 0 0 / 0.45));
-		transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.4);
+		transition: transform var(--sc-dur-slow) var(--sc-ease-press);
 	}
 	.i3d img {
 		width: 100%;

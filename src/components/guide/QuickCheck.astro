@@ -69,7 +69,7 @@ const md = (t: string) => esc(t).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href=
 	.qc {
 		margin: 1.75rem 0;
 		padding: 1.1rem 1.1rem 0.9rem;
-		border-radius: 20px;
+		border-radius: var(--sc-radius-lg);
 		border: 1px solid var(--sc-line-strong);
 		background: rgb(255 255 255 / 0.025);
 	}
@@ -82,13 +82,13 @@ const md = (t: string) => esc(t).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href=
 	.qc-title {
 		margin: 0;
 		font-family: var(--sc-font-display);
-		font-size: 1.1rem;
+		font-size: var(--sc-text-base);
 		font-weight: 700;
 		color: var(--sc-ivory);
 	}
 	.qc-count {
 		margin: 0;
-		font-size: 0.8rem;
+		font-size: var(--sc-text-xs);
 		color: var(--sc-steel);
 		font-variant-numeric: tabular-nums;
 		white-space: nowrap;
@@ -96,7 +96,7 @@ const md = (t: string) => esc(t).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href=
 	.qc-bar {
 		height: 4px;
 		margin: 0.7rem 0 0.4rem;
-		border-radius: 999px;
+		border-radius: var(--sc-radius-pill);
 		background: rgb(255 255 255 / 0.08);
 		overflow: hidden;
 	}
@@ -106,7 +106,7 @@ const md = (t: string) => esc(t).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href=
 		background: var(--sc-jade);
 		transform-origin: left;
 		transform: scaleX(0);
-		transition: transform 0.25s ease;
+		transition: transform var(--sc-dur-base) var(--sc-ease-press);
 	}
 	ul {
 		margin: 0;
@@ -137,11 +137,11 @@ const md = (t: string) => esc(t).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href=
 		width: 1.4rem;
 		height: 1.4rem;
 		margin-top: 0.05rem;
-		border-radius: 7px;
+		border-radius: var(--sc-radius-sm);
 		border: 1.5px solid var(--sc-line-bright);
 		display: grid;
 		place-items: center;
-		transition: background 0.15s ease, border-color 0.15s ease;
+		transition: background var(--sc-dur-instant) var(--sc-ease-press), border-color var(--sc-dur-instant) var(--sc-ease-press);
 	}
 	input:checked + .qc-box {
 		background: var(--sc-jade);
@@ -161,10 +161,10 @@ const md = (t: string) => esc(t).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href=
 		outline-offset: 2px;
 	}
 	.qc-text {
-		font-size: 0.98rem;
+		font-size: var(--sc-text-sm);
 		line-height: 1.45;
 		color: var(--sc-platinum);
-		transition: color 0.15s ease;
+		transition: color var(--sc-dur-instant) var(--sc-ease-press);
 	}
 	input:checked ~ .qc-text {
 		color: var(--sc-steel);
@@ -172,7 +172,7 @@ const md = (t: string) => esc(t).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href=
 	.qc-hint {
 		display: block;
 		margin-top: 0.15rem;
-		font-size: 0.82rem;
+		font-size: var(--sc-text-xs);
 		color: var(--sc-steel);
 	}
 	.qc-hint :global(a) {
@@ -180,7 +180,7 @@ const md = (t: string) => esc(t).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href=
 	}
 	.qc-done {
 		margin: 0.2rem 0 0.2rem;
-		font-size: 0.9rem;
+		font-size: var(--sc-text-sm);
 		font-weight: 600;
 		color: var(--sc-jade);
 	}

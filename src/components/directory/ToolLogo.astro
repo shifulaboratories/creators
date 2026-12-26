@@ -1,22 +1,35 @@
 ---
-/** A tool's logo (simple-icons) on a calm tile, or its first letter when there isn't one. */
+/**
+ * A tool's logo on a calm tile: simple-icons when it has the brand, else the
+ * site's own app icon through our /icons/<domain> service (worker/index.ts, so
+ * visitors' browsers never contact an icon site). The first letter shows until
+ * the icon arrives, and stays if there isn't one.
+ */
 import { iconFor } from '../../lib/tool-directory';
 interface Props {
 	slug: string;
 	name: string;
+	/** The tool's website, for its app icon. */
+	url?: string;
 	size?: 'sm' | 'lg';
 	/** Card-to-page morph (astro.config.mjs): 'card' on a directory card, 'page' on the tool's page. */
 	morph?: 'card' | 'page';
 }
-const { slug, name, size = 'sm', morph } = Astro.props;
+const { slug, name, url, size = 'sm', morph } = Astro.props;
 const icon = iconFor(slug);
+const domain = !icon && url ? new URL(url).hostname.replace(/^www\./, '') : undefined;
 ---
 
-<span class={`tl tl--${size}`} aria-hidden="true" data-morph={morph === 'card' ? '' : undefined} data-morph-target={morph === 'page' ? '' : undefined}>
+<span class={`tl tl--${size}`} aria-hidden="true" data-morph={morph === 'card' ? '' : undefined} data-morph-target={morph === 'page' ? 'icon' : undefined}>
 	{icon ? (
 		<svg viewBox="0 0 24 24"><path d={icon.path} /></svg>
 	) : (
-		<b>{name.replace(/^[^A-Za-z0-9]+/, '').charAt(0).toUpperCase()}</b>
+		<>
+			<b>{name.replace(/^[^A-Za-z0-9]+/, '').charAt(0).toUpperCase()}</b>
+			{domain && (
+				<img src={`/icons/${domain}`} alt="" width="64" height="64" loading="lazy" decoding="async" onload="this.parentNode.classList.add('has-img')" onerror="this.remove()" />
+			)}
+		</>
 	)}
 </span>
 
@@ -25,7 +38,7 @@ const icon = iconFor(slug);
 		flex: none;
 		display: grid;
 		place-items: center;
-		border-radius: 12px;
+		border-radius: var(--sc-radius-sm);
 		border: 1px solid var(--sc-line);
 		background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 16%, transparent), color-mix(in srgb, var(--accent) 4%, transparent));
 		color: var(--sc-ivory);
@@ -37,18 +50,37 @@ const icon = iconFor(slug);
 	.tl--lg {
 		width: 4rem;
 		height: 4rem;
-		border-radius: 18px;
+		border-radius: var(--sc-radius-lg);
 	}
 	.tl svg {
 		width: 46%;
 		height: 46%;
 		fill: currentColor;
 	}
+	.tl {
+		position: relative;
+		overflow: hidden;
+	}
+	/* App icons are drawn for light and dark, so they sit on a light tile. */
+	.tl img {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		padding: 17%;
+		object-fit: contain;
+		background: var(--sc-ivory);
+		opacity: 0;
+		transition: opacity var(--sc-dur-quick) var(--sc-ease-press);
+	}
+	.tl:global(.has-img) img {
+		opacity: 1;
+	}
 	.tl b {
-		font: 700 1.05rem / 1 var(--sc-font-display);
+		font: 700 var(--sc-text-base) / 1 var(--sc-font-display);
 		color: var(--accent);
 	}
 	.tl--lg b {
-		font-size: 1.6rem;
+		font-size: var(--sc-text-xl);
 	}
 </style>

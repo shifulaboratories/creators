@@ -233,7 +233,7 @@ const searchText = (e: Entry) => [e.name, e.what, ...e.facts, kinds[e.kind].labe
 		padding: 0 1rem;
 		min-height: 3rem;
 		margin-bottom: 0.6rem;
-		border-radius: 999px;
+		border-radius: var(--sc-radius-pill);
 		border: 1px solid var(--sc-line-strong, var(--sc-line));
 		background: var(--sc-fill-subtle);
 	}
@@ -253,7 +253,7 @@ const searchText = (e: Entry) => [e.name, e.what, ...e.facts, kinds[e.kind].labe
 		background: none;
 		color: var(--sc-ivory);
 		font: inherit;
-		font-size: 1rem;
+		font-size: var(--sc-text-base);
 		outline: none;
 	}
 	.ad-empty {
@@ -295,9 +295,9 @@ const searchText = (e: Entry) => [e.name, e.what, ...e.facts, kinds[e.kind].labe
 		font: 600 var(--sc-text-sm) / 1 var(--sc-font-sans);
 		cursor: pointer;
 		transition:
-			background 0.2s,
-			border-color 0.2s,
-			color 0.2s;
+			background var(--sc-dur-quick),
+			border-color var(--sc-dur-quick),
+			color var(--sc-dur-quick);
 	}
 	.ad-chip span {
 		opacity: 0.6;
@@ -349,7 +349,7 @@ const searchText = (e: Entry) => [e.name, e.what, ...e.facts, kinds[e.kind].labe
 			scroll-snap-align: start;
 			scroll-snap-stop: always;
 			min-height: 17rem;
-			border-radius: 22px;
+			border-radius: var(--sc-radius-lg);
 			background: var(--sc-card-bg);
 		}
 	}
@@ -362,7 +362,7 @@ const searchText = (e: Entry) => [e.name, e.what, ...e.facts, kinds[e.kind].labe
 		box-shadow: inset 0 3px 0 var(--c);
 		border-radius: var(--sc-radius-lg);
 		background: rgb(255 255 255 / 0.02);
-		animation: ad-in 0.35s var(--sc-ease-settle, ease) both;
+		animation: ad-in var(--sc-dur-slow) var(--sc-ease-settle) both;
 	}
 	.ad-card[hidden] {
 		display: none;

@@ -102,7 +102,7 @@ const seed = (n: number) => ((h >> n) & 0xff) / 255;
 		position: relative;
 		aspect-ratio: 16 / 9;
 		overflow: hidden;
-		border-radius: var(--sc-radius-md, 14px);
+		border-radius: var(--sc-radius-sm);
 		background: #0a0a0a;
 		isolation: isolate;
 	}
@@ -136,14 +136,14 @@ const seed = (n: number) => ((h >> n) & 0xff) / 255;
 	}
 	.kicker {
 		font-family: var(--sc-font-mono);
-		font-size: 0.62rem;
+		font-size: var(--sc-text-2xs);
 		letter-spacing: 0;
 		color: var(--accent);
 	}
 	.label {
 		font-family: 'Syne Variable', 'Syne', var(--sc-font-sans);
 		font-weight: 700;
-		font-size: clamp(1.3rem, 4.5vw, 1.75rem);
+		font-size: var(--sc-text-xl);
 		line-height: 1;
 		letter-spacing: -0.02em;
 		color: var(--sc-ivory);

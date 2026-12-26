@@ -124,10 +124,10 @@ const dims = [
 		flex-direction: column;
 		gap: 0.6rem;
 		padding: 1rem;
-		border-radius: 16px;
+		border-radius: var(--sc-radius-lg);
 		border: 1px solid var(--sc-line);
 		background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 12%, transparent), rgb(255 255 255 / 0.015) 55%);
-		transition: border-color 0.25s, transform 0.25s;
+		transition: border-color var(--sc-dur-base), transform var(--sc-dur-base);
 	}
 	.ip-card.is-top {
 		border-color: color-mix(in srgb, var(--accent) 60%, transparent);
@@ -136,10 +136,10 @@ const dims = [
 		position: absolute;
 		top: 0.8rem;
 		right: 0.8rem;
-		font-size: 0.66rem;
+		font-size: var(--sc-text-2xs);
 		font-weight: 600;
 		padding: 0.1rem 0.5rem;
-		border-radius: 999px;
+		border-radius: var(--sc-radius-pill);
 		background: var(--sc-lime);
 		color: #111;
 	}
@@ -149,13 +149,13 @@ const dims = [
 	.ip-card h5 {
 		margin: 0;
 		font-family: var(--sc-font-display);
-		font-size: 1.15rem;
+		font-size: var(--sc-text-base);
 		color: var(--sc-ivory);
 		padding-right: 4.5rem;
 	}
 	.ip-who {
 		margin: 0;
-		font-size: 0.82rem;
+		font-size: var(--sc-text-xs);
 		color: var(--sc-silver);
 		line-height: 1.45;
 	}
@@ -170,7 +170,7 @@ const dims = [
 		gap: 0.2rem;
 	}
 	.ip-meter dt {
-		font-size: 0.68rem;
+		font-size: var(--sc-text-2xs);
 		color: var(--sc-steel);
 	}
 	.ip-meter dd {
@@ -182,7 +182,7 @@ const dims = [
 		width: 100%;
 		max-width: 1.6rem;
 		height: 6px;
-		border-radius: 999px;
+		border-radius: var(--sc-radius-pill);
 		background: rgb(255 255 255 / 0.1);
 	}
 	.ip-meter i.on {
@@ -194,28 +194,28 @@ const dims = [
 	}
 	.ip-keep {
 		padding: 0.6rem 0.7rem;
-		border-radius: 10px;
+		border-radius: var(--sc-radius-sm);
 		background: rgb(255 255 255 / 0.04);
 	}
 	.ip-keep span {
-		font-size: 0.66rem;
+		font-size: var(--sc-text-2xs);
 		color: var(--sc-jade);
 		font-weight: 600;
 	}
 	.ip-keep p {
 		margin: 0.15rem 0 0;
-		font-size: 0.8rem;
+		font-size: var(--sc-text-xs);
 		line-height: 1.45;
 		color: var(--sc-platinum);
 	}
 	.ip-card details {
-		font-size: 0.8rem;
+		font-size: var(--sc-text-xs);
 		color: var(--sc-silver);
 	}
 	.ip-card summary {
 		cursor: pointer;
 		color: var(--sc-platinum);
-		font-size: 0.78rem;
+		font-size: var(--sc-text-2xs);
 	}
 	.ip-card details p {
 		margin: 0.45rem 0 0;
@@ -227,11 +227,11 @@ const dims = [
 	}
 	.ip-src a {
 		color: var(--sc-silver);
-		font-size: 0.72rem;
+		font-size: var(--sc-text-2xs);
 	}
 	.ip-link {
 		margin-top: auto;
-		font-size: 0.82rem;
+		font-size: var(--sc-text-xs);
 		font-weight: 600;
 		color: var(--accent);
 		text-decoration: none;

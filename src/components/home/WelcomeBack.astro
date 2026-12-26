@@ -1,0 +1,119 @@
+---
+/**
+ * Home, for someone who's been here before: one card with their next guide.
+ * On a Start-here path, that's the first step they haven't finished; otherwise
+ * the last guide they opened and didn't mark done. Read from this browser only
+ * (src/scripts/library.ts, stage.ts); first-time visitors never see it.
+ * The script is inline so the card is there on the first paint, with no jump.
+ */
+import { STAGES } from '../../lib/start-path';
+import { loadGuides } from '../../lib/resources-hub';
+
+const guides = await loadGuides();
+const paths = Object.fromEntries(
+	STAGES.map((s) => [s.id, { name: s.short, steps: s.guides.map((id) => [id, guides.find((g) => g.id === id)?.title ?? id]) }]),
+);
+---
+
+<a class="wb" data-wb hidden>
+	<span class="wb-k" data-wb-k></span>
+	<strong data-wb-t></strong>
+	<span class="wb-bar" aria-hidden="true" data-wb-bar hidden><i></i></span>
+	<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+</a>
+<script is:inline define:vars={{ paths }}>
+	(() => {
+		const el = document.querySelector('[data-wb]');
+		let lib, stage;
+		try {
+			lib = JSON.parse(localStorage.getItem('sc-library-v1') || 'null');
+			stage = localStorage.getItem('sc-stage');
+		} catch {}
+		const done = (lib && lib.done) || {};
+		const path = paths[stage];
+		const n = path ? path.steps.filter((s) => done[s[0]]).length : 0;
+		let id, title, kicker;
+		// Picking a size alone isn't a visit: wait until they've opened or finished something.
+		if (path && n < path.steps.length && lib && (lib.last || n)) {
+			const i = path.steps.findIndex((s) => !done[s[0]]);
+			[id, title] = path.steps[i];
+			kicker = `Welcome back. ${n ? `${n} of ${path.steps.length} done, next up` : 'Start with'}`;
+			el.querySelector('[data-wb-bar]').hidden = false;
+			el.querySelector('i').style.transform = `scaleX(${n / path.steps.length})`;
+		} else if (lib && lib.last && !done[lib.last.id]) {
+			id = lib.last.id;
+			title = lib.last.title;
+			kicker = 'Welcome back. Pick up where you left off';
+		}
+		if (!id || !/^[\w/-]+$/.test(id)) return;
+		el.href = `/${id}/`;
+		el.querySelector('[data-wb-k]').textContent = kicker;
+		el.querySelector('[data-wb-t]').textContent = title;
+		el.hidden = false;
+	})();
+</script>
+
+<style>
+	.wb {
+		position: relative;
+		display: grid;
+		gap: 0.15rem;
+		max-width: 30rem;
+		margin: 0 auto 1.5rem;
+		padding: 0.9rem 3rem 0.95rem 1.1rem;
+		border: 1px solid var(--sc-accent-line);
+		border-radius: var(--sc-radius-lg);
+		background: var(--sc-card-bg);
+		color: var(--sc-ivory);
+		text-align: left;
+		text-decoration: none;
+		transition: border-color var(--sc-dur-quick) var(--sc-ease-press);
+	}
+	.wb[hidden],
+	.wb-bar[hidden] {
+		display: none;
+	}
+	.wb:hover {
+		border-color: var(--sc-accent);
+	}
+	@media (min-width: 60rem) {
+		.wb {
+			margin-inline: 0;
+		}
+	}
+	.wb-k {
+		color: var(--sc-accent);
+		font-size: var(--sc-text-xs);
+	}
+	strong {
+		font-size: var(--sc-text-base);
+		font-weight: 600;
+		line-height: 1.3;
+	}
+	.wb-bar {
+		height: 3px;
+		margin-top: 0.45rem;
+		border-radius: 3px;
+		background: var(--sc-fill-muted);
+		overflow: hidden;
+	}
+	i {
+		display: block;
+		height: 100%;
+		background: var(--sc-accent);
+		transform-origin: 0 50%;
+	}
+	svg {
+		position: absolute;
+		right: 1rem;
+		top: 50%;
+		width: 1.2rem;
+		height: 1.2rem;
+		translate: 0 -50%;
+		fill: none;
+		stroke: var(--sc-silver);
+		stroke-width: 2;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+</style>

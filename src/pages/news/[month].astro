@@ -213,9 +213,9 @@ const ext = (h?: string) => !!h && !h.startsWith('/');
 	.ru-chip {
 		margin: 0;
 		padding: 0.3rem 0.7rem;
-		border-radius: 999px;
+		border-radius: var(--sc-radius-pill);
 		border: 1px solid var(--sc-line-strong);
-		font-size: 0.8rem;
+		font-size: var(--sc-text-xs);
 		color: var(--sc-silver);
 	}
 	.ru-chip--theme {
@@ -227,13 +227,13 @@ const ext = (h?: string) => !!h && !h.startsWith('/');
 	.ru-glance {
 		margin: 0;
 		padding: 1.1rem 1.2rem 1rem;
-		border-radius: var(--sc-radius-lg, 20px);
+		border-radius: var(--sc-radius-lg);
 		border: 1px solid var(--sc-line);
 		background: var(--sc-fill-subtle);
 	}
 	.ru-glance figcaption {
 		margin-bottom: 0.75rem;
-		font-size: 0.78rem;
+		font-size: var(--sc-text-2xs);
 		letter-spacing: 0.04em;
 		text-transform: uppercase;
 		color: var(--sc-steel);
@@ -251,7 +251,7 @@ const ext = (h?: string) => !!h && !h.startsWith('/');
 		grid-template-columns: 5.5rem 1fr 3.2rem;
 		align-items: center;
 		gap: 0.75rem;
-		font-size: 0.9rem;
+		font-size: var(--sc-text-sm);
 	}
 	.ru-glance__name {
 		color: var(--sc-platinum);
@@ -259,7 +259,7 @@ const ext = (h?: string) => !!h && !h.startsWith('/');
 	}
 	.ru-glance__bar {
 		height: 10px;
-		border-radius: 999px;
+		border-radius: var(--sc-radius-pill);
 		background: var(--sc-fill-muted);
 		overflow: hidden;
 	}
@@ -270,7 +270,7 @@ const ext = (h?: string) => !!h && !h.startsWith('/');
 		border-radius: inherit;
 		background: linear-gradient(90deg, var(--sc-accent-deep), var(--sc-accent));
 		transform-origin: left;
-		animation: ru-grow 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+		animation: ru-grow 0.7s var(--sc-ease-press) both;
 	}
 	.ru-glance__n {
 		text-align: right;
@@ -297,7 +297,7 @@ const ext = (h?: string) => !!h && !h.startsWith('/');
 		flex-wrap: wrap;
 		gap: 0.25rem 0.7rem;
 		margin: 0;
-		font-size: 0.78rem;
+		font-size: var(--sc-text-2xs);
 		color: var(--sc-steel);
 	}
 	.ru-who {
@@ -324,7 +324,7 @@ const ext = (h?: string) => !!h && !h.startsWith('/');
 		grid-template-columns: 2.4rem 1fr;
 		gap: 0.9rem;
 		padding: 1.1rem 1.15rem;
-		border-radius: var(--sc-radius-md, 14px);
+		border-radius: var(--sc-radius-sm);
 		border: 1px solid var(--sc-line);
 		background: var(--sc-fill-subtle);
 	}
@@ -342,7 +342,7 @@ const ext = (h?: string) => !!h && !h.startsWith('/');
 	}
 	.ru-top h3 {
 		margin: 0.3rem 0 0.35rem;
-		font-size: 1.08rem;
+		font-size: var(--sc-text-base);
 		line-height: 1.35;
 	}
 	.ru-top h3 a,
@@ -356,7 +356,7 @@ const ext = (h?: string) => !!h && !h.startsWith('/');
 	}
 	.ru-why {
 		margin: 0;
-		font-size: 0.95rem;
+		font-size: var(--sc-text-sm);
 		line-height: 1.55;
 		color: var(--sc-silver);
 	}
@@ -370,7 +370,7 @@ const ext = (h?: string) => !!h && !h.startsWith('/');
 	}
 	.ru-all h3 {
 		margin: 0 0 0.5rem;
-		font-size: 1rem;
+		font-size: var(--sc-text-base);
 		color: var(--sc-ivory);
 	}
 	.ru-all ul {
@@ -403,13 +403,13 @@ const ext = (h?: string) => !!h && !h.startsWith('/');
 	}
 	.ru-what {
 		margin: 0;
-		font-size: 0.92rem;
+		font-size: var(--sc-text-sm);
 		line-height: 1.5;
 		color: var(--sc-silver);
 	}
 	.ru-quiet {
 		margin: 0;
-		font-size: 0.92rem;
+		font-size: var(--sc-text-sm);
 		color: var(--sc-steel);
 	}
 	.ru-sub {
@@ -440,11 +440,11 @@ const ext = (h?: string) => !!h && !h.startsWith('/');
 	.ru-src__by {
 		display: flex;
 		gap: 0.6rem;
-		font-size: 0.8rem;
+		font-size: var(--sc-text-xs);
 		color: var(--sc-steel);
 	}
 	.ru-note {
-		font-size: 0.88rem;
+		font-size: var(--sc-text-sm);
 		color: var(--sc-steel);
 	}
 	.ru-pager {
@@ -457,7 +457,7 @@ const ext = (h?: string) => !!h && !h.startsWith('/');
 		display: grid;
 		gap: 0.1rem;
 		padding: 0.75rem 1rem;
-		border-radius: var(--sc-radius-md, 14px);
+		border-radius: var(--sc-radius-sm);
 		border: 1px solid var(--sc-line);
 		color: var(--sc-ivory);
 		text-decoration: none;
@@ -467,7 +467,7 @@ const ext = (h?: string) => !!h && !h.startsWith('/');
 		border-color: var(--sc-line-strong);
 	}
 	.ru-pager a span {
-		font-size: 0.75rem;
+		font-size: var(--sc-text-2xs);
 		font-weight: 400;
 		color: var(--sc-steel);
 	}
@@ -489,7 +489,7 @@ const ext = (h?: string) => !!h && !h.startsWith('/');
 		.ru-top__n {
 			width: 2rem;
 			height: 2rem;
-			font-size: 0.9rem;
+			font-size: var(--sc-text-sm);
 		}
 		.ru-pager {
 			grid-template-columns: 1fr 1fr;

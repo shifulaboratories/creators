@@ -38,7 +38,7 @@ const { label, text, note } = Astro.props;
 <style>
 	.cb {
 		margin: 1.75rem 0;
-		border-radius: 18px;
+		border-radius: var(--sc-radius-lg);
 		border: 1px solid var(--sc-line-strong);
 		background: rgb(255 255 255 / 0.025);
 		overflow: hidden;
@@ -53,17 +53,17 @@ const { label, text, note } = Astro.props;
 	}
 	.cb-label {
 		margin: 0;
-		font-size: 0.85rem;
+		font-size: var(--sc-text-xs);
 		font-weight: 600;
 		color: var(--sc-ivory);
 	}
 	.cb-btn {
 		padding: 0.35rem 0.9rem;
-		border-radius: 999px;
+		border-radius: var(--sc-radius-pill);
 		border: 0;
 		background: var(--sc-ivory);
 		color: #0b0b0b;
-		font: 600 0.8rem / 1 var(--sc-font-sans);
+		font: 600 var(--sc-text-xs) / 1 var(--sc-font-sans);
 		cursor: pointer;
 	}
 	.cb-text {
@@ -72,12 +72,12 @@ const { label, text, note } = Astro.props;
 		background: none;
 		border: 0;
 		white-space: pre-wrap;
-		font: 400 0.95rem / 1.55 var(--sc-font-sans);
+		font: 400 var(--sc-text-sm) / 1.55 var(--sc-font-sans);
 		color: var(--sc-platinum);
 	}
 	figcaption {
 		padding: 0 1.1rem 0.9rem;
-		font-size: 0.78rem;
+		font-size: var(--sc-text-2xs);
 		color: var(--sc-steel);
 	}
 </style>

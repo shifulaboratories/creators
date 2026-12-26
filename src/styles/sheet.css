@@ -16,10 +16,11 @@ dialog.sc-sheet {
 	overscroll-behavior: contain;
 	border: 1px solid var(--sc-line-strong);
 	border-bottom: 0;
-	border-radius: 26px 26px 0 0;
+	border-radius: var(--sc-radius-lg) var(--sc-radius-lg) 0 0;
 	background: var(--sc-onyx);
 	color: var(--sc-platinum);
-	box-shadow: 0 -24px 60px -20px rgb(0 0 0 / 0.8);
+	/* The second shadow covers the gap when the sheet springs past its place. */
+	box-shadow: 0 -24px 60px -20px rgb(0 0 0 / 0.8), 0 3rem 0 var(--sc-onyx);
 	transform: translateY(var(--drag));
 }
 dialog.sc-sheet::backdrop {
@@ -42,18 +43,18 @@ dialog.sc-sheet::backdrop {
 	width: 38px;
 	height: 5px;
 	margin: 0 auto;
-	border-radius: 99px;
+	border-radius: var(--sc-radius-pill);
 	background: rgb(255 255 255 / 0.22);
 }
 .sc-sheet__title {
 	margin: 0;
-	font: 700 1.25rem / 1.2 var(--sc-font-display);
+	font: 700 var(--sc-text-lg) / 1.2 var(--sc-font-display);
 	letter-spacing: -0.01em;
 	color: var(--sc-ivory);
 }
 .sc-sheet__sub {
 	margin: 0.3rem 0 1.1rem;
-	font-size: 0.85rem;
+	font-size: var(--sc-text-xs);
 	line-height: 1.45;
 	color: var(--sc-silver);
 }
@@ -69,26 +70,26 @@ dialog.sc-sheet::backdrop {
 	border-radius: 50%;
 	background: rgb(255 255 255 / 0.07);
 	color: var(--sc-ivory);
-	font-size: 1.2rem;
+	font-size: var(--sc-text-lg);
 	line-height: 1;
 	cursor: pointer;
 }
 
 @media (prefers-reduced-motion: no-preference) {
 	dialog.sc-sheet[open] {
-		animation: sc-sheet-in 360ms cubic-bezier(0.2, 0.9, 0.25, 1) backwards;
+		animation: sc-sheet-in var(--sc-dur-slow) var(--sc-ease-press) backwards;
 	}
 	dialog.sc-sheet[open]::backdrop {
-		animation: sc-fade-in 300ms ease both;
+		animation: sc-fade-in var(--sc-dur-slow) var(--sc-ease-press) both;
 	}
 	dialog.sc-sheet.is-closing {
-		animation: sc-sheet-out 220ms cubic-bezier(0.4, 0, 1, 1) both;
+		animation: sc-sheet-out var(--out, var(--sc-dur-quick)) var(--out-ease, cubic-bezier(0.4, 0, 1, 1)) both;
 	}
 	dialog.sc-sheet.is-closing::backdrop {
-		animation: sc-fade-in 220ms ease reverse both;
+		animation: sc-fade-in var(--sc-dur-quick) var(--sc-ease-press) reverse both;
 	}
 	dialog.sc-sheet:not(.is-dragging) {
-		transition: transform 260ms cubic-bezier(0.2, 0.9, 0.25, 1);
+		transition: transform var(--sc-dur-spring) var(--sc-spring);
 	}
 }
 @keyframes sc-sheet-in {
@@ -98,7 +99,7 @@ dialog.sc-sheet::backdrop {
 }
 @keyframes sc-sheet-out {
 	to {
-		transform: translateY(calc(100% + var(--drag)));
+		transform: translateY(100%);
 	}
 }
 @keyframes sc-fade-in {
@@ -114,7 +115,7 @@ dialog.sc-sheet::backdrop {
 		margin: auto;
 		height: fit-content;
 		border-bottom: 1px solid var(--sc-line-strong);
-		border-radius: 24px;
+		border-radius: var(--sc-radius-lg);
 		box-shadow: 0 30px 80px -20px rgb(0 0 0 / 0.8);
 	}
 	.sc-sheet__grab {
@@ -127,11 +128,11 @@ dialog.sc-sheet::backdrop {
 	@media (prefers-reduced-motion: no-preference) {
 		dialog.sc-sheet[open] {
 			animation-name: sc-pop-in;
-			animation-duration: 240ms;
+			animation-duration: var(--sc-dur-base);
 		}
 		dialog.sc-sheet.is-closing {
 			animation-name: sc-pop-out;
-			animation-duration: 160ms;
+			animation-duration: var(--sc-dur-quick);
 		}
 	}
 }
@@ -164,18 +165,18 @@ dialog.sc-sheet::backdrop {
 	min-height: 3.5rem;
 	padding: 0.65rem 0.9rem;
 	border: 1px solid var(--sc-line);
-	border-radius: 16px;
+	border-radius: var(--sc-radius-lg);
 	background: rgb(255 255 255 / 0.03);
 	color: var(--sc-ivory);
-	font: 600 0.95rem / 1.25 var(--sc-font-sans);
+	font: 600 var(--sc-text-sm) / 1.25 var(--sc-font-sans);
 	text-align: start;
 	text-decoration: none;
 	cursor: pointer;
 	-webkit-tap-highlight-color: transparent;
 	transition:
-		background 0.15s,
-		border-color 0.15s,
-		transform 0.12s;
+		background var(--sc-dur-instant),
+		border-color var(--sc-dur-instant),
+		transform var(--sc-dur-instant);
 }
 .sc-sheet__row:hover {
 	border-color: var(--sc-line-strong);
@@ -188,7 +189,7 @@ dialog.sc-sheet::backdrop {
 	display: block;
 	margin-top: 0.1rem;
 	font-weight: 400;
-	font-size: 0.78rem;
+	font-size: var(--sc-text-2xs);
 	color: var(--sc-silver);
 }
 .sc-sheet__row .arrow {
@@ -204,7 +205,7 @@ dialog.sc-sheet::backdrop {
 	place-items: center;
 	width: 2.25rem;
 	height: 2.25rem;
-	border-radius: 12px;
+	border-radius: var(--sc-radius-sm);
 	background: rgb(255 255 255 / 0.07);
 	color: var(--sc-ivory);
 }
@@ -249,7 +250,7 @@ dialog.sc-sheet::backdrop {
 	gap: 0.35rem;
 	padding: 0.25rem 0;
 	color: var(--sc-silver);
-	font-size: 0.72rem;
+	font-size: var(--sc-text-2xs);
 	font-weight: 500;
 	text-decoration: none;
 	-webkit-tap-highlight-color: transparent;
@@ -259,7 +260,7 @@ dialog.sc-sheet::backdrop {
 	height: 3rem;
 	border-radius: 50%;
 	border: 1px solid var(--sc-line);
-	transition: transform 0.12s;
+	transition: transform var(--sc-dur-instant);
 }
 .sc-sheet__app:active .sc-sheet__icon {
 	transform: scale(0.92);
@@ -271,23 +272,23 @@ dialog.sc-sheet::backdrop {
 /* The two buttons under a guide's title: Ask AI and Share. */
 .ga-btn {
 	display: inline-flex;
-	flex: 1 1 0;
+	flex: 0 0 auto;
 	align-items: center;
 	justify-content: center;
 	gap: 0.45rem;
 	min-height: 2.75rem;
 	padding: 0.55rem 1.1rem;
 	border: 1px solid var(--sc-line-strong);
-	border-radius: 999px;
+	border-radius: var(--sc-radius-pill);
 	background: rgb(255 255 255 / 0.04);
 	color: var(--sc-ivory);
-	font: 600 0.9rem / 1 var(--sc-font-sans);
+	font: 600 var(--sc-text-sm) / 1 var(--sc-font-sans);
 	cursor: pointer;
 	-webkit-tap-highlight-color: transparent;
 	transition:
-		background 0.15s,
-		border-color 0.15s,
-		transform 0.12s;
+		background var(--sc-dur-instant),
+		border-color var(--sc-dur-instant),
+		transform var(--sc-dur-instant);
 }
 .ga-btn:hover {
 	border-color: var(--accent, var(--sc-ion));
@@ -309,12 +310,18 @@ dialog.sc-sheet::backdrop {
 	fill: var(--sc-ion);
 	stroke: none;
 }
-@media (min-width: 40rem) {
+/* Phones: just the icon, so the answer starts higher up the page. */
+@media (max-width: 39.99rem) {
 	.ga-btn {
-		flex: 0 0 auto;
+		width: 2.75rem;
+		padding: 0;
 	}
-}
-/* On its own (hub and section pages) Share stays a small pill, not a full-width bar. */
-.ga-btn:only-of-type {
-	flex: 0 0 auto;
+	.ga-btn .ga-label {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
 }

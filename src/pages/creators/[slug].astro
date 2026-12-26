@@ -6,9 +6,10 @@
 import type { GetStaticPaths } from 'astro';
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import CreatorCard from '../../components/CreatorCard.astro';
+import CreatorFace from '../../components/CreatorFace.astro';
 import YouTubeEmbed from '../../components/YouTubeEmbed.astro';
 import TikTokEmbed from '../../components/TikTokEmbed.astro';
-import { loadDirectory, NICHES, NICHE_TINT, PLATFORMS, initials, creatorPath, type DirectoryEntry } from '../../lib/creators';
+import { loadDirectory, NICHES, NICHE_TINT, PLATFORMS, creatorPath, type DirectoryEntry } from '../../lib/creators';
 import { SITE_NAME } from '../../site.mjs';
 import { getCollection } from 'astro:content';
 import { directoryTools, findDirectoryTool, toolPath } from '../../lib/tool-directory';
@@ -105,9 +106,14 @@ const ld = {
 		</p>
 
 		<header class="cp-hero">
-			<span class="cp-mono" aria-hidden="true" data-morph-target>{initials(c.name)}</span>
+			<span class="cp-mono" data-morph-target="icon"><CreatorFace c={c} size="xl" /></span>
 			<div>
 				<p class="cp-known">{c.known}</p>
+				{c.photo && (
+					<p class="cp-credit">
+						Photo: {c.photo.source ? <a href={c.photo.source} target="_blank" rel="noopener">{c.photo.credit}</a> : c.photo.credit}, {c.photo.license}
+					</p>
+				)}
 				<p class="cp-plats">
 					{c.platforms.map((p) => <span>{PLATFORMS[p]}</span>)}
 					{c.site && (
@@ -312,16 +318,13 @@ const ld = {
 		gap: 1rem;
 		align-items: center;
 	}
+	.cp-credit {
+		margin: 0.2rem 0 0;
+		font-size: var(--sc-text-2xs);
+		color: var(--sc-steel);
+	}
 	.cp-mono {
 		display: grid;
-		place-items: center;
-		width: 4.5rem;
-		height: 4.5rem;
-		border-radius: 999px;
-		background: linear-gradient(140deg, var(--accent), color-mix(in srgb, var(--accent) 35%, var(--sc-obsidian)));
-		color: var(--sc-obsidian);
-		font: 700 1.5rem / 1 var(--sc-font-display);
-		box-shadow: 0 10px 40px -14px var(--accent);
 	}
 	.cp-known {
 		margin: 0;
@@ -339,7 +342,7 @@ const ld = {
 	.cp-plats a {
 		font-size: var(--sc-text-xs);
 		padding: 0.15rem 0.6rem;
-		border-radius: 999px;
+		border-radius: var(--sc-radius-pill);
 		border: 1px solid var(--sc-line-strong);
 		color: var(--sc-silver);
 		text-decoration: none;
@@ -370,7 +373,7 @@ const ld = {
 		flex: none;
 		font-size: var(--sc-text-sm);
 		padding: 0.35rem 0.8rem;
-		border-radius: 999px;
+		border-radius: var(--sc-radius-pill);
 		border: 1px solid var(--sc-line-strong);
 		color: var(--sc-ivory);
 		text-decoration: none;
@@ -397,7 +400,7 @@ const ld = {
 		flex-direction: column;
 		gap: 0.6rem;
 		padding: 1.1rem;
-		border-radius: 18px;
+		border-radius: var(--sc-radius-lg);
 		border: 1px solid var(--sc-line);
 		background: var(--sc-fill-subtle);
 	}
@@ -417,13 +420,13 @@ const ld = {
 		margin: 0;
 		padding: 0;
 		border: 0;
-		font-size: 1.05rem;
+		font-size: var(--sc-text-base);
 		line-height: 1.5;
 		color: var(--sc-ivory);
 	}
 	.is-quote blockquote {
 		font-family: var(--sc-font-display);
-		font-size: 1.15rem;
+		font-size: var(--sc-text-base);
 	}
 	.cp-quotes figcaption {
 		margin-top: auto;
@@ -441,7 +444,7 @@ const ld = {
 		list-style: none;
 		margin: 0;
 		padding: 0;
-		border-radius: 18px;
+		border-radius: var(--sc-radius-lg);
 		border: 1px solid var(--sc-line);
 		overflow: hidden;
 	}
@@ -460,10 +463,10 @@ const ld = {
 		place-items: center;
 		width: 2.25rem;
 		height: 2.25rem;
-		border-radius: 10px;
+		border-radius: var(--sc-radius-sm);
 		background: color-mix(in srgb, var(--accent) 14%, transparent);
 		color: var(--accent);
-		font: 700 0.95rem / 1 var(--sc-font-display);
+		font: 700 var(--sc-text-sm) / 1 var(--sc-font-display);
 	}
 	.cp-tool-body {
 		display: grid;
@@ -496,7 +499,7 @@ const ld = {
 	}
 	.cp-setup {
 		padding: 1.1rem;
-		border-radius: 18px;
+		border-radius: var(--sc-radius-lg);
 		border: 1px solid var(--sc-line);
 		background: var(--sc-fill-subtle);
 	}
@@ -512,7 +515,7 @@ const ld = {
 	.cp-setup-head span {
 		font-size: var(--sc-text-xs);
 		padding: 0.15rem 0.6rem;
-		border-radius: 999px;
+		border-radius: var(--sc-radius-pill);
 		border: 1px solid var(--sc-line-strong);
 		color: var(--sc-silver);
 	}
@@ -535,7 +538,7 @@ const ld = {
 	.cp-setup dd span {
 		font-size: var(--sc-text-sm);
 		padding: 0.2rem 0.6rem;
-		border-radius: 8px;
+		border-radius: var(--sc-radius-sm);
 		background: rgb(255 255 255 / 0.05);
 		color: var(--sc-ivory);
 	}
@@ -557,7 +560,7 @@ const ld = {
 		display: grid;
 		gap: 0.3rem;
 		padding: 1.2rem;
-		border-radius: 18px;
+		border-radius: var(--sc-radius-lg);
 		border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--sc-line));
 		background: radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%), var(--sc-fill-subtle);
 		text-decoration: none;
@@ -567,7 +570,7 @@ const ld = {
 		color: var(--accent);
 	}
 	.cp-case strong {
-		font: 600 1.2rem / 1.3 var(--sc-font-display);
+		font: 600 var(--sc-text-lg) / 1.3 var(--sc-font-display);
 		color: var(--sc-ivory);
 	}
 	.cp-case em {
@@ -586,7 +589,7 @@ const ld = {
 		display: grid;
 		gap: 0.25rem;
 		padding: 0.95rem 1.1rem;
-		border-radius: 16px;
+		border-radius: var(--sc-radius-lg);
 		border: 1px solid var(--sc-line);
 		text-decoration: none;
 	}

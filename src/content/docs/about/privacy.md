@@ -2,7 +2,7 @@
 title: "Privacy"
 description: "What happens to your data when you visit. The short answer: very little, and we never sell it."
 status: draft
-lastReviewed: 2026-11-30
+lastReviewed: 2026-12-26
 sidebar:
   order: 7
 ---
@@ -29,7 +29,7 @@ sidebar:
 <li>Videos play from YouTube when you tap them</li>
 <li>TikToks load from TikTok only when you tap them</li>
 <li>The offer and contract checkers read what you paste on your device only</li>
-<li>Saved guides and checkmarks stay in your own browser</li>
+<li>Saved guides, checkmarks and recent searches stay in your own browser</li>
 </ul>
 </div>
 </div>
@@ -58,11 +58,13 @@ The small app and website icons in tool lists and creator setups are served from
 
 ## Search
 
-The site's search runs entirely in your browser. What you type isn't sent to us or anyone else.
+The site's search runs entirely in your browser. What you type isn't sent to us or anyone else. Your last five searches are kept in your browser so you can repeat them, and **Clear** in the search box deletes them.
 
 ## Saved guides and progress
 
-When you tap **Save** on a guide or **Mark as done** at the end of one, the site remembers it in your browser's own storage (`localStorage`) on that device. A few interactive tools keep small settings the same way, like the platform you picked, your size on Start here, or the items you've ticked on a checklist. This isn't a cookie: it's never sent to us or anyone else, we can't see it, and it doesn't follow you to other devices or browsers. To delete it, tap **Clear my guides** on the [Guides page](/guides/#mine), or clear this site's data in your browser settings.
+When you tap **Save** on a guide or **Mark as done** at the end of one, the site remembers it in your browser's own storage (`localStorage`) on that device. A few interactive tools keep small settings the same way, like the platform you picked, your size on Start here, the items you've ticked on a checklist, or which news you've already seen. This isn't a cookie: it's never sent to us or anyone else, we can't see it, and it doesn't follow you to other devices or browsers. To delete it, tap **Clear my guides** on the [Guides page](/guides/#mine), or clear this site's data in your browser settings.
+
+Guides you save are also copied to your device so they open without a connection. The copies are deleted when you unsave them or clear your guides.
 
 ## Free tools
 

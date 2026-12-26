@@ -37,7 +37,7 @@
 }
 .sc-figure__title {
 	margin: 0 0 var(--sc-space-5);
-	font: 700 clamp(1.15rem, 3.6vw, 1.4rem) / 1.2 var(--sc-font-display);
+	font: 700 var(--sc-text-lg) / 1.2 var(--sc-font-display);
 	letter-spacing: -0.01em;
 	color: var(--sc-ivory);
 	text-wrap: balance;
@@ -137,7 +137,18 @@
 }
 .sc-steps strong { display: block; color: var(--sc-ivory); font-weight: 600; margin-bottom: 2px; }
 .sc-steps span { display: block; color: var(--sc-silver); font-size: var(--sc-text-sm); line-height: 1.5; }
+/* Played in order on scroll (src/scripts/steps.ts). */
+@media (prefers-reduced-motion: no-preference) {
+	.sc-steps.will-play > li::before { opacity: 0.35; }
+	.sc-steps.will-play > li::after { scale: 1 0; transform-origin: 0 0; }
+	.sc-steps.is-playing > li::before { opacity: 1; transition: opacity var(--sc-dur-slow) var(--sc-ease-settle) calc(var(--i, 0) * 0.32s); animation: sc-step-lit 0.9s var(--sc-ease-settle) calc(var(--i, 0) * 0.32s); }
+	.sc-steps.is-playing > li::after { scale: 1 1; transition: scale var(--sc-dur-slow) var(--sc-ease-settle) calc(var(--i, 0) * 0.32s + 0.12s); }
+}
+@keyframes sc-step-lit {
+	30% { background: var(--c); color: var(--sc-obsidian); }
+}
 @media (min-width: 48rem) {
+	.sc-steps.will-play:not(.is-playing) > li::after { scale: 0 1; }
 	.sc-steps { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--sc-space-4); }
 	.sc-steps > li { padding-inline-start: 0; padding-top: 3rem; }
 	.sc-steps > li::before { top: 0; }
@@ -276,7 +287,7 @@
 .sc-split__key b {
 	display: block;
 	margin: 0 0 2px;
-	font: 700 1.25rem / 1.2 var(--sc-font-display);
+	font: 700 var(--sc-text-lg) / 1.2 var(--sc-font-display);
 	letter-spacing: -0.02em;
 	color: var(--sc-ivory);
 }
@@ -300,7 +311,7 @@
 	background:
 		radial-gradient(closest-side, var(--sc-card-bg) 80%, transparent 81%),
 		conic-gradient(var(--c) calc(var(--v, 50) * 1%), rgb(255 255 255 / 0.07) 0);
-	font: 700 1.5rem / 1 var(--sc-font-display);
+	font: 700 var(--sc-text-xl) / 1 var(--sc-font-display);
 	letter-spacing: -0.03em;
 	font-variant-numeric: tabular-nums;
 	color: var(--sc-ivory);
@@ -315,7 +326,7 @@
 	--c: var(--sc-steel);
 	--t: rgb(255 255 255 / 0.025);
 	padding: var(--sc-space-5);
-	border-radius: var(--sc-radius-md);
+	border-radius: var(--sc-radius-sm);
 	border: 1px solid var(--sc-line);
 	background: var(--t);
 	min-width: 0;
@@ -360,7 +371,7 @@
 	position: relative;
 	margin: 0;
 	padding: var(--sc-space-3) var(--sc-space-4);
-	border-radius: var(--sc-radius-md);
+	border-radius: var(--sc-radius-sm);
 	border: 1px solid var(--sc-line-strong);
 	background: rgb(255 255 255 / 0.02);
 	font: 600 var(--sc-text-sm) / 1.3 var(--sc-font-sans);

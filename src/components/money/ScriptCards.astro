@@ -14,8 +14,8 @@ const list = only ? scripts.filter((s) => only.includes(s.key)) : scripts;
 			list.map((s) => (
 				<article class="sk-card" id={`script-${s.key}`}>
 					<span class="sk-when">{s.when}</span>
-					<h5>{s.title}</h5>
-					<pre>{s.body}</pre>
+					<h3>{s.title}</h3>
+					<pre tabindex="0" aria-label={`Script: ${s.title}`}>{s.body}</pre>
 					<button type="button" class="sk-copy" data-copy={s.body}>
 						Copy script
 					</button>
@@ -60,23 +60,23 @@ const list = only ? scripts.filter((s) => only.includes(s.key)) : scripts;
 		flex-direction: column;
 		gap: 0.5rem;
 		padding: 1rem;
-		border-radius: 16px;
+		border-radius: var(--sc-radius-lg);
 		border: 1px solid var(--sc-line);
 		background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 12%, transparent), rgb(255 255 255 / 0.015) 60%);
 	}
 	.sk-when {
 		align-self: flex-start;
-		font-size: 0.68rem;
+		font-size: var(--sc-text-2xs);
 		font-weight: 600;
 		padding: 0.12rem 0.55rem;
-		border-radius: 999px;
+		border-radius: var(--sc-radius-pill);
 		background: color-mix(in srgb, var(--accent) 25%, transparent);
 		color: var(--sc-ivory);
 	}
-	.sk-card h5 {
+	.sk-card h3 {
 		margin: 0;
 		font-family: var(--sc-font-display);
-		font-size: 1.05rem;
+		font-size: var(--sc-text-base);
 		color: var(--sc-ivory);
 	}
 	.sk-card pre {
@@ -84,12 +84,12 @@ const list = only ? scripts.filter((s) => only.includes(s.key)) : scripts;
 		flex: 1;
 		white-space: pre-wrap;
 		font-family: var(--sc-font-sans);
-		font-size: 0.82rem;
+		font-size: var(--sc-text-xs);
 		line-height: 1.55;
 		color: var(--sc-platinum);
 		background: rgb(0 0 0 / 0.25);
 		border: 1px solid var(--sc-line);
-		border-radius: 10px;
+		border-radius: var(--sc-radius-sm);
 		padding: 0.75rem;
 		max-height: 19rem;
 		overflow: auto;
@@ -98,10 +98,10 @@ const list = only ? scripts.filter((s) => only.includes(s.key)) : scripts;
 		align-self: flex-start;
 		appearance: none;
 		font: inherit;
-		font-size: 0.8rem;
+		font-size: var(--sc-text-xs);
 		font-weight: 600;
 		padding: 0.5rem 0.95rem;
-		border-radius: 999px;
+		border-radius: var(--sc-radius-pill);
 		border: 0;
 		background: var(--sc-ivory);
 		color: #0a0a0a;

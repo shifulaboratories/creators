@@ -168,7 +168,7 @@ const en = {
 		nice: 'Nice.',
 		seeProgress: 'See your progress',
 		mine: 'My guides',
-		local: 'Saved on this device only',
+		local: 'On this device only. Saved guides open offline too.',
 		doneOf: (total: number) => `of ${total} guides done`,
 		resume: 'Pick up where you left off',
 		savedHead: 'Saved',

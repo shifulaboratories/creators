@@ -51,8 +51,8 @@ import { GALLERY_TOOLS as FREE_TOOLS, TOOL_GROUPS } from '../../lib/free-tools';
 	.tg-promise li {
 		margin: 0;
 		padding: 0.35rem 0.8rem;
-		border-radius: 99px;
-		font-size: 0.8rem;
+		border-radius: var(--sc-radius-pill);
+		font-size: var(--sc-text-xs);
 		color: var(--sc-platinum);
 		background: var(--sc-fill-muted);
 		border: 1px solid var(--sc-line);
@@ -60,14 +60,14 @@ import { GALLERY_TOOLS as FREE_TOOLS, TOOL_GROUPS } from '../../lib/free-tools';
 	.tg-head h2 {
 		margin: 0;
 		font-family: var(--sc-font-display);
-		font-size: 1.5rem;
+		font-size: var(--sc-text-xl);
 		letter-spacing: -0.03em;
 		color: var(--sc-ivory);
 	}
 	.tg-head p {
 		margin: 0.2rem 0 0.9rem;
 		color: var(--sc-silver);
-		font-size: 0.9rem;
+		font-size: var(--sc-text-sm);
 	}
 	.tg-grid {
 		display: grid;
@@ -87,12 +87,12 @@ import { GALLERY_TOOLS as FREE_TOOLS, TOOL_GROUPS } from '../../lib/free-tools';
 		height: 100%;
 		box-sizing: border-box;
 		padding: 1rem 1.05rem;
-		border-radius: var(--sc-radius-md);
+		border-radius: var(--sc-radius-sm);
 		border: 1px solid var(--sc-line);
 		background: var(--sc-card-bg);
 		text-decoration: none;
 		color: inherit;
-		transition: border-color 0.15s ease, transform 0.15s ease;
+		transition: border-color var(--sc-dur-instant) var(--sc-ease-press), transform var(--sc-dur-instant) var(--sc-ease-press);
 	}
 	.tg-card:hover {
 		border-color: color-mix(in srgb, var(--accent) 55%, transparent);
@@ -106,12 +106,12 @@ import { GALLERY_TOOLS as FREE_TOOLS, TOOL_GROUPS } from '../../lib/free-tools';
 		place-items: center;
 		width: 2.8rem;
 		height: 2.8rem;
-		border-radius: 14px;
+		border-radius: var(--sc-radius-sm);
 		background: color-mix(in srgb, var(--accent) 18%, transparent);
 		color: var(--accent);
 		font-family: var(--sc-font-display);
 		font-weight: 700;
-		font-size: 1.15rem;
+		font-size: var(--sc-text-base);
 	}
 	.tg-text {
 		display: grid;
@@ -126,23 +126,23 @@ import { GALLERY_TOOLS as FREE_TOOLS, TOOL_GROUPS } from '../../lib/free-tools';
 	.tg-name em {
 		margin-left: 0.45rem;
 		padding: 0.05rem 0.45rem;
-		border-radius: 99px;
+		border-radius: var(--sc-radius-pill);
 		font-style: normal;
-		font-size: 0.66rem;
+		font-size: var(--sc-text-2xs);
 		font-weight: 700;
 		vertical-align: 0.12em;
 		color: #0a0a0a;
 		background: var(--sc-lime);
 	}
 	.tg-blurb {
-		font-size: 0.82rem;
+		font-size: var(--sc-text-xs);
 		color: var(--sc-silver);
 		line-height: 1.4;
 	}
 	.tg-go {
 		margin-left: auto;
 		color: var(--sc-steel);
-		transition: color 0.15s ease;
+		transition: color var(--sc-dur-instant) var(--sc-ease-press);
 	}
 	.tg-card:hover .tg-go {
 		color: var(--accent);

@@ -90,11 +90,11 @@ const id = `tc-${Math.random().toString(36).slice(2, 8)}`;
 		align-items: start;
 		padding: 0.75rem 0.85rem;
 		border: 1px solid var(--sc-line);
-		border-radius: var(--sc-radius-md);
+		border-radius: var(--sc-radius-sm);
 		cursor: pointer;
 		transition:
-			border-color 0.2s,
-			background 0.2s;
+			border-color var(--sc-dur-quick),
+			background var(--sc-dur-quick);
 	}
 	.tc-item input {
 		position: absolute;
@@ -109,9 +109,9 @@ const id = `tc-${Math.random().toString(36).slice(2, 8)}`;
 		display: grid;
 		place-items: center;
 		transition:
-			background 0.2s,
-			border-color 0.2s,
-			transform 0.2s var(--sc-ease-press, ease);
+			background var(--sc-dur-quick),
+			border-color var(--sc-dur-quick),
+			transform var(--sc-dur-quick) var(--sc-ease-press);
 	}
 	.tc-box::after {
 		content: '';
@@ -120,7 +120,7 @@ const id = `tc-${Math.random().toString(36).slice(2, 8)}`;
 		border: solid #111;
 		border-width: 0 2.5px 2.5px 0;
 		transform: rotate(45deg) translate(-1px, -1px) scale(0);
-		transition: transform 0.2s;
+		transition: transform var(--sc-dur-quick);
 	}
 	.tc-item:has(input:checked) {
 		border-color: color-mix(in srgb, var(--c) 50%, transparent);

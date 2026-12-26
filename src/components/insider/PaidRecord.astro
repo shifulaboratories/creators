@@ -115,7 +115,7 @@ const src = (s: string) => sources[s];
 	.pr-track {
 		position: relative;
 		height: 12px;
-		border-radius: 99px;
+		border-radius: var(--sc-radius-pill);
 		background: var(--sc-line);
 	}
 	.pr-range {
@@ -123,13 +123,13 @@ const src = (s: string) => sources[s];
 		top: 0;
 		bottom: 0;
 		min-width: 12px;
-		border-radius: 99px;
+		border-radius: var(--sc-radius-pill);
 		background: var(--accent, var(--sc-champagne));
 	}
 	.pr-range.open {
 		background: linear-gradient(90deg, var(--accent, var(--sc-champagne)) 70%, transparent);
 		border-right: 2px dashed var(--accent, var(--sc-champagne));
-		border-radius: 99px 0 0 99px;
+		border-radius: var(--sc-radius-pill) 0 0 var(--sc-radius-pill);
 	}
 	.pr-dot {
 		position: absolute;
@@ -192,7 +192,7 @@ const src = (s: string) => sources[s];
 	}
 	.pr-paid {
 		font-family: var(--sc-font-display);
-		font-size: 1.25rem;
+		font-size: var(--sc-text-lg);
 		font-weight: 700;
 		color: var(--sc-ivory);
 		line-height: 1.2;
