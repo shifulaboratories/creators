@@ -144,6 +144,12 @@ const picks = all
 		color: var(--sc-silver);
 		margin: 0 0 1.25rem;
 	}
+	/* Phones go straight to the quotes; the count is already in the intro. */
+	@media (max-width: 49.99rem) {
+		.cd .cd-stats {
+			display: none;
+		}
+	}
 	.cd-stats {
 		display: grid;
 		grid-template-columns: repeat(4, minmax(0, 1fr));

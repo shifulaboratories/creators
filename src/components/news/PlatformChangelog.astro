@@ -82,7 +82,7 @@ const officialCount = items.filter((i) => i.official).length;
 				</div>
 			))}
 		</div>
-		<figcaption>Each dot is one change. Tap a dot to jump to it.</figcaption>
+		<figcaption>Each dot is one change. Tap a month to jump to it.</figcaption>
 	</figure>
 
 	<p class="pc-count" aria-live="polite" data-count>Showing all {items.length} changes</p>
@@ -184,6 +184,13 @@ const officialCount = items.filter((i) => i.official).length;
 				render(true);
 			});
 		}
+		// A dot is small for a finger: tapping its month opens the newest match there.
+		root.querySelectorAll<HTMLElement>('.pc-month').forEach((mo) =>
+			mo.addEventListener('click', (e) => {
+				if ((e.target as Element).closest('.pc-pip')) return;
+				mo.querySelector<HTMLAnchorElement>('.pc-pip:not(.is-off)')?.click();
+			}),
+		);
 		root.querySelector('[data-reset]')?.addEventListener('click', () => {
 			state.platform = state.topic = state.big = '';
 			render(true);
@@ -303,7 +310,6 @@ const officialCount = items.filter((i) => i.official).length;
 		color: var(--sc-obsidian);
 	}
 	.pc-chip.is-sub {
-		min-height: 2rem;
 		font-size: var(--sc-text-xs);
 	}
 	.pc-chip.is-big[aria-pressed='true'] {
@@ -412,6 +418,21 @@ const officialCount = items.filter((i) => i.official).length;
 		margin: 0;
 		font-size: var(--sc-text-xs);
 		color: var(--sc-steel);
+	}
+
+	/* Fingers: wider months, and a tap anywhere in one opens its newest change. */
+	@media (pointer: coarse) {
+		.pc-year {
+			min-width: 24rem;
+		}
+		.pc-srcl {
+			min-height: 2.5rem;
+		}
+		.pc-anchor {
+			top: 0;
+			right: 0;
+			padding: 0.75rem 1rem;
+		}
 	}
 
 	/* Timeline. */
@@ -553,8 +574,11 @@ const officialCount = items.filter((i) => i.official).length;
 		margin-right: 0.15rem;
 	}
 	.pc-srcl {
-		padding: 0.1rem 0.55rem;
-		border-radius: var(--sc-radius-sm);
+		display: inline-flex;
+		align-items: center;
+		min-height: 2rem;
+		padding: 0 0.7rem;
+		border-radius: var(--sc-radius-pill);
 		background: var(--sc-fill-muted);
 		color: var(--sc-platinum);
 		text-decoration: none;
@@ -619,12 +643,11 @@ const officialCount = items.filter((i) => i.official).length;
 	}
 	@media (max-width: 30rem) {
 		.pc-chip {
-			min-height: 2rem;
-			padding: 0.25rem 0.75rem;
+			min-height: 2.5rem;
+			padding: 0.25rem 0.85rem;
 			font-size: var(--sc-text-xs);
 		}
 		.pc-chip.is-sub {
-			min-height: 1.85rem;
 			font-size: var(--sc-text-2xs);
 		}
 		.pc-stats strong {

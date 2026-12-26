@@ -425,6 +425,7 @@ const suggestions = L.suggestions;
 <script>
 	// "My guides": saved guides, done count and where you left off (this device only).
 	import { read, toggle, clear, onChange, markLinks } from '../scripts/library';
+	import { keepSavedOffline } from '../scripts/offline';
 
 	const mine = document.querySelector<HTMLElement>('[data-mine]');
 	if (mine) {
@@ -497,6 +498,7 @@ const suggestions = L.suggestions;
 				b.textContent = gi.clearLabel ?? 'Clear my guides';
 			}, 4000);
 		});
+		keepSavedOffline();
 		onChange(render);
 		render();
 		if (location.hash === '#mine') mine.scrollIntoView();

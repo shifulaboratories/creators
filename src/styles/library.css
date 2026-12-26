@@ -61,6 +61,7 @@
 	height: 2rem;
 	border-radius: 50%;
 	border: 1.5px solid var(--sc-line-bright, var(--sc-line-strong));
+	position: relative;
 	transition:
 		background var(--sc-dur-quick),
 		border-color var(--sc-dur-quick);
@@ -81,9 +82,37 @@
 	border-color: color-mix(in srgb, var(--sc-jade) 55%, transparent);
 	background: var(--sc-jade-tint);
 }
+/* Done: the ring becomes the seal, stamped on. */
+.lib-done .box::before {
+	content: '';
+	position: absolute;
+	inset: -4px;
+	clip-path: var(--sc-seal-clip);
+	background: var(--sc-accent);
+	opacity: 0;
+}
+.lib-done .box svg {
+	position: relative;
+}
 .lib-done [aria-pressed='true'] .box {
-	background: var(--sc-jade);
-	border-color: var(--sc-jade);
+	border-color: transparent;
+}
+.lib-done [aria-pressed='true'] .box::before {
+	opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+	.lib-done [aria-pressed='true'].pop .box::before {
+		animation: lib-stamp var(--sc-dur-spring) var(--sc-spring);
+	}
+	.lib-done [aria-pressed='true'].pop svg {
+		transition-delay: 0.2s;
+	}
+}
+@keyframes lib-stamp {
+	from {
+		opacity: 0;
+		transform: scale(2) rotate(-35deg);
+	}
 }
 .lib-done [aria-pressed='true'] svg {
 	stroke-dashoffset: 0;

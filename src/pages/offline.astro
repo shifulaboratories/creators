@@ -1,0 +1,106 @@
+---
+/**
+ * Shown when someone with saved guides opens another page without a connection
+ * (public/sw.js). Self-contained: it can't count on any other file being there.
+ */
+import seal from '../assets/logo.svg?raw';
+---
+
+<!doctype html>
+<html lang="en" data-theme="dark">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<meta name="robots" content="noindex" />
+		<meta name="theme-color" content="#050505" />
+		<title>You’re offline | Select Creators</title>
+		<meta name="description" content="Your saved guides still open without a connection." />
+		<style is:inline>
+			body {
+				margin: 0;
+				background: #050505;
+			}
+			main {
+				min-height: 100dvh;
+				display: grid;
+				align-content: center;
+				justify-items: start;
+				gap: 0.75rem;
+				max-width: 30rem;
+				margin-inline: auto;
+				padding: 2rem 1.25rem;
+				box-sizing: border-box;
+				background: #050505;
+				color: #bdbdbc;
+				font: 400 1.0625rem/1.5 'Geist', 'Geist Sans', system-ui, sans-serif;
+			}
+			main > svg {
+				width: 3.5rem;
+				height: 3.5rem;
+			}
+			h1 {
+				margin: 0;
+				font: 700 2rem/1.1 'Syne', system-ui, sans-serif;
+				letter-spacing: -0.02em;
+				color: #f5f5f4;
+			}
+			p {
+				margin: 0;
+			}
+			ul {
+				width: 100%;
+				margin: 0.5rem 0;
+				padding: 0;
+				list-style: none;
+			}
+			li + li {
+				border-top: 1px solid rgb(255 255 255 / 0.1);
+			}
+			li a {
+				display: block;
+				padding: 0.9rem 0;
+				color: #f5f5f4;
+				font-weight: 600;
+				text-decoration: none;
+			}
+			button {
+				min-height: 2.75rem;
+				padding: 0 1.25rem;
+				border: 0;
+				border-radius: 99px;
+				background: #f5f5f4;
+				color: #0a0a0a;
+				font: 600 1rem/1 inherit;
+				font-family: inherit;
+				cursor: pointer;
+			}
+		</style>
+	</head>
+	<body>
+		<main>
+		<Fragment set:html={seal} />
+		<h1>You’re offline</h1>
+		<p id="note">This page isn’t saved on your device. Your saved guides are:</p>
+		<ul id="saved"></ul>
+		<button type="button" id="again">Try again</button>
+		</main>
+		<script is:inline>
+			document.getElementById('again').addEventListener('click', () => location.reload());
+			addEventListener('online', () => location.reload());
+			let saved = {};
+			try {
+				saved = JSON.parse(localStorage.getItem('sc-library-v1') || '{}').saved || {};
+			} catch {}
+			const list = document.getElementById('saved');
+			for (const [id, e] of Object.entries(saved).sort((a, b) => b[1].at - a[1].at)) {
+				const li = document.createElement('li');
+				const a = document.createElement('a');
+				a.href = '/' + id + '/';
+				a.textContent = e.title;
+				li.append(a);
+				list.append(li);
+			}
+			if (!list.children.length) document.getElementById('note').textContent = 'Save a guide next time you’re connected and it opens here without one.';
+		</script>
+	</body>
+</html>

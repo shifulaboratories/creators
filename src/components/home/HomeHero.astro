@@ -124,6 +124,7 @@ const STICKERS = [
 		color: var(--sc-accent);
 		font-size: var(--sc-text-sm);
 		font-weight: 500;
+		text-wrap: balance;
 	}
 	h1 {
 		margin: 0;
@@ -158,6 +159,7 @@ const STICKERS = [
 		color: var(--sc-silver);
 		font-size: clamp(1.02rem, 2.6vw, 1.15rem);
 		line-height: 1.55;
+		text-wrap: pretty;
 	}
 	@media (min-width: 60rem) {
 		.sub {
@@ -188,6 +190,13 @@ const STICKERS = [
 			background var(--sc-dur-quick),
 			border-color var(--sc-dur-quick),
 			transform var(--sc-dur-quick);
+	}
+	/* Phones: both buttons on one row. */
+	@media (max-width: 29.99rem) {
+		.btn {
+			padding: 0 0.95rem;
+			font-size: var(--sc-text-sm);
+		}
 	}
 	.btn.primary {
 		background: var(--sc-ivory);

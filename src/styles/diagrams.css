@@ -137,7 +137,18 @@
 }
 .sc-steps strong { display: block; color: var(--sc-ivory); font-weight: 600; margin-bottom: 2px; }
 .sc-steps span { display: block; color: var(--sc-silver); font-size: var(--sc-text-sm); line-height: 1.5; }
+/* Played in order on scroll (src/scripts/steps.ts). */
+@media (prefers-reduced-motion: no-preference) {
+	.sc-steps.will-play > li::before { opacity: 0.35; }
+	.sc-steps.will-play > li::after { scale: 1 0; transform-origin: 0 0; }
+	.sc-steps.is-playing > li::before { opacity: 1; transition: opacity var(--sc-dur-slow) var(--sc-ease-settle) calc(var(--i, 0) * 0.32s); animation: sc-step-lit 0.9s var(--sc-ease-settle) calc(var(--i, 0) * 0.32s); }
+	.sc-steps.is-playing > li::after { scale: 1 1; transition: scale var(--sc-dur-slow) var(--sc-ease-settle) calc(var(--i, 0) * 0.32s + 0.12s); }
+}
+@keyframes sc-step-lit {
+	30% { background: var(--c); color: var(--sc-obsidian); }
+}
 @media (min-width: 48rem) {
+	.sc-steps.will-play:not(.is-playing) > li::after { scale: 0 1; }
 	.sc-steps { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--sc-space-4); }
 	.sc-steps > li { padding-inline-start: 0; padding-top: 3rem; }
 	.sc-steps > li::before { top: 0; }

@@ -1,0 +1,21 @@
+{
+	"id": "/",
+	"name": "Select Creators",
+	"short_name": "Select",
+	"description": "Free, sourced guides on growing an audience and getting paid what you’re worth.",
+	"start_url": "/",
+	"scope": "/",
+	"display": "standalone",
+	"background_color": "#050505",
+	"theme_color": "#050505",
+	"icons": [
+		{ "src": "/app/icon-192.png", "sizes": "192x192", "type": "image/png" },
+		{ "src": "/app/icon-512.png", "sizes": "512x512", "type": "image/png" },
+		{ "src": "/app/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+	],
+	"shortcuts": [
+		{ "name": "Is this offer fair?", "url": "/rate-check/" },
+		{ "name": "Check a contract", "url": "/contract-check/" },
+		{ "name": "My guides", "url": "/guides/#mine" }
+	]
+}

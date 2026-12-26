@@ -17,3 +17,7 @@
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+# The offline helper: always check for a newer one.
+/sw.js
+  Cache-Control: no-cache

@@ -155,12 +155,14 @@ html:active-view-transition-type(forward)::view-transition-old(root) {
 	animation-name: sc-vt-out-left;
 }
 html:active-view-transition-type(forward)::view-transition-new(root) {
+	animation-duration: var(--sc-nav-ms, var(--sc-dur-base));
 	animation-name: sc-vt-in-right;
 }
 html:active-view-transition-type(back)::view-transition-old(root) {
 	animation-name: sc-vt-out-right;
 }
 html:active-view-transition-type(back)::view-transition-new(root) {
+	animation-duration: var(--sc-nav-ms, var(--sc-dur-base));
 	animation-name: sc-vt-in-left;
 }
 @keyframes sc-vt-out {

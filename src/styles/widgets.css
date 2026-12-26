@@ -13,6 +13,9 @@
 		padding: 1.4rem 1.5rem 1.5rem;
 	}
 }
+.not-content > .sc-widget:first-child {
+	margin-top: 0; /* a page that opens with its tool starts right at it */
+}
 .sc-widget__head {
 	display: flex;
 	flex-wrap: wrap;

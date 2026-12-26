@@ -94,7 +94,7 @@ const fmtDay = (d: Date) => d.toLocaleDateString('en-US', { month: 'short', day:
 
 <header class="guide-head" data-section={section}>
 	<div class="topline">
-	{cover && <span class="cover" data-morph-target="icon"><Icon3D name={cover} size={2.25} /></span>}
+	{cover && <span class="cover" data-morph-target="icon"><Icon3D name={cover} size={2.25} eager /></span>}
 	{labels[section] && <p class="kicker">{news && newsPlatform ? <><a href="/news/">What changed</a><span aria-hidden="true">·</span>{newsPlatform.name}</> : data.roundup ? <><a href="/news/">What changed</a><span aria-hidden="true">·</span>Monthly roundup</> : labels[section]}</p>}
 	{base !== '404' && !bare && (
 		<div class="actions" data-pagefind-ignore>

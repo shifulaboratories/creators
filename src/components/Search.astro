@@ -1,28 +1,20 @@
 ---
 /**
- * Starlight's search box, copied from @astrojs/starlight 0.43 (components/Search.astro)
- * with one change for phone speed (2026-12-14): the Pagefind search UI (~100 KB of
- * script) loads when someone reaches for search (hover, touch, focus, Ctrl+K or the
- * tab bar's Search) instead of on every page view. Keep the rest in step with
- * Starlight when upgrading it.
+ * The search box in the header (a Starlight override). Our own, instead of
+ * Starlight's Pagefind UI, so that:
+ * - the box is in the page and takes the cursor in the same tap (phones open the
+ *   keyboard only then), and ~100 KB of search code loads on intent only;
+ * - before you type it shows your recent searches, common questions and the two checkers;
+ * - results lead with the guide that answers the question and forgive typos
+ *   (src/scripts/search.ts).
+ * Recent searches stay in this browser (about/privacy.md).
  */
 import { Icon } from '@astrojs/starlight/components';
-import project from 'virtual:starlight/project-context';
-
-const pagefindTranslations = {
-	placeholder: Astro.locals.t('search.label'),
-	...Object.fromEntries(
-		Object.entries(Astro.locals.t.all())
-			.filter(([key]) => key.startsWith('pagefind.'))
-			.map(([key, value]) => [key.replace('pagefind.', ''), value])
-	),
-};
-
-const dataAttributes: DOMStringMap = { 'data-translations': JSON.stringify(pagefindTranslations) };
-if (project.trailingSlash === 'never') dataAttributes['data-strip-trailing-slash'] = '';
+import Icon3D from './Icon3D.astro';
+import { POPULAR } from '../data/search-answers';
 ---
 
-<site-search class={Astro.props.class} {...dataAttributes}>
+<site-search class={Astro.props.class}>
 	<button
 		data-open-modal
 		disabled
@@ -31,33 +23,54 @@ if (project.trailingSlash === 'never') dataAttributes['data-strip-trailing-slash
 	>
 		<Icon name="magnifier" />
 		<span class="sl-hidden md:sl-block" aria-hidden="true">{Astro.locals.t('search.label')}</span>
-		<kbd class="sl-hidden md:sl-flex" style="display: none">
+		<kbd class="sl-hidden md:sl-flex" style="display: none" aria-hidden="true">
 			<kbd>{Astro.locals.t('search.ctrlKey')}</kbd><kbd>K</kbd>
 		</kbd>
 	</button>
 
-	<dialog style="padding: 0" aria-label={Astro.locals.t('search.label')}>
-		<div class="dialog-frame sl-flex">
-			{/* TODO: Make the layout of this button flexible to accommodate different word lengths. Currently hard-coded for English: “Cancel” */}
-			<button data-close-modal class="sl-flex md:sl-hidden">
-				{Astro.locals.t('search.cancelLabel')}
-			</button>
-			{import.meta.env.DEV ? (
-				<div style="margin: auto; text-align: center; white-space: pre-line" dir="ltr">
-					<p>{Astro.locals.t('search.devWarning')}</p>
+	<dialog class="ss" aria-label={Astro.locals.t('search.label')} data-pagefind-ignore>
+		<div class="ss-frame not-content" data-frame>
+			<form class="ss-bar" role="search" data-form>
+				<label class="ss-box">
+					<Icon name="magnifier" />
+					<span class="sr-only">{Astro.locals.t('search.label')}</span>
+					<input type="search" data-q placeholder="Ask anything" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" />
+				</label>
+				<button type="button" class="ss-close" data-close-modal>{Astro.locals.t('search.cancelLabel')}</button>
+			</form>
+
+			<div class="ss-scroll">
+				<div data-empty>
+					<section data-recent hidden>
+						<header>
+							<h2>Recent</h2>
+							<button type="button" data-recent-clear>Clear</button>
+						</header>
+						<ul class="ss-chips" data-recent-list></ul>
+					</section>
+					<section>
+						<h2>Check something</h2>
+						<div class="ss-checks">
+							<a href="/rate-check/"><Icon3D name="magnifying-glass" size={2} /> <span>Is this offer fair?</span></a>
+							<a href="/contract-check/"><Icon3D name="memo" size={2} /> <span>Check a contract</span></a>
+						</div>
+					</section>
+					<section>
+						<h2>People often ask</h2>
+						<ul class="ss-asks">
+							{POPULAR.map((p) => <li><a href={p.href}>{p.q}</a></li>)}
+						</ul>
+					</section>
 				</div>
-			) : (
-				<div class="search-container"><div id="starlight__search" /></div>
-			)}
+				<p class="ss-note" role="status" data-note></p>
+				<ol class="ss-results" data-results hidden></ol>
+				<button type="button" class="ss-more" data-more hidden>Show more</button>
+			</div>
 		</div>
 	</dialog>
 </site-search>
 
-{/**
- * This is intentionally inlined to avoid briefly showing an invalid shortcut.
- * Purposely using the deprecated `navigator.platform` property to detect Apple devices, as the
- * user agent is spoofed by some browsers when opening the devtools.
- */}
+{/* Inlined to avoid briefly showing the wrong shortcut key. */}
 <script is:inline>
 	(() => {
 		const openBtn = document.querySelector('button[data-open-modal]');
@@ -74,91 +87,190 @@ if (project.trailingSlash === 'never') dataAttributes['data-strip-trailing-slash
 
 <script>
 	import { pagefindUserConfig } from 'virtual:starlight/pagefind-config';
+	import type { Hit, Results } from '../scripts/search';
+
+	const RECENT = 'sc-recent-search';
+	const recent = {
+		read(): string[] {
+			try {
+				const x = JSON.parse(localStorage.getItem(RECENT) || '[]');
+				return Array.isArray(x) ? x.filter((s) => typeof s === 'string').slice(0, 5) : [];
+			} catch {
+				return [];
+			}
+		},
+		save(list: string[]) {
+			try {
+				list.length ? localStorage.setItem(RECENT, JSON.stringify(list)) : localStorage.removeItem(RECENT);
+			} catch {}
+		},
+		add(q: string) {
+			const s = q.trim().slice(0, 60);
+			if (s.length > 1) recent.save([s, ...recent.read().filter((x) => x.toLowerCase() !== s.toLowerCase())].slice(0, 5));
+		},
+	};
 
 	class SiteSearch extends HTMLElement {
 		constructor() {
 			super();
-			const openBtn = this.querySelector<HTMLButtonElement>('button[data-open-modal]')!;
-			const closeBtn = this.querySelector<HTMLButtonElement>('button[data-close-modal]')!;
-			const dialog = this.querySelector('dialog')!;
-			const dialogFrame = this.querySelector('.dialog-frame')!;
+			const $ = <T extends HTMLElement>(s: string) => this.querySelector<T>(s)!;
+			const openBtn = $<HTMLButtonElement>('button[data-open-modal]');
+			const dialog = $<HTMLDialogElement>('dialog');
+			const frame = $('[data-frame]');
+			const input = $<HTMLInputElement>('[data-q]');
+			const empty = $('[data-empty]');
+			const note = $('[data-note]');
+			const list = $('[data-results]');
+			const more = $<HTMLButtonElement>('[data-more]');
 
-			/** Close the modal if a user clicks on a link or outside of the modal. */
-			const onClick = (event: MouseEvent) => {
-				const isLink = 'href' in (event.target || {});
-				if (
-					isLink ||
-					(document.body.contains(event.target as Node) &&
-						!dialogFrame.contains(event.target as Node))
-				) {
-					closeModal();
+			let engine: Promise<(q: string) => Promise<Results>> | undefined;
+			const load = () =>
+				(engine ??= import('../scripts/search').then((m) => m.createSearch(import.meta.env.BASE_URL, { ...pagefindUserConfig })));
+
+			const drawRecent = () => {
+				const items = recent.read();
+				$('[data-recent]').hidden = !items.length;
+				$('[data-recent-list]').replaceChildren(
+					...items.map((q) => {
+						const li = document.createElement('li');
+						const b = document.createElement('button');
+						b.type = 'button';
+						b.textContent = q;
+						b.addEventListener('click', () => {
+							input.value = q;
+							input.focus();
+							run();
+						});
+						li.append(b);
+						return li;
+					}),
+				);
+			};
+
+			const el = (tag: string, cls: string, text?: string) => {
+				const n = document.createElement(tag);
+				n.className = cls;
+				if (text) n.textContent = text;
+				return n;
+			};
+			const draw = (h: Hit) => {
+				const li = el('li', h.best ? 'ss-hit is-best' : 'ss-hit');
+				const a = document.createElement('a');
+				a.href = h.url;
+				if (h.best) a.append(el('span', 'ss-best', 'Best answer'));
+				a.append(el('span', 'ss-title', h.title));
+				if (h.text) {
+					const p = el('span', 'ss-text');
+					// Pagefind's excerpt is our own page text, already escaped, with <mark> around matches.
+					if (h.html) p.innerHTML = h.text;
+					else p.textContent = h.text;
+					a.append(p);
+				}
+				li.append(a);
+				for (const s of h.subs) {
+					const sub = document.createElement('a');
+					sub.className = 'ss-sub';
+					sub.href = s.url;
+					sub.textContent = s.title;
+					li.append(sub);
+				}
+				return li;
+			};
+
+			let turn = 0;
+			const run = async () => {
+				const q = input.value.trim();
+				const mine = ++turn;
+				if (!q) {
+					drawRecent();
+					empty.hidden = false;
+					list.hidden = more.hidden = true;
+					list.replaceChildren();
+					note.textContent = '';
+					return;
+				}
+				try {
+					const search = await load();
+					if (mine !== turn) return;
+					const r = await search(q);
+					if (mine !== turn) return;
+					empty.hidden = true;
+					list.hidden = false;
+					list.replaceChildren(...r.hits.map(draw));
+					note.textContent = !r.hits.length ? `Nothing for “${q}” yet. Try fewer or simpler words.` : r.fixed ? `Showing results for “${r.fixed}”` : '';
+					let shown = 6;
+					more.hidden = r.total <= shown;
+					more.onclick = async () => {
+						const extra = await r.more();
+						if (mine !== turn) return;
+						shown += 6;
+						const nodes = extra.map(draw);
+						list.append(...nodes);
+						more.hidden = r.total <= shown;
+						nodes[0]?.querySelector('a')?.focus();
+					};
+				} catch {
+					engine = undefined;
+					if (mine !== turn) return;
+					empty.hidden = false;
+					note.textContent = import.meta.env.DEV ? 'Search only works in the built site: npm run build, then npm run preview.' : 'Search didn’t load. Check your connection and try again.';
 				}
 			};
 
-			const openModal = (event?: MouseEvent) => {
-				load();
+			const close = () => dialog.close();
+			const open = () => {
+				if (dialog.open) return;
+				void load().catch(() => (engine = undefined));
+				if (!input.value) drawRecent();
 				dialog.showModal();
 				document.body.toggleAttribute('data-search-modal-open', true);
-				this.querySelector('input')?.focus();
-				event?.stopPropagation();
-				window.addEventListener('click', onClick);
+				input.focus();
+				input.select();
 			};
-
-			const closeModal = () => dialog.close();
-
-			openBtn.addEventListener('click', openModal);
+			openBtn.addEventListener('click', open);
 			openBtn.disabled = false;
-			closeBtn.addEventListener('click', closeModal);
-
-			dialog.addEventListener('close', () => {
-				document.body.toggleAttribute('data-search-modal-open', false);
-				window.removeEventListener('click', onClick);
+			$('[data-close-modal]').addEventListener('click', close);
+			dialog.addEventListener('close', () => document.body.toggleAttribute('data-search-modal-open', false));
+			dialog.addEventListener('click', (e) => {
+				const t = e.target as Element;
+				if (!frame.contains(t)) return close();
+				if (t.closest('a')) {
+					if (input.value.trim()) recent.add(input.value);
+					close();
+				}
 			});
-
-			// Listen for `ctrl + k` and `cmd + k` keyboard shortcuts.
+			$('[data-recent-clear]').addEventListener('click', () => {
+				recent.save([]);
+				drawRecent();
+				input.focus();
+			});
+			let wait = 0;
+			input.addEventListener('input', () => {
+				clearTimeout(wait);
+				wait = window.setTimeout(run, input.value ? 90 : 0);
+			});
+			// Enter opens the first result on a keyboard; on a phone it puts the keyboard away.
+			$('[data-form]').addEventListener('submit', (e) => {
+				e.preventDefault();
+				if (matchMedia('(hover: none)').matches) return input.blur();
+				list.querySelector<HTMLAnchorElement>('a')?.click();
+			});
+			dialog.addEventListener('keydown', (e) => {
+				if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+				const stops = [input, ...frame.querySelectorAll<HTMLElement>('.ss-scroll a')].filter((x) => x.offsetParent);
+				const i = stops.indexOf(document.activeElement as HTMLElement);
+				if (i < 0) return;
+				e.preventDefault();
+				stops[Math.max(0, Math.min(stops.length - 1, i + (e.key === 'ArrowDown' ? 1 : -1)))].focus();
+			});
 			window.addEventListener('keydown', (e) => {
-				if ((e.metaKey === true || e.ctrlKey === true) && e.key === 'k') {
-					dialog.open ? closeModal() : openModal();
+				if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+					dialog.open ? close() : open();
 					e.preventDefault();
 				}
 			});
-
-			let translations = {};
-			try {
-				translations = JSON.parse(this.dataset.translations || '{}');
-			} catch {}
-
-			const shouldStrip = this.dataset.stripTrailingSlash !== undefined;
-			const stripTrailingSlash = (path: string) => path.replace(/(.)\/(#.*)?$/, '$1$2');
-			const formatURL = shouldStrip ? stripTrailingSlash : (path: string) => path;
-
-			let loading: Promise<void> | undefined;
-			const load = () =>
-				(loading ??= (async () => {
-					if (import.meta.env.DEV) return;
-					// @ts-expect-error — Missing types for @pagefind/default-ui package.
-					const { PagefindUI } = await import('@pagefind/default-ui');
-				new PagefindUI({
-					...pagefindUserConfig,
-					element: '#starlight__search',
-					baseUrl: import.meta.env.BASE_URL,
-					bundlePath: import.meta.env.BASE_URL.replace(/\/$/, '') + '/pagefind/',
-					showImages: false,
-					translations,
-					showSubResults: true,
-					processResult: (result: { url: string; sub_results: Array<{ url: string }> }) => {
-						result.url = formatURL(result.url);
-						result.sub_results = result.sub_results.map((sub_result) => {
-							sub_result.url = formatURL(sub_result.url);
-							return sub_result;
-						});
-					},
-				});
-				// Opened before the UI arrived: put the cursor in the new box.
-				if (dialog.open) this.querySelector('input')?.focus();
-			})());
 			// Start fetching as soon as someone reaches for search.
-			for (const type of ['pointerenter', 'pointerdown', 'focus']) openBtn.addEventListener(type, load, { once: true, passive: true });
+			for (const type of ['pointerenter', 'pointerdown', 'focus']) openBtn.addEventListener(type, () => void load().catch(() => (engine = undefined)), { once: true, passive: true });
 		}
 	}
 	customElements.define('site-search', SiteSearch);
@@ -197,7 +309,6 @@ if (project.trailingSlash === 'never') dataAttributes['data-strip-trailing-slash
 				border-color: var(--sl-color-gray-2);
 				color: var(--sl-color-white);
 			}
-
 			button[data-open-modal] > :last-child {
 				margin-inline-start: auto;
 			}
@@ -210,287 +321,296 @@ if (project.trailingSlash === 'never') dataAttributes['data-strip-trailing-slash
 			padding-inline: 0.375rem;
 			background-color: var(--sl-color-gray-6);
 		}
-
 		kbd {
 			font-family: var(--__sl-font);
 		}
+	}
 
-		dialog {
-			margin: 0;
-			background-color: var(--sl-color-gray-6);
-			border: 1px solid var(--sl-color-gray-5);
-			width: 100%;
-			max-width: 100%;
-			height: 100%;
-			max-height: 100%;
-			box-shadow: var(--sl-shadow-lg);
+	.ss {
+		margin: 0;
+		padding: 0;
+		width: 100%;
+		max-width: 100%;
+		height: 100dvh;
+		max-height: 100dvh;
+		border: 0;
+		background: var(--sc-obsidian);
+		color: var(--sc-platinum);
+		overflow: hidden;
+	}
+	.ss::backdrop {
+		background: rgb(8 7 10 / 0.7);
+	}
+	.ss-frame {
+		display: flex;
+		flex-direction: column;
+		height: 100%;
+	}
+	.ss-bar {
+		display: flex;
+		align-items: center;
+		gap: 0.25rem;
+		padding: calc(0.75rem + env(safe-area-inset-top)) 0.5rem 0.75rem 1rem;
+		border-bottom: 1px solid var(--sc-line);
+	}
+	.ss-box {
+		display: flex;
+		flex: 1;
+		align-items: center;
+		gap: 0.65rem;
+		min-width: 0;
+		min-height: 3rem;
+		padding: 0 1rem;
+		border: 1px solid var(--sc-line-strong);
+		border-radius: var(--sc-radius-pill);
+		background: var(--sc-fill-subtle);
+		color: var(--sc-steel);
+	}
+	.ss-box:focus-within {
+		border-color: var(--sc-accent);
+	}
+	.ss-box input {
+		flex: 1;
+		min-width: 0;
+		border: 0;
+		background: none;
+		color: var(--sc-ivory);
+		font: 500 1.0625rem / 1.3 var(--sc-font-sans);
+		outline: none;
+	}
+	.ss-box input::placeholder {
+		color: var(--sc-steel);
+		opacity: 1;
+	}
+	.ss-close {
+		min-height: 2.75rem;
+		padding: 0 0.75rem;
+		border: 0;
+		background: none;
+		color: var(--sc-silver);
+		font: 600 var(--sc-text-sm) / 1 var(--sc-font-sans);
+		cursor: pointer;
+	}
+	.ss-scroll {
+		flex: 1;
+		overflow: auto;
+		overscroll-behavior: contain;
+		padding: 0 1rem calc(1.5rem + env(safe-area-inset-bottom));
+	}
+	.ss section {
+		margin-top: 1.4rem;
+	}
+	.ss header {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+	}
+	.ss h2 {
+		margin: 0 0 0.5rem;
+		font: 600 var(--sc-text-xs) / 1.4 var(--sc-font-sans);
+		letter-spacing: 0;
+		color: var(--sc-steel);
+	}
+	.ss header button {
+		margin: -0.75rem -0.5rem;
+		padding: 0.75rem 0.5rem;
+		border: 0;
+		background: none;
+		color: var(--sc-silver);
+		font: 500 var(--sc-text-xs) / 1.4 var(--sc-font-sans);
+		cursor: pointer;
+	}
+	.ss :is(ul, ol) {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+	.ss a {
+		color: var(--sc-ivory);
+		text-decoration: none;
+	}
+	.ss-chips {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+	}
+	.ss-chips :global(button) {
+		min-height: 2.5rem;
+		padding: 0 1rem;
+		border: 1px solid var(--sc-line-strong);
+		border-radius: var(--sc-radius-pill);
+		background: none;
+		color: var(--sc-ivory);
+		font: 500 var(--sc-text-sm) / 1 var(--sc-font-sans);
+		cursor: pointer;
+	}
+	.ss-checks {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 0.6rem;
+	}
+	.ss-checks a {
+		display: grid;
+		gap: 0.6rem;
+		padding: 0.9rem 1rem;
+		border: 1px solid var(--sc-line);
+		border-radius: var(--sc-radius-sm);
+		background: var(--sc-fill-subtle);
+		font-weight: 600;
+		font-size: var(--sc-text-sm);
+	}
+	.ss-asks li + li {
+		border-top: 1px solid var(--sc-line);
+	}
+	.ss-asks a {
+		display: block;
+		padding: 0.8rem 0;
+		font-weight: 500;
+		font-size: var(--sc-text-base);
+	}
+	.ss-note {
+		margin: 0;
+		font-size: var(--sc-text-sm);
+		color: var(--sc-silver);
+	}
+	.ss-note:not(:empty) {
+		padding: 1rem 0 0.25rem;
+	}
+	.ss-results :global(.ss-hit) {
+		margin: 0;
+		padding: 0.35rem 0;
+		border-bottom: 1px solid var(--sc-line);
+	}
+	.ss-results :global(a) {
+		display: grid;
+		gap: 0.2rem;
+		margin-inline: -0.75rem;
+		padding: 0.65rem 0.75rem;
+		border-radius: var(--sc-radius-sm);
+		color: var(--sc-ivory);
+		text-decoration: none;
+	}
+	.ss-results :global(.is-best) {
+		margin: 1rem 0 0.35rem;
+		padding: 0;
+		border: 0;
+	}
+	.ss-results :global(.is-best > a:first-child) {
+		margin: 0;
+		padding: 0.95rem 1.1rem 1.05rem;
+		border: 1px solid var(--sc-accent-line);
+		background: var(--sc-accent-tint);
+	}
+	.ss-results :global(.ss-best) {
+		font-size: var(--sc-text-2xs);
+		font-weight: 600;
+		color: var(--sc-accent);
+	}
+	.ss-results :global(.ss-title) {
+		font-weight: 600;
+		font-size: var(--sc-text-base);
+		line-height: 1.3;
+	}
+	.ss-results :global(.ss-text) {
+		display: -webkit-box;
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 2;
+		overflow: hidden;
+		font-size: var(--sc-text-sm);
+		line-height: 1.45;
+		color: var(--sc-silver);
+	}
+	.ss-results :global(mark) {
+		background: none;
+		color: var(--sc-ivory);
+		font-weight: 600;
+	}
+	.ss-results :global(a.ss-sub) {
+		padding-block: 0.55rem;
+		padding-inline-start: 1.75rem;
+		position: relative;
+		font-size: var(--sc-text-sm);
+		color: var(--sc-platinum);
+	}
+	.ss-results :global(a.ss-sub)::before {
+		content: '';
+		position: absolute;
+		inset-inline-start: 0.9rem;
+		top: 0;
+		height: 55%;
+		width: 0.5rem;
+		border: solid var(--sc-line-strong);
+		border-width: 0 0 1px 1px;
+		border-end-start-radius: 4px;
+	}
+	.ss-more {
+		width: 100%;
+		min-height: 2.75rem;
+		margin-top: 1rem;
+		border: 1px solid var(--sc-line-strong);
+		border-radius: var(--sc-radius-pill);
+		background: none;
+		color: var(--sc-ivory);
+		font: 600 var(--sc-text-sm) / 1 var(--sc-font-sans);
+		cursor: pointer;
+	}
+	@media (hover: hover) {
+		.ss-results :global(a:hover),
+		.ss-more:hover,
+		.ss-chips :global(button:hover) {
+			background: var(--sc-fill-muted);
 		}
-		dialog[open] {
-			display: flex;
+		.ss-asks a:hover {
+			color: var(--sc-accent);
 		}
-
-		dialog::backdrop {
-			background-color: var(--sl-color-backdrop-overlay);
-			-webkit-backdrop-filter: blur(0.25rem);
-			backdrop-filter: blur(0.25rem);
+		.ss-checks a:hover {
+			border-color: var(--sc-line-bright);
 		}
-
-		.dialog-frame {
-			position: relative;
-			overflow: auto;
-			flex-direction: column;
-			flex-grow: 1;
-			gap: 1rem;
-			padding: 1rem;
+	}
+	.ss :global(:is(a, button):focus-visible) {
+		outline: 2px solid var(--sc-accent);
+		outline-offset: -2px;
+	}
+	.ss [hidden] {
+		display: none !important;
+	}
+	.sr-only {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+	}
+	@media (min-width: 50rem) {
+		.ss {
+			margin: 4rem auto auto;
+			width: min(40rem, 90%);
+			height: fit-content;
+			max-height: calc(100dvh - 8rem);
+			border: 1px solid var(--sc-line-strong);
+			border-radius: var(--sc-radius-lg);
+			background: var(--sc-onyx);
+			box-shadow: 0 30px 80px -20px rgb(0 0 0 / 0.8);
 		}
-
-		button[data-close-modal] {
-			position: absolute;
-			z-index: 1;
-			align-items: center;
-			align-self: flex-end;
-			height: calc(64px * var(--pagefind-ui-scale));
-			padding: 0.25rem;
-			border: 0;
-			background: transparent;
-			cursor: pointer;
-			color: var(--sl-color-text-accent);
+		.ss-frame {
+			max-height: calc(100dvh - 8rem);
 		}
-
-		#starlight__search {
-			--pagefind-ui-primary: var(--sl-color-text);
-			--pagefind-ui-text: var(--sl-color-gray-2);
-			--pagefind-ui-font: var(--__sl-font);
-			--pagefind-ui-background: var(--sl-color-black);
-			--pagefind-ui-border: var(--sl-color-gray-5);
-			--pagefind-ui-border-width: 1px;
-			--pagefind-ui-tag: var(--sl-color-gray-5);
-			--sl-search-cancel-space: 5rem;
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		.ss[open] {
+			animation: ss-in var(--sc-dur-quick) var(--sc-ease-settle);
 		}
-
-		:root[data-theme='light'] #starlight__search {
-			--pagefind-ui-tag: var(--sl-color-gray-6);
-		}
-
-		@media (min-width: 50rem) {
-			#starlight__search {
-				--sl-search-cancel-space: 0px;
-			}
-
-			dialog {
-				margin: 4rem auto auto;
-				border-radius: var(--sc-radius-sm);
-				width: 90%;
-				max-width: 40rem;
-				height: max-content;
-				min-height: 15rem;
-				max-height: calc(100% - 8rem);
-			}
-
-			.dialog-frame {
-				padding: 1.5rem;
-			}
+	}
+	@keyframes ss-in {
+		from {
+			opacity: 0;
+			transform: translateY(-0.5rem);
 		}
 	}
 </style>
 
 <style is:global>
-	@import url('@pagefind/default-ui/css/ui.css') layer(starlight.core);
-
-	@layer starlight.core {
-		[data-search-modal-open] {
-			overflow: hidden;
-		}
-
-		#starlight__search {
-			--sl-search-result-spacing: calc(1.25rem * var(--pagefind-ui-scale));
-			--sl-search-result-pad-inline-start: calc(3.75rem * var(--pagefind-ui-scale));
-			--sl-search-result-pad-inline-end: calc(1.25rem * var(--pagefind-ui-scale));
-			--sl-search-result-pad-block: calc(0.9375rem * var(--pagefind-ui-scale));
-			--sl-search-result-nested-pad-block: calc(0.625rem * var(--pagefind-ui-scale));
-			--sl-search-corners: calc(0.3125rem * var(--pagefind-ui-scale));
-			--sl-search-page-icon-size: calc(1.875rem * var(--pagefind-ui-scale));
-			--sl-search-page-icon-inline-start: calc(
-				(var(--sl-search-result-pad-inline-start) - var(--sl-search-page-icon-size)) / 2
-			);
-			--sl-search-tree-diagram-size: calc(2.5rem * var(--pagefind-ui-scale));
-			--sl-search-tree-diagram-inline-start: calc(
-				(var(--sl-search-result-pad-inline-start) - var(--sl-search-tree-diagram-size)) / 2
-			);
-		}
-
-		#starlight__search .pagefind-ui__form::before {
-			--pagefind-ui-text: var(--sl-color-gray-1);
-			opacity: 1;
-		}
-
-		#starlight__search .pagefind-ui__search-input {
-			color: var(--sl-color-white);
-			font-weight: 400;
-			width: calc(100% - var(--sl-search-cancel-space));
-		}
-
-		#starlight__search .pagefind-ui__search-input::placeholder {
-			color: var(--sl-color-gray-3);
-			opacity: 1;
-		}
-
-		#starlight__search input:focus {
-			--pagefind-ui-border: var(--sl-color-accent);
-		}
-
-		#starlight__search .pagefind-ui__search-clear {
-			inset-inline-end: var(--sl-search-cancel-space);
-			width: calc(60px * var(--pagefind-ui-scale));
-			padding: 0;
-			background-color: transparent;
-			overflow: hidden;
-		}
-		#starlight__search .pagefind-ui__search-clear:focus {
-			outline: 1px solid var(--sl-color-accent);
-		}
-		#starlight__search .pagefind-ui__search-clear::before {
-			content: '';
-			-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m13.41 12 6.3-6.29a1 1 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1 1 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 .33 1.64 1 1 0 0 0 1.09-.22l6.29-6.3 6.29 6.3a1 1 0 0 0 1.64-.33 1 1 0 0 0-.22-1.09L13.41 12Z'/%3E%3C/svg%3E")
-				center / 50% no-repeat;
-			mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m13.41 12 6.3-6.29a1 1 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1 1 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 .33 1.64 1 1 0 0 0 1.09-.22l6.29-6.3 6.29 6.3a1 1 0 0 0 1.64-.33 1 1 0 0 0-.22-1.09L13.41 12Z'/%3E%3C/svg%3E")
-				center / 50% no-repeat;
-			background-color: var(--sl-color-text-accent);
-			display: block;
-			width: 100%;
-			height: 100%;
-		}
-
-		#starlight__search .pagefind-ui__results > * + * {
-			margin-top: var(--sl-search-result-spacing);
-		}
-		#starlight__search .pagefind-ui__result {
-			border: 0;
-			padding: 0;
-		}
-
-		#starlight__search .pagefind-ui__result-nested {
-			position: relative;
-			padding: var(--sl-search-result-nested-pad-block) var(--sl-search-result-pad-inline-end);
-			padding-inline-start: var(--sl-search-result-pad-inline-start);
-		}
-
-		#starlight__search .pagefind-ui__result-title:not(:where(.pagefind-ui__result-nested *)),
-		#starlight__search .pagefind-ui__result-nested {
-			position: relative;
-			background-color: var(--sl-color-black);
-		}
-
-		#starlight__search .pagefind-ui__result-title:not(:where(.pagefind-ui__result-nested *)):hover,
-		#starlight__search
-			.pagefind-ui__result-title:not(:where(.pagefind-ui__result-nested *)):focus-within,
-		#starlight__search .pagefind-ui__result-nested:hover,
-		#starlight__search .pagefind-ui__result-nested:focus-within {
-			outline: 1px solid var(--sl-color-accent-high);
-		}
-
-		#starlight__search
-			.pagefind-ui__result-title:not(:where(.pagefind-ui__result-nested *)):focus-within,
-		#starlight__search .pagefind-ui__result-nested:focus-within {
-			background-color: var(--sl-color-accent-low);
-		}
-
-		#starlight__search .pagefind-ui__result-thumb,
-		#starlight__search .pagefind-ui__result-inner {
-			margin-top: 0;
-		}
-
-		#starlight__search .pagefind-ui__result-inner > :first-child {
-			border-radius: var(--sl-search-corners) var(--sl-search-corners) 0 0;
-		}
-		#starlight__search .pagefind-ui__result-inner > :last-child {
-			border-radius: 0 0 var(--sl-search-corners) var(--sl-search-corners);
-		}
-
-		#starlight__search .pagefind-ui__result-inner > .pagefind-ui__result-title {
-			padding: var(--sl-search-result-pad-block) var(--sl-search-result-pad-inline-end);
-			padding-inline-start: var(--sl-search-result-pad-inline-start);
-		}
-		#starlight__search .pagefind-ui__result-inner > .pagefind-ui__result-title::before {
-			content: '';
-			position: absolute;
-			inset-block: 0;
-			inset-inline-start: var(--sl-search-page-icon-inline-start);
-			width: var(--sl-search-page-icon-size);
-			background: var(--sl-color-gray-3);
-			-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='currentColor' viewBox='0 0 24 24'%3E%3Cpath d='M9 10h1a1 1 0 1 0 0-2H9a1 1 0 0 0 0 2Zm0 2a1 1 0 0 0 0 2h6a1 1 0 0 0 0-2H9Zm11-3V8l-6-6a1 1 0 0 0-1 0H7a3 3 0 0 0-3 3v14a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V9Zm-6-4 3 3h-2a1 1 0 0 1-1-1V5Zm4 14a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h5v3a3 3 0 0 0 3 3h3v9Zm-3-3H9a1 1 0 0 0 0 2h6a1 1 0 0 0 0-2Z'/%3E%3C/svg%3E")
-				center no-repeat;
-			mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='currentColor' viewBox='0 0 24 24'%3E%3Cpath d='M9 10h1a1 1 0 1 0 0-2H9a1 1 0 0 0 0 2Zm0 2a1 1 0 0 0 0 2h6a1 1 0 0 0 0-2H9Zm11-3V8l-6-6a1 1 0 0 0-1 0H7a3 3 0 0 0-3 3v14a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V9Zm-6-4 3 3h-2a1 1 0 0 1-1-1V5Zm4 14a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h5v3a3 3 0 0 0 3 3h3v9Zm-3-3H9a1 1 0 0 0 0 2h6a1 1 0 0 0 0-2Z'/%3E%3C/svg%3E")
-				center no-repeat;
-		}
-
-		#starlight__search .pagefind-ui__result-inner {
-			align-items: stretch;
-			gap: 1px;
-		}
-
-		#starlight__search .pagefind-ui__result-link {
-			position: unset;
-			--pagefind-ui-text: var(--sl-color-white);
-			font-weight: 600;
-		}
-
-		#starlight__search .pagefind-ui__result-link:hover {
-			text-decoration: none;
-		}
-
-		#starlight__search .pagefind-ui__result-nested .pagefind-ui__result-link::before {
-			content: unset;
-		}
-
-		#starlight__search .pagefind-ui__result-nested::before {
-			content: '';
-			position: absolute;
-			inset-block: 0;
-			inset-inline-start: var(--sl-search-tree-diagram-inline-start);
-			width: var(--sl-search-tree-diagram-size);
-			background: var(--sl-color-gray-4);
-			-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='currentColor' stroke-linecap='round' viewBox='0 0 16 1000' preserveAspectRatio='xMinYMin slice'%3E%3Cpath d='M8 0v1000m6-988H8'/%3E%3C/svg%3E")
-				0% 0% / 100% no-repeat;
-			mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='currentColor' stroke-linecap='round' viewBox='0 0 16 1000' preserveAspectRatio='xMinYMin slice'%3E%3Cpath d='M8 0v1000m6-988H8'/%3E%3C/svg%3E")
-				0% 0% / 100% no-repeat;
-		}
-		#starlight__search .pagefind-ui__result-nested:last-of-type::before {
-			-webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 16 16'%3E%3Cpath d='M8 0v12m6 0H8'/%3E%3C/svg%3E");
-			mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 16 16'%3E%3Cpath d='M8 0v12m6 0H8'/%3E%3C/svg%3E");
-		}
-
-		/* Flip page and tree icons around the vertical axis when in an RTL layout. */
-		[dir='rtl'] .pagefind-ui__result-title::before,
-		[dir='rtl'] .pagefind-ui__result-nested::before {
-			transform: matrix(-1, 0, 0, 1, 0, 0);
-		}
-
-		#starlight__search .pagefind-ui__result-link::after {
-			content: '';
-			position: absolute;
-			inset: 0;
-		}
-
-		#starlight__search .pagefind-ui__result-excerpt {
-			font-size: calc(1rem * var(--pagefind-ui-scale));
-			overflow-wrap: anywhere;
-		}
-
-		#starlight__search mark {
-			color: var(--sl-color-gray-2);
-			background-color: transparent;
-			font-weight: 600;
-		}
-
-		#starlight__search .pagefind-ui__filter-value::before {
-			border-color: var(--sl-color-text-invert);
-		}
-
-		#starlight__search .pagefind-ui__result-tags {
-			background-color: var(--sl-color-black);
-			margin-top: 0;
-			padding: var(--sl-search-result-nested-pad-block) var(--sl-search-result-pad-inline-end);
-		}
+	[data-search-modal-open] {
+		overflow: hidden;
 	}
 </style>

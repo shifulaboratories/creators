@@ -93,7 +93,7 @@
 .tw-split span {
 	display: block;
 	font-size: var(--sc-text-2xs);
-	color: var(--sc-steel);
+	color: var(--sc-silver);
 }
 .tw-split b {
 	font-size: var(--sc-text-base);

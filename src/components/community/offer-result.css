@@ -1,0 +1,135 @@
+/* Offer check result: the fair range draws in, the offer slides to its place on
+   it, then the counter lands. It answers a tap, so it's allowed to move. */
+.ob {
+	margin: 1.1rem 0 0.2rem;
+	font-variant-numeric: tabular-nums;
+}
+.ob-lane {
+	position: relative;
+	height: 1.75rem;
+}
+/* Full-width carriers: moving one by N% puts its left edge N% along the bar. */
+.ob-at {
+	position: absolute;
+	inset: 0;
+	transform: translateX(var(--p));
+	pointer-events: none;
+}
+/* The tag shifts back by the same share of its own width, so it never leaves the bar. */
+.ob-tag {
+	position: absolute;
+	inset-inline-start: 0;
+	transform: translateX(calc(-1 * var(--p)));
+	font-size: var(--sc-text-xs);
+	font-weight: 600;
+	line-height: 1.75rem;
+	white-space: nowrap;
+	color: var(--sc-ivory);
+}
+.ob-tag.is-counter {
+	color: var(--sc-accent);
+}
+.ob-track {
+	position: relative;
+	height: 0.75rem;
+	border-radius: var(--sc-radius-pill);
+	background: var(--sc-fill-muted);
+}
+.ob-fair {
+	position: absolute;
+	inset-block: 0;
+	inset-inline-start: var(--lo);
+	width: calc(var(--hi) - var(--lo));
+	border-radius: var(--sc-radius-pill);
+	background: color-mix(in srgb, var(--sc-accent) 45%, transparent);
+	transform-origin: 0 50%;
+}
+.ob-dot,
+.ob-tick {
+	position: absolute;
+	top: 50%;
+	inset-inline-start: 0;
+}
+.ob-dot {
+	width: 1.25rem;
+	height: 1.25rem;
+	margin: -0.625rem;
+	border-radius: 50%;
+	background: var(--sc-ivory);
+	box-shadow: 0 0 0 4px var(--sc-onyx, #111);
+}
+.ob-tick {
+	width: 3px;
+	height: 1.35rem;
+	margin: -0.675rem -1.5px;
+	border-radius: 3px;
+	background: var(--sc-accent);
+}
+.ob-key {
+	margin: 0.15rem 0 0;
+	font-size: var(--sc-text-2xs);
+	color: var(--sc-silver);
+}
+.ob-key i {
+	display: inline-block;
+	width: 1.1rem;
+	height: 0.45rem;
+	margin-inline-end: 0.45rem;
+	border-radius: var(--sc-radius-pill);
+	background: color-mix(in srgb, var(--sc-accent) 45%, transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+	.ob-fair {
+		animation: ob-draw var(--sc-dur-slow) var(--sc-ease-settle) backwards;
+	}
+	.ob-at.is-offer {
+		animation: ob-slide var(--sc-dur-spring) var(--sc-spring) 0.25s backwards;
+	}
+	.ob-at.is-counter > * {
+		animation: ob-land var(--sc-dur-spring) var(--sc-spring) 0.65s backwards;
+	}
+}
+@keyframes ob-draw {
+	from {
+		transform: scaleX(0);
+	}
+}
+@keyframes ob-slide {
+	from {
+		transform: translateX(0);
+	}
+}
+@keyframes ob-land {
+	from {
+		opacity: 0;
+		translate: 0 -0.6rem;
+	}
+}
+
+/* The reply to send back. */
+.or-text {
+	display: block;
+	width: 100%;
+	margin-top: 0.75rem;
+	padding: 1rem 1.1rem;
+	border: 1px solid var(--sc-line-strong);
+	border-radius: var(--sc-radius-sm);
+	background: var(--sc-fill-subtle);
+	color: var(--sc-ivory);
+	font: 400 var(--sc-text-base) / 1.55 var(--sc-font-sans);
+	resize: vertical;
+	field-sizing: content;
+	min-height: 12rem;
+}
+.or-text:focus-visible {
+	outline: 2px solid var(--sc-accent);
+	outline-offset: 2px;
+}
+
+[data-offer-out] .cm-section > h2 {
+	color: var(--sc-ivory);
+}
+[data-offer-out] .tw-split b {
+	font-size: var(--sc-text-sm);
+	white-space: nowrap;
+}
