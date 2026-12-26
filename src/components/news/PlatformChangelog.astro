@@ -184,6 +184,14 @@ const officialCount = items.filter((i) => i.official).length;
 				render(true);
 			});
 		}
+		// Start at the newest year. The strip has no width until its fold opens.
+		const years = root.querySelector<HTMLElement>('.pc-strip__years')!;
+		const ro = new ResizeObserver(() => {
+			if (!years.clientWidth) return;
+			years.scrollLeft = years.scrollWidth;
+			ro.disconnect();
+		});
+		ro.observe(years);
 		// A dot is small for a finger: tapping its month opens the newest match there.
 		root.querySelectorAll<HTMLElement>('.pc-month').forEach((mo) =>
 			mo.addEventListener('click', (e) => {
@@ -221,6 +229,7 @@ const officialCount = items.filter((i) => i.official).length;
 <style>
 	.pc {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: 1.25rem;
 		margin-top: 1rem;
 	}
@@ -336,7 +345,7 @@ const officialCount = items.filter((i) => i.official).length;
 	.pc-strip__years {
 		display: grid;
 		grid-auto-flow: column;
-		grid-auto-columns: minmax(0, 1fr);
+		grid-auto-columns: minmax(9.5rem, 1fr);
 		gap: 0.75rem;
 		overflow-x: auto;
 		scrollbar-width: none;
@@ -346,15 +355,15 @@ const officialCount = items.filter((i) => i.official).length;
 	}
 	.pc-year {
 		display: grid;
+		grid-template-rows: 1fr auto;
 		gap: 0.35rem;
-		min-width: 9.5rem;
 	}
 	.pc-months {
 		display: grid;
 		grid-template-columns: repeat(12, minmax(0, 1fr));
 		gap: 2px;
-		align-items: end;
-		height: 6rem;
+		/* Grows with the busiest month, so a tall stack never pushes the labels out. */
+		min-height: 6rem;
 	}
 	.pc-month {
 		display: grid;
@@ -402,6 +411,9 @@ const officialCount = items.filter((i) => i.official).length;
 		opacity: 0.12;
 	}
 	.pc-y {
+		position: sticky;
+		left: 0;
+		justify-self: start;
 		margin-top: 0.1rem;
 		font-family: var(--sc-font-display);
 		font-weight: 600;
@@ -422,8 +434,8 @@ const officialCount = items.filter((i) => i.official).length;
 
 	/* Fingers: wider months, and a tap anywhere in one opens its newest change. */
 	@media (pointer: coarse) {
-		.pc-year {
-			min-width: 24rem;
+		.pc-strip__years {
+			grid-auto-columns: minmax(24rem, 1fr);
 		}
 		.pc-srcl {
 			min-height: 2.5rem;
