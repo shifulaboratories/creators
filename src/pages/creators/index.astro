@@ -7,8 +7,9 @@
  */
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import CreatorCard from '../../components/CreatorCard.astro';
+import CreatorFace from '../../components/CreatorFace.astro';
 import FeedDeck from '../../components/feed/FeedDeck.astro';
-import { loadDirectory, NICHES, NICHE_TINT, initials, creatorPath } from '../../lib/creators';
+import { loadDirectory, NICHES, NICHE_TINT, creatorPath } from '../../lib/creators';
 import { SITE_NAME } from '../../site.mjs';
 
 const all = await loadDirectory();
@@ -47,18 +48,18 @@ const picks = all
 			<div><dt>Gear items</dt><dd>{gear}</dd></div>
 		</dl>
 
-		<FeedDeck title="Advice from the top" kicker="Swipe their best tips">
+		<FeedDeck title="Advice from the top" kicker="In their own words">
 			{
 				picks.map(({ c, a }) => (
 					<a class="fd-card" href={creatorPath(c.id)} data-section={NICHE_TINT[c.niche]}>
-						<span class="fd-top">
-							<span class="fd-avatar" aria-hidden="true">{initials(c.name)}</span>
-							<span class="fd-who">{c.name}</span>
-						</span>
 						<span class="fd-big">{a.quote ? `“${a.text}”` : a.text}</span>
-						<span class="fd-foot">
-							<span>{a.quote ? 'In their words' : 'Our summary'}{a.date && ` · ${a.date}`}</span>
-							<span class="fd-go">Their setup →</span>
+						<span class="fd-by">
+							<CreatorFace c={c} size="md" />
+							<span>
+								<b>{c.name}</b>
+								<small>{a.quote ? 'In their words' : 'Our summary'}{a.date && ` · ${a.date}`}</small>
+							</span>
+							<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
 						</span>
 					</a>
 				))
@@ -151,7 +152,7 @@ const picks = all
 	}
 	.cd-stats div {
 		padding: 0.75rem 0.8rem;
-		border-radius: 14px;
+		border-radius: var(--sc-radius-sm);
 		border: 1px solid var(--sc-line);
 		background: var(--sc-fill-subtle);
 	}
@@ -161,7 +162,7 @@ const picks = all
 	}
 	.cd-stats dd {
 		margin: 0.15rem 0 0;
-		font: 600 1.6rem / 1 var(--sc-font-display);
+		font: 600 var(--sc-text-xl) / 1 var(--sc-font-display);
 		color: var(--sc-ivory);
 		font-variant-numeric: tabular-nums;
 	}
@@ -193,7 +194,7 @@ const picks = all
 		color: var(--sc-ivory);
 		background: var(--sc-fill-subtle);
 		border: 1px solid var(--sc-line-strong);
-		border-radius: 999px;
+		border-radius: var(--sc-radius-pill);
 		padding: 0.85rem 1.1rem 0.85rem 2.8rem;
 		outline: none;
 	}
@@ -216,7 +217,7 @@ const picks = all
 		color: var(--sc-silver);
 		background: transparent;
 		border: 1px solid var(--sc-line-strong);
-		border-radius: 999px;
+		border-radius: var(--sc-radius-pill);
 		padding: 0.4rem 0.85rem;
 		cursor: pointer;
 	}
@@ -258,7 +259,7 @@ const picks = all
 	.cd-foot {
 		margin-top: 2.5rem;
 		padding: 1.1rem 1.2rem;
-		border-radius: 18px;
+		border-radius: var(--sc-radius-lg);
 		border: 1px dashed var(--sc-line-strong);
 		max-width: 46rem;
 	}

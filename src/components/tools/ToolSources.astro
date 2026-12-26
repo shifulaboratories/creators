@@ -23,7 +23,7 @@ const { items } = Astro.props;
 		margin-top: 2rem;
 	}
 	.ts h2 {
-		font-size: 1.1rem;
+		font-size: var(--sc-text-base);
 		margin: 0 0 0.5rem;
 	}
 	.ts ol {
@@ -31,7 +31,7 @@ const { items } = Astro.props;
 		padding-left: 1.2rem;
 		display: grid;
 		gap: 0.45rem;
-		font-size: 0.85rem;
+		font-size: var(--sc-text-xs);
 	}
 	.ts li {
 		margin: 0;
@@ -39,6 +39,6 @@ const { items } = Astro.props;
 	.ts span {
 		display: block;
 		color: var(--sc-steel);
-		font-size: 0.78rem;
+		font-size: var(--sc-text-2xs);
 	}
 </style>

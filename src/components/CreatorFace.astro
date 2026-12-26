@@ -1,0 +1,51 @@
+---
+/**
+ * A creator's face: their photo when we have one we're allowed to use
+ * (`photo` in src/data/creators/<id>.yaml, with its credit and license), else
+ * their initials cut in the brand seal. Photos live in src/assets/creators/.
+ */
+import { Image } from 'astro:assets';
+import { initials, type DirectoryEntry } from '../lib/creators';
+
+interface Props {
+	c: DirectoryEntry;
+	size?: 'md' | 'lg' | 'xl';
+}
+const { c, size = 'md' } = Astro.props;
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/creators/*.{jpg,jpeg,png,webp,avif}', { eager: true });
+const photo = c.photo && files[`../assets/creators/${c.photo.file}`]?.default;
+if (c.photo && !photo) throw new Error(`creators/${c.id}: photo "${c.photo.file}" is not in src/assets/creators/`);
+---
+
+<span class={`face face--${size}`} aria-hidden="true">
+	{photo ? <Image src={photo} alt="" width={192} height={192} fit="cover" loading="lazy" /> : <b>{initials(c.name)}</b>}
+</span>
+
+<style>
+	.face {
+		--s: 2.75rem;
+		display: grid;
+		place-items: center;
+		flex: none;
+		width: var(--s);
+		height: var(--s);
+		clip-path: var(--sc-seal-clip);
+		background: linear-gradient(150deg, var(--accent, var(--sc-accent)), color-mix(in srgb, var(--accent, var(--sc-accent)) 45%, var(--sc-obsidian)));
+		color: var(--sc-obsidian);
+	}
+	.face--lg {
+		--s: 3.75rem;
+	}
+	.face--xl {
+		--s: 6rem;
+	}
+	img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+	b {
+		font: 700 calc(var(--s) * 0.33) / 1 var(--sc-font-display);
+		letter-spacing: -0.02em;
+	}
+</style>

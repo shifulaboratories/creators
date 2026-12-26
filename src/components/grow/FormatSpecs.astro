@@ -46,13 +46,13 @@ import { specs, CHECKED } from '../../lib/grow-data';
 	.fsx-list { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: 0.5rem; }
 	.fsx-list[hidden] { display: none; }
 	.fsx-list li {
-		display: grid; gap: 0.2rem; padding: 0.8rem 0.9rem; border-radius: 14px;
+		display: grid; gap: 0.2rem; padding: 0.8rem 0.9rem; border-radius: var(--sc-radius-sm);
 		border: 1px solid var(--sc-line); background: rgb(255 255 255 / 0.02);
 		border-left: 3px solid var(--c);
 	}
-	.fsx-label { font-size: 0.72rem; font-weight: 700; color: var(--c); }
-	.fsx-value { color: var(--sc-ivory); font-size: 0.95rem; line-height: 1.45; }
-	.fsx-src { font-size: 0.72rem; color: var(--sc-steel); }
+	.fsx-label { font-size: var(--sc-text-2xs); font-weight: 700; color: var(--c); }
+	.fsx-value { color: var(--sc-ivory); font-size: var(--sc-text-sm); line-height: 1.45; }
+	.fsx-src { font-size: var(--sc-text-2xs); color: var(--sc-steel); }
 	@media (min-width: 44rem) {
 		.fsx-list[hidden] { display: none; }
 	.fsx-list li { grid-template-columns: 10rem 1fr auto; align-items: baseline; gap: 1rem; }

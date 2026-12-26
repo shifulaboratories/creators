@@ -54,7 +54,7 @@ const chainNodes = [[80, 16], ...chain.map(([, , x, y]) => [x, y])];
 
 <style>
 	.bc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
-	.bc-side { border: 1px solid var(--sc-line); border-radius: 14px; padding: 0.75rem; background: rgb(255 255 255 / 0.02); }
+	.bc-side { border: 1px solid var(--sc-line); border-radius: var(--sc-radius-sm); padding: 0.75rem; background: rgb(255 255 255 / 0.02); }
 	.bc-side.is-win { border-color: color-mix(in srgb, var(--sc-jade) 45%, transparent); }
 	.bc-side svg { width: 100%; max-width: 11rem; display: block; margin: 0 auto 0.4rem; }
 	.bc-side line { stroke: var(--sc-line-strong, rgb(255 255 255 / 0.2)); stroke-width: 1.5; }
@@ -62,12 +62,12 @@ const chainNodes = [[80, 16], ...chain.map(([, , x, y]) => [x, y])];
 	.bc-side.is-win circle { fill: var(--sc-jade); }
 	.bc-side .bc-root { fill: var(--accent); }
 	.bc-name { margin: 0; font-family: var(--sc-font-display); font-weight: 700; color: var(--sc-ivory); }
-	.bc-text { margin: 0.2rem 0 0; font-size: 0.8rem; line-height: 1.45; color: var(--sc-silver); }
+	.bc-text { margin: 0.2rem 0 0; font-size: var(--sc-text-xs); line-height: 1.45; color: var(--sc-silver); }
 	.bc-stats { list-style: none; margin: 0.9rem 0 0; padding: 0; display: grid; gap: 0.5rem; }
 	@media (min-width: 40rem) { .bc-stats { grid-template-columns: repeat(3, 1fr); } }
-	.bc-stats li { display: grid; gap: 0.1rem; padding: 0.6rem 0.75rem; border-radius: 12px; background: rgb(255 255 255 / 0.03); }
-	.bc-stats b { font-family: var(--sc-font-display); font-size: 1.3rem; color: var(--sc-ivory); }
-	.bc-stats span { font-size: 0.8rem; line-height: 1.4; color: var(--sc-silver); }
-	.bc-src { margin: 0.9rem 0 0; font-size: 0.72rem; line-height: 1.5; color: var(--sc-steel); }
+	.bc-stats li { display: grid; gap: 0.1rem; padding: 0.6rem 0.75rem; border-radius: var(--sc-radius-sm); background: rgb(255 255 255 / 0.03); }
+	.bc-stats b { font-family: var(--sc-font-display); font-size: var(--sc-text-lg); color: var(--sc-ivory); }
+	.bc-stats span { font-size: var(--sc-text-xs); line-height: 1.4; color: var(--sc-silver); }
+	.bc-src { margin: 0.9rem 0 0; font-size: var(--sc-text-2xs); line-height: 1.5; color: var(--sc-steel); }
 	.bc-src a { color: var(--sc-silver); }
 </style>

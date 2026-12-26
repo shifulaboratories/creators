@@ -173,7 +173,7 @@ export const papers: Paper[] = [
 		flex-direction: column;
 		gap: 0.5rem;
 		padding: 1.1rem 1.1rem 1.2rem;
-		border-radius: 22px;
+		border-radius: var(--sc-radius-lg);
 		border: 1px solid var(--sc-card-border);
 		background: var(--sc-card-bg);
 	}
@@ -184,8 +184,8 @@ export const papers: Paper[] = [
 	}
 	.who {
 		padding: 0.15rem 0.6rem;
-		border-radius: 999px;
-		font-size: 0.75rem;
+		border-radius: var(--sc-radius-pill);
+		font-size: var(--sc-text-2xs);
 		font-weight: 700;
 		color: var(--accent);
 		background: color-mix(in srgb, var(--accent) 15%, transparent);
@@ -198,7 +198,7 @@ export const papers: Paper[] = [
 	h3 {
 		margin: 0.2rem 0 0;
 		font-family: var(--sc-font-display);
-		font-size: 1.02rem;
+		font-size: var(--sc-text-base);
 		line-height: 1.3;
 	}
 	h3 a {
@@ -210,7 +210,7 @@ export const papers: Paper[] = [
 	}
 	.venue {
 		margin: 0;
-		font-size: 0.75rem;
+		font-size: var(--sc-text-2xs);
 		color: var(--sc-silver);
 	}
 	dl {
@@ -219,20 +219,20 @@ export const papers: Paper[] = [
 		margin: 0.4rem 0 0;
 	}
 	dt {
-		font-size: 0.72rem;
+		font-size: var(--sc-text-2xs);
 		font-weight: 700;
 		color: var(--sc-silver);
 	}
 	dd {
 		margin: 0.1rem 0 0;
-		font-size: 0.88rem;
+		font-size: var(--sc-text-sm);
 		line-height: 1.5;
 		color: var(--sc-ivory);
 	}
 	.act {
 		margin-top: auto;
 		padding: 0.7rem 0.8rem;
-		border-radius: 14px;
+		border-radius: var(--sc-radius-sm);
 		background: color-mix(in srgb, var(--accent) 12%, transparent);
 	}
 	.act dt {

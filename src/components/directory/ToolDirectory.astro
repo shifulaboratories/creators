@@ -14,6 +14,8 @@ interface Props {
 const { category } = Astro.props;
 const tools = directoryTools(await getCollection('tools'));
 const cats = CATEGORIES.filter((c) => (!category || c.key === category) && tools.some((t) => t.slot === c.key));
+// Lowercase mid-sentence, but keep names like AI and YouTube.
+const inSentence = (s: string) => (/^(AI|YouTube)\b/.test(s) ? s : s.charAt(0).toLowerCase() + s.slice(1));
 const searchable = (t: (typeof tools)[number]) => [t.name, t.what, t.bestFor, t.who, t.alternative, ...(t.platforms ?? [])].join(' ').toLowerCase();
 ---
 
@@ -48,7 +50,7 @@ const searchable = (t: (typeof tools)[number]) => [t.name, t.what, t.bestFor, t.
 			{!category && (
 				<header>
 					<h2 id={c.key}>{c.label}</h2>
-					<a href={`${DIRECTORY_PATH}${c.key}/`}>Compare {c.label.toLowerCase()} →</a>
+					<a href={`${DIRECTORY_PATH}${c.key}/`}>Compare {inSentence(c.label)} →</a>
 				</header>
 			)}
 			<ul class="td-grid">
@@ -58,7 +60,7 @@ const searchable = (t: (typeof tools)[number]) => [t.name, t.what, t.bestFor, t.
 						<li data-td-item data-cat={t.slot} data-budget={budgetOf(t.pricing)} data-text={searchable(t)}>
 							<a href={toolPath(t.slug)} class="sc-press">
 								<span class="td-top">
-									<ToolLogo slug={t.slug} name={t.name} morph="card" />
+									<ToolLogo slug={t.slug} name={t.name} url={t.url} morph="card" />
 									<span>
 										<b>{t.name}</b>
 										<small>{priceText(t.pricing)}</small>
@@ -187,7 +189,7 @@ const searchable = (t: (typeof tools)[number]) => [t.name, t.what, t.bestFor, t.
 		gap: 0.6rem;
 		padding: 0 1rem;
 		min-height: 3rem;
-		border-radius: 999px;
+		border-radius: var(--sc-radius-pill);
 		border: 1px solid var(--sc-line-strong, var(--sc-line));
 		background: var(--sc-fill-subtle);
 	}
@@ -207,7 +209,7 @@ const searchable = (t: (typeof tools)[number]) => [t.name, t.what, t.bestFor, t.
 		background: none;
 		color: var(--sc-ivory);
 		font: inherit;
-		font-size: 1rem;
+		font-size: var(--sc-text-base);
 		outline: none;
 	}
 	.td-chips {
@@ -233,12 +235,12 @@ const searchable = (t: (typeof tools)[number]) => [t.name, t.what, t.bestFor, t.
 		flex: none;
 		min-height: 2.25rem;
 		padding: 0 0.85rem;
-		border-radius: 999px;
+		border-radius: var(--sc-radius-pill);
 		border: 1px solid var(--sc-line);
 		background: none;
 		color: var(--sc-silver);
 		font: inherit;
-		font-size: 0.82rem;
+		font-size: var(--sc-text-xs);
 		font-weight: 550;
 		cursor: pointer;
 		white-space: nowrap;
@@ -258,7 +260,7 @@ const searchable = (t: (typeof tools)[number]) => [t.name, t.what, t.bestFor, t.
 		align-items: center;
 		gap: 0.75rem;
 		margin: 0;
-		font-size: 0.8rem;
+		font-size: var(--sc-text-xs);
 		color: var(--sc-steel);
 	}
 	.td-clear {
@@ -282,10 +284,10 @@ const searchable = (t: (typeof tools)[number]) => [t.name, t.what, t.bestFor, t.
 	}
 	.td-sec h2 {
 		margin: 0;
-		font-size: 1.15rem;
+		font-size: var(--sc-text-base);
 	}
 	.td-sec header a {
-		font-size: 0.8rem;
+		font-size: var(--sc-text-xs);
 		color: var(--sc-steel);
 		text-decoration: none;
 		white-space: nowrap;
@@ -326,7 +328,7 @@ const searchable = (t: (typeof tools)[number]) => [t.name, t.what, t.bestFor, t.
 		}
 		.td:not(.td--one, .td--filtered) .td-grid a {
 			min-height: 10.5rem;
-			border-radius: 20px;
+			border-radius: var(--sc-radius-lg);
 		}
 		.td:not(.td--one, .td--filtered) .td-grid a:hover {
 			transform: none;
@@ -342,13 +344,13 @@ const searchable = (t: (typeof tools)[number]) => [t.name, t.what, t.bestFor, t.
 		align-content: start;
 		height: 100%;
 		padding: 0.95rem 1rem;
-		border-radius: var(--sc-radius-md, 16px);
+		border-radius: var(--sc-radius-sm);
 		border: 1px solid var(--sc-line);
 		background: var(--sc-fill-subtle);
 		text-decoration: none;
 		transition:
-			border-color 0.2s ease,
-			transform 0.2s ease;
+			border-color var(--sc-dur-quick) var(--sc-ease-press),
+			transform var(--sc-dur-quick) var(--sc-ease-press);
 	}
 	.td-grid a:hover,
 	.td-grid a:focus-visible {
@@ -370,21 +372,21 @@ const searchable = (t: (typeof tools)[number]) => [t.name, t.what, t.bestFor, t.
 	.td-top b {
 		display: block;
 		color: var(--sc-ivory);
-		font-size: 1rem;
+		font-size: var(--sc-text-base);
 	}
 	.td-top small {
 		display: block;
-		font-size: 0.75rem;
+		font-size: var(--sc-text-2xs);
 		color: var(--sc-steel);
 	}
 	.td-what {
-		font-size: 0.86rem;
+		font-size: var(--sc-text-xs);
 		line-height: 1.45;
 		color: var(--sc-silver);
 	}
 	.td-tag {
 		justify-self: start;
-		font-size: 0.7rem;
+		font-size: var(--sc-text-2xs);
 		font-weight: 600;
 		color: var(--accent);
 	}

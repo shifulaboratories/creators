@@ -27,7 +27,7 @@
 	margin: 2.5rem 0 0.4rem;
 	padding: 0.85rem 1rem;
 	border: 1px solid var(--sc-line);
-	border-radius: 20px;
+	border-radius: var(--sc-radius-lg);
 	background: rgb(255 255 255 / 0.02);
 }
 .lib-done > button {
@@ -37,16 +37,16 @@
 	min-height: 2.75rem;
 	padding: 0.35rem 1.1rem 0.35rem 0.4rem;
 	border: 1px solid var(--sc-line-strong);
-	border-radius: 999px;
+	border-radius: var(--sc-radius-pill);
 	background: rgb(255 255 255 / 0.04);
 	color: var(--sc-ivory);
-	font: 600 0.95rem / 1 var(--sc-font-sans);
+	font: 600 var(--sc-text-sm) / 1 var(--sc-font-sans);
 	cursor: pointer;
 	-webkit-tap-highlight-color: transparent;
 	transition:
-		border-color 0.15s,
-		background 0.15s,
-		transform 0.12s;
+		border-color var(--sc-dur-instant),
+		background var(--sc-dur-instant),
+		transform var(--sc-dur-instant);
 }
 .lib-done > button:hover {
 	border-color: var(--sc-jade);
@@ -62,8 +62,8 @@
 	border-radius: 50%;
 	border: 1.5px solid var(--sc-line-bright, var(--sc-line-strong));
 	transition:
-		background 0.2s,
-		border-color 0.2s;
+		background var(--sc-dur-quick),
+		border-color var(--sc-dur-quick);
 }
 .lib-done svg {
 	width: 1.05rem;
@@ -75,7 +75,7 @@
 	stroke-linejoin: round;
 	stroke-dasharray: 24;
 	stroke-dashoffset: 24;
-	transition: stroke-dashoffset 0.35s 0.05s ease-out;
+	transition: stroke-dashoffset var(--sc-dur-slow) 0.05s ease-out;
 }
 .lib-done [aria-pressed='true'] {
 	border-color: color-mix(in srgb, var(--sc-jade) 55%, transparent);
@@ -91,7 +91,7 @@
 .lib-done > p {
 	flex: 1 1 14rem;
 	margin: 0;
-	font-size: 0.85rem;
+	font-size: var(--sc-text-xs);
 	line-height: 1.45;
 	color: var(--sc-silver);
 }
@@ -101,7 +101,7 @@
 
 /* A quick press bounce */
 [data-lib].pop {
-	animation: lib-pop 0.28s ease-out;
+	animation: lib-pop var(--sc-dur-base) var(--sc-ease-press);
 }
 @keyframes lib-pop {
 	40% {

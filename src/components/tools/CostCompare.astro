@@ -88,7 +88,7 @@ const list = REVIEWS.filter((r) => r.kind === 'storefront' && (!slugs || slugs.i
 	.cmp-list :global(li) {
 		margin: 0;
 		padding: 0.75rem 0.9rem;
-		border-radius: var(--sc-radius-md);
+		border-radius: var(--sc-radius-sm);
 		border: 1px solid var(--sc-line);
 	}
 	.cmp-list :global(li.is-best) {
@@ -110,7 +110,7 @@ const list = REVIEWS.filter((r) => r.kind === 'storefront' && (!slugs || slugs.i
 	.cmp-list :global(small) {
 		display: block;
 		font-weight: 400;
-		font-size: 0.74rem;
+		font-size: var(--sc-text-2xs);
 		color: var(--sc-steel);
 	}
 	.cmp-list :global(.cmp-cost) {
@@ -119,7 +119,7 @@ const list = REVIEWS.filter((r) => r.kind === 'storefront' && (!slugs || slugs.i
 	}
 	.cmp-list :global(.cmp-cost b) {
 		color: var(--sc-ivory);
-		font-size: 1.05rem;
+		font-size: var(--sc-text-base);
 	}
 	.cmp-list :global(.tw-meter) {
 		height: 0.4rem;

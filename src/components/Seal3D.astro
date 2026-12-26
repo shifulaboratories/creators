@@ -83,7 +83,7 @@ const outline = mark.match(/<path d="([^"]+)"/)?.[1] ?? '';
 		width: 38%;
 		translate: -50% -50%;
 		filter: drop-shadow(0 18px 30px rgb(0 0 0 / 0.6));
-		transition: opacity 0.4s ease;
+		transition: opacity var(--sc-dur-slow) var(--sc-ease-press);
 	}
 	.s3d-poster :global(svg) {
 		display: block;

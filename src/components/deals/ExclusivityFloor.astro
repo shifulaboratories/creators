@@ -86,7 +86,7 @@ const rev = sources.revision;
 		fill: rgb(255 255 255 / 0.02);
 		stroke: var(--sc-line-strong);
 		stroke-width: 1.5;
-		transition: fill 0.25s, stroke 0.25s;
+		transition: fill var(--sc-dur-base), stroke var(--sc-dur-base);
 	}
 	.ef-r.is-on {
 		fill: color-mix(in srgb, var(--accent) 22%, transparent);
@@ -94,7 +94,7 @@ const rev = sources.revision;
 	}
 	.ef-rings text {
 		fill: var(--sc-ivory);
-		font-size: 13px;
+		font-size: var(--sc-text-xs);
 		font-weight: 650;
 	}
 	.ef-scopes {
@@ -109,7 +109,7 @@ const rev = sources.revision;
 		grid-template-columns: 1fr auto;
 		gap: 0 0.6rem;
 		padding: 0.55rem 0.75rem;
-		border-radius: 12px;
+		border-radius: var(--sc-radius-sm);
 		border: 1px solid var(--sc-line);
 		background: none;
 		color: inherit;
@@ -120,12 +120,12 @@ const rev = sources.revision;
 		background: color-mix(in srgb, var(--accent) 10%, transparent);
 	}
 	.ef-scope b {
-		font-size: 0.88rem;
+		font-size: var(--sc-text-sm);
 		color: var(--sc-ivory);
 	}
 	.ef-scope small {
 		grid-column: 1;
-		font-size: 0.76rem;
+		font-size: var(--sc-text-2xs);
 		color: var(--sc-steel);
 	}
 	.ef-scope em {
@@ -133,13 +133,13 @@ const rev = sources.revision;
 		grid-column: 2;
 		align-self: center;
 		font-style: normal;
-		font-size: 0.72rem;
+		font-size: var(--sc-text-2xs);
 		color: var(--sc-silver);
 	}
 	.ef-row {
 		display: block;
 		margin-top: 1rem;
-		font-size: 0.86rem;
+		font-size: var(--sc-text-xs);
 		color: var(--sc-silver);
 	}
 	.ef-row b {
@@ -158,7 +158,7 @@ const rev = sources.revision;
 		gap: 0.25rem;
 		align-items: center;
 		padding: 0.3rem 0.65rem;
-		border-radius: 12px;
+		border-radius: var(--sc-radius-sm);
 		border: 1px solid var(--sc-line-strong);
 	}
 	.ef-money i {
@@ -178,7 +178,7 @@ const rev = sources.revision;
 		gap: 0.5rem;
 		align-items: flex-start;
 		margin-top: 0.85rem;
-		font-size: 0.84rem;
+		font-size: var(--sc-text-xs);
 		color: var(--sc-silver);
 	}
 	.ef-ugc input {
@@ -188,23 +188,23 @@ const rev = sources.revision;
 	.ef-out {
 		margin-top: 1rem;
 		padding: 0.85rem 0.95rem;
-		border-radius: 14px;
+		border-radius: var(--sc-radius-sm);
 		background: var(--sc-fill-muted);
 	}
 	.ef-out span {
 		display: block;
-		font-size: 0.78rem;
+		font-size: var(--sc-text-2xs);
 		color: var(--sc-steel);
 	}
 	.ef-out b {
 		font-family: var(--sc-font-display);
-		font-size: 1.6rem;
+		font-size: var(--sc-text-xl);
 		color: var(--sc-jade);
 		font-variant-numeric: tabular-nums;
 	}
 	.ef-out p {
 		margin: 0.35rem 0 0;
-		font-size: 0.86rem;
+		font-size: var(--sc-text-xs);
 		line-height: 1.5;
 		color: var(--sc-platinum);
 	}

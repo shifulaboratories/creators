@@ -121,7 +121,7 @@ const latest = signings[0]?.date;
 		gap: 2px;
 		padding: 0.75rem;
 		border: 1px solid var(--sc-line);
-		border-radius: var(--sc-radius-md);
+		border-radius: var(--sc-radius-sm);
 		background: rgb(255 255 255 / 0.02);
 	}
 	.rx-stats b {
@@ -148,7 +148,7 @@ const latest = signings[0]?.date;
 		border: 1px solid var(--sc-line-strong, var(--sc-line));
 		border-radius: var(--sc-radius-pill);
 		background: rgb(255 255 255 / 0.03);
-		transition: border-color 0.2s;
+		transition: border-color var(--sc-dur-quick);
 	}
 	.rx-search:focus-within {
 		border-color: var(--sc-ion);
@@ -168,7 +168,7 @@ const latest = signings[0]?.date;
 		border: 0;
 		background: transparent;
 		color: var(--sc-ivory);
-		font: 500 1rem / 1 var(--sc-font-sans);
+		font: 500 var(--sc-text-base) / 1 var(--sc-font-sans);
 		outline: none;
 	}
 	.rx-chips {
@@ -255,7 +255,7 @@ const latest = signings[0]?.date;
 		border: 1px solid var(--sc-line);
 		border-radius: var(--sc-radius-lg);
 		background: rgb(255 255 255 / 0.02);
-		animation: rx-in 0.3s var(--sc-ease-settle, ease) both;
+		animation: rx-in var(--sc-dur-slow) var(--sc-ease-settle) both;
 	}
 	.rx-card[hidden] {
 		display: none;
@@ -280,7 +280,7 @@ const latest = signings[0]?.date;
 		border-radius: 50%;
 		background: var(--sc-aurora, linear-gradient(135deg, #e9e3da, #ddd0ff, #c3a6ff));
 		color: #111;
-		font: 700 1.05rem / 1 var(--sc-font-display);
+		font: 700 var(--sc-text-base) / 1 var(--sc-font-display);
 	}
 	.rx-body {
 		min-width: 0;

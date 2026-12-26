@@ -58,7 +58,7 @@ const slot = (s: string) => s.charAt(0).toUpperCase() + s.slice(1).replace(/-/g,
 		gap: 0.7rem;
 		align-content: start;
 		padding: 1.1rem;
-		border-radius: 18px;
+		border-radius: var(--sc-radius-lg);
 		border: 1px solid var(--sc-line);
 		background: var(--sc-fill-subtle);
 	}
@@ -73,14 +73,14 @@ const slot = (s: string) => s.charAt(0).toUpperCase() + s.slice(1).replace(/-/g,
 		place-items: center;
 		width: 2.5rem;
 		height: 2.5rem;
-		border-radius: 12px;
+		border-radius: var(--sc-radius-sm);
 		background: color-mix(in srgb, var(--accent) 16%, transparent);
 		color: var(--accent);
-		font: 700 1.05rem / 1 var(--sc-font-display);
+		font: 700 var(--sc-text-base) / 1 var(--sc-font-display);
 	}
 	.tc h3 {
 		margin: 0;
-		font-size: 1.05rem;
+		font-size: var(--sc-text-base);
 	}
 	.tc h3 a {
 		color: var(--sc-ivory);
@@ -94,7 +94,7 @@ const slot = (s: string) => s.charAt(0).toUpperCase() + s.slice(1).replace(/-/g,
 	.tc-price {
 		font-size: var(--sc-text-xs);
 		padding: 0.15rem 0.6rem;
-		border-radius: 999px;
+		border-radius: var(--sc-radius-pill);
 		border: 1px solid var(--sc-line-strong);
 		color: var(--sc-silver);
 		white-space: nowrap;

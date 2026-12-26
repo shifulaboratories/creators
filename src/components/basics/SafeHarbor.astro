@@ -73,28 +73,28 @@ import { CHECKED } from '../../lib/tax-data';
 	.sh-inputs label {
 		display: grid;
 		gap: 0.3rem;
-		font-size: 0.85rem;
+		font-size: var(--sc-text-xs);
 		color: var(--sc-silver);
 	}
 	.sh-inputs input {
-		font: 600 1.05rem var(--sc-font-display);
+		font: 600 var(--sc-text-base) var(--sc-font-display);
 		color: var(--sc-ivory);
 		background: var(--sc-fill-subtle);
 		border: 1px solid var(--sc-line-strong);
-		border-radius: 10px;
+		border-radius: var(--sc-radius-sm);
 		padding: 0.55rem 0.7rem;
 		min-height: 44px;
 		font-variant-numeric: tabular-nums;
 	}
 	.sh-inputs small {
-		font-size: 0.72rem;
+		font-size: var(--sc-text-2xs);
 		color: var(--sc-steel);
 	}
 	.sh-check {
 		display: flex;
 		gap: 0.6rem;
 		align-items: flex-start;
-		font-size: 0.85rem;
+		font-size: var(--sc-text-xs);
 		color: var(--sc-silver);
 		margin-bottom: 1.1rem;
 	}
@@ -115,7 +115,7 @@ import { CHECKED } from '../../lib/tax-data';
 		flex-wrap: wrap;
 	}
 	.sh-result span {
-		font-size: 0.95rem;
+		font-size: var(--sc-text-sm);
 		color: var(--sc-silver);
 	}
 	.sh-result b {
@@ -125,7 +125,7 @@ import { CHECKED } from '../../lib/tax-data';
 	}
 	.sh-result p {
 		margin: 0.6rem 0 0;
-		font-size: 0.88rem;
+		font-size: var(--sc-text-sm);
 		color: var(--sc-silver);
 	}
 </style>

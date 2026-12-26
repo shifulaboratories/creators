@@ -216,6 +216,9 @@ const creators = defineCollection({
 		platforms: z.array(z.enum(['youtube', 'tiktok', 'instagram', 'podcast', 'newsletter', 'twitch', 'x', 'linkedin'])).min(1),
 		site: z.url().optional(),
 		about: z.string().min(40),
+		// Only photos we may use: ours, theirs with written permission, or a license that
+		// allows commercial use. The file goes in src/assets/creators/.
+		photo: z.object({ file: z.string(), credit: z.string(), license: z.string(), source: z.url().optional() }).optional(),
 		tools: z.array(z.object({ name: z.string(), use: z.string(), ...sourced })).default([]),
 		advice: z.array(z.object({ text: z.string(), quote: z.boolean().default(true), ...sourced })).default([]),
 		// A docs id like case-studies/mrbeast

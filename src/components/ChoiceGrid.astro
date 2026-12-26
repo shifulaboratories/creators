@@ -37,29 +37,34 @@ export type Choice = {
 };
 
 interface Props {
+	/** The first one is the page's lead: a wide card with its list always showing. */
 	choices: Choice[];
-	/** Columns on a laptop. */
-	cols?: 2 | 3 | 4;
 	label: string;
 }
-const { choices, cols = 4, label } = Astro.props;
+const { choices, label } = Astro.props;
+// Laptop rows, on six columns: three to a row, with rows of two where it doesn't
+// divide, so there's never a gap at the end.
+const rest = choices.length - 1;
+const wide = rest % 3 === 0 ? 0 : rest % 3 === 1 ? 4 : 2;
+const span = (i: number) => (i === 0 ? 6 : i <= wide ? 3 : 2);
 ---
 
-<ul class:list={['cg not-content', `c${cols}`]} aria-label={label} data-cg>
+<ul class="cg not-content" aria-label={label} data-cg>
 	{
 		choices.map((c, i) => {
 			const pid = `cg-${c.id}`;
 			const Tag = c.href ? 'a' : 'div';
 			return (
-				<li class:list={['cg-card', { soon: c.soon }]} style={`--tint:${c.tint};--accent:${c.tint};--i:${i}`} data-cg-card>
+				<li class:list={['cg-card', { soon: c.soon, hero: i === 0, last: i === rest && rest % 2 === 1 }]} style={`--tint:${c.tint};--accent:${c.tint};--i:${i};--span:${span(i)}`} data-cg-card>
 					<Tag class="cg-main sc-press" href={c.href} aria-describedby={pid} data-cg-main>
-						{c.icon ? <Icon3D name={c.icon} size={4.5} lift /> : c.glyph && <Glyph3D glyph={c.glyph} size="md" delay={i * 0.7} />}
+						{c.icon ? <span class="cg-icon" data-morph><Icon3D name={c.icon} size={4.5} lift /></span> : c.glyph && <Glyph3D glyph={c.glyph} size="md" delay={i * 0.7} />}
 						<span class="cg-copy">
 							{c.soon && <span class="cg-soon">Coming soon</span>}
 							<span class="cg-title">{c.title}</span>
 							<span class="cg-text">{c.text}</span>
 						</span>
 						<span class="cg-foot">
+							{i === 0 && c.open && <span class="cg-cta">{c.open}</span>}
 							{c.count && <span class="cg-count">{c.count}</span>}
 							<span class="cg-go" aria-hidden="true">
 								<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
@@ -125,7 +130,7 @@ const { choices, cols = 4, label } = Astro.props;
 		cards.forEach((card) => {
 			const main = card.querySelector<HTMLElement>('[data-cg-main]')!;
 			main.addEventListener('click', (e) => {
-				if (!touch() && !card.classList.contains('soon')) return;
+				if (card.classList.contains('hero') || (!touch() && !card.classList.contains('soon'))) return;
 				if (card.classList.contains('open')) {
 					if (!main.hasAttribute('href')) setOpen(null);
 					return;
@@ -165,16 +170,17 @@ const { choices, cols = 4, label } = Astro.props;
 		.cg {
 			gap: 1rem;
 		}
-		.cg.c3 {
-			grid-template-columns: repeat(3, minmax(0, 1fr));
+		.cg {
+			grid-template-columns: repeat(6, minmax(0, 1fr));
 		}
-		.cg.c4 {
-			grid-template-columns: repeat(4, minmax(0, 1fr));
+		.cg > li {
+			grid-column: span var(--span);
 		}
 	}
-	@media (min-width: 50rem) and (max-width: 64rem) {
-		.cg.c4 {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
+	/* Phones: the lead card runs the full width, and so does an odd one out. */
+	@media (max-width: 49.99rem) {
+		.cg-card:is(.hero, .last) {
+			grid-column: 1 / -1;
 		}
 	}
 
@@ -205,11 +211,20 @@ const { choices, cols = 4, label } = Astro.props;
 		outline: none;
 	}
 	.cg-main :global(.g3d),
-	.cg-main :global(.i3d) {
+	.cg-icon {
 		align-self: flex-start;
 	}
-	.cg-main :global(.i3d) {
+	.cg-icon {
+		display: grid;
 		margin: -0.25rem 0 0 -0.25rem;
+	}
+	.cg-cta {
+		padding: 0.6rem 1.1rem;
+		border-radius: var(--sc-radius-pill);
+		background: var(--sc-ivory);
+		color: #0b0b0b;
+		font-weight: 600;
+		font-size: var(--sc-text-sm);
 	}
 	.cg-copy {
 		display: grid;
@@ -217,7 +232,7 @@ const { choices, cols = 4, label } = Astro.props;
 	}
 	.cg-soon {
 		justify-self: start;
-		font-size: 0.7rem;
+		font-size: var(--sc-text-2xs);
 		font-weight: 600;
 		padding: 0.15rem 0.55rem;
 		border-radius: var(--sc-radius-pill);
@@ -227,13 +242,13 @@ const { choices, cols = 4, label } = Astro.props;
 	.cg-title {
 		font-family: var(--sc-font-display);
 		font-weight: 700;
-		font-size: 1.12rem;
+		font-size: var(--sc-text-base);
 		line-height: 1.15;
 		color: var(--sc-ivory, #f5f5f4);
 		letter-spacing: -0.01em;
 	}
 	.cg-text {
-		font-size: 0.82rem;
+		font-size: var(--sc-text-xs);
 		line-height: 1.4;
 		color: var(--sc-silver, #bdbdbc);
 	}
@@ -251,7 +266,7 @@ const { choices, cols = 4, label } = Astro.props;
 		gap: 0.5rem;
 	}
 	.cg-count {
-		font-size: 0.75rem;
+		font-size: var(--sc-text-2xs);
 		font-weight: 500;
 		color: color-mix(in srgb, var(--tint) 65%, white);
 	}
@@ -278,7 +293,7 @@ const { choices, cols = 4, label } = Astro.props;
 		border-radius: 50%;
 		background: rgb(255 255 255 / 0.06);
 		border: 1px solid var(--sc-line);
-		transition: transform 0.25s;
+		transition: transform var(--sc-dur-base);
 	}
 	.cg-hint svg,
 	.cg-open svg {
@@ -297,7 +312,7 @@ const { choices, cols = 4, label } = Astro.props;
 	}
 	.cg-peek-h {
 		margin: 0 0 0.4rem;
-		font-size: 0.72rem;
+		font-size: var(--sc-text-2xs);
 		font-weight: 600;
 		color: color-mix(in srgb, var(--tint) 65%, white);
 	}
@@ -318,7 +333,7 @@ const { choices, cols = 4, label } = Astro.props;
 		gap: 0.75rem;
 		padding: 0.5rem 0;
 		border-bottom: 1px solid var(--sc-line);
-		font-size: 0.88rem;
+		font-size: var(--sc-text-sm);
 		color: var(--sc-platinum, #e4e4e3);
 		text-decoration: none;
 	}
@@ -334,7 +349,7 @@ const { choices, cols = 4, label } = Astro.props;
 	.cg-peek em {
 		flex: none;
 		font-style: normal;
-		font-size: 0.75rem;
+		font-size: var(--sc-text-2xs);
 		color: var(--sc-steel, #8a8a89);
 	}
 	.cg-open {
@@ -348,7 +363,7 @@ const { choices, cols = 4, label } = Astro.props;
 		background: var(--sc-ivory, #f5f5f4);
 		color: #0b0b0b;
 		font-weight: 600;
-		font-size: 0.9rem;
+		font-size: var(--sc-text-sm);
 		text-decoration: none;
 	}
 	.cg-open.ghost {
@@ -367,7 +382,7 @@ const { choices, cols = 4, label } = Astro.props;
 	}
 	.cg-card.open .cg-peek {
 		display: block;
-		animation: cg-in 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+		animation: cg-in var(--sc-dur-base) var(--sc-ease-press);
 	}
 	.cg-card.open .cg-hint {
 		transform: rotate(180deg);
@@ -386,10 +401,10 @@ const { choices, cols = 4, label } = Astro.props;
 			padding: 1.25rem 1.25rem 1.1rem;
 		}
 		.cg-title {
-			font-size: 1.25rem;
+			font-size: var(--sc-text-lg);
 		}
 		.cg-text {
-			font-size: 0.88rem;
+			font-size: var(--sc-text-sm);
 		}
 		.cg-go {
 			display: grid;
@@ -420,9 +435,9 @@ const { choices, cols = 4, label } = Astro.props;
 			visibility: hidden;
 			transform: translateY(10px);
 			transition:
-				opacity 0.22s,
-				transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
-				visibility 0s 0.25s;
+				opacity var(--sc-dur-quick),
+				transform var(--sc-dur-base) var(--sc-ease-press),
+				visibility 0s var(--sc-dur-base);
 		}
 		.cg-peek ul {
 			overflow: hidden;
@@ -430,7 +445,7 @@ const { choices, cols = 4, label } = Astro.props;
 		.cg-peek li a,
 		.cg-plain {
 			padding: 0.38rem 0;
-			font-size: 0.84rem;
+			font-size: var(--sc-text-xs);
 		}
 		.cg-peek li a > span,
 		.cg-plain > span {
@@ -449,13 +464,13 @@ const { choices, cols = 4, label } = Astro.props;
 			visibility: visible;
 			transform: none;
 			transition:
-				opacity 0.22s,
-				transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
+				opacity var(--sc-dur-quick),
+				transform var(--sc-dur-base) var(--sc-ease-press),
 				visibility 0s;
 		}
 		/* No in-place expand on laptops. */
 		.cg-card.open {
-			grid-column: auto;
+			grid-column: span var(--span);
 		}
 		.cg-card.open .cg-peek {
 			animation: none;
@@ -476,8 +491,72 @@ const { choices, cols = 4, label } = Astro.props;
 			min-height: 0;
 		}
 		.cg-title {
-			font-size: 1.02rem;
+			font-size: var(--sc-text-base);
 			line-height: 1.2;
+		}
+	}
+	/* The lead card: bigger object, bigger title, a real button. */
+	.hero .cg-main {
+		position: relative;
+		min-height: 0;
+		padding: 1.25rem;
+	}
+	.hero .cg-copy {
+		gap: 0.45rem;
+		max-width: 30rem;
+	}
+	.hero .cg-title {
+		font-size: var(--sc-text-2xl);
+		line-height: 1.08;
+	}
+	.hero .cg-text {
+		font-size: var(--sc-text-sm);
+	}
+	.hero .cg-foot {
+		justify-content: flex-start;
+		gap: 0.9rem;
+		margin-top: 0.4rem;
+	}
+	.hero :is(.cg-go, .cg-hint) {
+		display: none;
+	}
+	.hero .cg-main :global(.i3d) {
+		--s: 4.75rem !important;
+	}
+	@media (min-width: 50rem) {
+		.hero {
+			display: grid;
+			grid-template-columns: 1.25fr 1fr;
+		}
+		.hero .cg-main {
+			padding: 1.75rem;
+			gap: 1rem;
+		}
+		.hero .cg-main :global(.i3d) {
+			--s: 6.5rem !important;
+		}
+		/* Its list is always there on a laptop, so nothing slides over it. */
+		.hero .cg-peek,
+		.hero:hover .cg-peek,
+		.hero:focus-within .cg-peek {
+			position: static;
+			display: flex;
+			flex-direction: column;
+			justify-content: center;
+			padding: 1.5rem 1.75rem;
+			border-left: 1px solid var(--sc-line);
+			background: none;
+			opacity: 1;
+			visibility: visible;
+			transform: none;
+			transition: none;
+		}
+		.hero .cg-peek .cg-open {
+			display: none;
+		}
+		.hero .cg-peek li a {
+			padding: 0.6rem 0;
+			font-size: var(--sc-text-sm);
 		}
 	}
 	@media (prefers-reduced-motion: reduce) {

@@ -123,7 +123,7 @@ const tagText = { code: 'From the code', platform: 'From the platform', practiti
 	}
 	.pc-side {
 		font-family: var(--sc-font-mono);
-		font-size: 0.68rem;
+		font-size: var(--sc-text-2xs);
 		letter-spacing: 0;
 		color: var(--sc-silver);
 		width: 2.6rem;
@@ -167,7 +167,7 @@ const tagText = { code: 'From the code', platform: 'From the platform', practiti
 	.pc-rowhead {
 		grid-column: 1 / -1;
 		font-family: var(--sc-font-mono);
-		font-size: 0.68rem;
+		font-size: var(--sc-text-2xs);
 		letter-spacing: 0;
 		color: var(--sc-silver);
 	}
@@ -178,18 +178,18 @@ const tagText = { code: 'From the code', platform: 'From the platform', practiti
 		gap: 0.35rem;
 		padding-left: 0.65rem;
 		border-left: 2px solid var(--accent);
-		font-size: 0.86rem;
+		font-size: var(--sc-text-xs);
 		line-height: 1.45;
 		color: var(--sc-ivory);
 	}
 	.pc-name {
-		font-size: 0.7rem;
+		font-size: var(--sc-text-2xs);
 		font-weight: 600;
 		color: var(--accent);
 	}
 	.pc-cell.is-swap,
 	.pc-colhead.is-swap {
-		animation: pc-swap 0.4s ease both;
+		animation: pc-swap var(--sc-dur-slow) var(--sc-ease-press) both;
 	}
 	@keyframes pc-swap {
 		from {
@@ -221,13 +221,13 @@ const tagText = { code: 'From the code', platform: 'From the platform', practiti
 	.pc-port {
 		margin-top: 1.1rem;
 		padding: 0.9rem 1rem;
-		border-radius: 12px;
+		border-radius: var(--sc-radius-sm);
 		border: 1px solid var(--sc-card-border);
 		background: color-mix(in srgb, var(--accent) 6%, transparent);
 	}
 	.pc-port p {
 		margin: 0.4rem 0 0;
-		font-size: 0.9rem;
+		font-size: var(--sc-text-sm);
 		line-height: 1.55;
 	}
 	@media (prefers-reduced-motion: reduce) {

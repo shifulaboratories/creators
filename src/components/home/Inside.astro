@@ -295,7 +295,7 @@ const smallOf = (g: typeof learn, skip: string[]) => (g.links ?? []).filter((l) 
 	.eyebrow {
 		margin: 0 0 0.6rem;
 		color: var(--sc-accent);
-		font-size: 0.9rem;
+		font-size: var(--sc-text-sm);
 		font-weight: 500;
 	}
 	.head h2 {
@@ -329,13 +329,13 @@ const smallOf = (g: typeof learn, skip: string[]) => (g.links ?? []).filter((l) 
 		gap: 0.6rem;
 		margin: 0;
 		font-family: var(--sc-font-display);
-		font-size: clamp(1.5rem, 4.5vw, 2rem);
+		font-size: var(--sc-text-2xl);
 		letter-spacing: -0.025em;
 		color: var(--sc-ivory);
 	}
 	.door-head .n {
 		color: var(--sc-accent);
-		font-size: 0.8rem;
+		font-size: var(--sc-text-xs);
 		letter-spacing: 0;
 	}
 	.door-head p {
@@ -350,13 +350,13 @@ const smallOf = (g: typeof learn, skip: string[]) => (g.links ?? []).filter((l) 
 		margin-top: 0.5rem;
 		padding: 0.55rem 1rem;
 		border: 1px solid var(--sc-line-strong);
-		border-radius: 999px;
+		border-radius: var(--sc-radius-pill);
 		color: var(--sc-ivory);
-		font-size: 0.9rem;
+		font-size: var(--sc-text-sm);
 		font-weight: 600;
 		text-decoration: none;
 		white-space: nowrap;
-		transition: border-color 0.2s;
+		transition: border-color var(--sc-dur-quick);
 	}
 	@media (min-width: 48rem) {
 		.open {
@@ -428,13 +428,13 @@ const smallOf = (g: typeof learn, skip: string[]) => (g.links ?? []).filter((l) 
 		height: 100%;
 		padding: 1.15rem 1.15rem 1.25rem;
 		border: 1px solid var(--sc-card-border, var(--sc-line));
-		border-radius: var(--sc-card-radius, 20px);
+		border-radius: var(--sc-card-radius);
 		background: var(--sc-card-bg, #0f0e11);
 		text-decoration: none;
 		overflow: hidden;
 		transition:
-			border-color 0.25s,
-			background 0.25s;
+			border-color var(--sc-dur-base),
+			background var(--sc-dur-base);
 	}
 	/* A soft light that follows nothing: it just sits under the icon. */
 	.tile > a::before {
@@ -446,7 +446,7 @@ const smallOf = (g: typeof learn, skip: string[]) => (g.links ?? []).filter((l) 
 		border-radius: 50%;
 		background: radial-gradient(closest-side, rgb(195 166 255 / 0.12), transparent);
 		opacity: 0;
-		transition: opacity 0.4s;
+		transition: opacity var(--sc-dur-slow);
 		pointer-events: none;
 	}
 	.tile > a:hover {
@@ -458,7 +458,7 @@ const smallOf = (g: typeof learn, skip: string[]) => (g.links ?? []).filter((l) 
 	.tile strong {
 		margin-top: 0.4rem;
 		color: var(--sc-ivory);
-		font-size: 1.08rem;
+		font-size: var(--sc-text-base);
 		font-weight: 650;
 		letter-spacing: -0.01em;
 	}
@@ -466,18 +466,18 @@ const smallOf = (g: typeof learn, skip: string[]) => (g.links ?? []).filter((l) 
 		margin-left: 0.35rem;
 		color: var(--sc-accent);
 		font-style: normal;
-		font-size: 0.85rem;
+		font-size: var(--sc-text-xs);
 	}
 	.tile .t {
 		color: var(--sc-silver);
-		font-size: 0.92rem;
+		font-size: var(--sc-text-sm);
 		line-height: 1.45;
 	}
 	.tile strong::after {
 		content: ' →';
 		color: var(--sc-accent);
 		opacity: 0;
-		transition: opacity 0.2s;
+		transition: opacity var(--sc-dur-quick);
 	}
 	.tile > a:hover strong::after {
 		opacity: 1;
@@ -583,7 +583,7 @@ const smallOf = (g: typeof learn, skip: string[]) => (g.links ?? []).filter((l) 
 		position: relative;
 		height: 8.5rem;
 		margin: -0.15rem -0.15rem 0.6rem;
-		border-radius: 14px;
+		border-radius: var(--sc-radius-sm);
 		background: rgb(255 255 255 / 0.025);
 		border: 1px solid var(--sc-line);
 		overflow: hidden;
@@ -624,7 +624,7 @@ const smallOf = (g: typeof learn, skip: string[]) => (g.links ?? []).filter((l) 
 	}
 	:global(.in) .grow .line {
 		stroke-dashoffset: 0;
-		transition: stroke-dashoffset 1.6s cubic-bezier(0.6, 0, 0.2, 1) 0.2s;
+		transition: stroke-dashoffset 1.6s cubic-bezier(0.6, 0, 0.2, 1) var(--sc-dur-quick);
 	}
 	:global(.in) .grow .area {
 		opacity: 1;
@@ -643,7 +643,7 @@ const smallOf = (g: typeof learn, skip: string[]) => (g.links ?? []).filter((l) 
 	}
 	:global(.in) .grow .dot {
 		opacity: 1;
-		transition: opacity 0.3s 1.7s;
+		transition: opacity var(--sc-dur-slow) 1.7s;
 	}
 	:global(.live) .grow .dot {
 		animation: ping 2s ease-out 1.8s infinite;
@@ -659,10 +659,10 @@ const smallOf = (g: typeof learn, skip: string[]) => (g.links ?? []).filter((l) 
 		left: 0.75rem;
 		top: 0.7rem;
 		padding: 0.2rem 0.6rem;
-		border-radius: 999px;
+		border-radius: var(--sc-radius-pill);
 		background: rgb(195 166 255 / 0.14);
 		color: var(--sc-accent-soft);
-		font-size: 0.75rem;
+		font-size: var(--sc-text-2xs);
 		font-weight: 500;
 	}
 
@@ -679,12 +679,12 @@ const smallOf = (g: typeof learn, skip: string[]) => (g.links ?? []).filter((l) 
 		align-items: center;
 		gap: 0.6rem;
 		color: var(--sc-silver);
-		font-size: 0.75rem;
+		font-size: var(--sc-text-2xs);
 		white-space: nowrap;
 	}
 	.bar i {
 		height: 7px;
-		border-radius: 99px;
+		border-radius: var(--sc-radius-pill);
 		background: rgb(255 255 255 / 0.06);
 		position: relative;
 		overflow: hidden;
@@ -704,7 +704,7 @@ const smallOf = (g: typeof learn, skip: string[]) => (g.links ?? []).filter((l) 
 	}
 	:global(.in) .bar i::after {
 		transform: scaleX(1);
-		transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) calc(0.25s + var(--i) * 0.12s);
+		transition: transform 0.9s var(--sc-ease-press) calc(0.25s + var(--i) * var(--sc-dur-instant));
 	}
 
 	/* Platforms: glossy app tiles fanned out. */
@@ -715,7 +715,7 @@ const smallOf = (g: typeof learn, skip: string[]) => (g.links ?? []).filter((l) 
 	.fan > span {
 		margin-left: -0.55rem;
 		transform: rotate(calc((var(--i) - 2.5) * 5deg)) translateY(calc(var(--i) * var(--i) * 0.4px));
-		transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.3);
+		transition: transform var(--sc-dur-slow) var(--sc-ease-press);
 	}
 	.fan > span:first-child {
 		margin-left: 0;
@@ -737,14 +737,14 @@ const smallOf = (g: typeof learn, skip: string[]) => (g.links ?? []).filter((l) 
 	}
 	.heads li {
 		color: var(--sc-silver);
-		font-size: 0.9rem;
+		font-size: var(--sc-text-sm);
 		line-height: 1.4;
 	}
 	.heads time {
 		display: inline-block;
 		margin-right: 0.5rem;
 		color: var(--sc-accent);
-		font-size: 0.78rem;
+		font-size: var(--sc-text-2xs);
 		font-weight: 600;
 	}
 
@@ -765,14 +765,14 @@ const smallOf = (g: typeof learn, skip: string[]) => (g.links ?? []).filter((l) 
 		width: min(88%, 19rem);
 		padding: 1rem 1.1rem;
 		border: 1px solid var(--sc-line-strong);
-		border-radius: 16px;
+		border-radius: var(--sc-radius-lg);
 		background: #141218;
 		box-shadow: 0 20px 40px -20px rgb(0 0 0 / 0.9);
 	}
 	.offer .k {
 		grid-column: 1 / -1;
 		color: var(--sc-steel);
-		font-size: 0.75rem;
+		font-size: var(--sc-text-2xs);
 	}
 	.offer .what {
 		grid-column: 1 / -1;
@@ -783,7 +783,7 @@ const smallOf = (g: typeof learn, skip: string[]) => (g.links ?? []).filter((l) 
 	.offer .was {
 		position: relative;
 		color: var(--sc-steel);
-		font-size: 1.15rem;
+		font-size: var(--sc-text-base);
 	}
 	.offer .was::after {
 		content: '';
@@ -798,7 +798,7 @@ const smallOf = (g: typeof learn, skip: string[]) => (g.links ?? []).filter((l) 
 	}
 	.offer .now {
 		font-family: var(--sc-font-display);
-		font-size: 1.9rem;
+		font-size: var(--sc-text-2xl);
 		font-weight: 700;
 		color: var(--sc-ivory);
 		letter-spacing: -0.02em;
@@ -814,31 +814,31 @@ const smallOf = (g: typeof learn, skip: string[]) => (g.links ?? []).filter((l) 
 	}
 	.offer .tags i {
 		padding: 0.18rem 0.55rem;
-		border-radius: 999px;
+		border-radius: var(--sc-radius-pill);
 		background: rgb(195 166 255 / 0.14);
 		color: var(--sc-accent-soft);
-		font-size: 0.72rem;
+		font-size: var(--sc-text-2xs);
 		font-style: normal;
 		opacity: 0;
 		transform: scale(0.8);
 	}
 	:global(.in) .offer .was::after {
 		transform: scaleX(1);
-		transition: transform 0.45s ease-out 0.5s;
+		transition: transform var(--sc-dur-slow) var(--sc-ease-press) 0.5s;
 	}
 	:global(.in) .offer .now {
 		opacity: 1;
 		transform: none;
 		transition:
-			opacity 0.4s 0.95s,
-			transform 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.3) 0.95s;
+			opacity var(--sc-dur-slow) 0.95s,
+			transform 0.5s var(--sc-ease-press) 0.95s;
 	}
 	:global(.in) .offer .tags i {
 		opacity: 1;
 		transform: none;
 		transition:
-			opacity 0.3s 1.4s,
-			transform 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.4) 1.4s;
+			opacity var(--sc-dur-slow) 1.4s,
+			transform var(--sc-dur-slow) var(--sc-ease-press) 1.4s;
 	}
 	:global(.in) .offer .tags i + i {
 		transition-delay: 1.6s;
@@ -866,7 +866,7 @@ const smallOf = (g: typeof learn, skip: string[]) => (g.links ?? []).filter((l) 
 		height: 12px;
 	}
 	.bar2 i {
-		border-radius: 99px;
+		border-radius: var(--sc-radius-pill);
 		transform: scaleX(0);
 		transform-origin: left;
 	}
@@ -880,7 +880,7 @@ const smallOf = (g: typeof learn, skip: string[]) => (g.links ?? []).filter((l) 
 	}
 	:global(.in) .bar2 i {
 		transform: scaleX(1);
-		transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.3s;
+		transition: transform 0.8s var(--sc-ease-press) var(--sc-dur-slow);
 	}
 	:global(.in) .bar2 .tax {
 		transition-delay: 0.8s;
@@ -889,7 +889,7 @@ const smallOf = (g: typeof learn, skip: string[]) => (g.links ?? []).filter((l) 
 		display: flex;
 		justify-content: space-between;
 		color: var(--sc-steel);
-		font-size: 0.75rem;
+		font-size: var(--sc-text-2xs);
 	}
 
 	/* Creators: a stack of faces and a count. */
@@ -913,7 +913,7 @@ const smallOf = (g: typeof learn, skip: string[]) => (g.links ?? []).filter((l) 
 		border: 2px solid #0f0e11;
 		background: linear-gradient(150deg, #2a2433, #17141c);
 		color: var(--sc-ivory);
-		font-size: 0.8rem;
+		font-size: var(--sc-text-xs);
 		font-weight: 700;
 		opacity: 0;
 		transform: translateX(-8px);
@@ -928,18 +928,18 @@ const smallOf = (g: typeof learn, skip: string[]) => (g.links ?? []).filter((l) 
 		opacity: 1;
 		transform: none;
 		transition:
-			opacity 0.3s calc(0.2s + var(--i) * 0.08s),
-			transform 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.3) calc(0.2s + var(--i) * 0.08s);
+			opacity var(--sc-dur-slow) calc(0.2s + var(--i) * 0.08s),
+			transform var(--sc-dur-slow) var(--sc-ease-press) calc(0.2s + var(--i) * 0.08s);
 	}
 	.faces p {
 		margin: 0;
 		color: var(--sc-silver);
-		font-size: 0.85rem;
+		font-size: var(--sc-text-xs);
 	}
 	.faces b {
 		color: var(--sc-ivory);
 		font-family: var(--sc-font-display);
-		font-size: 1.3rem;
+		font-size: var(--sc-text-lg);
 		margin-right: 0.2rem;
 	}
 
@@ -962,9 +962,9 @@ const smallOf = (g: typeof learn, skip: string[]) => (g.links ?? []).filter((l) 
 	.track span {
 		padding: 0.45rem 0.85rem;
 		border: 1px solid var(--sc-line-strong);
-		border-radius: 999px;
+		border-radius: var(--sc-radius-pill);
 		color: var(--sc-platinum);
-		font-size: 0.85rem;
+		font-size: var(--sc-text-xs);
 		font-weight: 600;
 		white-space: nowrap;
 	}

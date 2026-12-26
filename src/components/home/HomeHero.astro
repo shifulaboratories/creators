@@ -28,6 +28,7 @@ const STICKERS = [
 
 <section class="hero" aria-labelledby="hero-h" data-hero>
 	<div class="copy">
+		<slot name="top" />
 		<p class="eyebrow reveal">Free, sourced, written by people who run creator deals</p>
 		<h1 id="hero-h" class="reveal" style="--i:1">
 			Grow your audience.<br /><span class="shine">Get paid what you’re worth.</span>
@@ -109,20 +110,19 @@ const STICKERS = [
 		pointer-events: none;
 	}
 
+	/* The headline and the button come first on every screen; the seal sits below on phones. */
 	.copy {
-		order: 2;
 		text-align: center;
 	}
 	@media (min-width: 60rem) {
 		.copy {
-			order: 0;
 			text-align: left;
 		}
 	}
 	.eyebrow {
 		margin: 0 0 1rem;
 		color: var(--sc-accent);
-		font-size: 0.9rem;
+		font-size: var(--sc-text-sm);
 		font-weight: 500;
 	}
 	h1 {
@@ -181,13 +181,13 @@ const STICKERS = [
 		align-items: center;
 		height: 3rem;
 		padding: 0 1.4rem;
-		border-radius: 999px;
+		border-radius: var(--sc-radius-pill);
 		font-weight: 600;
 		text-decoration: none;
 		transition:
-			background 0.2s,
-			border-color 0.2s,
-			transform 0.2s;
+			background var(--sc-dur-quick),
+			border-color var(--sc-dur-quick),
+			transform var(--sc-dur-quick);
 	}
 	.btn.primary {
 		background: var(--sc-ivory);
@@ -228,7 +228,7 @@ const STICKERS = [
 	}
 	.stats b {
 		font-family: var(--sc-font-display);
-		font-size: 1.6rem;
+		font-size: var(--sc-text-xl);
 		color: var(--sc-ivory);
 		letter-spacing: -0.02em;
 		font-variant-numeric: tabular-nums;
@@ -236,7 +236,7 @@ const STICKERS = [
 	.stats span {
 		max-width: 9rem;
 		color: var(--sc-steel);
-		font-size: 0.82rem;
+		font-size: var(--sc-text-xs);
 		line-height: 1.3;
 	}
 
@@ -287,7 +287,7 @@ const STICKERS = [
 		z-index: 2;
 		text-decoration: none;
 		transform: translate(calc(-50% + var(--px) * var(--z) * 26px), calc(-50% + var(--py) * var(--z) * 26px));
-		transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+		transition: transform var(--sc-dur-slow) var(--sc-ease-press);
 	}
 	.bob {
 		display: inline-flex;
@@ -295,7 +295,7 @@ const STICKERS = [
 		gap: 0.45rem;
 		padding: 0.3rem 0.85rem 0.3rem 0.35rem;
 		border: 1px solid rgb(255 255 255 / 0.12);
-		border-radius: 999px;
+		border-radius: var(--sc-radius-pill);
 		background: rgb(20 18 24 / 0.72);
 		box-shadow:
 			inset 0 1px 0 rgb(255 255 255 / 0.08),
@@ -303,13 +303,13 @@ const STICKERS = [
 		-webkit-backdrop-filter: blur(10px);
 		backdrop-filter: blur(10px);
 		color: var(--sc-ivory);
-		font-size: 0.86rem;
+		font-size: var(--sc-text-xs);
 		font-weight: 600;
 		white-space: nowrap;
 		animation: bob 5.5s ease-in-out var(--d) infinite;
 		transition:
-			border-color 0.2s,
-			background 0.2s;
+			border-color var(--sc-dur-quick),
+			background var(--sc-dur-quick);
 	}
 	.sticker:hover .bob {
 		border-color: var(--sc-accent);
@@ -343,7 +343,7 @@ const STICKERS = [
 			display: none;
 		}
 		.bob {
-			font-size: 0.78rem;
+			font-size: var(--sc-text-2xs);
 			padding-right: 0.7rem;
 		}
 		.bob :global(.i3d) {

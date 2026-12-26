@@ -74,7 +74,7 @@ const description = tool ? tool.what : `${cat!.intro} ${inCat.length} tools, wit
 		{tool && (
 			<>
 				<header class="dp-head">
-					<ToolLogo slug={tool.slug} name={tool.name} size="lg" morph="page" />
+					<ToolLogo slug={tool.slug} name={tool.name} url={tool.url} size="lg" morph="page" />
 					<a class="dp-visit" href={tool.url} target="_blank" rel="noopener nofollow">Visit {host(tool.url)} ↗</a>
 				</header>
 
@@ -137,7 +137,7 @@ const description = tool ? tool.what : `${cat!.intro} ${inCat.length} tools, wit
 							{others.map((o) => (
 								<li>
 									<a href={toolPath(o.slug)}>
-										<ToolLogo slug={o.slug} name={o.name} />
+										<ToolLogo slug={o.slug} name={o.name} url={o.url} />
 										<span>
 											<b>{o.name}</b>
 											<small>{priceText(o.pricing)}</small>
@@ -194,7 +194,7 @@ const description = tool ? tool.what : `${cat!.intro} ${inCat.length} tools, wit
 		align-items: baseline;
 		gap: 0.3rem 0.6rem;
 		padding: 0.75rem 1rem;
-		border-radius: var(--sc-radius-md, 16px);
+		border-radius: var(--sc-radius-sm);
 		border: 1px solid var(--sc-line);
 	}
 	.dp-usedby li > a:first-child {
@@ -207,23 +207,23 @@ const description = tool ? tool.what : `${cat!.intro} ${inCat.length} tools, wit
 	.dp-usedby li span {
 		flex: 1 1 12rem;
 		color: var(--sc-silver);
-		font-size: 0.92rem;
+		font-size: var(--sc-text-sm);
 	}
 	.dp-usedby-src {
-		font-size: 0.78rem;
+		font-size: var(--sc-text-2xs);
 		color: var(--sc-steel);
 		text-decoration: none;
 		white-space: nowrap;
 	}
 	.dp-usedby p {
-		font-size: 0.8rem;
+		font-size: var(--sc-text-xs);
 		color: var(--sc-steel);
 		margin: 0.6rem 0 0;
 	}
 	.dp-crumbs {
 		display: flex;
 		gap: 0.5rem;
-		font-size: 0.82rem;
+		font-size: var(--sc-text-xs);
 		color: var(--sc-steel);
 		margin: 0 0 1rem;
 	}
@@ -241,7 +241,7 @@ const description = tool ? tool.what : `${cat!.intro} ${inCat.length} tools, wit
 	}
 	.dp-head p {
 		margin: 0;
-		font-size: 1.08rem;
+		font-size: var(--sc-text-base);
 		line-height: 1.55;
 		color: var(--sc-platinum);
 		max-width: 40rem;
@@ -251,17 +251,17 @@ const description = tool ? tool.what : `${cat!.intro} ${inCat.length} tools, wit
 		align-items: center;
 		min-height: 2.75rem;
 		padding: 0 1.2rem;
-		border-radius: 999px;
+		border-radius: var(--sc-radius-pill);
 		background: var(--sc-ivory);
 		color: var(--sc-obsidian, #0a0a0c);
 		font-weight: 650;
-		font-size: 0.9rem;
+		font-size: var(--sc-text-sm);
 		text-decoration: none;
 	}
 	.dp-pick {
 		margin: 1rem 0 0;
 		padding: 0.85rem 1rem;
-		border-radius: var(--sc-radius-md, 14px);
+		border-radius: var(--sc-radius-sm);
 		border: 1px solid color-mix(in srgb, var(--sc-accent, var(--accent)) 40%, transparent);
 		line-height: 1.5;
 	}
@@ -273,7 +273,7 @@ const description = tool ? tool.what : `${cat!.intro} ${inCat.length} tools, wit
 	}
 	.dp-facts > div {
 		padding: 0.9rem 1rem;
-		border-radius: var(--sc-radius-md, 16px);
+		border-radius: var(--sc-radius-sm);
 		border: 1px solid var(--sc-line);
 		background: var(--sc-fill-subtle);
 	}
@@ -282,7 +282,7 @@ const description = tool ? tool.what : `${cat!.intro} ${inCat.length} tools, wit
 		background: color-mix(in srgb, var(--accent) 7%, transparent);
 	}
 	.dp-facts dt {
-		font-size: 0.72rem;
+		font-size: var(--sc-text-2xs);
 		font-weight: 600;
 		color: var(--sc-steel);
 		margin: 0 0 0.3rem;
@@ -290,18 +290,18 @@ const description = tool ? tool.what : `${cat!.intro} ${inCat.length} tools, wit
 	.dp-facts dd {
 		margin: 0;
 		color: var(--sc-platinum);
-		font-size: 0.92rem;
+		font-size: var(--sc-text-sm);
 		line-height: 1.5;
 	}
 	.dp-facts dd b {
 		display: block;
 		color: var(--sc-ivory);
-		font-size: 1.05rem;
+		font-size: var(--sc-text-base);
 	}
 	.dp-facts dd span {
 		display: block;
 		margin-top: 0.2rem;
-		font-size: 0.84rem;
+		font-size: var(--sc-text-xs);
 		color: var(--sc-silver);
 	}
 	.dp-facts a,
@@ -314,7 +314,7 @@ const description = tool ? tool.what : `${cat!.intro} ${inCat.length} tools, wit
 	}
 	.dp-src {
 		margin: 1rem 0 0;
-		font-size: 0.8rem;
+		font-size: var(--sc-text-xs);
 		line-height: 1.5;
 		color: var(--sc-steel);
 	}
@@ -322,7 +322,7 @@ const description = tool ? tool.what : `${cat!.intro} ${inCat.length} tools, wit
 		color: var(--sc-silver);
 	}
 	.dp-others h2 {
-		font-size: 1.1rem;
+		font-size: var(--sc-text-base);
 		margin: 2rem 0 0.7rem;
 	}
 	.dp-others ul {
@@ -341,7 +341,7 @@ const description = tool ? tool.what : `${cat!.intro} ${inCat.length} tools, wit
 		align-items: center;
 		gap: 0.7rem;
 		padding: 0.7rem 0.8rem;
-		border-radius: var(--sc-radius-md, 16px);
+		border-radius: var(--sc-radius-sm);
 		border: 1px solid var(--sc-line);
 		text-decoration: none;
 	}
@@ -354,11 +354,11 @@ const description = tool ? tool.what : `${cat!.intro} ${inCat.length} tools, wit
 	}
 	.dp-others small {
 		display: block;
-		font-size: 0.74rem;
+		font-size: var(--sc-text-2xs);
 		color: var(--sc-steel);
 	}
 	.dp-intro {
-		font-size: 1.05rem;
+		font-size: var(--sc-text-base);
 		line-height: 1.55;
 		color: var(--sc-platinum);
 		max-width: 42rem;
@@ -366,13 +366,13 @@ const description = tool ? tool.what : `${cat!.intro} ${inCat.length} tools, wit
 	.dp-scroll {
 		overflow-x: auto;
 		border: 1px solid var(--sc-line);
-		border-radius: var(--sc-radius-md, 16px);
+		border-radius: var(--sc-radius-sm);
 		margin-top: 1rem;
 	}
 	table {
 		width: 100%;
 		border-collapse: collapse;
-		font-size: 0.88rem;
+		font-size: var(--sc-text-sm);
 	}
 	th,
 	td {
@@ -383,7 +383,7 @@ const description = tool ? tool.what : `${cat!.intro} ${inCat.length} tools, wit
 		color: var(--sc-platinum);
 	}
 	th {
-		font-size: 0.72rem;
+		font-size: var(--sc-text-2xs);
 		color: var(--sc-steel);
 		font-weight: 600;
 	}

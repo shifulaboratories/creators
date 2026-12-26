@@ -59,7 +59,7 @@ const { before, after, caption, illustration = false } = Astro.props;
 	}
 	.ba-side {
 		padding: 1rem 1.1rem;
-		border-radius: 18px;
+		border-radius: var(--sc-radius-lg);
 		border: 1px solid var(--sc-line);
 		background: rgb(255 255 255 / 0.02);
 	}
@@ -69,7 +69,7 @@ const { before, after, caption, illustration = false } = Astro.props;
 	}
 	.ba-label {
 		margin: 0 0 0.45rem;
-		font-size: 0.75rem;
+		font-size: var(--sc-text-2xs);
 		font-weight: 700;
 		color: var(--sc-steel);
 	}
@@ -85,7 +85,7 @@ const { before, after, caption, illustration = false } = Astro.props;
 	}
 	.ba-title {
 		margin: 0;
-		font-size: 1.02rem;
+		font-size: var(--sc-text-base);
 		line-height: 1.4;
 		font-weight: 600;
 		color: var(--sc-ivory);
@@ -102,7 +102,7 @@ const { before, after, caption, illustration = false } = Astro.props;
 	}
 	li {
 		margin: 0;
-		font-size: 0.9rem;
+		font-size: var(--sc-text-sm);
 		line-height: 1.45;
 		color: var(--sc-platinum);
 		font-variant-numeric: tabular-nums;
@@ -112,13 +112,13 @@ const { before, after, caption, illustration = false } = Astro.props;
 	}
 	.ba-note {
 		margin: 0.6rem 0 0;
-		font-size: 0.85rem;
+		font-size: var(--sc-text-xs);
 		line-height: 1.45;
 		color: var(--sc-steel);
 	}
 	figcaption {
 		margin-top: 0.6rem;
-		font-size: 0.75rem;
+		font-size: var(--sc-text-2xs);
 		color: var(--sc-steel);
 	}
 </style>

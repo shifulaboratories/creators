@@ -46,7 +46,7 @@ const kindLabel = { storefront: 'Store and link in bio', 'brand-deals': 'Brand d
 
 <style>
 	.rl h2 {
-		font-size: 1.15rem;
+		font-size: var(--sc-text-base);
 		margin: 2rem 0 0.7rem;
 	}
 	.rl ul {
@@ -67,9 +67,9 @@ const kindLabel = { storefront: 'Store and link in bio', 'brand-deals': 'Brand d
 		height: 100%;
 		text-decoration: none;
 		border: 1px solid var(--sc-line);
-		border-radius: var(--sc-radius-md);
+		border-radius: var(--sc-radius-sm);
 		background: var(--sc-fill-subtle);
-		transition: border-color 0.2s ease;
+		transition: border-color var(--sc-dur-quick) var(--sc-ease-press);
 	}
 	.rl a:hover,
 	.rl a:focus-visible {
@@ -80,21 +80,21 @@ const kindLabel = { storefront: 'Store and link in bio', 'brand-deals': 'Brand d
 	}
 	.rl-grid small {
 		display: block;
-		font-size: 0.7rem;
+		font-size: var(--sc-text-2xs);
 		color: var(--accent);
 		font-weight: 600;
 	}
 	.rl-grid b {
 		display: block;
 		font-family: var(--sc-font-display);
-		font-size: 1.3rem;
+		font-size: var(--sc-text-lg);
 		letter-spacing: -0.02em;
 		color: var(--sc-ivory);
 		margin: 0.15rem 0 0.35rem;
 	}
 	.rl-grid span {
 		display: block;
-		font-size: 0.85rem;
+		font-size: var(--sc-text-xs);
 		line-height: 1.45;
 		color: var(--sc-silver);
 	}

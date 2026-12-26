@@ -60,21 +60,21 @@ const pos = steps.map((_, i) => {
 	.gl-orbit i { position: absolute; left: 50%; top: 9%; width: 8px; height: 8px; margin: -4px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 14px var(--accent); }
 	@keyframes gl-spin { to { transform: rotate(360deg); } }
 	@media (prefers-reduced-motion: reduce) { .gl-glow, .gl-orbit { animation: none; } }
-	.gl-center { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; font-family: var(--sc-font-display); font-weight: 800; font-size: 1.05rem; line-height: 1.15; letter-spacing: -0.03em; color: var(--sc-ivory); }
+	.gl-center { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; font-family: var(--sc-font-display); font-weight: 800; font-size: var(--sc-text-base); line-height: 1.15; letter-spacing: -0.03em; color: var(--sc-ivory); }
 	.gl-node {
 		position: absolute; transform: translate(-50%, -50%); display: grid; justify-items: center; gap: 2px;
-		width: 4.4rem; padding: 0.45rem 0.2rem; border-radius: 16px; text-decoration: none;
+		width: 4.4rem; padding: 0.45rem 0.2rem; border-radius: var(--sc-radius-lg); text-decoration: none;
 		background: #0c0c0c; border: 1px solid var(--sc-card-border);
 		box-shadow: 0 0 20px -8px var(--c);
 	}
-	.gl-node b { font-family: var(--sc-font-display); color: var(--c); font-size: 0.95rem; line-height: 1; }
-	.gl-node span { font-size: 0.7rem; color: var(--sc-ivory); font-weight: 600; }
+	.gl-node b { font-family: var(--sc-font-display); color: var(--c); font-size: var(--sc-text-sm); line-height: 1; }
+	.gl-node span { font-size: var(--sc-text-2xs); color: var(--sc-ivory); font-weight: 600; }
 	.gl-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; }
 	.gl-list a {
 		display: grid; grid-template-columns: 1.8rem 1fr auto; align-items: center; gap: 0.6rem;
-		padding: 0.65rem 0.8rem; border-radius: 14px; text-decoration: none; color: var(--sc-platinum);
-		border: 1px solid var(--sc-line); background: rgb(255 255 255 / 0.02); font-size: 0.92rem;
-		transition: border-color 0.2s, transform 0.2s;
+		padding: 0.65rem 0.8rem; border-radius: var(--sc-radius-sm); text-decoration: none; color: var(--sc-platinum);
+		border: 1px solid var(--sc-line); background: rgb(255 255 255 / 0.02); font-size: var(--sc-text-sm);
+		transition: border-color var(--sc-dur-quick), transform var(--sc-dur-quick);
 	}
 	.gl-list a:hover { border-color: color-mix(in srgb, var(--c) 50%, transparent); transform: translateX(2px); }
 	.gl-list b { font-family: var(--sc-font-display); color: var(--c); }

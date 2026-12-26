@@ -21,8 +21,6 @@ import '../components/community/community.css';
 	}}
 >
 	<div class="rc not-content" data-section="rates" data-rc>
-		<p class="rc-lede">Paste the brand’s email or DM. We compare the fee with the published rate studies for your size and flag the terms worth pricing or pushing back on.</p>
-
 		<section class="sc-widget" data-offer>
 			<label class="tw-field">
 				<span>The offer</span>
@@ -162,17 +160,12 @@ import '../components/community/community.css';
 </script>
 
 <style>
-	.rc-lede {
-		color: var(--sc-silver);
-		max-width: 40rem;
-		line-height: 1.55;
-	}
 	.rc-tabs {
 		display: inline-flex;
 		gap: 0.25rem;
 		padding: 0.25rem;
 		margin: 1rem 0 0.9rem;
-		border-radius: 999px;
+		border-radius: var(--sc-radius-pill);
 		border: 1px solid var(--sc-line);
 		background: var(--sc-fill-subtle);
 	}
@@ -182,10 +175,10 @@ import '../components/community/community.css';
 		color: var(--sc-silver);
 		font: inherit;
 		font-weight: 600;
-		font-size: 0.88rem;
+		font-size: var(--sc-text-sm);
 		padding: 0.5rem 1rem;
 		min-height: 2.4rem;
-		border-radius: 999px;
+		border-radius: var(--sc-radius-pill);
 		cursor: pointer;
 	}
 	.rc-tabs button[aria-selected='true'] {
@@ -209,7 +202,7 @@ import '../components/community/community.css';
 		align-items: center;
 		gap: 0.8rem;
 		padding: 0.75rem 0.9rem;
-		border-radius: var(--sc-radius-md);
+		border-radius: var(--sc-radius-sm);
 		border: 1px solid var(--sc-line);
 	}
 	.rc-tiers :global(li.is-empty) {
@@ -222,7 +215,7 @@ import '../components/community/community.css';
 	.rc-tiers :global(small) {
 		display: block;
 		font-weight: 400;
-		font-size: 0.74rem;
+		font-size: var(--sc-text-2xs);
 		color: var(--sc-steel);
 	}
 	.rc-tiers :global(.rc-range) {
@@ -231,17 +224,17 @@ import '../components/community/community.css';
 	}
 	.rc-tiers :global(.rc-range b) {
 		color: var(--sc-ivory);
-		font-size: 1.05rem;
+		font-size: var(--sc-text-base);
 	}
 	.rc-tiers :global(.rc-need),
 	.rc-tiers :global(.rc-loading) {
 		color: var(--sc-steel);
-		font-size: 0.85rem;
+		font-size: var(--sc-text-xs);
 	}
 	.rc-more {
 		margin: 0.9rem 0 0.25rem;
 		padding: 0.75rem 0.9rem;
-		border-radius: 14px;
+		border-radius: var(--sc-radius-sm);
 		border: 1px dashed var(--sc-line-strong);
 	}
 	.rc-more summary {
@@ -266,7 +259,7 @@ import '../components/community/community.css';
 		gap: 0.55rem;
 		align-items: flex-start;
 		margin: 1rem 0 0;
-		font-size: 0.9rem;
+		font-size: var(--sc-text-sm);
 		color: var(--sc-platinum);
 	}
 	.rc-check input {
@@ -282,7 +275,7 @@ import '../components/community/community.css';
 	}
 	.rc-msg {
 		margin: 0.7rem 0 0;
-		font-size: 0.9rem;
+		font-size: var(--sc-text-sm);
 		color: var(--sc-silver);
 		min-height: 1.3em;
 	}

@@ -44,8 +44,9 @@ const cards: Choice[] = choices.map((c) => {
 		open: c.total > MAX ? `See all ${c.total}` : `Open ${c.title}`,
 	};
 });
-// Start here leads: it's the one card built for someone who's new.
-const grid = [...extra.filter((c) => c.id === 'start'), ...cards, ...extra.filter((c) => c.id !== 'start')];
+// One card leads and gets the wide hero spot: Start here on Learn, the offer check on Get Paid.
+const isLead = (c: Choice) => c.id === 'start' || c.id === 'checks';
+const grid = [...extra.filter(isLead), ...cards, ...extra.filter((c) => !isLead(c))];
 const other = pillar === 'learn' ? PILLARS.paid : PILLARS.learn;
 ---
 
@@ -67,7 +68,7 @@ const other = pillar === 'learn' ? PILLARS.paid : PILLARS.learn;
 			<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
 			<input type="search" name="q" placeholder="Search every guide" aria-label="Search every guide" autocomplete="off" enterkeyhint="search" />
 		</form>
-		<ChoiceGrid choices={grid} label={P.title} cols={grid.length === 4 ? 2 : 3} />
+		<ChoiceGrid choices={grid} label={P.title} />
 		<p class="rs-more">
 			<a href="/start/">New here? Start with your stage</a>
 			<a href={other.path}>{other.title}</a>
@@ -89,7 +90,7 @@ const other = pillar === 'learn' ? PILLARS.paid : PILLARS.learn;
 	.rs-lead {
 		margin: 0 0 -0.4rem;
 		color: var(--sc-steel, #8a8a89);
-		font-size: 0.85rem;
+		font-size: var(--sc-text-xs);
 	}
 	.rs-touch {
 		display: none;
@@ -126,7 +127,7 @@ const other = pillar === 'learn' ? PILLARS.paid : PILLARS.learn;
 		background: rgb(255 255 255 / 0.04);
 		color: var(--sc-ivory, #f5f5f4);
 		font: inherit;
-		font-size: 1rem;
+		font-size: var(--sc-text-base);
 	}
 	.rs-search input:focus {
 		outline: 2px solid var(--sc-ion, #c3a6ff);
@@ -137,7 +138,7 @@ const other = pillar === 'learn' ? PILLARS.paid : PILLARS.learn;
 		flex-wrap: wrap;
 		gap: 0.5rem 1.25rem;
 		margin: 0.5rem 0 0;
-		font-size: 0.9rem;
+		font-size: var(--sc-text-sm);
 	}
 	.rs-more a {
 		color: var(--sc-silver, #bdbdbc);

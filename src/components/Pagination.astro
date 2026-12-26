@@ -7,16 +7,18 @@
 import { getCollection } from 'astro:content';
 import { termsForGuide, termPath } from '../lib/glossary';
 import LibraryButton from './LibraryButton.astro';
+import OnThisPage from './OnThisPage.astro';
 import DoThis from './guide/DoThis.astro';
-import { isGuideId } from '../lib/library';
+import { isGuideId, isReferenceId } from '../lib/library';
 import { currentLocale, t, basePath, sectionLabel, splitId } from '../i18n';
 import { stagesFor, stagePath } from '../lib/start-path';
 import { relatedFor } from '../lib/related';
 
-const { pagination, entry } = Astro.locals.starlightRoute;
+const { pagination, entry, headings } = Astro.locals.starlightRoute;
 // Progress is keyed by the English id, so it carries across languages.
 const baseId = splitId(entry.id).base;
 const isGuide = isGuideId(baseId);
+const isReference = isReferenceId(baseId);
 // Glossary terms this guide uses, linked both ways for readers (and search engines).
 // The glossary is English only for now.
 const words = termsForGuide(baseId);
@@ -69,7 +71,8 @@ const related = locale === 'en' && isGuide ? await relatedFor(baseId, [...skip, 
 	})();
 </script>
 
-{isGuide && <LibraryButton kind="done" id={baseId} title={entry.data.title} section={baseId.split('/')[0]} />}
+{isGuide && headings.filter((h) => h.depth === 2).length >= 4 && <OnThisPage />}
+{isGuide && !isReference && <LibraryButton kind="done" id={baseId} title={entry.data.title} section={baseId.split('/')[0]} />}
 {
 	words.length > 0 && (
 		<aside class="words print:hidden" aria-labelledby="words-h">
@@ -148,7 +151,7 @@ const related = locale === 'en' && isGuide ? await relatedFor(baseId, [...skip, 
 
 {
 	(p || n) && (
-		<nav class="pager print:hidden" aria-label={L.more} data-lib-mark data-pager data-prev={p?.href} data-next={n?.href}>
+		<nav class="pager print:hidden" aria-label={L.more} data-lib-mark data-pager data-prev={p?.href} data-next={n?.href} data-no-swipe-nav={isReference || undefined}>
 			{n && (
 				<a class="next" href={n.href} rel="next" data-section={n.section} data-astro-prefetch="viewport">
 					<span class="eyebrow">{L.upNext}{n.kicker && <> · {n.kicker}</>}</span>
@@ -181,7 +184,7 @@ const related = locale === 'en' && isGuide ? await relatedFor(baseId, [...skip, 
 	const prevHref = pager?.dataset.prev;
 	const touch = matchMedia('(pointer: coarse)').matches;
 
-	if (pager && pill && touch && (nextHref || prevHref)) {
+	if (pager && pill && touch && !pager.hasAttribute('data-no-swipe-nav') && (nextHref || prevHref)) {
 		pager.querySelector<HTMLElement>('[data-swipe-hint]')!.hidden = false;
 		const label = pill.querySelector('span')!;
 		const title = (rel: string) => pager.querySelector(`[rel="${rel}"] :is(.title, .ptitle)`)?.textContent ?? '';
@@ -284,7 +287,7 @@ const related = locale === 'en' && isGuide ? await relatedFor(baseId, [...skip, 
 		display: grid;
 		gap: 0.7rem;
 		padding: 1rem 1.1rem;
-		border-radius: var(--sc-card-radius, 20px);
+		border-radius: var(--sc-card-radius);
 		border: 1px solid var(--sc-accent-line, rgb(195 166 255 / 0.32));
 		background: linear-gradient(160deg, rgb(195 166 255 / 0.08), transparent 60%), var(--sc-card-bg, #0f0e11);
 	}
@@ -296,7 +299,7 @@ const related = locale === 'en' && isGuide ? await relatedFor(baseId, [...skip, 
 		justify-content: space-between;
 		gap: 1rem;
 		margin: 0;
-		font-size: 0.82rem;
+		font-size: var(--sc-text-xs);
 		color: var(--sc-steel, #8a8a89);
 	}
 	.path-k a {
@@ -325,12 +328,12 @@ const related = locale === 'en' && isGuide ? await relatedFor(baseId, [...skip, 
 		text-decoration: none;
 	}
 	.path-next span {
-		font-size: 0.78rem;
+		font-size: var(--sc-text-2xs);
 		color: var(--sc-steel, #8a8a89);
 	}
 	.path-next strong {
 		color: var(--sc-ivory, #f5f5f4);
-		font-size: 1.02rem;
+		font-size: var(--sc-text-base);
 	}
 	.path-next:hover strong {
 		text-decoration: underline;
@@ -359,7 +362,7 @@ const related = locale === 'en' && isGuide ? await relatedFor(baseId, [...skip, 
 		display: grid;
 		gap: 0.15rem;
 		padding: 0.75rem 1rem;
-		border-radius: 14px;
+		border-radius: var(--sc-radius-sm);
 		border: 1px solid var(--sc-line-strong);
 		color: var(--sc-platinum);
 	}
@@ -398,7 +401,7 @@ const related = locale === 'en' && isGuide ? await relatedFor(baseId, [...skip, 
 	.words a {
 		display: inline-block;
 		padding: 0.35rem 0.8rem;
-		border-radius: 999px;
+		border-radius: var(--sc-radius-pill);
 		border: 1px solid var(--sc-line-strong);
 		color: var(--sc-platinum);
 		font-size: var(--sc-text-sm);
@@ -425,13 +428,13 @@ const related = locale === 'en' && isGuide ? await relatedFor(baseId, [...skip, 
 		display: grid;
 		gap: 0.35rem;
 		padding: 1.25rem 4.5rem 1.35rem 1.25rem;
-		border-radius: 24px;
+		border-radius: var(--sc-radius-lg);
 		border: 1px solid var(--sc-card-border);
 		background: var(--sc-card-bg);
 		color: var(--sc-ivory);
 		transition:
-			transform 0.15s,
-			border-color 0.2s;
+			transform var(--sc-dur-instant),
+			border-color var(--sc-dur-quick);
 	}
 	.next:hover {
 		border-color: var(--accent, var(--sc-ion));
@@ -441,12 +444,12 @@ const related = locale === 'en' && isGuide ? await relatedFor(baseId, [...skip, 
 		transform: scale(0.98);
 	}
 	.eyebrow {
-		font-size: 0.78rem;
+		font-size: var(--sc-text-2xs);
 		font-weight: 600;
 		color: var(--accent, var(--sc-ion));
 	}
 	.title {
-		font: 700 clamp(1.35rem, 5vw, 1.75rem) / 1.12 var(--sc-font-display);
+		font: 700 var(--sc-text-xl) / 1.12 var(--sc-font-display);
 		letter-spacing: -0.02em;
 	}
 	.go {
@@ -477,10 +480,10 @@ const related = locale === 'en' && isGuide ? await relatedFor(baseId, [...skip, 
 		align-items: center;
 		gap: 0.75rem;
 		padding: 0.85rem 1.1rem;
-		border-radius: 18px;
+		border-radius: var(--sc-radius-lg);
 		border: 1px solid var(--sc-line);
 		color: var(--sc-silver);
-		transition: transform 0.15s;
+		transition: transform var(--sc-dur-instant);
 	}
 	.prev .eyebrow {
 		display: block;
@@ -493,7 +496,7 @@ const related = locale === 'en' && isGuide ? await relatedFor(baseId, [...skip, 
 	.hint {
 		margin: 0.25rem 0 0;
 		text-align: center;
-		font-size: 0.78rem;
+		font-size: var(--sc-text-2xs);
 		color: var(--sc-steel);
 	}
 
@@ -505,11 +508,11 @@ const related = locale === 'en' && isGuide ? await relatedFor(baseId, [...skip, 
 		top: 50%;
 		max-width: min(70vw, 18rem);
 		padding: 0.6rem 0.95rem;
-		border-radius: 999px;
+		border-radius: var(--sc-radius-pill);
 		background: rgb(20 18 22 / 0.94);
 		border: 1px solid var(--sc-line-strong);
 		color: var(--sc-ivory);
-		font-size: 0.82rem;
+		font-size: var(--sc-text-xs);
 		font-weight: 600;
 		white-space: nowrap;
 		overflow: hidden;

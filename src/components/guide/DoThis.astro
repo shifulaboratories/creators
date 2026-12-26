@@ -39,7 +39,7 @@ const { moves, title = G.doThis } = Astro.props;
 	.do {
 		margin-top: 1.5rem;
 		padding: 1.15rem 1.15rem 0.4rem;
-		border-radius: 20px;
+		border-radius: var(--sc-radius-lg);
 		border: 1px solid var(--sc-card-border);
 		background: var(--sc-card-bg);
 	}
@@ -77,25 +77,25 @@ const { moves, title = G.doThis } = Astro.props;
 		border-radius: 50%;
 		background: color-mix(in srgb, var(--accent, var(--sc-ion)) 22%, transparent);
 		color: var(--accent, var(--sc-ion));
-		font: 700 0.8rem / 1 var(--sc-font-display);
+		font: 700 var(--sc-text-xs) / 1 var(--sc-font-display);
 	}
 	.do-what {
 		margin: 0;
-		font-size: 1.05rem;
+		font-size: var(--sc-text-base);
 		line-height: 1.4;
 		font-weight: 600;
 		color: var(--sc-ivory);
 	}
 	.do-why {
 		margin: 0.3rem 0 0;
-		font-size: 0.92rem;
+		font-size: var(--sc-text-sm);
 		line-height: 1.5;
 		color: var(--sc-silver);
 	}
 	.do-src {
 		display: inline-block;
 		margin-left: 0.35rem;
-		font-size: 0.75rem;
+		font-size: var(--sc-text-2xs);
 		color: var(--sc-steel);
 	}
 	.do-src::before {

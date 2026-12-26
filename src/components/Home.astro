@@ -10,6 +10,7 @@ import TabBar from '../components/TabBar.astro';
 import FontPreload from '../components/FontPreload.astro';
 import Icon3D from '../components/Icon3D.astro';
 import HomeHero from './home/HomeHero.astro';
+import WelcomeBack from './home/WelcomeBack.astro';
 import Inside from './home/Inside.astro';
 import { getNews } from '../lib/news';
 import lockup from '../assets/logo-lockup.svg';
@@ -132,7 +133,9 @@ const homeJsonLd = {
 		</header>
 
 		<main>
-			<HomeHero guideCount={guideCount} newsCount={newsCount} />
+			<HomeHero guideCount={guideCount} newsCount={newsCount}>
+				<WelcomeBack slot="top" />
+			</HomeHero>
 
 			<!-- 2026-12-06: no submissions or AI; the offer check runs on the phone only. -->
 			<section class="job job-offer reveal" aria-labelledby="job-offer-h">
@@ -345,11 +348,11 @@ const homeJsonLd = {
 		height: 2.25rem;
 		padding: 0 0.9rem;
 		border: 1px solid var(--sc-line-strong);
-		border-radius: 999px;
+		border-radius: var(--sc-radius-pill);
 		color: var(--sc-silver);
-		font-size: 0.88rem;
+		font-size: var(--sc-text-sm);
 		text-decoration: none;
-		transition: color 0.15s, border-color 0.15s;
+		transition: color var(--sc-dur-instant), border-color var(--sc-dur-instant);
 	}
 	.search-pill:hover {
 		color: var(--sc-ivory);
@@ -387,7 +390,7 @@ const homeJsonLd = {
 		margin: 0 auto 1rem;
 		padding: 1.4rem 1.25rem 1.5rem;
 		border: 1px solid var(--sc-card-border, var(--sc-line));
-		border-radius: var(--sc-card-radius, 20px);
+		border-radius: var(--sc-card-radius);
 		background: var(--sc-card-bg, #0f0e11);
 	}
 	.job-offer {
@@ -411,12 +414,12 @@ const homeJsonLd = {
 	.offer-form input {
 		width: 100%;
 		padding: 0.85rem 1rem;
-		border-radius: 14px;
+		border-radius: var(--sc-radius-sm);
 		border: 1px solid var(--sc-line-strong);
 		background: rgb(255 255 255 / 0.04);
 		color: var(--sc-ivory);
 		font: inherit;
-		font-size: 1rem;
+		font-size: var(--sc-text-base);
 		resize: vertical;
 	}
 	.offer-row {
@@ -437,7 +440,7 @@ const homeJsonLd = {
 		flex: none;
 		padding: 0 1.2rem;
 		border: 0;
-		border-radius: 999px;
+		border-radius: var(--sc-radius-pill);
 		font: inherit;
 		font-weight: 600;
 		cursor: pointer;
@@ -445,7 +448,7 @@ const homeJsonLd = {
 	.job-fine {
 		margin: 0.75rem 0 0;
 		color: var(--sc-steel, #8f8e94);
-		font-size: 0.85rem;
+		font-size: var(--sc-text-xs);
 		line-height: 1.5;
 	}
 	.job-fine a,
@@ -461,7 +464,7 @@ const homeJsonLd = {
 		gap: 0.4rem;
 		padding: 0.3rem;
 		border: 1px solid var(--sc-line);
-		border-radius: 999px;
+		border-radius: var(--sc-radius-pill);
 	}
 	.stage-pick button {
 		display: inline-flex;
@@ -470,11 +473,11 @@ const homeJsonLd = {
 		gap: 0.4rem;
 		padding: 0.4rem 0.25rem;
 		border: 0;
-		border-radius: 999px;
+		border-radius: var(--sc-radius-pill);
 		background: none;
 		color: var(--sc-silver);
 		font: inherit;
-		font-size: 0.92rem;
+		font-size: var(--sc-text-sm);
 		cursor: pointer;
 	}
 	.job-sub {
@@ -489,16 +492,16 @@ const homeJsonLd = {
 		justify-content: space-between;
 		gap: 0.25rem 1rem;
 		padding: 0.95rem 1.1rem;
-		border-radius: 14px;
+		border-radius: var(--sc-radius-sm);
 		background: var(--sc-ivory, #f5f5f4);
 		color: #050505;
 		font-weight: 650;
 		text-decoration: none;
-		transition: transform 0.2s ease;
+		transition: transform var(--sc-dur-quick) var(--sc-ease-press);
 	}
 	.job-cta span {
 		font-weight: 500;
-		font-size: 0.85rem;
+		font-size: var(--sc-text-xs);
 		opacity: 0.65;
 	}
 	.job-cta:hover {
@@ -531,7 +534,7 @@ const homeJsonLd = {
 		gap: 0.75rem;
 		padding: 0.8rem 0.9rem;
 		border: 1px solid var(--sc-line);
-		border-radius: 14px;
+		border-radius: var(--sc-radius-sm);
 		text-decoration: none;
 		counter-increment: move;
 	}
@@ -545,7 +548,7 @@ const homeJsonLd = {
 		border-radius: 50%;
 		background: var(--sc-accent-tint, rgb(195 166 255 / 0.14));
 		color: var(--sc-accent, #c3a6ff);
-		font-size: 0.85rem;
+		font-size: var(--sc-text-xs);
 		font-weight: 600;
 	}
 	.stage-plan li strong {
@@ -555,7 +558,7 @@ const homeJsonLd = {
 	}
 	.stage-plan li span {
 		color: var(--sc-steel, #8f8e94);
-		font-size: 0.82rem;
+		font-size: var(--sc-text-xs);
 	}
 	.popular-wrap {
 		padding: clamp(3rem, 7vw, 5rem) 0 2rem;
@@ -564,7 +567,7 @@ const homeJsonLd = {
 	.job h2 {
 		margin: 0 0 1.25rem;
 		font-family: var(--sc-font-display);
-		font-size: clamp(1.6rem, 4.6vw, 2.3rem);
+		font-size: var(--sc-text-2xl);
 		line-height: 1.1;
 		letter-spacing: -0.03em;
 		color: var(--sc-ivory);
@@ -573,7 +576,7 @@ const homeJsonLd = {
 	.eyebrow {
 		margin: 0 0 0.6rem;
 		color: var(--sc-accent);
-		font-size: 0.9rem;
+		font-size: var(--sc-text-sm);
 		font-weight: 500;
 	}
 	.popular {
@@ -595,13 +598,13 @@ const homeJsonLd = {
 		height: 100%;
 		padding: 1rem 1.1rem;
 		border: 1px solid var(--sc-card-border, var(--sc-line));
-		border-radius: 16px;
+		border-radius: var(--sc-radius-lg);
 		background: var(--sc-card-bg, #0f0e11);
 		color: var(--sc-ivory);
 		font-weight: 550;
 		line-height: 1.35;
 		text-decoration: none;
-		transition: border-color 0.2s;
+		transition: border-color var(--sc-dur-quick);
 	}
 	.popular a:hover {
 		border-color: rgb(195 166 255 / 0.45);
@@ -620,7 +623,7 @@ const homeJsonLd = {
 		transform: none;
 		transition:
 			opacity 0.6s ease calc(var(--i, 0) * 70ms),
-			transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--i, 0) * 70ms);
+			transform 0.7s var(--sc-ease-press) calc(var(--i, 0) * 70ms);
 	}
 	/* The hero is on screen at first paint, so its entrance is pure CSS and starts
 	   with the first frame instead of waiting for the script below to load (it used
@@ -628,7 +631,7 @@ const homeJsonLd = {
 	:global(html.js .hero .reveal) {
 		opacity: 1;
 		transform: none;
-		animation: hero-rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--i, 0) * 70ms) both;
+		animation: hero-rise 0.6s var(--sc-ease-press) calc(var(--i, 0) * 70ms) both;
 	}
 	@keyframes hero-rise {
 		from {
@@ -658,9 +661,9 @@ const homeJsonLd = {
 		display: block;
 		padding: 0.5rem 0.85rem;
 		border: 1px solid var(--sc-line-strong);
-		border-radius: 999px;
+		border-radius: var(--sc-radius-pill);
 		color: var(--sc-platinum);
-		font-size: 0.92rem;
+		font-size: var(--sc-text-sm);
 		text-decoration: none;
 	}
 	.asks a:hover,
@@ -684,7 +687,7 @@ const homeJsonLd = {
 		justify-content: center;
 		gap: 0.5rem 1.5rem;
 		margin: 1.5rem 0 0;
-		font-size: 0.92rem;
+		font-size: var(--sc-text-sm);
 	}
 	.more a {
 		color: var(--sc-silver);
@@ -700,7 +703,7 @@ const homeJsonLd = {
 	.trust h2 {
 		margin: 0 0 1.25rem;
 		font-family: var(--sc-font-display);
-		font-size: 1.35rem;
+		font-size: var(--sc-text-lg);
 		letter-spacing: -0.02em;
 		color: var(--sc-ivory);
 	}
@@ -724,11 +727,11 @@ const homeJsonLd = {
 	.trust strong {
 		color: var(--sc-ivory);
 		font-weight: 600;
-		font-size: 0.98rem;
+		font-size: var(--sc-text-sm);
 	}
 	.trust li span {
 		color: var(--sc-silver);
-		font-size: 0.92rem;
+		font-size: var(--sc-text-sm);
 		line-height: 1.55;
 	}
 	.trust-links {
@@ -736,7 +739,7 @@ const homeJsonLd = {
 		flex-wrap: wrap;
 		gap: 0.5rem 1.5rem;
 		margin: 1.5rem 0 0;
-		font-size: 0.92rem;
+		font-size: var(--sc-text-sm);
 	}
 	.trust-links a {
 		color: var(--sc-ivory);
@@ -757,7 +760,7 @@ const homeJsonLd = {
 		padding: 2rem clamp(1rem, 4vw, 2rem) 2.5rem;
 		border-top: 1px solid var(--sc-line);
 		color: var(--sc-silver);
-		font-size: 0.85rem;
+		font-size: var(--sc-text-xs);
 	}
 	.foot .lockup {
 		height: 22px;

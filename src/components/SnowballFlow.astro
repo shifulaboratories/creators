@@ -193,7 +193,7 @@ const radii = [42, 78, 114, 150];
 		fill: var(--sc-ivory);
 	}
 	.sb-core-t {
-		font: 700 10px var(--sc-font-display);
+		font: 700 var(--sc-text-2xs) var(--sc-font-display);
 		fill: var(--sc-obsidian);
 	}
 	.sb-steps {
@@ -208,13 +208,13 @@ const radii = [42, 78, 114, 150];
 		grid-template-columns: 1.6rem 1fr;
 		gap: 0.1rem 0.6rem;
 		padding: 0.55rem 0.7rem;
-		border-radius: 14px;
+		border-radius: var(--sc-radius-sm);
 		border: 1px solid var(--sc-line);
 		opacity: 0.55;
 		transition:
-			opacity 0.4s,
-			border-color 0.4s,
-			background 0.4s;
+			opacity var(--sc-dur-slow),
+			border-color var(--sc-dur-slow),
+			background var(--sc-dur-slow);
 	}
 	.sb-steps li[data-s='pass'],
 	.sb-steps li[data-s='stop'] {
@@ -235,23 +235,23 @@ const radii = [42, 78, 114, 150];
 		height: 1.6rem;
 		border-radius: 50%;
 		background: rgb(255 255 255 / 0.06);
-		font-size: 0.75rem;
+		font-size: var(--sc-text-2xs);
 		font-weight: 700;
 	}
 	.sb-steps strong {
 		display: block;
-		font-size: 0.9rem;
+		font-size: var(--sc-text-sm);
 		color: var(--sc-ivory);
 	}
 	.sb-steps span {
-		font-size: 0.78rem;
+		font-size: var(--sc-text-2xs);
 		line-height: 1.4;
 		color: var(--sc-silver);
 	}
 	.sb-state {
 		grid-column: 2;
 		font-style: normal;
-		font-size: 0.74rem;
+		font-size: var(--sc-text-2xs);
 		font-weight: 600;
 		color: var(--accent);
 	}
@@ -268,12 +268,12 @@ const radii = [42, 78, 114, 150];
 		grid-template-columns: 9.5rem 1fr;
 		align-items: center;
 		gap: 0.6rem;
-		font-size: 0.76rem;
+		font-size: var(--sc-text-2xs);
 		color: var(--sc-silver);
 	}
 	.sb-bar i {
 		height: 8px;
-		border-radius: 99px;
+		border-radius: var(--sc-radius-pill);
 		background: rgb(255 255 255 / 0.06);
 		overflow: hidden;
 	}
@@ -291,7 +291,7 @@ const radii = [42, 78, 114, 150];
 	.sb-verdict {
 		min-height: 2.6em;
 		margin: 1rem 0 0;
-		font-size: 0.92rem;
+		font-size: var(--sc-text-sm);
 		line-height: 1.5;
 		color: var(--sc-ivory);
 	}

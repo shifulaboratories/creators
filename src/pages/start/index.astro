@@ -25,7 +25,7 @@ const hashes = Object.fromEntries([...STAGES.map((s) => [s.id, stagePath(s.id)])
 <StarlightPage
 	frontmatter={{
 		title: 'Start here',
-		description: 'New to creating, or stuck? Pick your follower count and read one short path of guides in order: what matters at your size, and what to skip.',
+		description: 'New to creating, or stuck? Pick your follower count on your biggest platform and read one short path in order: what matters at your size, and what to skip.',
 		status: 'draft',
 		head: [{ tag: 'title', content: `Start here: what to read first at your size | ${SITE_NAME}` }],
 		tableOfContents: false,
@@ -40,7 +40,6 @@ const hashes = Object.fromEntries([...STAGES.map((s) => [s.id, stagePath(s.id)])
 		if (to) location.replace(to);
 	</script>
 	<div class="st not-content">
-		<p class="st-lead">Count followers on your biggest platform. Each path is eight or nine guides, read in order, and says what to ignore for now.</p>
 		<ol class="st-route" aria-label="Pick your size">
 			{
 				stages.map((s, i) => (
@@ -108,13 +107,6 @@ const hashes = Object.fromEntries([...STAGES.map((s) => [s.id, stagePath(s.id)])
 		display: grid;
 		gap: 1.5rem;
 	}
-	.st-lead {
-		margin: 0;
-		max-width: 40rem;
-		color: var(--sc-platinum);
-		font-size: var(--sc-text-lg, 1.2rem);
-		line-height: 1.5;
-	}
 	.st-route {
 		position: relative;
 		display: grid;
@@ -146,15 +138,15 @@ const hashes = Object.fromEntries([...STAGES.map((s) => [s.id, stagePath(s.id)])
 		gap: 0.55rem;
 		height: 100%;
 		padding: 1.25rem 1.25rem 1.1rem;
-		border-radius: var(--sc-card-radius, 20px);
+		border-radius: var(--sc-card-radius);
 		border: 1px solid var(--sc-card-border);
 		background: var(--sc-card-bg);
 		color: inherit;
 		text-decoration: none;
 		transition:
-			border-color 0.2s ease,
-			transform 0.2s ease,
-			background 0.2s ease;
+			border-color var(--sc-dur-quick) var(--sc-ease-press),
+			transform var(--sc-dur-quick) var(--sc-ease-press),
+			background var(--sc-dur-quick) var(--sc-ease-press);
 	}
 	.st-route a:hover {
 		border-color: color-mix(in srgb, var(--tint) 55%, transparent);
@@ -185,10 +177,10 @@ const hashes = Object.fromEntries([...STAGES.map((s) => [s.id, stagePath(s.id)])
 	}
 	.st-you {
 		padding: 0.1rem 0.5rem;
-		border-radius: 999px;
+		border-radius: var(--sc-radius-pill);
 		background: color-mix(in srgb, var(--tint) 20%, transparent);
 		color: var(--sc-ivory);
-		font-size: 0.72rem;
+		font-size: var(--sc-text-2xs);
 		font-weight: 600;
 	}
 	.st-you[hidden] {
@@ -196,14 +188,14 @@ const hashes = Object.fromEntries([...STAGES.map((s) => [s.id, stagePath(s.id)])
 	}
 	.st-title {
 		font-family: var(--sc-font-display);
-		font-size: clamp(1.3rem, 2.4vw, 1.55rem);
+		font-size: var(--sc-text-xl);
 		font-weight: 700;
 		line-height: 1.15;
 		color: var(--sc-ivory);
 	}
 	.st-focus {
 		color: var(--sc-silver);
-		font-size: 0.95rem;
+		font-size: var(--sc-text-sm);
 		line-height: 1.5;
 	}
 	.st-chapters {
@@ -211,7 +203,7 @@ const hashes = Object.fromEntries([...STAGES.map((s) => [s.id, stagePath(s.id)])
 		gap: 0.2rem;
 		margin-top: 0.15rem;
 		color: var(--sc-platinum);
-		font-size: 0.88rem;
+		font-size: var(--sc-text-sm);
 	}
 	.st-meta {
 		display: flex;
@@ -220,7 +212,7 @@ const hashes = Object.fromEntries([...STAGES.map((s) => [s.id, stagePath(s.id)])
 		margin-top: auto;
 		padding-top: 0.6rem;
 		color: var(--sc-steel);
-		font-size: 0.8rem;
+		font-size: var(--sc-text-xs);
 	}
 	.st-done {
 		color: var(--sc-ivory);
@@ -242,12 +234,12 @@ const hashes = Object.fromEntries([...STAGES.map((s) => [s.id, stagePath(s.id)])
 	.st-go {
 		color: var(--sc-ivory);
 		font-weight: 600;
-		font-size: 0.95rem;
+		font-size: var(--sc-text-sm);
 	}
 	.st-note {
 		margin: 0;
 		color: var(--sc-steel);
-		font-size: 0.9rem;
+		font-size: var(--sc-text-sm);
 	}
 	.st-note a {
 		color: var(--sc-platinum);

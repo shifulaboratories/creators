@@ -92,13 +92,13 @@ const guide = d.guide ?? p.guide;
 	.nw-mean {
 		margin: 1.5rem 0 0.5rem;
 		padding: 1.25rem 1.35rem 1.1rem;
-		border-radius: 20px;
+		border-radius: var(--sc-radius-lg);
 		border: 1px solid color-mix(in srgb, var(--sc-lime) 35%, transparent);
 		background: linear-gradient(180deg, rgb(195 166 255 / 0.07), rgb(195 166 255 / 0.02));
 	}
 	.nw-mean h2 {
 		margin: 0 0 0.6rem;
-		font-size: 1.15rem;
+		font-size: var(--sc-text-base);
 		color: var(--sc-lime);
 	}
 	.nw-mean ul {
@@ -121,19 +121,19 @@ const guide = d.guide ?? p.guide;
 		margin-bottom: 0.7rem;
 	}
 	.nw-src__by {
-		font-size: 0.85rem;
+		font-size: var(--sc-text-xs);
 		color: var(--sc-steel);
 	}
 	.nw-official {
 		margin-left: 0.5rem;
 		padding: 0.02rem 0.45rem;
-		border-radius: 999px;
-		font-size: 0.72rem;
+		border-radius: var(--sc-radius-pill);
+		font-size: var(--sc-text-2xs);
 		color: var(--sc-sage);
 		border: 1px solid rgb(143 181 154 / 0.5);
 	}
 	.nw-note {
-		font-size: 0.88rem;
+		font-size: var(--sc-text-sm);
 		color: var(--sc-steel);
 	}
 	.nw-next {
@@ -144,7 +144,7 @@ const guide = d.guide ?? p.guide;
 		justify-content: space-between;
 		align-items: center;
 		padding: 0.95rem 1.1rem;
-		border-radius: 14px;
+		border-radius: var(--sc-radius-sm);
 		border: 1px solid var(--sc-line-strong);
 		color: var(--sc-ivory);
 		text-decoration: none;

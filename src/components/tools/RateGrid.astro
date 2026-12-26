@@ -43,18 +43,18 @@ const { current, title = 'Rates by platform and size' } = Astro.props;
 		margin: 2rem 0 1rem;
 	}
 	.rg h2 {
-		font-size: 1.25rem;
+		font-size: var(--sc-text-lg);
 		margin: 0 0 0.6rem;
 	}
 	.rg-scroll {
 		overflow-x: auto;
 		border: 1px solid var(--sc-line);
-		border-radius: var(--sc-radius-md);
+		border-radius: var(--sc-radius-sm);
 	}
 	table {
 		width: 100%;
 		border-collapse: collapse;
-		font-size: 0.85rem;
+		font-size: var(--sc-text-xs);
 	}
 	th,
 	td {
@@ -64,7 +64,7 @@ const { current, title = 'Rates by platform and size' } = Astro.props;
 		white-space: nowrap;
 	}
 	thead th {
-		font-size: 0.75rem;
+		font-size: var(--sc-text-2xs);
 		color: var(--sc-steel);
 		font-weight: 600;
 	}
@@ -76,7 +76,7 @@ const { current, title = 'Rates by platform and size' } = Astro.props;
 		display: block;
 		font-weight: 400;
 		color: var(--sc-steel);
-		font-size: 0.7rem;
+		font-size: var(--sc-text-2xs);
 	}
 	tr:last-child > * {
 		border-bottom: 0;
@@ -84,7 +84,7 @@ const { current, title = 'Rates by platform and size' } = Astro.props;
 	td a {
 		display: inline-block;
 		padding: 0.3rem 0.55rem;
-		border-radius: 8px;
+		border-radius: var(--sc-radius-sm);
 		color: var(--sc-platinum);
 		text-decoration: none;
 		font-variant-numeric: tabular-nums;
@@ -98,7 +98,7 @@ const { current, title = 'Rates by platform and size' } = Astro.props;
 		font-weight: 650;
 	}
 	.rg p {
-		font-size: 0.78rem;
+		font-size: var(--sc-text-2xs);
 		color: var(--sc-steel);
 		margin: 0.5rem 0 0;
 	}

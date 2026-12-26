@@ -72,10 +72,10 @@ import { estimates, TAX_YEAR } from '../../lib/tax-data';
 		display: grid;
 		gap: 0.15rem;
 		padding: 0.85rem 0.9rem;
-		border-radius: 14px;
+		border-radius: var(--sc-radius-sm);
 		border: 1px solid var(--sc-line);
 		background: var(--sc-fill-subtle);
-		transition: opacity 0.2s;
+		transition: opacity var(--sc-dur-quick);
 	}
 	.dl-list li.is-past {
 		opacity: 0.5;
@@ -90,16 +90,16 @@ import { estimates, TAX_YEAR } from '../../lib/tax-data';
 		box-shadow: 0 0 28px -10px var(--accent);
 	}
 	.dl-q {
-		font-size: 0.72rem;
+		font-size: var(--sc-text-2xs);
 		font-weight: 600;
 		color: var(--accent);
 	}
 	.dl-date {
-		font: 600 1.15rem / 1.15 var(--sc-font-display);
+		font: 600 var(--sc-text-base) / 1.15 var(--sc-font-display);
 		color: var(--sc-ivory);
 	}
 	.dl-covers {
-		font-size: 0.75rem;
+		font-size: var(--sc-text-2xs);
 		color: var(--sc-steel);
 	}
 	.dl-badge:empty {
@@ -108,10 +108,10 @@ import { estimates, TAX_YEAR } from '../../lib/tax-data';
 	.dl-badge {
 		justify-self: start;
 		margin-top: 0.35rem;
-		font-size: 0.7rem;
+		font-size: var(--sc-text-2xs);
 		font-weight: 600;
 		padding: 0.15rem 0.55rem;
-		border-radius: 999px;
+		border-radius: var(--sc-radius-pill);
 		border: 1px solid var(--sc-line-strong);
 		color: var(--sc-silver);
 	}
@@ -125,7 +125,7 @@ import { estimates, TAX_YEAR } from '../../lib/tax-data';
 	}
 	.dl-next {
 		margin: 0.9rem 0 0;
-		font-size: 0.85rem;
+		font-size: var(--sc-text-xs);
 		color: var(--sc-silver);
 	}
 </style>

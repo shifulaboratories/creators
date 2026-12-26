@@ -41,7 +41,7 @@ const { title = G.details, hint } = Astro.props;
 <style>
 	.dd {
 		margin: 1.25rem 0;
-		border-radius: 18px;
+		border-radius: var(--sc-radius-lg);
 		border: 1px solid var(--sc-line);
 		background: rgb(255 255 255 / 0.015);
 	}
@@ -60,15 +60,19 @@ const { title = G.details, hint } = Astro.props;
 	summary::-webkit-details-marker {
 		display: none;
 	}
+	/* Starlight draws its own arrow on every summary; ours has the plus. */
+	:global(.sl-markdown-content) .dd > summary::before {
+		content: none;
+	}
 	.dd-title {
 		font-family: var(--sc-font-display);
-		font-size: 1.05rem;
+		font-size: var(--sc-text-base);
 		font-weight: 700;
 		color: var(--sc-ivory);
 	}
 	.dd-hint {
 		grid-row: 2;
-		font-size: 0.82rem;
+		font-size: var(--sc-text-xs);
 		color: var(--sc-steel);
 	}
 	.dd-icon {
@@ -89,7 +93,7 @@ const { title = G.details, hint } = Astro.props;
 		height: 1.5px;
 		background: var(--sc-silver);
 		transform: translate(-50%, -50%);
-		transition: transform 0.2s ease;
+		transition: transform var(--sc-dur-quick) var(--sc-ease-press);
 	}
 	.dd-icon::after {
 		transform: translate(-50%, -50%) rotate(90deg);

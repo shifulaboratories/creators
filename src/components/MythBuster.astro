@@ -42,9 +42,9 @@ const vClass: Record<string, string> = { false: 'is-false', misleading: 'is-mis'
 	.mb-card {
 		--v: var(--sc-ember);
 		border: 1px solid var(--sc-line);
-		border-radius: 14px;
+		border-radius: var(--sc-radius-sm);
 		background: rgb(255 255 255 / 0.02);
-		transition: border-color 0.25s;
+		transition: border-color var(--sc-dur-base);
 	}
 	.mb-card.is-mis {
 		--v: var(--sc-champagne);
@@ -70,20 +70,20 @@ const vClass: Record<string, string> = { false: 'is-false', misleading: 'is-mis'
 	summary:focus-visible {
 		outline: 2px solid var(--accent);
 		outline-offset: 2px;
-		border-radius: 14px;
+		border-radius: var(--sc-radius-sm);
 	}
 	.mb-claim {
-		font-size: 0.98rem;
+		font-size: var(--sc-text-sm);
 		font-weight: 600;
 		color: var(--sc-ivory);
 		line-height: 1.35;
 	}
 	.mb-verdict {
 		font-family: var(--sc-font-mono);
-		font-size: 0.64rem;
+		font-size: var(--sc-text-2xs);
 		letter-spacing: 0;
 		padding: 0.15rem 0.55rem;
-		border-radius: 999px;
+		border-radius: var(--sc-radius-pill);
 		color: var(--v);
 		border: 1px solid color-mix(in srgb, var(--v) 60%, transparent);
 		background: color-mix(in srgb, var(--v) 10%, transparent);
@@ -96,7 +96,7 @@ const vClass: Record<string, string> = { false: 'is-false', misleading: 'is-mis'
 		border-bottom: 1.5px solid var(--sc-silver);
 		rotate: 45deg;
 		translate: 0 -2px;
-		transition: rotate 0.25s;
+		transition: rotate var(--sc-dur-base);
 	}
 	.mb-card[open] .mb-chev {
 		rotate: 225deg;
@@ -104,7 +104,7 @@ const vClass: Record<string, string> = { false: 'is-false', misleading: 'is-mis'
 	}
 	.mb-body {
 		padding: 0 1rem 1rem;
-		animation: mb-in 0.3s ease both;
+		animation: mb-in var(--sc-dur-slow) var(--sc-ease-press) both;
 	}
 	@keyframes mb-in {
 		from {
@@ -114,13 +114,13 @@ const vClass: Record<string, string> = { false: 'is-false', misleading: 'is-mis'
 	}
 	.mb-body p {
 		margin: 0 0 0.5rem;
-		font-size: 0.9rem;
+		font-size: var(--sc-text-sm);
 		line-height: 1.55;
 		color: var(--sc-silver);
 	}
 	.mb-src {
 		font-family: var(--sc-font-mono);
-		font-size: 0.72rem !important;
+		font-size: var(--sc-text-2xs) !important;
 	}
 	.mb-src a {
 		color: var(--accent);

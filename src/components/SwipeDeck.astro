@@ -98,13 +98,13 @@ const cards = source.map((c, i) => ({ ...c, ...(L.cards[i] ?? {}), href: localiz
 	.sd-kicker {
 		margin: 0;
 		font-family: var(--sc-font-mono);
-		font-size: 0.68rem;
+		font-size: var(--sc-text-2xs);
 		letter-spacing: 0;
 		color: var(--sc-ion);
 	}
 	.sd-title {
 		margin: 0.2rem 0 0;
-		font-size: clamp(1.3rem, 4vw, 1.75rem);
+		font-size: var(--sc-text-xl);
 		letter-spacing: -0.02em;
 		color: var(--sc-ivory);
 		border: 0;
@@ -126,12 +126,12 @@ const cards = source.map((c, i) => ({ ...c, ...(L.cards[i] ?? {}), href: localiz
 		border: 1px solid var(--sc-line-strong);
 		background: rgb(255 255 255 / 0.03);
 		color: var(--sc-ivory);
-		font-size: 1.3rem;
+		font-size: var(--sc-text-lg);
 		line-height: 1;
 		cursor: pointer;
 		transition:
-			border-color 0.2s,
-			background 0.2s;
+			border-color var(--sc-dur-quick),
+			background var(--sc-dur-quick);
 	}
 	.sd-arrows button:hover {
 		border-color: var(--sc-line-bright);
@@ -154,7 +154,7 @@ const cards = source.map((c, i) => ({ ...c, ...(L.cards[i] ?? {}), href: localiz
 		height: 100%;
 		width: 0;
 		background: var(--sc-ivory);
-		transition: width 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+		transition: width var(--sc-dur-slow) var(--sc-ease-press);
 	}
 	.sd-progress span.on i {
 		width: 100%;
@@ -175,7 +175,7 @@ const cards = source.map((c, i) => ({ ...c, ...(L.cards[i] ?? {}), href: localiz
 	.sd-track:focus-visible {
 		outline: 2px solid var(--sc-ion);
 		outline-offset: 4px;
-		border-radius: 20px;
+		border-radius: var(--sc-radius-lg);
 	}
 	.sd-card {
 		position: relative;
@@ -186,7 +186,7 @@ const cards = source.map((c, i) => ({ ...c, ...(L.cards[i] ?? {}), href: localiz
 		gap: 0.6rem;
 		min-height: 22rem;
 		padding: 1.25rem 1.2rem 1.1rem;
-		border-radius: 22px;
+		border-radius: var(--sc-radius-lg);
 		border: 1px solid var(--sc-card-border);
 		background: #0c0c0c;
 		color: var(--sc-ivory);
@@ -195,8 +195,8 @@ const cards = source.map((c, i) => ({ ...c, ...(L.cards[i] ?? {}), href: localiz
 		isolation: isolate;
 		-webkit-tap-highlight-color: transparent;
 		transition:
-			transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
-			border-color 0.25s;
+			transform var(--sc-dur-base) var(--sc-ease-press),
+			border-color var(--sc-dur-base);
 	}
 	.sd-card:hover {
 		border-color: color-mix(in srgb, var(--accent) 60%, transparent);
@@ -215,7 +215,7 @@ const cards = source.map((c, i) => ({ ...c, ...(L.cards[i] ?? {}), href: localiz
 	}
 	.sd-ck {
 		font-family: var(--sc-font-mono);
-		font-size: 0.66rem;
+		font-size: var(--sc-text-2xs);
 		letter-spacing: 0;
 		color: var(--accent);
 	}
@@ -231,7 +231,7 @@ const cards = source.map((c, i) => ({ ...c, ...(L.cards[i] ?? {}), href: localiz
 		color: transparent;
 	}
 	.sd-text {
-		font-size: 1.02rem;
+		font-size: var(--sc-text-base);
 		line-height: 1.45;
 		color: var(--sc-ivory);
 	}
@@ -242,7 +242,7 @@ const cards = source.map((c, i) => ({ ...c, ...(L.cards[i] ?? {}), href: localiz
 		padding-top: 0.7rem;
 		border-top: 1px solid var(--sc-line);
 		font-family: var(--sc-font-mono);
-		font-size: 0.68rem;
+		font-size: var(--sc-text-2xs);
 	}
 	.sd-src {
 		color: var(--sc-silver);

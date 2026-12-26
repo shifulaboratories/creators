@@ -84,7 +84,7 @@ const tag = { platform: 'From the platform', code: 'From the code' };
 		display: flex;
 		justify-content: space-between;
 		gap: 1rem;
-		font-size: 0.72rem;
+		font-size: var(--sc-text-2xs);
 		color: var(--sc-steel);
 		margin-bottom: 0.5rem;
 	}
@@ -94,7 +94,7 @@ const tag = { platform: 'From the platform', code: 'From the code' };
 	.rs-rail {
 		position: relative;
 		height: 10px;
-		border-radius: 999px;
+		border-radius: var(--sc-radius-pill);
 		background: linear-gradient(90deg, var(--sc-rose), color-mix(in srgb, var(--sc-rose) 30%, var(--sc-cyan)) 50%, var(--sc-cyan));
 		opacity: 0.75;
 	}
@@ -118,7 +118,7 @@ const tag = { platform: 'From the platform', code: 'From the code' };
 		transform: translateX(-50%);
 		display: grid;
 		justify-items: center;
-		transition: left 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+		transition: left 0.6s var(--sc-ease-press);
 	}
 	.rs-pin[hidden] {
 		display: none;
@@ -130,11 +130,11 @@ const tag = { platform: 'From the platform', code: 'From the code' };
 		background: var(--accent);
 	}
 	.rs-pin b {
-		font-size: 0.76rem;
+		font-size: var(--sc-text-2xs);
 		font-weight: 600;
 		white-space: nowrap;
 		padding: 0.3rem 0.65rem;
-		border-radius: 999px;
+		border-radius: var(--sc-radius-pill);
 		color: #0a0a0a;
 		background: var(--accent);
 		box-shadow: 0 10px 24px -12px var(--accent);
@@ -159,25 +159,25 @@ const tag = { platform: 'From the platform', code: 'From the code' };
 	}
 	@media (max-width: 30rem) {
 		.rs-pin b {
-			font-size: 0.68rem;
+			font-size: var(--sc-text-2xs);
 			padding: 0.25rem 0.5rem;
 		}
 	}
 	.rs-proof {
 		padding: 0.85rem 1rem;
-		border-radius: 14px;
+		border-radius: var(--sc-radius-sm);
 		background: color-mix(in srgb, var(--accent) 7%, transparent);
 		border: 1px solid var(--sc-card-border);
 	}
 	.rs-proof p {
 		margin: 0;
-		font-size: 0.9rem;
+		font-size: var(--sc-text-sm);
 		line-height: 1.5;
 		color: var(--sc-platinum);
 	}
 	.rs-proof .rs-cite {
 		margin-top: 0.5rem;
-		font-size: 0.78rem;
+		font-size: var(--sc-text-2xs);
 		color: var(--sc-silver);
 	}
 	.rs-sr {

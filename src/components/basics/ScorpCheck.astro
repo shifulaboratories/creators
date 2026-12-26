@@ -98,7 +98,7 @@ import { TAX_YEAR } from '../../lib/tax-data';
 	}
 	.sx-inputs label {
 		display: grid;
-		font-size: 0.85rem;
+		font-size: var(--sc-text-xs);
 		color: var(--sc-silver);
 	}
 	.sx-inputs label > span {
@@ -111,7 +111,7 @@ import { TAX_YEAR } from '../../lib/tax-data';
 		font-variant-numeric: tabular-nums;
 	}
 	.sx-inputs small {
-		font-size: 0.72rem;
+		font-size: var(--sc-text-2xs);
 		color: var(--sc-steel);
 	}
 	.sx-compare {
@@ -124,20 +124,20 @@ import { TAX_YEAR } from '../../lib/tax-data';
 		gap: 0.2rem;
 		padding: 0.85rem 0.9rem;
 		border: 1px solid var(--sc-line);
-		border-radius: 12px;
+		border-radius: var(--sc-radius-sm);
 		background: var(--sc-fill-subtle);
 	}
 	.sx-col__label {
-		font-size: 0.75rem;
+		font-size: var(--sc-text-2xs);
 		color: var(--sc-steel);
 	}
 	.sx-col b {
-		font: 600 1.4rem / 1.1 var(--sc-font-display);
+		font: 600 var(--sc-text-xl) / 1.1 var(--sc-font-display);
 		color: var(--sc-ivory);
 		font-variant-numeric: tabular-nums;
 	}
 	.sx-col small {
-		font-size: 0.72rem;
+		font-size: var(--sc-text-2xs);
 		color: var(--sc-silver);
 	}
 	.sx-verdict {
@@ -147,7 +147,7 @@ import { TAX_YEAR } from '../../lib/tax-data';
 		align-items: baseline;
 		gap: 0.3rem 0.75rem;
 		padding: 0.9rem 1rem;
-		border-radius: 14px;
+		border-radius: var(--sc-radius-sm);
 		--c: var(--sc-jade);
 		border: 1px solid var(--sc-card-border);
 		background: color-mix(in srgb, var(--c) 10%, transparent);
@@ -159,12 +159,12 @@ import { TAX_YEAR } from '../../lib/tax-data';
 		--c: var(--sc-rose);
 	}
 	.sx-verdict__value {
-		font: 700 1.6rem / 1 var(--sc-font-display);
+		font: 700 var(--sc-text-xl) / 1 var(--sc-font-display);
 		color: var(--c);
 		font-variant-numeric: tabular-nums;
 	}
 	.sx-verdict__text {
-		font-size: 0.9rem;
+		font-size: var(--sc-text-sm);
 		color: var(--sc-platinum);
 	}
 </style>

@@ -54,7 +54,7 @@ const { id, title, caption } = Astro.props;
 		aspect-ratio: 16 / 9;
 		padding: 0;
 		border: 1px solid var(--sc-line);
-		border-radius: 18px;
+		border-radius: var(--sc-radius-lg);
 		overflow: hidden;
 		background: #111;
 		cursor: pointer;
@@ -83,7 +83,7 @@ const { id, title, caption } = Astro.props;
 		place-items: center;
 		width: 60px;
 		height: 60px;
-		border-radius: 999px;
+		border-radius: var(--sc-radius-pill);
 		background: var(--accent);
 		color: #0a0a0a;
 		box-shadow: 0 8px 32px -6px var(--accent);
@@ -96,7 +96,7 @@ const { id, title, caption } = Astro.props;
 		z-index: 1;
 		text-align: left;
 		font-weight: 600;
-		font-size: 0.95rem;
+		font-size: var(--sc-text-sm);
 		color: #fff;
 	}
 	:global(.yt-iframe) {
@@ -104,11 +104,11 @@ const { id, title, caption } = Astro.props;
 		width: 100%;
 		aspect-ratio: 16 / 9;
 		border: 0;
-		border-radius: 18px;
+		border-radius: var(--sc-radius-lg);
 	}
 	.yt figcaption {
 		margin-top: 0.5rem;
-		font-size: 0.78rem;
+		font-size: var(--sc-text-2xs);
 		color: var(--sc-silver);
 	}
 	.yt figcaption a {

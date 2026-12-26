@@ -182,7 +182,7 @@ const payload = platforms.map(({ key, name, pct, procPct, procFixed }) => ({ key
 	.fm-split i {
 		display: block;
 		height: 100%;
-		transition: width 0.45s var(--sc-ease-settle, ease);
+		transition: width var(--sc-dur-slow) var(--sc-ease-settle);
 	}
 	.s-plat {
 		--c: var(--sc-steel);

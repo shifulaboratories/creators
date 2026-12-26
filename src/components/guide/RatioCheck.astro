@@ -57,14 +57,14 @@ const { title, top, bottom, result, note, topDefault = 120, bottomDefault = 8000
 	.rc {
 		margin: 1.75rem 0;
 		padding: 1.1rem;
-		border-radius: 20px;
+		border-radius: var(--sc-radius-lg);
 		border: 1px solid var(--sc-line-strong);
 		background: rgb(255 255 255 / 0.025);
 	}
 	.rc-title {
 		margin: 0 0 0.8rem;
 		font-family: var(--sc-font-display);
-		font-size: 1.1rem;
+		font-size: var(--sc-text-base);
 		font-weight: 700;
 		color: var(--sc-ivory);
 	}
@@ -77,17 +77,17 @@ const { title, top, bottom, result, note, topDefault = 120, bottomDefault = 8000
 	label {
 		display: grid;
 		gap: 0.35rem;
-		font-size: 0.8rem;
+		font-size: var(--sc-text-xs);
 		color: var(--sc-silver);
 	}
 	input {
 		width: 100%;
 		padding: 0.6rem 0.75rem;
-		border-radius: 12px;
+		border-radius: var(--sc-radius-sm);
 		border: 1px solid var(--sc-line-strong);
 		background: var(--sc-carbon);
 		color: var(--sc-ivory);
-		font: 600 1.05rem / 1.2 var(--sc-font-sans);
+		font: 600 var(--sc-text-base) / 1.2 var(--sc-font-sans);
 		font-variant-numeric: tabular-nums;
 	}
 	input:focus-visible {
@@ -97,23 +97,23 @@ const { title, top, bottom, result, note, topDefault = 120, bottomDefault = 8000
 	.rc-div {
 		padding-bottom: 0.6rem;
 		color: var(--sc-steel);
-		font-size: 1.1rem;
+		font-size: var(--sc-text-base);
 	}
 	.rc-out {
 		margin: 0.9rem 0 0;
-		font-size: 0.95rem;
+		font-size: var(--sc-text-sm);
 		color: var(--sc-silver);
 	}
 	.rc-out strong {
 		font-family: var(--sc-font-display);
-		font-size: 1.7rem;
+		font-size: var(--sc-text-xl);
 		color: var(--sc-jade);
 		font-variant-numeric: tabular-nums;
 		margin-right: 0.3rem;
 	}
 	.rc-note {
 		margin: 0.5rem 0 0;
-		font-size: 0.82rem;
+		font-size: var(--sc-text-xs);
 		line-height: 1.45;
 		color: var(--sc-steel);
 	}

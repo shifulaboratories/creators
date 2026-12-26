@@ -91,7 +91,7 @@ const groups = navFor(locale);
 		padding: 0.3rem 0.5rem calc(0.3rem + env(safe-area-inset-bottom));
 		border-top: 1px solid rgb(255 255 255 / 0.08);
 		background: #0b0a0d;
-		transition: transform 0.25s ease;
+		transition: transform var(--sc-dur-base) var(--sc-ease-press);
 	}
 	.tabbar.is-hidden {
 		transform: translateY(100%);
@@ -125,7 +125,7 @@ const groups = navFor(locale);
 		stroke-linejoin: round;
 	}
 	.tab span {
-		font-size: 0.66rem;
+		font-size: var(--sc-text-2xs);
 		font-weight: 500;
 	}
 	.tab.on {
@@ -137,7 +137,7 @@ const groups = navFor(locale);
 	.tab:focus-visible {
 		outline: 2px solid var(--sc-ion, #c3a6ff);
 		outline-offset: -2px;
-		border-radius: 10px;
+		border-radius: var(--sc-radius-sm);
 	}
 	@media (prefers-reduced-motion: reduce) {
 		.tabbar {

@@ -49,7 +49,7 @@ import { repurpose } from '../../lib/grow-data';
 <style>
 	.rp-source { display: grid; justify-items: center; gap: 0.35rem; margin: 0.25rem 0 1rem; }
 	.rp-node {
-		padding: 0.5rem 0.9rem; border-radius: 999px; font-size: 0.85rem; font-weight: 600; text-align: center;
+		padding: 0.5rem 0.9rem; border-radius: var(--sc-radius-pill); font-size: var(--sc-text-xs); font-weight: 600; text-align: center;
 		border: 1px solid var(--sc-line-strong); background: rgb(255 255 255 / 0.04); color: var(--sc-ivory);
 	}
 	.rp-node.is-master { border-color: color-mix(in srgb, var(--accent) 50%, transparent); box-shadow: 0 0 24px -8px var(--accent); }
@@ -63,13 +63,13 @@ import { repurpose } from '../../lib/grow-data';
 	@keyframes rp-pulse { 0%, 100% { opacity: 0.45; transform: scale(0.85); } 50% { opacity: 1; transform: scale(1.1); } }
 	@media (prefers-reduced-motion: reduce) { .rp-fan i { animation: none; opacity: 1; } }
 	.rp-card {
-		display: flex; flex-direction: column; gap: 0.6rem; padding: 1.1rem; border-radius: 20px; min-height: 17rem;
+		display: flex; flex-direction: column; gap: 0.6rem; padding: 1.1rem; border-radius: var(--sc-radius-lg); min-height: 17rem;
 		border: 1px solid var(--sc-card-border);
 		background: var(--sc-card-bg);
 	}
 	.rp-card .gr-pill { align-self: flex-start; }
-	.rp-shape { font-family: var(--sc-font-display); font-weight: 700; font-size: 1.1rem; color: var(--sc-ivory); }
-	.rp-card ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.3rem; color: var(--sc-platinum); font-size: 0.88rem; line-height: 1.45; }
-	.rp-avoid { margin: auto 0 0; font-size: 0.82rem; line-height: 1.45; color: var(--sc-silver); }
+	.rp-shape { font-family: var(--sc-font-display); font-weight: 700; font-size: var(--sc-text-base); color: var(--sc-ivory); }
+	.rp-card ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.3rem; color: var(--sc-platinum); font-size: var(--sc-text-sm); line-height: 1.45; }
+	.rp-avoid { margin: auto 0 0; font-size: var(--sc-text-xs); line-height: 1.45; color: var(--sc-silver); }
 	.rp-avoid b { color: var(--sc-ember); }
 </style>

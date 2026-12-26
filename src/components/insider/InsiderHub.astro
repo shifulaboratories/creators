@@ -113,7 +113,7 @@ const groups = KINDS.map((k) => ({
 		border: 1px solid var(--sc-line);
 		background: var(--sc-card-bg);
 		text-decoration: none;
-		transition: border-color 0.2s, transform 0.2s;
+		transition: border-color var(--sc-dur-quick), transform var(--sc-dur-quick);
 	}
 	.ih-list a:hover {
 		border-color: var(--sc-line-bright);
@@ -121,7 +121,7 @@ const groups = KINDS.map((k) => ({
 	.ih-t {
 		font-weight: 700;
 		color: var(--sc-ivory);
-		font-size: 1.05rem;
+		font-size: var(--sc-text-base);
 	}
 	.ih-x {
 		color: var(--sc-silver);
@@ -144,7 +144,7 @@ const groups = KINDS.map((k) => ({
 		display: inline-block;
 		margin-right: 0.4rem;
 		padding: 1px 9px;
-		border-radius: 999px;
+		border-radius: var(--sc-radius-pill);
 		background: var(--sc-lime);
 		color: #111;
 		font-size: var(--sc-text-xs);

@@ -24,35 +24,35 @@
 	outline: none;
 }
 .gr-rail::-webkit-scrollbar { display: none; }
-.gr-rail:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 18px; }
+.gr-rail:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: var(--sc-radius-lg); }
 .gr-rail > * { scroll-snap-align: start; flex: 0 0 min(84%, 20rem); }
 @media (min-width: 40rem) {
 	.gr-rail { margin-inline: 0; padding-inline: 0; scroll-padding-inline: 0; }
 }
 .gr-dots { display: flex; gap: 4px; margin: 0.6rem 0 0; }
-.gr-dots span { flex: 1; height: 3px; border-radius: 3px; background: rgb(255 255 255 / 0.12); transition: background 0.3s; }
+.gr-dots span { flex: 1; height: 3px; border-radius: 3px; background: rgb(255 255 255 / 0.12); transition: background var(--sc-dur-slow); }
 .gr-dots span.on { background: var(--accent); }
 .gr-arrows { display: none; gap: 0.4rem; }
 @media (hover: hover) { .gr-arrows { display: flex; } }
 .gr-arrows button {
 	width: 2.2rem; height: 2.2rem; border-radius: 50%;
 	border: 1px solid var(--sc-line-strong); background: rgb(255 255 255 / 0.03);
-	color: var(--sc-ivory); font-size: 1.2rem; line-height: 1; cursor: pointer;
+	color: var(--sc-ivory); font-size: var(--sc-text-lg); line-height: 1; cursor: pointer;
 }
 .gr-arrows button:hover { border-color: var(--sc-line-bright); background: rgb(255 255 255 / 0.07); }
 
-.gr-src { font-size: 0.72rem; color: var(--sc-steel); }
+.gr-src { font-size: var(--sc-text-2xs); color: var(--sc-steel); }
 .gr-src a { color: var(--sc-silver); }
 .gr-pill {
 	display: inline-flex; align-items: center; gap: 0.35rem;
-	padding: 0.2rem 0.6rem; border-radius: 999px;
-	font-size: 0.7rem; font-weight: 600;
+	padding: 0.2rem 0.6rem; border-radius: var(--sc-radius-pill);
+	font-size: var(--sc-text-2xs); font-weight: 600;
 	color: var(--c, var(--accent));
 	background: color-mix(in srgb, var(--c, var(--accent)) 14%, transparent);
 }
 .gr-btn {
-	appearance: none; font: inherit; font-size: 0.8rem; font-weight: 600;
-	padding: 0.5rem 0.9rem; border-radius: 999px; cursor: pointer;
+	appearance: none; font: inherit; font-size: var(--sc-text-xs); font-weight: 600;
+	padding: 0.5rem 0.9rem; border-radius: var(--sc-radius-pill); cursor: pointer;
 	border: 1px solid var(--sc-line-strong); background: rgb(255 255 255 / 0.04); color: var(--sc-ivory);
 }
 .gr-btn:hover { border-color: var(--sc-line-bright); }

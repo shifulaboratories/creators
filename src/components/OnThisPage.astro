@@ -1,0 +1,231 @@
+---
+/**
+ * "On this page" for long guides (Pagination.astro adds it when a guide has
+ * four or more sections). Laptops: a quiet list in the empty margin beside the
+ * text. Phones: a slim bar under the header that comes back when you scroll up,
+ * says which section you're in, and opens the full list in a sheet.
+ * The list is built from the headings really on the page, so sections folded
+ * away or added by a component are always right.
+ */
+---
+
+<nav class="otp not-content" aria-label="On this page" data-otp data-pagefind-ignore hidden>
+	<p>On this page</p>
+	<ol data-otp-list></ol>
+</nav>
+<button type="button" class="otp-bar" data-otp-bar data-pagefind-ignore data-sheet-open="otp-sheet" aria-haspopup="dialog" hidden>
+	<span class="sr">On this page, now in: </span>
+	<span class="otp-now" data-otp-now></span>
+	<span class="otp-n" data-otp-n></span>
+	<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+</button>
+<dialog id="otp-sheet" class="sc-sheet not-content" aria-label="On this page" data-pagefind-ignore>
+	<button type="button" class="sc-sheet__grab" data-sheet-grab data-sheet-close aria-label="Close"></button>
+	<button type="button" class="sc-sheet__close" data-sheet-close aria-label="Close">×</button>
+	<div class="sc-sheet__body">
+		<p class="sc-sheet__title">On this page</p>
+		<ol class="otp-sheet" data-otp-list></ol>
+	</div>
+</dialog>
+
+<script>
+	import { closeSheet, initSheets } from '../scripts/sheet';
+	const heads = [...document.querySelectorAll<HTMLElement>('.sl-markdown-content h2[id]')].filter((h) => !h.closest('details, .not-content') && h.offsetHeight > 0);
+	const rail = document.querySelector<HTMLElement>('[data-otp]')!;
+	const bar = document.querySelector<HTMLButtonElement>('[data-otp-bar]')!;
+	const sheet = document.querySelector<HTMLDialogElement>('#otp-sheet')!;
+	if (heads.length >= 4) {
+		initSheets();
+		const lists = [...document.querySelectorAll<HTMLElement>('[data-otp-list]')];
+		for (const list of lists)
+			for (const h of heads) {
+				const a = document.createElement('a');
+				a.href = `#${h.id}`;
+				a.textContent = h.textContent!.trim();
+				const li = document.createElement('li');
+				li.append(a);
+				list.append(li);
+			}
+		rail.hidden = bar.hidden = false;
+		const now = bar.querySelector<HTMLElement>('[data-otp-now]')!;
+		const n = bar.querySelector<HTMLElement>('[data-otp-n]')!;
+		sheet.addEventListener('click', async (e) => {
+			const a = (e.target as HTMLElement).closest('a');
+			if (!a) return;
+			// Close first: the page can't scroll to the heading behind an open sheet.
+			e.preventDefault();
+			await closeSheet(sheet);
+			location.hash = '';
+			location.hash = a.hash;
+		});
+		let at = -2;
+		let last = scrollY;
+		let ticking = false;
+		const update = () => {
+			ticking = false;
+			const line = innerHeight * 0.3;
+			let i = -1;
+			while (i + 1 < heads.length && heads[i + 1].getBoundingClientRect().top < line) i++;
+			if (i !== at) {
+				at = i;
+				for (const l of lists) l.querySelectorAll('a').forEach((a, j) => (j === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+				if (i >= 0) {
+					now.textContent = heads[i].textContent!.trim();
+					n.textContent = `${i + 1} of ${heads.length}`;
+				}
+			}
+			const y = scrollY;
+			if (i < 0) bar.classList.remove('on');
+			else if (y < last - 4) bar.classList.add('on');
+			else if (y > last + 4) bar.classList.remove('on');
+			bar.inert = !bar.classList.contains('on');
+			last = y;
+		};
+		addEventListener('scroll', () => !ticking && ((ticking = true), requestAnimationFrame(update)), { passive: true });
+		update();
+	}
+</script>
+
+<style>
+	[hidden] {
+		display: none !important;
+	}
+	.sr {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+	}
+	.otp {
+		display: none;
+	}
+	/* The reading column is 46rem; the list sits in the margin to its right. */
+	@media (min-width: 82rem) {
+		.otp {
+			display: block;
+			position: fixed;
+			top: calc(var(--sl-nav-height, 4rem) + 4rem);
+			left: calc(50% + 26rem);
+			width: min(14rem, calc(50vw - 28rem));
+			max-height: calc(100vh - 12rem);
+			overflow-y: auto;
+			scrollbar-width: none;
+			font-size: var(--sc-text-xs);
+			line-height: 1.4;
+		}
+	}
+	.otp p {
+		margin: 0 0 0.5rem;
+		padding-left: 0.9rem;
+		color: var(--sc-steel);
+	}
+	ol {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.otp :global(li) {
+		margin: 0;
+	}
+	.otp :global(a) {
+		display: block;
+		padding: 0.35rem 0 0.35rem 0.9rem;
+		border-left: 1px solid var(--sc-line);
+		color: var(--sc-steel);
+		text-decoration: none;
+		transition:
+			color var(--sc-dur-quick) var(--sc-ease-press),
+			border-color var(--sc-dur-quick) var(--sc-ease-press);
+	}
+	.otp :global(a:hover) {
+		color: var(--sc-ivory);
+	}
+	.otp :global(a[aria-current]) {
+		border-color: var(--sc-accent);
+		color: var(--sc-ivory);
+	}
+
+	.otp-bar {
+		position: fixed;
+		z-index: 5;
+		top: var(--sl-nav-height, 3.5rem);
+		left: 0;
+		right: 0;
+		display: flex;
+		align-items: center;
+		gap: 0.6rem;
+		height: 2.75rem;
+		padding: 0 var(--sl-content-pad-x, 1rem);
+		border: 0;
+		border-bottom: 1px solid var(--sc-line);
+		background: rgb(8 7 10 / 0.97);
+		color: var(--sc-ivory);
+		font: 500 var(--sc-text-xs) / 1.2 var(--sc-font-sans);
+		text-align: left;
+		cursor: pointer;
+		transform: translateY(-110%);
+		visibility: hidden;
+		transition:
+			transform var(--sc-dur-base) var(--sc-ease-settle),
+			visibility 0s var(--sc-dur-base);
+	}
+	.otp-bar:global(.on) {
+		transform: none;
+		visibility: visible;
+		transition:
+			transform var(--sc-dur-base) var(--sc-ease-settle),
+			visibility 0s;
+	}
+	.otp-now {
+		flex: 1;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+	.otp-n {
+		color: var(--sc-steel);
+		font-variant-numeric: tabular-nums;
+	}
+	.otp-bar svg {
+		width: 1rem;
+		height: 1rem;
+		fill: none;
+		stroke: var(--sc-silver);
+		stroke-width: 2;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+	@media (min-width: 82rem) {
+		.otp-bar {
+			display: none;
+		}
+	}
+	.otp-sheet :global(li) {
+		margin: 0;
+	}
+	.otp-sheet :global(a) {
+		display: flex;
+		align-items: center;
+		min-height: 3rem;
+		padding: 0.4rem 0.25rem;
+		border-bottom: 1px solid var(--sc-line);
+		color: var(--sc-platinum);
+		font-size: var(--sc-text-base);
+		line-height: 1.3;
+		text-decoration: none;
+	}
+	.otp-sheet :global(li:last-child a) {
+		border-bottom: 0;
+	}
+	.otp-sheet :global(a[aria-current]) {
+		color: var(--sc-accent);
+		font-weight: 600;
+	}
+	@media print {
+		.otp,
+		.otp-bar {
+			display: none;
+		}
+	}
+</style>
