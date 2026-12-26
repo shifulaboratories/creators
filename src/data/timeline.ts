@@ -626,4 +626,18 @@ export const TIMELINE: TimelineEntry[] = [
 		],
 		guide: '/platforms/x/',
 	},
+	{
+		id: 'tiktok-shop-canada-2027',
+		date: '2026-12-09',
+		platform: 'tiktok',
+		kind: 'monetization',
+		title: 'TikTok Shop is coming to Canada, with an affiliate program',
+		what: "TikTok says Shop opens in Canada in the first half of 2027. Canadian creators will be able to partner with brands and earn a commission on the sales they bring in. It hasn't given an exact date or said who will be eligible.",
+		effective: 'First half of 2027',
+		sources: [
+			{ publisher: 'TikTok Newsroom', url: 'https://newsroom.tiktok.com/tiktok-shop-expanding-to-canada-in-2027?lang=en-CA', official: true },
+			{ publisher: 'BetaKit', url: 'https://betakit.com/tiktok-shop-is-coming-to-canada-in-the-first-half-of-2027/' },
+		],
+		guide: '/platforms/tiktok/',
+	},
 ];
