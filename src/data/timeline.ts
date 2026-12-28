@@ -613,6 +613,18 @@ export const TIMELINE: TimelineEntry[] = [
 		guide: '/platforms/x/',
 	},
 	{
+		id: 'youtube-tv-co-views',
+		date: '2026-11-16',
+		platform: 'youtube',
+		kind: 'tools',
+		title: 'Public view counts add people watching together on TV',
+		what: 'View counts on watch pages now include YouTube’s estimate of co-viewers on TV screens. YouTube says Partner Program pay and eligibility don’t change. Engaged views leave co-views out.',
+		sources: [
+			{ publisher: 'YouTube Help', url: 'https://support.google.com/youtube/answer/2991785', official: true },
+			{ publisher: 'Net Influencer', url: 'https://netinfluencer.com/youtube-adds-estimated-tv-co-views-to-public-view-counts' },
+		],
+	},
+	{
 		id: 'x-live-1000-followers',
 		date: '2026-12-07',
 		platform: 'x',
