@@ -99,7 +99,7 @@ export const terms: Term[] = [
 		short: 'RPM is how much you actually earn per 1,000 views on YouTube, after YouTube’s share and across every way the channel makes money.',
 		body: [
 			'RPM is the number that matters to you. YouTube counts all your revenue (ads, memberships, Super Chat, Premium) and divides it by **all** your views, including views where no ad ran.',
-			'That is why RPM is always lower than [CPM](/glossary/#cpm). CPM only counts monetized playbacks and is measured before YouTube takes its share; RPM is after, and spread over every view.',
+			'That is why RPM is always lower than [CPM](/glossary/#cpm). CPM only counts monetized playbacks and is measured before YouTube takes its share; RPM is after, and spread over views with no ad too. Read it in YouTube Studio instead of dividing by the public view count, which has run higher since August 2026.',
 		],
 		formula: 'RPM = your total revenue ÷ total views × 1,000',
 		example: {
@@ -1070,7 +1070,7 @@ export const terms: Term[] = [
 		category: 'metrics',
 		short: 'A view is counted when someone starts watching your video, or sees your post. Each platform defines it differently, so views are not comparable across apps.',
 		body: [
-			'On TikTok and Reels a view counts almost as soon as the video starts playing. YouTube counts long-form views under its own rules designed to filter out fake activity. Brands know this, which is why many ask about watch time and retention too.',
+			'On TikTok and Reels a view counts almost as soon as the video starts playing. Since August 2026 YouTube does the same on every format, and since November its public count also includes estimated TV co-viewers. Its stricter number is “engaged views”: people who clicked to watch or stayed past the first seconds.',
 			'Because definitions differ, compare views within one platform, and compare a video with your own median rather than your best hit.',
 		],
 		example: {
@@ -1084,7 +1084,7 @@ export const terms: Term[] = [
 		},
 		related: ['impressions', 'reach', 'watch-time', 'qualified-view'],
 		guides: ['grow/analytics', 'deals/pricing'],
-		sources: [S.ytRecSys, S.igRank],
+		sources: [S.ytViews, S.ytRecSys, S.igRank],
 	},
 	{
 		slug: 'engagement-rate',
@@ -1170,6 +1170,7 @@ export const terms: Term[] = [
 		short: 'Average view duration is total watch time divided by views: how long the average viewer watched before leaving.',
 		body: [
 			'AVD is in minutes and seconds; average percentage viewed is the same idea as a share of the video’s length. A 20-minute video and a 4-minute video can have the same AVD and very different percentages.',
+			'YouTube works it out from engaged views, people who stayed past the first seconds, not the public view count.',
 		],
 		formula: 'Average view duration = total watch time ÷ views',
 		example: {

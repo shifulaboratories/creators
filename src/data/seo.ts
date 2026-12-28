@@ -85,6 +85,7 @@ export const SEO: Record<string, { title?: string; description?: string }> = {
 	'news/youtube/youtube-ai-music-payouts': { title: 'YouTube stops paying fully AI songs from subscriptions' },
 	'news/youtube/youtube-collabs-channel-tabs': { title: 'YouTube collabs will show on both channels by default' },
 	'news/youtube/youtube-dynamic-thumbnails': { title: 'YouTube lets you test up to three thumbnails per video' },
+	'news/youtube/youtube-view-counting': { title: 'How YouTube counts views now: first frame and co-views' },
 	'news/youtube/youtube-partner-program-2027': { title: 'YouTube Partner Program requirements change Feb 1, 2027' },
 	'news/instagram/instagram-teen-following-feed': { title: 'Instagram teens can switch to a following-only feed' },
 	'news/instagram/eu-reporting-appeals': { title: 'Meta must simplify reports and appeals in the EU' },

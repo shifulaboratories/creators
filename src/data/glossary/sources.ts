@@ -27,6 +27,7 @@ export const S = {
 	ypp: c('YouTube Help', 'YouTube Partner Program overview and eligibility', 'https://support.google.com/youtube/answer/72851'),
 	yppExpanded: c('YouTube Help', 'Overview of the expanded YouTube Partner Program', 'https://support.google.com/youtube/answer/13429240'),
 	ytImpr: c('YouTube Help', 'Impressions and click-through rate FAQ', 'https://support.google.com/youtube/answer/7628154'),
+	ytViews: c('YouTube Help', 'How engagement metrics are counted', 'https://support.google.com/youtube/answer/2991785'),
 	ytRet: c('YouTube Help', 'Measure key moments for audience retention', 'https://support.google.com/youtube/answer/9314415'),
 	ytRecSys: c('YouTube Official Blog', 'On YouTube’s recommendation system', 'https://blog.youtube/inside-youtube/on-youtubes-recommendation-system/'),
 	ytDnn: c('Google Research', 'Deep Neural Networks for YouTube Recommendations', 'https://research.google/pubs/deep-neural-networks-for-youtube-recommendations/'),
