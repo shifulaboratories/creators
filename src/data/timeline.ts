@@ -613,6 +613,19 @@ export const TIMELINE: TimelineEntry[] = [
 		guide: '/platforms/x/',
 	},
 	{
+		id: 'youtube-shopping-amazon-us',
+		date: '2026-08-27',
+		platform: 'youtube',
+		kind: 'monetization',
+		title: 'US creators can tag Amazon products and earn commission',
+		what: 'Amazon joined YouTube’s Shopping affiliate program. Eligible US creators can tag Amazon products in Shorts, long videos and livestreams.',
+		sources: [
+			{ publisher: 'YouTube Official Blog', url: 'https://blog.youtube/news-and-events/youtube-shopping-amazon-creator-affiliates/', official: true },
+			{ publisher: 'Net Influencer', url: 'https://www.netinfluencer.com/youtube-adds-amazon-to-its-shopping-affiliate-program/' },
+		],
+		guide: '/platforms/youtube/',
+	},
+	{
 		id: 'youtube-tv-co-views',
 		date: '2026-11-16',
 		platform: 'youtube',
