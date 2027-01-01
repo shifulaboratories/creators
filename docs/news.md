@@ -58,4 +58,4 @@ The list of changes is built from News and the timeline automatically, so a chan
 - `watching`: talked about, not confirmed. Never written as fact.
 - Body: "The big picture", two or three short paragraphs. Only claims the month's sources support, and name the quiet platforms.
 
-When the daily check adds a big change, it should also update the current month's roundup (`through`, and `top` or the big picture if the change belongs there). On the first days of a new month, close the last one (drop `through`, set `updated`) and start the new file.
+When the daily check adds a big change, it should also update the current month's roundup (`through`, and `top` or the big picture if the change belongs there). On the first days of a new month, close the last one (drop `through`, set `updated`), even if there is no news that day. Start the new file with the month's first real change, so an empty page never leads `/news/`.
