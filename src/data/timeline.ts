@@ -652,6 +652,19 @@ export const TIMELINE: TimelineEntry[] = [
 		guide: '/platforms/x/',
 	},
 	{
+		id: 'x-articles-free-accounts',
+		date: '2026-12-24',
+		platform: 'x',
+		kind: 'tools',
+		title: 'Free X accounts can publish Articles',
+		what: "X's long-form Articles used to need a paid plan. An X product engineer said all users, \"not just premium,\" can now publish them. Getting paid for them still takes a paid plan and a place in Original Content Rewards.",
+		sources: [
+			{ publisher: 'SiliconANGLE', url: 'https://siliconangle.com/2026/12/27/once-a-premium-perk-xs-long-form-articles-are-now-free-for-anyone-to-publish/' },
+			{ publisher: 'The Next Web', url: 'https://thenextweb.com/news/x-articles-free-users-publish-iphone-editor' },
+		],
+		guide: '/platforms/x/',
+	},
+	{
 		id: 'tiktok-shop-canada-2027',
 		date: '2026-12-09',
 		platform: 'tiktok',
